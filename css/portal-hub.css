@@ -14,7 +14,6 @@
 .portal-destination-card--experience .priority-icon{background:#fff0f7;color:#d83c91;border-color:#edc7dc}
 .portal-destination-card--education .priority-icon{background:#f0e9f5;color:#654b72;border-color:#ded1e8}
 .portal-destination-card--club .priority-icon{background:#faf5e9;color:#a17d42;border-color:#eadfc8}
-.portal-destination-card--achievement .priority-icon{background:#f0e9f5;color:#654b72}
 .portal-destination-card--account .priority-icon,.portal-destination-card--privacy .priority-icon{background:#f4eff7;color:#654b72;border-color:#ded1e8}
 .portal-destination-card--support .priority-icon{background:#fff0f7;color:#b83280;border-color:#edc7dc}
 @media(max-width:700px){
