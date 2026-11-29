@@ -1747,7 +1747,11 @@
           var caminhoLoja = window.location.pathname.replace(/\/+$/, "") || "/";
           var categoriasPorRota = {
             "/loja/lingerie": "Lingerie",
-            "/catalogo/lingerie": "Lingerie"
+            "/catalogo/lingerie": "Lingerie",
+            "/catalogo/kits": "Kits",
+            "/catalogo/vibradores-e-masturbadores": "Vibradores e masturbadores",
+            "/catalogo/gels-e-estimulantes": "Géis e estimulantes",
+            "/catalogo/jogos-e-acessorios": "Jogos e acessórios"
           };
           var categoriaSolicitada = parametrosLoja.get("categoria") ||
             categoriasPorRota[caminhoLoja];
