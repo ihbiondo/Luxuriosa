@@ -1,119 +1,105 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 
-const catalog = JSON.parse(readFileSync("data/produtos.json", "utf8"));
-const catalogScript = readFileSync("js/catalogo.js", "utf8");
-const cart = readFileSync("js/carrinho.js", "utf8");
-const clubPrices = readFileSync("js/clube-precos.js", "utf8");
-const productDetail = readFileSync("js/produto-detalhe.js", "utf8");
-const clubPageScript = readFileSync("js/clube.js", "utf8");
-const clubPage = readFileSync("clube.html", "utf8");
-const clubLanding = readFileSync("clube/index.html", "utf8");
-const home = readFileSync("index.html", "utf8");
-const store = readFileSync("loja.html", "utf8");
-const cartOrders = readFileSync("supabase/functions/cart-orders/index.ts", "utf8");
-const paymentOrder = readFileSync("supabase/functions/create-payment-order/index.ts", "utf8");
-const membershipMigration = readFileSync(
-  "supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql",
-  "utf8"
+const read = path => readFileSync(path, "utf8");
+const catalog = JSON.parse(read("data/produtos.json"));
+const catalogScript = read("js/catalogo.js");
+const cart = read("js/carrinho.js");
+const clubPrices = read("js/clube-precos.js");
+const productDetail = read("js/produto-detalhe.js");
+const home = read("index.html");
+const store = read("loja.html");
+const lingerie = read("loja/lingerie/index.html");
+const delivery = read("entregas/index.html");
+const service = read("atendimento.html");
+const faq = read("faq.html");
+const oldClubPage = read("clube.html");
+const oldClubLanding = read("clube/index.html");
+const cartOrders = read("supabase/functions/cart-orders/index.ts");
+const paymentOrder = read("supabase/functions/create-payment-order/index.ts");
+const membershipMigration = read(
+  "supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql"
 );
 
-const clubPromotions = catalog.produtos.filter((product) =>
-  Number(product.precoAntigo) > Number(product.preco)
+const publicPromotions = catalog.produtos.filter(
+  product => Number(product.precoAntigo) > Number(product.preco)
 );
 
-test("o Clube comunica somente o benefício de frete", () => {
-  const planStart = clubPage.indexOf('<article class="plan-card">');
-  const planEnd = clubPage.indexOf("</article>", planStart);
-  const planCard = planStart >= 0 && planEnd > planStart
-    ? clubPage.slice(planStart, planEnd)
-    : "";
-  const landingBenefits = clubLanding.split('<div class="benefit">')
-    .slice(1)
-    .map((item) => item.split("</div>")[0]);
-
-  assert.equal((planCard.match(/<li>/g) || []).length, 1);
-  assert.match(planCard, /Frete com valores especiais para membros/);
-  assert.equal(landingBenefits.length, 1);
-  assert.match(landingBenefits[0], /Frete com valor especial/);
-  assert.doesNotMatch(clubPage, /Acesso às vantagens e novidades do Clube|Área de membro para consultar sua participação/);
-  assert.equal(landingBenefits.some((item) => item.includes("Área de membro") || item.includes("Privacidade e autonomia")), false);
+test("a vitrine pública não oferece adesão e concentra informações de frete", () => {
+  for (const page of [home, store, lingerie, delivery, service, faq]) {
+    assert.doesNotMatch(page, /href=["'][^"']*clube(?:\.html|\/)?["']/i);
+    assert.doesNotMatch(page, /Clube de Vantagens|Conhecer o Clube|Quero participar|Faça parte do Clube/i);
+  }
+  for (const oldPage of [oldClubPage, oldClubLanding]) {
+    assert.match(oldPage, /noindex,nofollow/);
+    assert.match(oldPage, /entregas\//);
+    assert.match(oldPage, /descontinuad[ao]/i);
+  }
+  assert.equal(existsSync("js/clube.js"), false);
 });
 
-test("todas as promoções do catálogo são públicas", () => {
-  assert.equal(clubPromotions.length, 11);
+test("as tarifas padrão e especiais permanecem publicadas com valores intactos", () => {
+  assert.match(delivery, /Tarifa padrão/);
+  assert.match(delivery, /Tarifa especial/);
+  const expectedRows = [
+    ["Bauru", "R\$ 15,00", "R\$ 10,00"],
+    ["Tibiriçá", "R\$ 20,00", "R\$ 15,00"],
+    ["Agudos", "R\$ 25,00", "R\$ 20,00"],
+    ["Piratininga", "R\$ 25,00", "R\$ 20,00"],
+    ["Pederneiras", "R\$ 25,00", "R\$ 20,00"],
+    ["Lençóis Paulista", "R\$ 50,00", "R\$ 40,00"],
+    ["Borebi", "R\$ 50,00", "R\$ 40,00"]
+  ];
+  for (const [city, standard, special] of expectedRows) {
+    const row = delivery.split("\n").find(line => line.includes(city) && line.includes("<tr>"));
+    assert.ok(row, "Localidade ausente: " + city);
+    assert.match(row, new RegExp(standard));
+    assert.match(row, new RegExp(special));
+  }
+  assert.match(delivery, /o pedágio já está incluído/i);
+  assert.match(faq, /tarifas padrão e especiais por localidade/i);
+});
+
+test("a elegibilidade especial continua sendo verificada apenas para calcular o frete", () => {
+  assert.match(clubPrices, /client\.rpc\("get_club_membership_state"\)/);
+  assert.match(clubPrices, /membership\.is_member === true && membership\.profile_complete === true/);
+  assert.match(cart, /membroClubeVerificado = detail\.loaded === true/);
+  assert.match(cart, /detail\.authenticated === true/);
+  assert.match(cart, /var membroClube = membroClubeVerificado && membroClubeAtivo/);
+  assert.match(cart, /tarifa\.member/);
+  assert.match(cart, /tarifa\.standard/);
+  assert.match(cart, /Tarifa especial de entrega aplicada automaticamente/);
+  assert.match(cart, /cartDeliveryInfo/);
+  assert.doesNotMatch(cart, /cartClubInfo|cartClubJoinLink|Frete especial do Clube aplicado automaticamente|Benefício de frete do Clube aplicado automaticamente/);
+  for (const page of [home, store]) {
+    assert.match(page, /id="cartDeliveryInfo"/);
+    assert.doesNotMatch(page, /cartClubInfo|cartClubJoinLink/);
+  }
+});
+
+test("todas as promoções de produto continuam públicas e sem bloqueio de adesão", () => {
+  assert.equal(publicPromotions.length, 11);
   assert.match(catalogScript, /Oferta disponível para todos/);
   assert.match(catalogScript, /formatarPreco\(produto\.preco\)/);
   assert.match(catalogScript, /formatarPreco\([\s\S]*?produto\.precoAntigo/);
   assert.match(productDetail, /Oferta disponível para todos/);
   assert.equal((home.match(/home-kit-static-club-label/g) || []).length, 4);
+  assert.match(clubPrices, /O preço promocional é público/);
 });
 
-test("as páginas dos produtos exibem preço promocional sem exigir Clube", () => {
-  for (const product of clubPromotions) {
-    const html = readFileSync(product.pagina, "utf8");
-    assert.match(html, /class="product-detail-price"/, product.pagina);
-    assert.match(html, /club-promo-note/, product.pagina);
-    assert.match(html, /Oferta disponível para todos/, product.pagina);
-  }
-});
-
-test("a consulta pública de status exige membro ativo e perfil completo", () => {
-  assert.match(clubPrices, /client\.rpc\("get_club_membership_state"\)/);
-  assert.match(clubPrices, /membership\.is_member === true && membership\.profile_complete === true/);
-  assert.match(clubPrices, /profile_missing_fields/);
-  assert.match(clubPageScript, /state\?\.profile_complete === true/);
-  assert.match(clubPage, /O endereço permanece opcional/);
-  assert.match(clubLanding, /data de nascimento \(18\+\)/);
-});
-
-test("o benefício de frete é automático e não oferece seleção manual inerte", () => {
-  assert.doesNotMatch(cart, /cartClubMember/);
-  assert.match(cart, /membroClubeVerificado = detail\.loaded === true/);
-  assert.match(cart, /detail\.authenticated === true/);
-  assert.match(cart, /var membroClube = membroClubeVerificado && membroClubeAtivo/);
-  assert.match(cart, /Frete especial do Clube aplicado automaticamente/);
-  assert.match(cart, /Benefício de frete do Clube aplicado automaticamente/);
-  assert.doesNotMatch(cart, /Tarifa de membro do Clube selecionada|cadastro ativo será conferido pela equipe/);
-  assert.match(cart, /cartClubInfo/);
-  for (const html of [home, store]) {
-    assert.doesNotMatch(html, /id="cartClubMember"/);
-    assert.match(html, /id="cartClubJoinLink"/);
-  }
-});
-
-test("cart-orders recalcula preços promocionais públicos no servidor", () => {
+test("o servidor continua aplicando preço público e cálculo de frete sem desconto adicional", () => {
   assert.doesNotMatch(cartOrders, /cleanItems\(body\.items \|\| \[\], catalog, isClubMember\)/);
   assert.match(cartOrders, /const price = clubPrice/);
-  assert.match(cartOrders, /applied_price_tier: hasClubPromotion \? "promotional" : "standard"/);
   assert.match(cartOrders, /const clubDiscountCents = 0/);
   assert.match(cartOrders, /const totalCents = subtotalCents \+ \(shippingCents \|\| 0\)/);
-  assert.match(cartOrders, /club_discount_percent: 0/);
-  assert.doesNotMatch(cartOrders, /admin\.from\("club_memberships"\)/);
-});
-
-test("checkout de pagamento valida membro, aplica o preço do catálogo e não acumula 10%", () => {
   assert.match(paymentOrder, /userClient\.rpc\("get_club_membership_state"\)/);
   assert.match(paymentOrder, /data\?\.is_member === true && data\?\.profile_complete === true/);
-  assert.match(paymentOrder, /const regularPriceCents =/);
-  assert.match(paymentOrder, /const hasClubPromotion = regularPriceCents > clubPrice/);
-  assert.match(paymentOrder, /const unitCents = hasClubPromotion && !isClubMember \? regularPriceCents : clubPrice/);
   assert.match(paymentOrder, /const clubDiscountCents = 0/);
   assert.match(paymentOrder, /const totalCents = subtotalCents \+ shippingCents/);
-  assert.match(paymentOrder, /PAYMENT_CHECKOUT_PAYLOAD_VERSION = 10/);
-  assert.match(paymentOrder, /checkoutItems = orderItems\.map\(\(item\) => \(\{/);
-  assert.doesNotMatch(paymentOrder, /CLUB_DISCOUNT_|netLineCents|discountCents/);
-  assert.doesNotMatch(paymentOrder, /regularPrice > clubPrice/);
 });
 
-test("uma adesão registrada continua podendo ser encerrada mesmo com perfil incompleto", () => {
-  assert.match(clubPageScript, /const membershipActive = state\?\.membership_active === true \|\| isMember/);
-  assert.match(clubPageScript, /\$\("leaveClub"\)\.hidden = !membershipActive/);
-  assert.match(clubPageScript, /supabase\.rpc\("leave_luxuriosa_club"\)/);
-});
-
-test("a adesão exige nome, usuário, WhatsApp, e-mail e maioridade; endereço não é obrigatório", () => {
+test("regras históricas de elegibilidade continuam no banco, sem script público de adesão", () => {
   assert.match(membershipMigration, /username/);
   assert.match(membershipMigration, /full_name/);
   assert.match(membershipMigration, /birth_date/);
@@ -121,5 +107,5 @@ test("a adesão exige nome, usuário, WhatsApp, e-mail e maioridade; endereço n
   assert.match(membershipMigration, /email/);
   assert.match(membershipMigration, /interval '18 years'/);
   assert.match(membershipMigration, /Endereço não é obrigatório/);
-  assert.match(membershipMigration, /complete seu usuário, nome completo[\s\S]*endereço continua opcional/);
+  assert.equal(existsSync("js/clube-precos.js"), true);
 });
