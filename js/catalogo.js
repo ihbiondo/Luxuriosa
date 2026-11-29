@@ -1746,6 +1746,13 @@
           var parametrosLoja = new URLSearchParams(window.location.search);
           var caminhoLoja = window.location.pathname.replace(/\/+$/, "") || "/";
           var categoriasPorRota = {
+            "/catalogo/lingerie": "Lingerie",
+            "/catalogo/geis-e-estimulantes": "Géis e estimulantes",
+            "/catalogo/vibradores-e-masturbadores": "Vibradores e masturbadores",
+            "/catalogo/jogos-e-acessorios": "Jogos e acessórios",
+            "/catalogo/perfumes-e-higiene": "Perfumes e higiene",
+            "/catalogo/oleos-para-massagem": "Óleos para massagem",
+            "/catalogo/kits": "Kits",
             "/loja/lingerie": "Lingerie"
           };
           var categoriaSolicitada = parametrosLoja.get("categoria") ||
