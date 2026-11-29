@@ -92,8 +92,6 @@ jobs:
             node --check "$file"
           done
           node --check --input-type=module < js/portal.js
-          node --check --input-type=module < js/experiencias-salvar.js
-          node --check --input-type=module < js/conquistas.js
       - name: Validate structured data and sitemap XML
         run: |
           python -m json.tool data/astrologia.json > /dev/null

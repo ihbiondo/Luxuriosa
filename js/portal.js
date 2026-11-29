@@ -6,7 +6,6 @@ const supabase = createClient(
   { auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true } }
 );
 
-const TERMS_VERSION = "luxuriosa-experiencias-v1-2026-11";
 const loading = document.getElementById("portalLoading");
 const app = document.getElementById("portalApp");
 const exitButton = document.getElementById("portalSignOut");
@@ -22,41 +21,6 @@ function showError() {
   link.className = "primary";
   link.textContent = "Entrar novamente";
   loading.append(title, detail, link);
-}
-
-function addNavLink(nav, label) {
-  if (!nav || nav.querySelector('a[href="/portal/conquistas/"]')) return;
-  const link = document.createElement("a");
-  link.href = "/portal/conquistas/";
-  link.textContent = label;
-  nav.append(link);
-}
-
-async function configureAchievements(user) {
-  const { data, error } = await supabase
-    .from("experience_terms_acceptances")
-    .select("terms_version, accepted_at, revoked_at")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (error) throw error;
-
-  const accepted = Boolean(
-    data &&
-    data.terms_version === TERMS_VERSION &&
-    data.accepted_at &&
-    !data.revoked_at
-  );
-
-  const achievementsCard = document.getElementById("portalAchievementsCard");
-  const activationCard = document.getElementById("portalAchievementsActivationCard");
-  if (accepted) {
-    if (achievementsCard) achievementsCard.hidden = false;
-    addNavLink(document.querySelector(".desktop-nav"), "✧ Minhas conquistas");
-    addNavLink(document.querySelector(".mobile-menu-panel"), "✧ Minhas conquistas");
-  } else if (activationCard) {
-    activationCard.hidden = false;
-  }
 }
 
 async function boot() {
@@ -81,13 +45,6 @@ async function boot() {
       greeting.textContent = "Que bom ter você aqui.";
     }
     sidebarName.textContent = firstName || "Seu espaço";
-
-    try {
-      await configureAchievements(user);
-    } catch (termsError) {
-      // Falha na verificação deve ocultar a área, nunca liberar o acesso por padrão.
-      console.error("Não foi possível verificar o aceite de Minhas conquistas:", termsError);
-    }
 
     loading.hidden = true;
     app.hidden = false;

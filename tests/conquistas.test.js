@@ -1,139 +1,45 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  ACTIVITY_NAMES,
-  buildExperienceResult,
-  calculateAchievementStats
-} from "../js/conquistas-core.js";
+import { readFileSync, existsSync } from "node:fs";
 
-const attemptId = "7e2d91a6-42df-4ef5-9f5d-2c8f54f7c9a1";
+const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 
-test("o catálogo reconhece as sete atividades atualmente integradas", () => {
-  assert.equal(Object.keys(ACTIVITY_NAMES).length, 7);
-  assert.equal(ACTIVITY_NAMES.sign_profile, "Descubra seu signo solar");
-  assert.equal(ACTIVITY_NAMES.sign_compatibility, "Combinação entre signos");
+test("Portal mantém autenticação, sem cartões ou consultas de conquistas", () => {
+  const page = read("../portal/index.html");
+  const script = read("../js/portal.js");
+  assert.match(script, /supabase\.auth\.getSession\(\)/);
+  assert.match(script, /supabase\.auth\.signOut\(\)/);
+  assert.doesNotMatch(page, /portalAchievements|Minhas conquistas|conquistas/);
+  assert.doesNotMatch(script, /configureAchievements|experience_terms_acceptances|Minhas conquistas/);
 });
 
-test("salva somente os campos permitidos e descarta respostas e dados pessoais", () => {
-  const result = buildExperienceResult({
-    attempt_id: attemptId,
-    activity_id: "sign_profile",
-    result_title: "Seu signo solar: Touro",
-    result_summary: "Leitura simbólica de Touro.",
-    answers: ["resposta íntima"],
-    birthDate: "1990-01-01",
-    birthTime: "08:30",
-    timezone: "America/Sao_Paulo",
-    email: "cliente@example.test"
-  });
-
-  assert.deepEqual(Object.keys(result).sort(), [
-    "attempt_id", "activity_id", "activity_title", "category",
-    "result_title", "result_summary", "score", "score_max"
-  ].sort());
-  assert.equal(result.activity_id, "sign_profile");
-  assert.equal(result.category, "astrologia");
-  assert.equal(result.score, null);
-  assert.equal(result.score_max, null);
-  assert.equal("answers" in result, false);
-  assert.equal("birthDate" in result, false);
-  assert.equal("birthTime" in result, false);
-  assert.equal("email" in result, false);
+test("Experiências públicas mantêm atividades e favoritos locais, sem salvamento em conta", () => {
+  const page = read("../experiencias/index.html");
+  assert.match(page, /\/js\/experiencias\.js/);
+  assert.match(page, /data-favorite=/);
+  assert.match(page, /favoritos ficam somente neste dispositivo/i);
+  assert.doesNotMatch(page, /experiencias-salvar\.js|experienceSavePanel|Minhas conquistas|salvamento opcional/i);
+  assert.equal(existsSync(new URL("../js/experiencias-salvar.js", import.meta.url)), false);
 });
 
-test("recusa atividade não integrada e resultado sem conteúdo mínimo", () => {
-  assert.equal(buildExperienceResult({ activity_id: "invented_activity" }), null);
-  assert.equal(buildExperienceResult({
-    activity_id: "discovery",
-    result_title: " ",
-    result_summary: "Resumo válido"
-  }), null);
-  assert.equal(buildExperienceResult({
-    activity_id: "discovery",
-    result_title: "Resultado válido",
-    result_summary: " "
-  }), null);
-});
-
-test("limita título e resumo ao tamanho aceito pelo banco", () => {
-  const result = buildExperienceResult({
-    attempt_id: attemptId,
-    activity_id: "curiosity",
-    result_title: "T".repeat(140),
-    result_summary: "S".repeat(900)
-  });
-  assert.equal(result.result_title.length, 120);
-  assert.equal(result.result_summary.length, 800);
-});
-
-test("só envia pontuação quando o par score/score_max é válido", () => {
-  const valid = buildExperienceResult({
-    attempt_id: attemptId,
-    activity_id: "knowledge_quiz",
-    result_title: "Quiz concluído",
-    result_summary: "Você acertou 18 de 21 questões.",
-    score: 18,
-    score_max: 21
-  });
-  assert.equal(valid.score, 18);
-  assert.equal(valid.score_max, 21);
-
-  for (const [score, scoreMax] of [[22, 21], [-1, 21], [1, 0], [2, null]]) {
-    const invalid = buildExperienceResult({
-      attempt_id: attemptId,
-      activity_id: "knowledge_quiz",
-      result_title: "Quiz concluído",
-      result_summary: "Resumo de teste.",
-      score,
-      score_max: scoreMax
-    });
-    assert.equal(invalid.score, null);
-    assert.equal(invalid.score_max, null);
+test("rotas antigas de conquistas e termos exibem aviso sem indexação", () => {
+  const achievements = read("../portal/conquistas/index.html");
+  const terms = read("../termos-experiencias.html");
+  for (const page of [achievements, terms]) {
+    assert.match(page, /noindex,nofollow/);
+    assert.match(page, /descontinuad[ao]/i);
+    assert.match(page, /\/experiencias\//);
   }
+  assert.equal(existsSync(new URL("../js/conquistas.js", import.meta.url)), false);
+  assert.equal(existsSync(new URL("../js/conquistas-core.js", import.meta.url)), false);
+  assert.equal(existsSync(new URL("../css/conquistas.css", import.meta.url)), false);
 });
 
-test("repetir uma atividade adiciona histórico, mas não pontos", () => {
-  const stats = calculateAchievementStats([
-    { activity_id: "discovery", category: "ferramentas" },
-    { activity_id: "discovery", category: "ferramentas" },
-    { activity_id: "connection", category: "relacionamento" },
-    { activity_id: "unknown", category: "astrologia" }
-  ]);
-
-  assert.equal(stats.points, 20);
-  assert.equal(stats.activities, 2);
-  assert.equal(stats.saved, 4);
-  assert.equal(stats.badges.find(item => item.title === "Curiosidade em movimento").unlocked, true);
-  assert.equal(stats.badges.find(item => item.title === "Olhar diverso").unlocked, true);
-
-  const unknownCategory = calculateAchievementStats([
-    { activity_id: "discovery", category: "ferramentas" },
-    { activity_id: "not_integrated", category: "astrologia" }
-  ]);
-  assert.equal(
-    unknownCategory.badges.find(item => item.title === "Olhar diverso").unlocked,
-    false
-  );
-});
-
-test("a jornada completa exige as quatro experiências principais", () => {
-  const stats = calculateAchievementStats([
-    { activity_id: "discovery", category: "ferramentas" },
-    { activity_id: "connection", category: "relacionamento" },
-    { activity_id: "curiosity", category: "ferramentas" },
-    { activity_id: "challenge", category: "ferramentas" },
-    { activity_id: "sign_profile", category: "astrologia" }
-  ]);
-
-  assert.equal(stats.points, 50);
-  assert.equal(stats.activities, 5);
-  assert.equal(stats.badges.find(item => item.title === "Jornada completa").unlocked, true);
-});
-
-test("a entrada vazia ou inválida não concede conquistas", () => {
-  const stats = calculateAchievementStats(null);
-  assert.equal(stats.points, 0);
-  assert.equal(stats.activities, 0);
-  assert.equal(stats.saved, 0);
-  assert.equal(stats.badges.some(item => item.unlocked), false);
+test("migrações e testes do histórico antigo permanecem no repositório", () => {
+  const migration = read("../supabase/migrations/20261115181510_create_experience_results.sql");
+  const dbTest = read("../supabase/tests/database/experience_results.test.sql");
+  assert.match(migration, /experience_results/);
+  assert.match(migration, /experience_terms_acceptances/);
+  assert.match(migration, /enable row level security/i);
+  assert.match(dbTest, /experience_results/);
 });
