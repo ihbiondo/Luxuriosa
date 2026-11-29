@@ -14,7 +14,6 @@
 .portal-destination-card--experience .priority-icon{background:#fff0f7;color:#d83c91;border-color:#edc7dc}
 .portal-destination-card--education .priority-icon{background:#f0e9f5;color:#654b72;border-color:#ded1e8}
 .portal-destination-card--club .priority-icon{background:#faf5e9;color:#a17d42;border-color:#eadfc8}
-.portal-destination-card--achievement .priority-icon{background:#f0e9f5;color:#654b72}
 .portal-destination-card--account .priority-icon,.portal-destination-card--privacy .priority-icon{background:#f4eff7;color:#654b72;border-color:#ded1e8}
 .portal-destination-card--support .priority-icon{background:#fff0f7;color:#b83280;border-color:#edc7dc}
 @media(max-width:700px){
@@ -49,19 +48,3 @@
 .portal-submenu a strong{font-size:13px;font-weight:700}
 .portal-submenu a span{font-size:11px;line-height:1.45;color:#746a78}
 @media(max-width:700px){.portal-submenu{grid-template-columns:1fr;padding:10px}.portal-submenu a{padding:12px}}
-
-
-/* O card condicional de conquistas ocupa a última linha sem desequilibrar o hub. */
-@media (min-width: 701px) {
-  .portal-destination-card--achievement {
-    grid-column: 1 / -1;
-    width: calc(50% - 8px);
-    justify-self: center;
-  }
-}
-@media (max-width: 700px) {
-  .portal-destination-card--achievement {
-    grid-column: auto;
-    width: auto;
-  }
-}

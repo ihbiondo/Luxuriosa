@@ -320,8 +320,6 @@
     secondLink.href = journey.links[1].href;
     secondLink.textContent = journey.links[1].label + " →";
     if (journey.anchor) journey.anchor.after(panel);
-    const savePanel = document.getElementById("experienceSavePanel");
-    if (savePanel) panel.after(savePanel);
     panel.hidden = false;
   }
 
@@ -336,18 +334,6 @@
       sign.profile.overview + (note ? " " + note : "");
     result.hidden = false;
     revealResult(result, document.getElementById("resultName"));
-
-    // Guarda somente o resultado calculado; data, horário e fuso de nascimento não são incluídos.
-    window.dispatchEvent(new CustomEvent("lux:experience-finished", { detail: {
-      attempt_id: crypto.randomUUID(),
-      activity_id: "sign_profile",
-      result_title: "Seu signo solar: " + sign.name,
-      result_summary: (
-        "Seu signo solar é " + sign.name + ". Elemento: " + sign.element +
-        ". Modalidade: " + sign.modality + ". " + sign.profile.overview +
-        (note ? " " + note : "")
-      ).trim().slice(0, 800)
-    }}));
 
     const studio = document.getElementById("solarShareStudio");
     if (studio) studio.hidden = false;
@@ -365,8 +351,6 @@
     if (studio) studio.hidden = true;
     const journey = document.getElementById("signJourney");
     if (journey) journey.hidden = true;
-    const savePanel = document.getElementById("experienceSavePanel");
-    if (savePanel) savePanel.hidden = true;
   }
 
   function fillCatalog(signs, signsById) {
@@ -455,12 +439,6 @@
       revealResult(compatibilityResult, compatibilityHeading);
       showSignJourney("compatibility");
 
-      window.dispatchEvent(new CustomEvent("lux:experience-finished", { detail: {
-        attempt_id: crypto.randomUUID(),
-        activity_id: "sign_compatibility",
-        result_title: a.name + " + " + b.name,
-        result_summary: summary.slice(0, 800)
-      }}));
     });
   }
 

@@ -106,8 +106,14 @@ def main() -> int:
 
     if 'id="ageGate"' not in index or 'id="ageConfirm"' not in index:
         errors.append("experiencias/index.html: declaração de maioridade ausente")
-    if "/js/experiencias.js" not in index or "/js/experiencias-salvar.js" not in index:
-        errors.append("experiencias/index.html: scripts principais das experiências ausentes")
+    if "/js/experiencias.js" not in index:
+        errors.append("experiencias/index.html: script principal das experiências ausente")
+    if "/js/experiencias-salvar.js" in index or 'id="experienceSavePanel"' in index:
+        errors.append("experiencias/index.html: painel ou módulo de salvamento pessoal não deve estar ativo")
+
+    signs_index = read(EXPERIENCES / "signos.html", errors)
+    if "/js/experiencias-salvar.js" in signs_index or 'id="experienceSavePanel"' in signs_index:
+        errors.append("experiencias/signos.html: painel ou módulo de salvamento pessoal não deve estar ativo")
 
     card = re.search(r'<article\b(?=[^>]*\bdata-id="curiosity")[\s\S]*?</article>', index, re.IGNORECASE)
     card_text = card.group(0) if card else ""
