@@ -81,20 +81,18 @@
   }
 
   function atualizarControlesClube() {
-    var status = $("cartClubInfo");
-    var link = $("cartClubJoinLink");
+    var status = $("cartDeliveryInfo");
     if (status) {
       status.textContent = !membroClubeVerificado
-        ? "Consultando sua participação no Clube…"
+        ? "Confirmando sua condição de frete…"
         : membroClubeErro
-          ? "Não foi possível consultar o Clube agora. A condição será confirmada no checkout."
+          ? "Não foi possível confirmar a tarifa especial agora. O valor será confirmado no atendimento."
           : membroClubeAtivo
-            ? "Frete especial do Clube aplicado automaticamente."
+            ? "Tarifa especial de entrega aplicada automaticamente."
             : membroClubeAutenticado
-              ? "Sua conta não tem adesão ativa. Será aplicado o frete padrão."
-              : "O Clube oferece frete especial aos membros ativos. As promoções dos produtos valem para todos.";
+              ? "Sua conta não possui condição especial ativa. Será aplicada a tarifa padrão."
+              : "A tarifa especial é aplicada somente quando a condição estiver ativa. A tarifa padrão será aplicada nos demais casos.";
     }
-    if (link) link.hidden = membroClubeVerificado && membroClubeAtivo;
   }
 
   function salvarPreferenciaRecebimento() {
@@ -1626,7 +1624,7 @@
 
     var notas = [];
     if (resumo.clubMember) {
-      notas.push("🏷️ Benefício de frete do Clube aplicado automaticamente.");
+      notas.push("🏷️ Tarifa especial de entrega aplicada automaticamente.");
     }
     if (resumo.minimumMet === false) {
       notas.push("⚠️ Pedido mínimo nesta localidade: " + formatarPreco(resumo.minimum) + " em produtos.");
