@@ -281,7 +281,7 @@ jobs:
           JSON.parse(fs.readFileSync("data/produtos.json","utf8"));
           console.log("Catálogo público válido.");
           NODE
-      - name: Validar módulos de Minhas conquistas
+      - name: Validar dados históricos e regras de privacidade de experiências
         run: |
           python -m pip install "pglast>=7,<8"
           node --check js/educacao.js
@@ -308,6 +308,8 @@ jobs:
           terms = Path("termos-experiencias.html").read_text()
           dashboard = Path("portal/conquistas/index.html").read_text()
           portal = Path("portal/index.html").read_text()
+          portal_script = Path("js/portal.js").read_text()
+          experiences_index = Path("experiencias/index.html").read_text()
           save_module = Path("js/experiencias-salvar.js").read_text()
           core_module = Path("js/conquistas-core.js").read_text()
           test_module = Path("tests/conquistas.test.js").read_text()
@@ -331,20 +333,23 @@ jobs:
           assert "revoke all on function public.accept_my_experience_terms(text) from public;" in migration_lower
           assert "revoke all on function public.revoke_my_experience_terms() from public;" in migration_lower
           assert "luxuriosa-experiencias-v1-2026-11" in terms
-          assert "conquistasTermsCheckbox" in dashboard
-          assert "portalAchievementsActivationCard" in portal
-          assert "lux_pending_experience_result" not in save_module
-          assert "buildExperienceResult" in save_module
-          assert "calculateAchievementStats" in Path("js/conquistas.js").read_text()
+          assert "Documento arquivado" in terms and "noindex,nofollow" in terms
+          assert "conquistasTermsCheckbox" not in dashboard
+          assert "Esta área não está mais disponível" in dashboard
+          assert "portalAchievementsActivationCard" not in portal
+          assert "portalAchievementsCard" not in portal
+          assert "experience_terms_acceptances" not in portal_script
+          assert "/js/experiencias-salvar.js" not in experiences_index
+          assert 'id="experienceSavePanel"' not in experiences_index
+          assert '/js/experiencias-salvar.js' not in signs_page
+          assert 'id="experienceSavePanel"' not in signs_page
+          assert "lux:experience-finished" not in signs_module
+          assert "experienceSavePanel" not in signs_module
+          assert "calculateAchievementStats" in achievements_module
           assert "birthDate" not in core_module and "answers" not in core_module
           assert 'sign_profile: { title: "Descubra seu signo solar", category: "astrologia" }' in core_module
           assert 'sign_compatibility: { title: "Combinação entre signos", category: "astrologia" }' in core_module
-          assert 'activity_id: "sign_profile"' in signs_module
-          assert 'activity_id: "sign_compatibility"' in signs_module
           assert "sign_profile:" in core_module and "sign_compatibility:" in core_module
-          assert 'src="/js/experiencias-salvar.js"' in signs_page
-          assert 'id="experienceSavePanel"' in signs_page
-          assert "dateInput.value" not in signs_module[signs_module.index('activity_id: "sign_profile"'):signs_module.index("const studio = document.getElementById(\"solarShareStudio\")", signs_module.index('activity_id: "sign_profile"'))]
           print("Regras básicas de aceite, privacidade e atividades atuais verificadas.")
 
           from pglast import parse_sql
