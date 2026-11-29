@@ -1746,7 +1746,8 @@
           var parametrosLoja = new URLSearchParams(window.location.search);
           var caminhoLoja = window.location.pathname.replace(/\/+$/, "") || "/";
           var categoriasPorRota = {
-            "/loja/lingerie": "Lingerie"
+            "/loja/lingerie": "Lingerie",
+            "/catalogo/lingerie": "Lingerie"
           };
           var categoriaSolicitada = parametrosLoja.get("categoria") ||
             categoriasPorRota[caminhoLoja];
