@@ -32,8 +32,8 @@ test("carrinho abre a coleta de dados sem exigir login ou cadastro", () => {
   for (const { path, html } of checkoutPages) {
     assert.match(html, /Cidade ou região da entrega/, path);
     assert.match(html, /id="cartDeliveryCity" required aria-required="true"/, path);
-    assert.match(html, /id="cartClubInfo"/, path);
-    assert.match(html, /id="cartClubJoinLink" href="\/clube\/"/, path);
+    assert.match(html, /id="cartDeliveryInfo"/, path);
+    assert.doesNotMatch(html, /cartClubInfo|cartClubJoinLink/, path);
     assert.match(html, /id="customerForm"/, path);
     assert.match(html, /id="customerWhatsAppButton"/, path);
     assert.doesNotMatch(html, /id="customerAccountLoad"|id="customerPaymentButton"|id="customerPayerType"/, path);
@@ -60,14 +60,17 @@ test("a antiga área de conta e os convites de cadastro não aparecem na navega�
 });
 
 
-test("o Clube informa a suspensão de novas adesões e não oferece formulários de conta", () => {
+test("as rotas antigas do Clube são descontinuadas e direcionam às informações de entrega", () => {
   for (const [path, html] of [["clube.html", clubLegacy], ["clube/index.html", clubRoute]]) {
-    assert.match(html, /novas adesões[^.]*suspensas/i, path);
-    assert.match(html, /não é necessário criar uma conta|não é necessário cadastro prévio|comprar sem cadastro|sem cadastro prévio/i, path);
+    assert.match(html, /name="robots" content="noindex,nofollow"/, path);
+    assert.match(html, /Esta página (?:foi descontinuada|não está mais disponível)/i, path);
+    assert.ok(html.includes('href="https://luxuriosa.com.br/entregas/"'), path);
+    assert.ok(html.includes('href="/entregas/"'), path);
+    assert.match(html, /compras continuam disponíveis normalmente|consultar tarifas de entrega/i, path);
     assert.doesNotMatch(html, /<form|type=["']password["']|signupForm|signupEmail|createAccount/i, path);
-    assert.doesNotMatch(html, /Entre gratuitamente|Faça seu cadastro gratuito|Cadastre-se para comprar/i, path);
+    assert.doesNotMatch(html, /novas adesões[^.]*suspensas|Entre gratuitamente|Faça seu cadastro gratuito|Cadastre-se para comprar/i, path);
+    assert.ok(html.includes("<main") && html.includes("</main>"), path);
   }
-  assert.ok(clubLegacy.includes("</section>"), "Página antiga do Clube deve permanecer com estrutura HTML válida.");
 });
 
 test("o WhatsApp recebe resumo completo com emojis, indentação e quebras de linha", () => {

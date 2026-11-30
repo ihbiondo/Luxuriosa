@@ -24,11 +24,13 @@ test("não agenda convites em tela cheia para Clube ou autorizações", () => {
   assert.doesNotMatch(consent, /lux-data-invite|lux-club-invite/);
 });
 
-test("remove o convite de cadastro não utilizado e mantém o Clube acessível no rodapé", () => {
+test("remove o convite de cadastro e oculta a divulgação do Clube sem retirar o cálculo de frete", () => {
   assert.doesNotMatch(home, /accountPromo/);
   assert.doesNotMatch(app, /configurarConviteCadastro|accountPromo/);
-  assert.match(home, /href="clube\/">Clube de Vantagens/);
-  assert.match(shop, /href="clube\/">Clube de Vantagens/);
+  assert.ok(!home.includes('href="clube/">Clube de Vantagens'));
+  assert.ok(!shop.includes('href="clube/">Clube de Vantagens'));
+  assert.ok(home.includes("js/clube-precos.js"));
+  assert.ok(shop.includes("js/clube-precos.js"));
 });
 
 function listPublicHtml(directory = ".") {

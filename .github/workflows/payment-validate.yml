@@ -242,7 +242,6 @@ jobs:
           node --test tests/visitor-analytics.test.mjs
           node --check js/carrinho.js
           node --check js/clube-precos.js
-          node --check --input-type=module < js/clube.js
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs
