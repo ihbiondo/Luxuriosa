@@ -73,3 +73,16 @@ test("as páginas individuais exibem os mesmos diferenciais das descrições", (
     assert.ok(html.includes(term.toLocaleLowerCase("pt-BR")), "Página sem diferencial atualizado: " + file);
   }
 });
+
+
+test("o óleo de massagem apresenta o nome e o volume identificados no rótulo", () => {
+  const product = products.get(46);
+  assert.ok(product);
+  for (const term of ["Kama Sutra", "Sensual Love", "120 ml", "uso externo"]) {
+    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+      "A descrição do óleo precisa destacar: " + term);
+  }
+  const html = readFileSync("produtos/46-oleo-de-massagem-120-ml.html", "utf8");
+  assert.ok(html.includes("Kama Sutra"));
+  assert.ok(html.includes("120 ml"));
+});
