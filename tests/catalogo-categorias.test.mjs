@@ -71,11 +71,9 @@ test("a rota antiga da loja encaminha para o catálogo e preserva categorias con
   assert.match(legacyShop, /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\//);
   assert.match(legacyShop, /http-equiv="refresh" content="0;url=\/catalogo\//);
   assert.match(legacyShop, /window\.location\.replace\(destination \+ window\.location\.hash\)/);
-  for (const route of [
-    "\\"Lingerie\\": \\"/catalogo/lingerie/\\"",
-    "\\"Kits\\": \\"/catalogo/kits/\\"",
-    "\\"Perfumes e higiene\\": \\"/catalogo/perfumes-e-higiene/\\""
-  ]) assert.ok(legacyShop.includes(route), "Faltou preservar a rota: " + route);
+  assert.ok(legacyShop.includes('"Lingerie": "/catalogo/lingerie/"'));
+  assert.ok(legacyShop.includes('"Kits": "/catalogo/kits/"'));
+  assert.ok(legacyShop.includes('"Perfumes e higiene": "/catalogo/perfumes-e-higiene/"'));
   assert.doesNotMatch(sitemap, /https:\/\/luxuriosa\.com\.br\/loja(?:\.html|\/)/);
 });
 
