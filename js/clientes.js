@@ -846,11 +846,21 @@
     if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
       window.LuxuriosaMedicao.registrar("checkout_whatsapp", { method: "whatsapp", step: "pedido_encaminhado" });
     }
-    if (window.LuxuriosaInteligencia && typeof window.LuxuriosaInteligencia.registrarEtapa === "function") {
-      window.LuxuriosaInteligencia.registrarEtapa("whatsapp_opened", itensAtuais, dadosAtuais).catch(function () {});
-    }
+    var pedidoRegistro = window.LuxuriosaInteligencia &&
+      typeof window.LuxuriosaInteligencia.registrarPedido === "function"
+      ? window.LuxuriosaInteligencia.registrarPedido(itensAtuais, dadosAtuais)
+      : Promise.reject(new Error("Registro de pedidos indisponível."));
     window.open(url, "_blank", "noopener,noreferrer");
-    avisar("O WhatsApp foi acionado com a mensagem pronta. Revise o pedido e toque em Enviar para encaminhar sua solicitação.", "success");
+    avisar("O WhatsApp foi aberto com a mensagem pronta. Revise o pedido e toque em Enviar para encaminhar sua solicitação.", "success");
+    pedidoRegistro.then(function (result) {
+      if (!result || result.ok !== true) throw new Error("Pedido não confirmado no painel.");
+      var confirmation = result.order_number
+        ? "Pedido #" + result.order_number + " registrado no painel. "
+        : "Pedido registrado no painel. ";
+      avisar(confirmation + "No WhatsApp, revise a mensagem e toque em Enviar para encaminhar sua solicitação.", "success");
+    }).catch(function () {
+      avisar("O WhatsApp foi aberto, mas não foi possível registrar o pedido no painel. Envie a mensagem normalmente e confirme o recebimento com a equipe.", "error");
+    });
   }
 
 
