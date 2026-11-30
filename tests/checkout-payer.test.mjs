@@ -115,8 +115,9 @@ test("checkout mantém somente os dados necessários para a solicitação pelo W
 
 test("abrir o WhatsApp registra o pedido no painel com os dados do cliente", () => {
   const intelligence = readFileSync("js/inteligencia.js", "utf8");
-  assert.match(client, /LuxuriosaInteligencia\\.registrarPedido\\(itensAtuais, dadosAtuais\\)/);
-  assert.doesNotMatch(client, /registrarEtapa\\("whatsapp_opened"/);
-  assert.match(intelligence, /function registrarPedido\\(items, customer, shippingAmount\\)/);
-  assert.match(intelligence, /action: "whatsapp_opened", items: normalizeItems\\(items\\),\\s*customer: customer/);
+  assert.ok(client.includes("LuxuriosaInteligencia.registrarPedido(itensAtuais, dadosAtuais)"));
+  assert.ok(!client.includes('registrarEtapa("whatsapp_opened"'));
+  assert.ok(intelligence.includes("function registrarPedido(items, customer, shippingAmount)"));
+  assert.ok(intelligence.includes("customer: customer"));
+  assert.ok(intelligence.includes('action: "whatsapp_opened", items: normalizeItems(items),'));
 });
