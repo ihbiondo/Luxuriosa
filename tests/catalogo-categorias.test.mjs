@@ -1,0 +1,57 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = path => readFileSync(path, "utf8");
+const catalog = JSON.parse(read("data/produtos.json"));
+const catalogScript = read("js/catalogo.js");
+const sitemap = read("sitemap.xml");
+const home = read("index.html");
+const pagePaths = [
+  "catalogo/index.html",
+  "catalogo/gels-e-estimulantes/index.html",
+  "catalogo/jogos-e-acessorios/index.html",
+  "catalogo/kits/index.html",
+  "catalogo/lingerie/index.html",
+  "catalogo/vibradores-e-masturbadores/index.html",
+  "catalogo/perfumes-e-higiene/index.html"
+];
+const pages = pagePaths.map(read);
+
+test("Perfumes e higiene tem rota própria, indexável e ligada ao filtro correto", () => {
+  const products = catalog.produtos.filter(product =>
+    ["Perfumes sensuais", "Higiene íntima"].includes(product.tipoProduto) ||
+    ["Perfumes sensuais", "Higiene íntima"].includes(product.categoria)
+  );
+  assert.equal(products.length, 3);
+  assert.match(catalogScript, /"\/catalogo\/perfumes-e-higiene": "Perfumes e higiene"/);
+  assert.match(pages.at(-1), /<title>Perfumes e higiene íntima em Bauru \| Luxuriosa<\/title>/);
+  assert.match(pages.at(-1), /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\/perfumes-e-higiene\//);
+  assert.match(pages.at(-1), /name="robots" content="index,follow"/);
+  assert.match(pages.at(-1), /"@type":"CollectionPage"/);
+  assert.match(sitemap, /https:\/\/luxuriosa\.com\.br\/catalogo\/perfumes-e-higiene\//);
+  assert.match(pages[0], /href="\/catalogo\/perfumes-e-higiene\/">Perfumes e higiene/);
+});
+
+test("páginas comerciais do catálogo não exibem convites antigos do Clube", () => {
+  for (const page of pages) {
+    assert.doesNotMatch(page, /Clube de Vantagens|membros do Clube|benefício de frete do Clube|cartClubInfo|cartClubJoinLink/i);
+    assert.doesNotMatch(page, /href=["'][^"']*clube(?:\.html|\/)/i);
+    assert.match(page, /js\/clube-precos\.js/);
+  }
+  assert.match(pages[0], /id="cartDeliveryInfo"/);
+});
+
+test("a categoria de óleos continua acessível pelo filtro, sem criar página isolada de produto único", () => {
+  assert.match(catalogScript, /"Óleos para massagem": \["Óleos para massagem"\]/);
+  assert.match(pages[0], /categoria=%C3%93leos%20para%20massagem/);
+  assert.equal(catalog.produtos.filter(product =>
+    product.categoria === "Óleos para massagem" || product.tipoProduto === "Óleos para massagem"
+  ).length, 1);
+});
+
+
+
+test("atalhos da página inicial levam à página SEO de perfumes e higiene", () => {
+  assert.equal(home.split('href="/catalogo/perfumes-e-higiene/').length - 1, 2);
+});
