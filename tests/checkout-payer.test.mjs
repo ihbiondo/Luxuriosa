@@ -16,7 +16,7 @@ const clubRoute = readFileSync("clube/index.html", "utf8");
 test("home e catálogo carregam a versão atual do checkout sem conta", () => {
   for (const { path, html } of checkoutPages) {
     assert.ok(html.includes('src="js/carrinho.js?v=20261124-whatsapp-icons-v1'), path);
-    assert.ok(html.includes('src="js/clientes.js?v=20261124-whatsapp-icons-v1'), path);
+    assert.ok(html.includes('src="js/clientes.js?v=20261130-whatsapp-order-persistence-v1'), path);
   }
 });
 
@@ -111,4 +111,13 @@ test("checkout mantém somente os dados necessários para a solicitação pelo W
   assert.ok(requiredStart >= 0 && requiredEnd > requiredStart, "A lista de campos obrigatórios deve existir.");
   assert.ok(requiredBlock.includes("customerName") && requiredBlock.includes("customerPhone"));
   assert.ok(!requiredBlock.includes("customerEmail"), "E-mail deve ser opcional.");
+});
+
+test("abrir o WhatsApp registra o pedido no painel com os dados do cliente", () => {
+  const intelligence = readFileSync("js/inteligencia.js", "utf8");
+  assert.ok(client.includes("LuxuriosaInteligencia.registrarPedido(itensAtuais, dadosAtuais)"));
+  assert.ok(!client.includes('registrarEtapa("whatsapp_opened"'));
+  assert.ok(intelligence.includes("function registrarPedido(items, customer, shippingAmount)"));
+  assert.ok(intelligence.includes("customer: customer"));
+  assert.ok(intelligence.includes('action: "whatsapp_opened", items: normalizeItems(items),'));
 });

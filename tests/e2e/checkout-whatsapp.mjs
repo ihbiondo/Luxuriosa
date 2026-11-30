@@ -15,6 +15,7 @@ const page = await browser.newPage();
 page.setDefaultTimeout(10000);
 const openedUrls = [];
 const paymentRequests = [];
+const orderRequests = [];
 page.on("request", request => {
   if (request.url().includes("/functions/v1/create-payment-order")) {
     paymentRequests.push(request.url());
@@ -31,6 +32,52 @@ await page.addInitScript(() => {
     return null;
   };
 });
+await page.route("**/functions/v1/cart-orders", async route => {
+  const request = route.request();
+  const origin = request.headers().origin || new URL(BASE_URL).origin;
+  const corsHeaders = {
+    "access-control-allow-origin": origin,
+    "access-control-allow-headers": "authorization, x-client-info, apikey, content-type",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "vary": "Origin"
+  };
+  if (request.method() === "OPTIONS") {
+    return route.fulfill({ status: 204, headers: corsHeaders });
+  }
+  if (request.method() !== "POST") return route.continue();
+  let body;
+  try { body = request.postDataJSON(); } catch (_) {
+    return route.fulfill({
+      status: 400,
+      headers: corsHeaders,
+      contentType: "application/json",
+      body: JSON.stringify({ error: "Corpo inválido no teste." })
+    });
+  }
+  if (body?.action !== "whatsapp_opened") {
+    return route.fulfill({
+      status: 200,
+      headers: corsHeaders,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: true })
+    });
+  }
+  orderRequests.push(body);
+  const customerReady = Boolean(
+    body.customer &&
+    typeof body.customer.name === "string" && body.customer.name.trim() &&
+    typeof body.customer.phone === "string" && body.customer.phone.trim() &&
+    Array.isArray(body.items) && body.items.length > 0
+  );
+  return route.fulfill({
+    status: customerReady ? 200 : 400,
+    headers: corsHeaders,
+    contentType: "application/json",
+    body: JSON.stringify(customerReady
+      ? { ok: true, order_number: "TESTE-0001" }
+      : { error: "Dados do pedido incompletos." })
+  });
+});
 await page.route("https://viacep.com.br/ws/**", route => route.fulfill({
   status: 200,
   contentType: "application/json",
@@ -45,7 +92,7 @@ await page.route("https://viacep.com.br/ws/**", route => route.fulfill({
 
 try {
   await page.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => Boolean(window.LuxuriosaCarrinho && window.LuxuriosaClientes));
+  await page.waitForFunction(() => Boolean(window.LuxuriosaCarrinho && window.LuxuriosaClientes && window.LuxuriosaInteligencia));
   await page.evaluate(item => window.LuxuriosaCarrinho.adicionar(item, 1), product);
   await page.locator("#cartCount").waitFor({ state: "visible" });
   // adicionar() já abre o carrinho; aguarda o painel em vez de clicar novamente no gatilho encoberto.
@@ -90,7 +137,20 @@ try {
   assert.ok(!preview.includes("InfinitePay"));
   assert.ok(!preview.includes("chave PIX"));
 
+  const orderResponsePromise = page.waitForResponse(response => {
+    if (!response.url().includes("/functions/v1/cart-orders") || response.request().method() !== "POST") return false;
+    try { return response.request().postDataJSON().action === "whatsapp_opened"; } catch (_) { return false; }
+  });
   await page.locator("#customerWhatsAppButton").click();
+  const orderResponse = await orderResponsePromise;
+  assert.equal(orderResponse.status(), 200, "O pedido precisa ser aceito pelo endpoint interno.");
+  const orderPayload = orderResponse.request().postDataJSON();
+  assert.equal(orderPayload.action, "whatsapp_opened");
+  assert.equal(orderPayload.customer.name, "Cliente de Teste");
+  assert.equal(orderPayload.customer.phone, "(14) 99999-9999");
+  assert.ok(Array.isArray(orderPayload.items) && orderPayload.items.length > 0);
+  assert.equal(orderRequests.length, 1, "O checkout deve criar um único registro de pedido.");
+  await page.waitForFunction(() => document.getElementById("customerStatus").textContent.includes("Pedido #TESTE-0001"));
   await page.waitForFunction(() => window.__luxuriosaOpenedUrls.length === 1);
   const finalUrls = await page.evaluate(() => window.__luxuriosaOpenedUrls.slice());
   openedUrls.push(...finalUrls);
@@ -115,7 +175,7 @@ try {
   // Confere a tarifa mínima de Tibiriçá pelo distrito real retornado no endereço.
   async function revisarRegiao(regiao, address) {
     await page.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => Boolean(window.LuxuriosaCarrinho && window.LuxuriosaClientes));
+    await page.waitForFunction(() => Boolean(window.LuxuriosaCarrinho && window.LuxuriosaClientes && window.LuxuriosaInteligencia));
     await page.evaluate(() => window.LuxuriosaCarrinho.limpar());
     await page.evaluate(item => window.LuxuriosaCarrinho.adicionar(item, 1), product);
     await page.locator("#cart.open").waitFor({ state: "visible" });
