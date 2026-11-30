@@ -86,3 +86,22 @@ test("o óleo de massagem apresenta o nome e o volume identificados no rótulo",
   assert.ok(html.includes("Kama Sutra"));
   assert.ok(html.includes("120 ml"));
 });
+
+
+test("a página do óleo mantém SEO, dados estruturados e navegação alinhados ao rótulo", () => {
+  const product = products.get(46);
+  const html = readFileSync("produtos/46-oleo-de-massagem-120-ml.html", "utf8");
+  assert.ok(product);
+  assert.ok(html.includes("<title>Óleo de Massagem Kama Sutra — 120 ml | Luxuriosa</title>"));
+  assert.ok(html.includes('property="og:title" content="Óleo de Massagem Kama Sutra — 120 ml"'));
+  assert.ok(html.includes('name="twitter:title" content="Óleo de Massagem Kama Sutra — 120 ml"'));
+  assert.ok(html.includes("Óleo corporal e de massagem Kama Sutra, da Sensual Love, em frasco de 120 ml."));
+  assert.ok(html.includes('"name": "Óleo de Massagem — 120 ml"'));
+  assert.ok(html.includes("Kama Sutra"));
+  assert.ok(html.includes("Sensual Love"));
+  assert.ok(html.includes("120 ml"));
+  assert.ok(html.includes('https://luxuriosa.com.br/catalogo/'));
+  assert.ok(html.includes('../catalogo/'));
+  assert.ok(!html.includes('../loja.html'), "Links internos devem apontar para a rota canônica do catálogo.");
+  assert.ok(!html.includes("Aromático e de toque suave"), "Não manter atributo sensorial que não foi confirmado no rótulo.");
+});
