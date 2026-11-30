@@ -1751,7 +1751,8 @@
             "/catalogo/kits": "Kits",
             "/catalogo/vibradores-e-masturbadores": "Vibradores e masturbadores",
             "/catalogo/gels-e-estimulantes": "Géis e estimulantes",
-            "/catalogo/jogos-e-acessorios": "Jogos e acessórios"
+            "/catalogo/jogos-e-acessorios": "Jogos e acessórios",
+            "/catalogo/perfumes-e-higiene": "Perfumes e higiene"
           };
           var categoriaSolicitada = parametrosLoja.get("categoria") ||
             categoriasPorRota[caminhoLoja];
