@@ -83,6 +83,7 @@ on:
       - "data/produtos.json"
       - "tests/product-featured.test.mjs"
       - "tests/product-copy.test.mjs"
+      - "tests/catalogo-categorias.test.mjs"
       - "css/**"
       - "js/catalogo.js"
       - "produtos/**"
@@ -249,6 +250,7 @@ jobs:
           node --test tests/infinitepay-webhook-notification.test.mjs
           node --test tests/product-featured.test.mjs
           node --test tests/product-copy.test.mjs
+          node --test tests/catalogo-categorias.test.mjs
           node --test tests/consent-ui.test.mjs
           node --test tests/product-css.test.mjs
           node --test .github/scripts/account-registration.test.cjs
