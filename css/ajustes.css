@@ -2584,3 +2584,70 @@ body.customer-open { overflow: hidden; }
     padding-inline: 12px;
   }
 }
+
+
+/* Diretório de categorias: links rastreáveis no conteúdo do catálogo */
+.shop-page .catalog-category-directory {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid rgba(212, 175, 124, .2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .018);
+}
+.shop-page .catalog-category-directory > strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.shop-page .catalog-category-directory ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.shop-page .catalog-category-directory a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid rgba(212, 175, 124, .2);
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(255, 255, 255, .025);
+  font-size: 11px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color .2s ease, color .2s ease, background .2s ease;
+}
+.shop-page .catalog-category-directory a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212, 175, 124, .06);
+}
+.shop-page .catalog-category-directory a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  .shop-page .catalog-category-directory {
+    padding: 12px;
+  }
+  .shop-page .catalog-category-directory ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shop-page .catalog-category-directory a {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    justify-content: center;
+    padding-inline: 8px;
+    text-align: center;
+  }
+}
