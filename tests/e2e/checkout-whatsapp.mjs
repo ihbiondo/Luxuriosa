@@ -124,6 +124,7 @@ try {
   assert.equal(orderPayload.customer.name, "Cliente de Teste");
   assert.equal(orderPayload.customer.phone, "(14) 99999-9999");
   assert.ok(Array.isArray(orderPayload.items) && orderPayload.items.length > 0);
+  assert.equal(orderRequests.length, 1, "O checkout deve criar um único registro de pedido.");
   await page.waitForFunction(() => document.getElementById("customerStatus").textContent.includes("Pedido #TESTE-0001"));
   await page.waitForFunction(() => window.__luxuriosaOpenedUrls.length === 1);
   const finalUrls = await page.evaluate(() => window.__luxuriosaOpenedUrls.slice());
