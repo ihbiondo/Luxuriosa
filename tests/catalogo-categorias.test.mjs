@@ -83,3 +83,25 @@ test("a antiga URL de lingerie encaminha para a categoria atual", () => {
   assert.match(legacyLingerie, /http-equiv="refresh" content="0;url=\/catalogo\/lingerie\//);
   assert.match(legacyLingerie, /window\.location\.replace\("\/catalogo\/lingerie\//);
 });
+
+
+test("o hub do catálogo oferece links HTML rastreáveis para as seis páginas de categoria", () => {
+  const catalogHome = pages[0];
+  const start = catalogHome.indexOf('<nav class="catalog-category-directory"');
+  const end = catalogHome.indexOf("</nav>", start);
+  const directory = start >= 0 && end >= 0 ? catalogHome.slice(start, end + 6) : "";
+  assert.ok(directory, "O diretório de categorias deve existir no HTML inicial, sem depender do JavaScript.");
+  const routes = [
+    ["/catalogo/lingerie/", "Lingerie"],
+    ["/catalogo/kits/", "Kits"],
+    ["/catalogo/vibradores-e-masturbadores/", "Vibradores e masturbadores"],
+    ["/catalogo/gels-e-estimulantes/", "Géis e estimulantes"],
+    ["/catalogo/jogos-e-acessorios/", "Jogos e acessórios"],
+    ["/catalogo/perfumes-e-higiene/", "Perfumes e higiene"]
+  ];
+  for (const [route, label] of routes) {
+    assert.ok(directory.includes('href="' + route + '">' + label + '</a>'),
+      "Link de categoria ausente no diretório: " + label);
+  }
+  assert.ok(read("css/ajustes.css").includes(".shop-page .catalog-category-directory"));
+});
