@@ -264,7 +264,7 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from "node:fs";
           import { execFileSync } from "node:child_process";
-          const pages = ["index.html","loja.html","login.html","minha-conta/index.html","meus-pedidos/index.html","pagamento-retorno.html","acompanhar-pedido/index.html"];
+          const pages = ["index.html","catalogo/index.html","loja.html","login.html","minha-conta/index.html","meus-pedidos/index.html","pagamento-retorno.html","acompanhar-pedido/index.html"];
           for (const page of pages) {
             const html = fs.readFileSync(page, "utf8");
             const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
