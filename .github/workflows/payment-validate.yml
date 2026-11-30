@@ -170,6 +170,7 @@ on:
       - "js/catalogo.js"
       - "produtos/**"
       - "**/*.html"
+      - "tests/catalogo-categorias.test.mjs"
       - "sitemap.xml"
       - ".github/workflows/payment-validate.yml"
 
