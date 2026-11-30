@@ -6,7 +6,7 @@ import { join, extname } from "node:path";
 const consent = readFileSync("js/consentimento.js", "utf8");
 const app = readFileSync("js/app.js", "utf8");
 const home = readFileSync("index.html", "utf8");
-const shop = readFileSync("loja.html", "utf8");
+const shop = readFileSync("catalogo/index.html", "utf8");
 const visitorAnalytics = readFileSync("js/inteligencia.js", "utf8");
 const areaConsent = readFileSync("js/consentimento-area.js", "utf8");
 
