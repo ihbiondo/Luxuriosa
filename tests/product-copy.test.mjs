@@ -32,3 +32,44 @@ test("as descrições enriquecidas preservam os atributos cadastrados dos sete p
     }
   }
 });
+
+
+test("as variantes de cor, tamanho e detalhe têm descrições próprias", () => {
+  const checks = [
+    [17, ["Rosa", "tamanho P", "Mega Import", "1 pilha AA"]],
+    [32, ["pink", "tamanho GG", "persex", "forro 100% algodão"]],
+    [33, ["azul-marinho", "tamanho GG", "persex", "forro 100% algodão"]],
+    [36, ["Preto", "tamanho M", "top cropped", "persex"]],
+    [39, ["Vinho", "tamanho GG", "top cropped", "persex"]],
+    [40, ["Vermelho", "tamanho P", "top rendado", "persex"]],
+    [43, ["Amor", "G1", "metal", "strass"]],
+    [44, ["Tesão", "G1", "metal", "strass"]]
+  ];
+
+  for (const [id, terms] of checks) {
+    const product = products.get(id);
+    assert.ok(product, "Produto não encontrado: " + id);
+    for (const term of terms) {
+      assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+        "A descrição de " + product.nome + " precisa destacar: " + term);
+    }
+  }
+});
+
+test("as páginas individuais exibem os mesmos diferenciais das descrições", () => {
+  const checks = [
+    ["produtos/17-vibrador-golfinho-tamanho-p-rosa.html", "1 pilha AA"],
+    ["produtos/32-body-rendado-com-persex-pink.html", "tamanho GG"],
+    ["produtos/33-body-rendado-com-persex-azul-marinho.html", "azul-marinho"],
+    ["produtos/36-conjunto-cropped-rendado-com-persex-preto.html", "tamanho M"],
+    ["produtos/39-conjunto-cropped-rendado-com-persex-vinho.html", "tamanho GG"],
+    ["produtos/40-conjunto-top-rendado-com-persex-vermelho.html", "tamanho P"],
+    ["produtos/43-calcinha-fio-dental-plus-size-com-strass-amor.html", "palavra"],
+    ["produtos/44-calcinha-fio-dental-plus-size-com-strass-tesao.html", "palavra"]
+  ];
+
+  for (const [file, term] of checks) {
+    const html = readFileSync(file, "utf8").toLocaleLowerCase("pt-BR");
+    assert.ok(html.includes(term.toLocaleLowerCase("pt-BR")), "Página sem diferencial atualizado: " + file);
+  }
+});
