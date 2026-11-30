@@ -237,7 +237,7 @@ try {
     await page.locator("h1").waitFor({ state: "visible" });
     const audit = await page.evaluate(() => {
       const heading = document.querySelector("h1")?.textContent.replace(/\\s+/g, " ").trim() || "";
-      const storeLink = document.querySelector('a[href="/loja.html"]');
+      const storeLink = document.querySelector('a[href="/catalogo/"]');
       const bodyText = document.body.innerText.replace(/\\s+/g, " ").trim();
       const accountControls = document.querySelectorAll(
         "#signupTab, #loginTab, #signupForm, #loginForm, form, input[type='password']"
@@ -530,7 +530,7 @@ try {
 
   // Percorre a vitrine geral para acionar o carregamento lazy de todas as imagens.
   // A captura fullPage, sozinha, não rola a página e pode deixar cards abaixo da dobra em placeholder.
-  await openPage(page, "/loja.html", { name: "mobile-390", width: 390, height: 844 });
+  await openPage(page, "/catalogo/", { name: "mobile-390", width: 390, height: 844 });
   await page.waitForFunction(
     expected => document.querySelectorAll("#grid .product").length === expected &&
       document.querySelectorAll("#grid .product-card-main-image").length === expected,
@@ -739,7 +739,7 @@ try {
 
   // Confere também se os quadros dos cards continuam utilizáveis na menor largura.
   await page.setViewportSize({ width: 320, height: 740 });
-  result.catalogViewport320 = await inspectLayout(page, "/loja.html (cards 320 px)", {
+  result.catalogViewport320 = await inspectLayout(page, "/catalogo/ (cards 320 px)", {
     name: "mobile-320", width: 320, height: 740
   });
   if (result.catalogViewport320.horizontalOverflow) {
@@ -820,7 +820,7 @@ try {
   const unifiedMenuSamples = [
     { route: "/produtos/1-dado-do-prazer-gay.html", name: "produto-detalhe" },
     { route: "/produtos/31-body-sensual-rendado-frente-unica.html", name: "produto-lingerie" },
-    { route: "/loja/lingerie/", name: "vitrine-lingerie" },
+    { route: "/catalogo/lingerie/", name: "vitrine-lingerie" },
     { route: "/atendimento.html", name: "atendimento" },
     { route: "/entregas/", name: "entregas" }
   ];
@@ -917,7 +917,7 @@ try {
   await capture(page, "experiencias-ordem-mobile-390");
 
   // Inspeção específica dos cards: preenchimento, carregamento e percentual estimado de corte.
-  await openPage(page, "/loja/lingerie/", { name: "mobile-390", width: 390, height: 844 });
+  await openPage(page, "/catalogo/lingerie/", { name: "mobile-390", width: 390, height: 844 });
   await page.evaluate(() => {
     document.querySelectorAll("#grid img[loading='lazy']").forEach(img => { img.loading = "eager"; });
   });
@@ -1016,7 +1016,7 @@ try {
   await capture(page, "entregas-mobile-320");
 
   // A área de conteúdo do card também navega para a mesma página individual.
-  await openPage(page, "/loja.html", { name: "mobile-390", width: 390, height: 844 });
+  await openPage(page, "/catalogo/", { name: "mobile-390", width: 390, height: 844 });
   await page.waitForFunction(
     () => document.querySelectorAll("#grid .product").length > 0,
     null,
@@ -1040,7 +1040,7 @@ try {
   await capture(page, "produto-aberto-pelo-corpo-card-mobile-390");
 
   // A mesma regra vale na vitrine específica de Lingerie, mesmo com URL de diretório.
-  await openPage(page, "/loja/lingerie/", { name: "mobile-390", width: 390, height: 844 });
+  await openPage(page, "/catalogo/lingerie/", { name: "mobile-390", width: 390, height: 844 });
   await page.waitForFunction(
     () => document.querySelectorAll("#grid .product").length === 14,
     null,
@@ -1064,7 +1064,7 @@ try {
   await capture(page, "lingerie-aberta-pelo-corpo-card-mobile-390");
 
   // Confirma o mesmo comportamento na menor largura e verifica o layout da página individual.
-  await openPage(page, "/loja/lingerie/", { name: "mobile-320", width: 320, height: 740 });
+  await openPage(page, "/catalogo/lingerie/", { name: "mobile-320", width: 320, height: 740 });
   await page.waitForFunction(
     () => document.querySelectorAll("#grid .product").length === 14,
     null,
