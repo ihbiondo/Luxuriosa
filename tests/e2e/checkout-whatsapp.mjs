@@ -44,7 +44,7 @@ await page.route("https://viacep.com.br/ws/**", route => route.fulfill({
 }));
 
 try {
-  await page.goto(BASE_URL + "/loja.html", { waitUntil: "domcontentloaded" });
+  await page.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => Boolean(window.LuxuriosaCarrinho && window.LuxuriosaClientes));
   await page.evaluate(item => window.LuxuriosaCarrinho.adicionar(item, 1), product);
   await page.locator("#cartCount").waitFor({ state: "visible" });
@@ -114,7 +114,7 @@ try {
 
   // Confere a tarifa mínima de Tibiriçá pelo distrito real retornado no endereço.
   async function revisarRegiao(regiao, address) {
-    await page.goto(BASE_URL + "/loja.html", { waitUntil: "domcontentloaded" });
+    await page.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => Boolean(window.LuxuriosaCarrinho && window.LuxuriosaClientes));
     await page.evaluate(() => window.LuxuriosaCarrinho.limpar());
     await page.evaluate(item => window.LuxuriosaCarrinho.adicionar(item, 1), product);

@@ -7,7 +7,7 @@ const read = path => fs.readFileSync(path, "utf8");
 test("a página de acesso não oferece cadastro nem login de conta", () => {
   const html = read("login.html");
   assert.ok(html.includes("Você não precisa criar uma conta."));
-  assert.ok(html.includes('href="/loja.html"'));
+  assert.ok(html.includes('href="/catalogo/"'));
   for (const legacy of [
     "<form", "signupForm", "signupTab", "loginForm", "loginTab",
     "googleAuthButton", 'type="password"', "signUp(", "signInWithPassword",
@@ -40,7 +40,7 @@ test("fixture E2E do Supabase mantém username no perfil legado", () => {
 test("checkout exige endereço somente para entrega e permite retirada agendada", () => {
   const clients = read("js/clientes.js");
   const index = read("index.html");
-  const shop = read("loja.html");
+  const shop = read("catalogo/index.html");
   assert.ok(clients.includes("exigirEnderecoEntrega = exigirEndereco && !modalidadeRetirada()"));
   assert.ok(clients.includes("campoCep.required = !pickup"));
   assert.ok(clients.includes('campoCep.setAttribute("aria-required", pickup ? "false" : "true")'));
@@ -51,7 +51,7 @@ test("checkout exige endereço somente para entrega e permite retirada agendada"
   assert.ok(requiredBlock.includes("customerName") && requiredBlock.includes("customerPhone"));
   assert.ok(!requiredBlock.includes("customerEmail"), "E-mail deve ser opcional.");
   assert.ok(!shop.includes('id="customerCepHelp">Opcional.'));
-  for (const [name, html] of [["index.html", index], ["loja.html", shop]]) {
+  for (const [name, html] of [["index.html", index], ["catalogo/index.html", shop]]) {
     assert.ok(html.includes('id="customerCep"') && html.includes("required"), name + " precisa exigir CEP para entrega");
     assert.ok(html.includes('id="customerCepHelp">Obrigatório para entrega.'), name + " precisa explicar o CEP");
     assert.ok(html.includes('id="customerFulfillmentMode"'), name + " precisa oferecer retirada");

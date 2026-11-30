@@ -83,6 +83,7 @@ on:
       - "data/produtos.json"
       - "tests/product-featured.test.mjs"
       - "tests/product-copy.test.mjs"
+      - "tests/catalogo-categorias.test.mjs"
       - "css/**"
       - "js/catalogo.js"
       - "produtos/**"
@@ -169,6 +170,7 @@ on:
       - "js/catalogo.js"
       - "produtos/**"
       - "**/*.html"
+      - "tests/catalogo-categorias.test.mjs"
       - "sitemap.xml"
       - ".github/workflows/payment-validate.yml"
 
@@ -249,6 +251,7 @@ jobs:
           node --test tests/infinitepay-webhook-notification.test.mjs
           node --test tests/product-featured.test.mjs
           node --test tests/product-copy.test.mjs
+          node --test tests/catalogo-categorias.test.mjs
           node --test tests/consent-ui.test.mjs
           node --test tests/product-css.test.mjs
           node --test .github/scripts/account-registration.test.cjs
@@ -261,7 +264,7 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from "node:fs";
           import { execFileSync } from "node:child_process";
-          const pages = ["index.html","loja.html","login.html","minha-conta/index.html","meus-pedidos/index.html","pagamento-retorno.html","acompanhar-pedido/index.html"];
+          const pages = ["index.html","catalogo/index.html","loja.html","login.html","minha-conta/index.html","meus-pedidos/index.html","pagamento-retorno.html","acompanhar-pedido/index.html"];
           for (const page of pages) {
             const html = fs.readFileSync(page, "utf8");
             const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];

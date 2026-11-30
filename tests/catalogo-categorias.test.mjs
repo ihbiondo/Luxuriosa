@@ -55,3 +55,31 @@ test("a categoria de óleos continua acessível pelo filtro, sem criar página i
 test("atalhos da página inicial levam à página SEO de perfumes e higiene", () => {
   assert.equal(home.split('href="/catalogo/perfumes-e-higiene/').length - 1, 2);
 });
+
+
+test("a navegação de lingerie usa a página de categoria canônica", () => {
+  assert.match(home, /<span>Catálogo<\/span>/);
+  assert.match(home, /href="\/catalogo\/lingerie\/">Lingerie/);
+  assert.doesNotMatch(home, /href="\/catalogo\/\?categoria=Lingerie"/);
+  for (const page of pages) {
+    assert.doesNotMatch(page, /href="\/catalogo\/\?categoria=Lingerie"/);
+  }
+});
+
+test("a rota antiga da loja encaminha para o catálogo e preserva categorias conhecidas", () => {
+  const legacyShop = read("loja.html");
+  assert.match(legacyShop, /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\//);
+  assert.match(legacyShop, /http-equiv="refresh" content="0;url=\/catalogo\//);
+  assert.match(legacyShop, /window\.location\.replace\(destination \+ window\.location\.hash\)/);
+  assert.ok(legacyShop.includes('"Lingerie": "/catalogo/lingerie/"'));
+  assert.ok(legacyShop.includes('"Kits": "/catalogo/kits/"'));
+  assert.ok(legacyShop.includes('"Perfumes e higiene": "/catalogo/perfumes-e-higiene/"'));
+  assert.doesNotMatch(sitemap, /https:\/\/luxuriosa\.com\.br\/loja(?:\.html|\/)/);
+});
+
+test("a antiga URL de lingerie encaminha para a categoria atual", () => {
+  const legacyLingerie = read("loja/lingerie/index.html");
+  assert.match(legacyLingerie, /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\/lingerie\//);
+  assert.match(legacyLingerie, /http-equiv="refresh" content="0;url=\/catalogo\/lingerie\//);
+  assert.match(legacyLingerie, /window\.location\.replace\("\/catalogo\/lingerie\//);
+});
