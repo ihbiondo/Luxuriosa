@@ -51,6 +51,7 @@ test("a categoria de óleos continua acessível pelo filtro, sem criar página i
 });
 
 
+
 test("atalhos da página inicial levam à página SEO de perfumes e higiene", () => {
-  assert.equal((home.match(/href="\\/catalogo\\/perfumes-e-higiene\\//g) || []).length, 2);
+  assert.equal(home.split('href="/catalogo/perfumes-e-higiene/').length - 1, 2);
 });
