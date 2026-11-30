@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const checkoutPages = ["index.html", "loja.html"].map((path) => ({
+const checkoutPages = ["index.html", "catalogo/index.html"].map((path) => ({
   path,
   html: readFileSync(path, "utf8")
 }));
@@ -13,7 +13,7 @@ const login = readFileSync("login.html", "utf8");
 const clubLegacy = readFileSync("clube.html", "utf8");
 const clubRoute = readFileSync("clube/index.html", "utf8");
 
-test("home e loja carregam a versão atual do checkout sem conta", () => {
+test("home e catálogo carregam a versão atual do checkout sem conta", () => {
   for (const { path, html } of checkoutPages) {
     assert.ok(html.includes('src="js/carrinho.js?v=20261124-whatsapp-icons-v1'), path);
     assert.ok(html.includes('src="js/clientes.js?v=20261124-whatsapp-icons-v1'), path);
@@ -52,7 +52,7 @@ test("a antiga área de conta e os convites de cadastro não aparecem na navega�
   assert.doesNotMatch(app, /supabase\.auth\.getSession\(\)/);
   assert.doesNotMatch(login, /<form|signupTab|loginTab|signupForm|loginForm|type="password"/);
   assert.match(login, /Você não precisa criar uma conta/);
-  assert.match(login, /href="\/loja.html"/);
+  assert.match(login, /href="\/catalogo\/"/);
   assert.doesNotMatch(login, /Criar conta|Cadastre-se|Minha conta/);
   for (const { path, html } of checkoutPages) {
     assert.doesNotMatch(html, /data-nav-account|account-trigger|cartClubJoinLink[^>]*login\.html/, path);
