@@ -32,12 +32,36 @@ await page.addInitScript(() => {
     return null;
   };
 });
-await page.route("https://byiykxfugvxuowueuxca.supabase.co/functions/v1/cart-orders", async route => {
+await page.route("**/functions/v1/cart-orders", async route => {
   const request = route.request();
+  const origin = request.headers().origin || new URL(BASE_URL).origin;
+  const corsHeaders = {
+    "access-control-allow-origin": origin,
+    "access-control-allow-headers": "authorization, x-client-info, apikey, content-type",
+    "access-control-allow-methods": "POST, OPTIONS",
+    "vary": "Origin"
+  };
+  if (request.method() === "OPTIONS") {
+    return route.fulfill({ status: 204, headers: corsHeaders });
+  }
   if (request.method() !== "POST") return route.continue();
   let body;
-  try { body = request.postDataJSON(); } catch (_) { return route.continue(); }
-  if (!body || body.action !== "whatsapp_opened") return route.continue();
+  try { body = request.postDataJSON(); } catch (_) {
+    return route.fulfill({
+      status: 400,
+      headers: corsHeaders,
+      contentType: "application/json",
+      body: JSON.stringify({ error: "Corpo inválido no teste." })
+    });
+  }
+  if (body?.action !== "whatsapp_opened") {
+    return route.fulfill({
+      status: 200,
+      headers: corsHeaders,
+      contentType: "application/json",
+      body: JSON.stringify({ ok: true })
+    });
+  }
   orderRequests.push(body);
   const customerReady = Boolean(
     body.customer &&
@@ -47,6 +71,7 @@ await page.route("https://byiykxfugvxuowueuxca.supabase.co/functions/v1/cart-ord
   );
   return route.fulfill({
     status: customerReady ? 200 : 400,
+    headers: corsHeaders,
     contentType: "application/json",
     body: JSON.stringify(customerReady
       ? { ok: true, order_number: "TESTE-0001" }
