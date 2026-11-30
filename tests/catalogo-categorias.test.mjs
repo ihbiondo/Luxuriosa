@@ -6,6 +6,7 @@ const read = path => readFileSync(path, "utf8");
 const catalog = JSON.parse(read("data/produtos.json"));
 const catalogScript = read("js/catalogo.js");
 const sitemap = read("sitemap.xml");
+const home = read("index.html");
 const pagePaths = [
   "catalogo/index.html",
   "catalogo/gels-e-estimulantes/index.html",
@@ -47,4 +48,9 @@ test("a categoria de óleos continua acessível pelo filtro, sem criar página i
   assert.equal(catalog.produtos.filter(product =>
     product.categoria === "Óleos para massagem" || product.tipoProduto === "Óleos para massagem"
   ).length, 1);
+});
+
+
+test("atalhos da página inicial levam à página SEO de perfumes e higiene", () => {
+  assert.equal((home.match(/href="\\/catalogo\\/perfumes-e-higiene\\//g) || []).length, 2);
 });
