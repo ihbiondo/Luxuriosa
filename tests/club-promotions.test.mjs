@@ -43,19 +43,19 @@ test("as tarifas padrão e especiais permanecem publicadas com valores intactos"
   assert.match(delivery, /Tarifa padrão/);
   assert.match(delivery, /Tarifa especial/);
   const expectedRows = [
-    ["Bauru", "R\$ 15,00", "R\$ 10,00"],
-    ["Tibiriçá", "R\$ 20,00", "R\$ 15,00"],
-    ["Agudos", "R\$ 25,00", "R\$ 20,00"],
-    ["Piratininga", "R\$ 25,00", "R\$ 20,00"],
-    ["Pederneiras", "R\$ 25,00", "R\$ 20,00"],
-    ["Lençóis Paulista", "R\$ 50,00", "R\$ 40,00"],
-    ["Borebi", "R\$ 50,00", "R\$ 40,00"]
+    ["Bauru", "R$ 15,00", "R$ 10,00"],
+    ["Tibiriçá", "R$ 20,00", "R$ 15,00"],
+    ["Agudos", "R$ 25,00", "R$ 20,00"],
+    ["Piratininga", "R$ 25,00", "R$ 20,00"],
+    ["Pederneiras", "R$ 25,00", "R$ 20,00"],
+    ["Lençóis Paulista", "R$ 50,00", "R$ 40,00"],
+    ["Borebi", "R$ 50,00", "R$ 40,00"],
   ];
   for (const [city, standard, special] of expectedRows) {
     const row = delivery.split("\n").find(line => line.includes(city) && line.includes("<tr>"));
     assert.ok(row, "Localidade ausente: " + city);
-    assert.match(row, new RegExp(standard));
-    assert.match(row, new RegExp(special));
+    assert.ok(row.includes(standard), "Tarifa padrão incorreta para " + city + ": " + row);
+    assert.ok(row.includes(special), "Tarifa especial incorreta para " + city + ": " + row);
   }
   assert.match(delivery, /o pedágio já está incluído/i);
   assert.match(faq, /tarifas padrão e especiais por localidade/i);
