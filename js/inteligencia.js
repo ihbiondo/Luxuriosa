@@ -372,8 +372,9 @@
 
   function pageType() {
     var path = window.location.pathname || "/";
+    if (path.slice(-10).toLowerCase() === "index.html") path = path.slice(0, -10) || "/";
     if (/\/produtos\//i.test(path)) return "product";
-    if (path === "/" || /index\.html$/i.test(path)) return "home";
+    if (path === "/") return "home";
     if (/loja\.html$/i.test(path) || path.indexOf("/catalogo/") === 0 || path === "/catalogo") return "catalog";
     if (/checkout|pedido/i.test(path)) return "checkout";
     if (/atendimento|sobre|privacidade|faq|cidades\//i.test(path)) return "institutional";
