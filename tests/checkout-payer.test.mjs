@@ -31,7 +31,7 @@ test("home, catálogo e todas as categorias carregam o checkout atual sem conta"
     assert.ok(html.includes('src="js/app.js?v=20261124-whatsapp-no-account-v1'), path);
     if (path !== "index.html") {
       assert.ok(html.includes('href="css/responsive.css?v=20261119-modal-compact-v3'), path);
-      assert.ok(html.includes('href="css/ajustes.css?v=20261130-category-directory-v1'), path);
+      assert.ok(html.includes('href="css/ajustes.css?v=20261201-checkout-visual-v1'), path);
     }
   }
 });
