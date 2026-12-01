@@ -54,6 +54,45 @@
     closeConsent();
   }
 
+  function analyticsPageContext() {
+    var path = String(window.location.pathname || "/").toLowerCase();
+    path = path.replace(/index\\.html$/i, "");
+    if (!path) path = "/";
+    if (path.charAt(0) !== "/") path = "/";
+    if (path.length > 1 && path.charAt(path.length - 1) !== "/" && !/\\.html$/i.test(path)) path += "/";
+
+    var routes = {
+      "/": { type: "inicio", path: "/navegacao/inicio", label: "Início" },
+      "/catalogo/": { type: "catalogo", path: "/navegacao/catalogo", label: "Catálogo" },
+      "/catalogo/lingerie/": { type: "catalogo_lingerie", path: "/navegacao/catalogo/lingerie", label: "Catálogo - Lingerie" },
+      "/catalogo/kits/": { type: "catalogo_kits", path: "/navegacao/catalogo/kits", label: "Catálogo - Kits" },
+      "/catalogo/vibradores-e-masturbadores/": { type: "catalogo_vibradores", path: "/navegacao/catalogo/vibradores", label: "Catálogo - Vibradores" },
+      "/catalogo/gels-e-estimulantes/": { type: "catalogo_gels", path: "/navegacao/catalogo/gels", label: "Catálogo - Géis e estimulantes" },
+      "/catalogo/jogos-e-acessorios/": { type: "catalogo_jogos", path: "/navegacao/catalogo/jogos-acessorios", label: "Catálogo - Jogos e acessórios" },
+      "/catalogo/perfumes-e-higiene/": { type: "catalogo_perfumes", path: "/navegacao/catalogo/perfumes-higiene", label: "Catálogo - Perfumes e higiene" },
+      "/entregas/": { type: "entregas", path: "/navegacao/entregas", label: "Entregas" },
+      "/atendimento.html": { type: "atendimento", path: "/navegacao/atendimento", label: "Atendimento" },
+      "/faq.html": { type: "faq", path: "/navegacao/faq", label: "Dúvidas frequentes" },
+      "/sobre.html": { type: "sobre", path: "/navegacao/sobre", label: "Sobre" },
+      "/privacidade.html": { type: "privacidade", path: "/navegacao/privacidade", label: "Privacidade" }
+    };
+
+    if (path === "/loja.html") return routes["/catalogo/"];
+    if (/^\\/produtos\\//i.test(path)) {
+      return { type: "produto", path: "/navegacao/produto", label: "Produto" };
+    }
+    if (/^\\/educacao(?:\\/|$)/i.test(path)) {
+      return { type: "educacao", path: "/navegacao/educacao", label: "Educação" };
+    }
+    if (/^\\/experiencias(?:\\/|$)/i.test(path)) {
+      return { type: "experiencias", path: "/navegacao/experiencias", label: "Experiências" };
+    }
+    if (/^\\/cidades\\//i.test(path)) {
+      return { type: "localidade", path: "/navegacao/localidade", label: "Página local" };
+    }
+    return routes[path] || { type: "institucional", path: "/navegacao/institucional", label: "Institucional" };
+  }
+
   function loadAnalytics() {
     if (gaLoaded || !consent || !consent.analytics) return;
     gaLoaded = true;
@@ -75,31 +114,37 @@
         if (referrerUrl.origin !== window.location.origin) safeReferrer = referrerUrl.origin + "/";
       }
     } catch (_) {}
-    /* URLs e títulos são genéricos; a referência externa é limitada ao domínio de origem. */
+    /* Caminhos internos são anonimizados, mas distinguem as categorias do catálogo. */
+    var pageContext = analyticsPageContext();
+    var safePageLocation = window.location.origin + pageContext.path;
+    var safePageTitle = "Luxuriosa - " + pageContext.label;
     window.gtag("config", GA_ID, {
       anonymize_ip: true,
       send_page_view: false,
-      page_location: window.location.origin + "/navegacao",
-      page_title: "Luxuriosa - Navegação",
+      page_location: safePageLocation,
+      page_path: pageContext.path,
+      page_title: safePageTitle,
       page_referrer: safeReferrer
     });
-    /* Visualização genérica: não envia slug, título, query string ou nome de produto. */
-    var path = window.location.pathname || "/";
-    var pageType = path.indexOf("/produtos/") !== -1 ? "produto"
-      : (path === "/" || path.toLowerCase().endsWith("/index.html")) ? "inicio"
-      : path.indexOf("catalogo") !== -1 ? "catalogo" : "institucional";
     window.gtag("event", "page_view", {
-      page_title: "Luxuriosa - " + pageType,
-      page_location: window.location.origin + "/navegacao/" + pageType,
-      page_path: "/navegacao/" + pageType,
+      page_title: safePageTitle,
+      page_location: safePageLocation,
+      page_path: pageContext.path,
+      page_type: pageContext.type,
       page_referrer: safeReferrer
     });
     /* API interna para eventos comerciais sem parâmetros identificáveis. */
     window.LuxuriosaMedicao = window.LuxuriosaMedicao || {};
     window.LuxuriosaMedicao.registrar = function (nome, parametros) {
       if (!consent || !consent.analytics || !/^[a-z][a-z0-9_]{1,39}$/.test(nome)) return;
-      var seguros = {};
-      var permitidos = ["page_type", "method", "step", "quantity"];
+      var contexto = analyticsPageContext();
+      var seguros = {
+        page_type: contexto.type,
+        page_path: contexto.path,
+        page_location: window.location.origin + contexto.path,
+        page_title: "Luxuriosa - " + contexto.label
+      };
+      var permitidos = ["method", "step", "quantity"];
       permitidos.forEach(function (chave) {
         var valor = parametros && parametros[chave];
         if ((typeof valor === "string" && /^[a-z0-9_-]{1,30}$/i.test(valor)) ||
