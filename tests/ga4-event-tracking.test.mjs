@@ -9,7 +9,7 @@ const checkout = readFileSync("js/clientes.js", "utf8");
 const productDetail = readFileSync("js/produto-detalhe.js", "utf8");
 
 test("eventos de interesse do GA4 não enviam nomes, IDs, categorias ou termos", () => {
-  for (const event of ["product_detail_view", "search", "cart_opened", "checkout_started"]) {
+  for (const event of ["product_detail_view", "catalog_search", "cart_opened", "checkout_started"]) {
     assert.ok(
       [catalog, cart].some(source =>
         source.includes('LuxuriosaMedicao.registrar("' + event + '")')
