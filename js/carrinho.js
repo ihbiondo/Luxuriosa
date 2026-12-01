@@ -1484,7 +1484,7 @@
     if (metodo === "pickup") {
       return {
         valid: true, method: "pickup", city: "", cityLabel: "",
-        clubMember: false, freight: 0, total: subtotal,
+        freight: 0, total: subtotal,
         minimum: 0, minimumMet: true
       };
     }
