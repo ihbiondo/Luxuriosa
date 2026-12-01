@@ -74,11 +74,9 @@
 
   function salvarPreferenciaRecebimento() {
     var metodo = $("cartFulfillmentMethod");
-    var cidade = $("cartDeliveryCity");
     try {
       localStorage.setItem(RECEBIMENTO_STORAGE_KEY, JSON.stringify({
-        method: metodo ? metodo.value : "",
-        city: cidade ? cidade.value : ""
+        method: metodo ? metodo.value : ""
       }));
     } catch (_) {}
   }
@@ -89,15 +87,8 @@
       if (!raw) return;
       var preference = JSON.parse(raw);
       var metodo = $("cartFulfillmentMethod");
-      var cidade = $("cartDeliveryCity");
       if (metodo && ["delivery", "pickup"].indexOf(preference.method) !== -1) {
         metodo.value = preference.method;
-      }
-      if (cidade && typeof preference.city === "string" &&
-          Array.prototype.some.call(cidade.options, function (option) {
-            return option.value === preference.city;
-          })) {
-        cidade.value = preference.city;
       }
     } catch (_) {}
   }
@@ -1486,48 +1477,22 @@
 
     if (metodo === "pickup") {
       return {
-        valid: true, method: "pickup", city: "", cityLabel: "",
+        valid: true, method: "pickup",
         freight: 0, total: subtotal,
         minimum: 0, minimumMet: true
       };
     }
 
-    if (metodo !== "delivery") {
-      return { valid: false, method: "", freight: null, total: null };
-    }
-
-    var cidade = $("cartDeliveryCity") ? $("cartDeliveryCity").value : "";
-    if (!cidade) {
-      return { valid: false, method: "delivery", city: "", freight: null, total: null };
-    }
-
-    if (cidade === "other") {
+    if (metodo === "delivery") {
+      /* A cidade e a tarifa são determinadas pelo CEP na próxima etapa. */
       return {
-        valid: true, method: "delivery", city: "other",
-        cityLabel: "Outra localidade",
-        freight: null, total: null, minimum: null, minimumMet: null
+        valid: true, method: "delivery",
+        freight: null, total: null,
+        minimum: null, minimumMet: null
       };
     }
 
-    var tarifa = DELIVERY_RATES[cidade];
-    if (!tarifa) {
-      return { valid: false, method: "delivery", city: cidade, freight: null, total: null };
-    }
-
-    var freteCentavos = tarifa.standard;
-    var minimo = tarifa.minimum;
-
-    return {
-      valid: true,
-      method: "delivery",
-      city: cidade,
-      cityLabel: tarifa.label,
-      freight: freteCentavos / 100,
-      total: subtotal + (freteCentavos / 100),
-      minimum: minimo / 100,
-      minimumMet: Math.round(subtotal * 100) >= minimo,
-      tollIncluded: cidade === "lencois" || cidade === "borebi"
-    };
+    return { valid: false, method: "", freight: null, total: null };
   }
 
   function atualizarResumoRecebimento() {
@@ -1555,15 +1520,10 @@
       return resumo;
     }
 
-    if (!resumo.city) {
-      nota.textContent = "Selecione a cidade ou região para calcular o frete.";
-      return resumo;
-    }
-
     if (resumo.freight === null) {
-      if (valorFrete) valorFrete.textContent = "A confirmar";
-      if (valorTotalGeral) valorTotalGeral.textContent = "A confirmar";
-      nota.textContent = "📍 Informe sua cidade e CEP no WhatsApp. A equipe confirmará a disponibilidade e o valor da entrega.";
+      if (valorFrete) valorFrete.textContent = "Calculado pelo CEP";
+      if (valorTotalGeral) valorTotalGeral.textContent = "Calculado pelo CEP";
+      nota.textContent = "📍 Na próxima etapa, informe seu CEP e endereço. O frete e o total estimado serão calculados antes de enviar o pedido pelo WhatsApp.";
       return resumo;
     }
 
@@ -1596,16 +1556,10 @@
     var resumoRecebimento = obterResumoRecebimento();
     if (!resumoRecebimento.valid) {
       var metodo = $("cartFulfillmentMethod");
-      var cidade = $("cartDeliveryCity");
       var nota = $("cartFulfillmentNote");
       if (!metodo || !metodo.value) {
         if (nota) nota.textContent = "Para continuar, escolha Entrega ou Retirada agendada.";
         if (metodo) metodo.focus();
-        return;
-      }
-      if (metodo.value === "delivery" && (!cidade || !cidade.value)) {
-        if (nota) nota.textContent = "Selecione a cidade ou região da entrega para calcular o frete.";
-        if (cidade) cidade.focus();
         return;
       }
       if (nota) nota.textContent = "Confira a forma de recebimento e a localidade antes de continuar.";
