@@ -1291,7 +1291,7 @@
       finalizar.title = finalizar.disabled
         ? "Adicione produtos para continuar."
         : !resumoRecebimento.valid
-          ? "Escolha a forma de recebimento e complete a localidade para continuar."
+          ? "Escolha a forma de recebimento para continuar."
           : "Enviar o resumo do carrinho, frete e total estimado pelo WhatsApp.";
     }
 
