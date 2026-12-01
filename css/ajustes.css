@@ -2651,3 +2651,147 @@ body.customer-open { overflow: hidden; }
     text-align: center;
   }
 }
+
+
+/* =========================================================
+   CARRINHO E CHECKOUT — LEGIBILIDADE E CONVERSÃO
+   Refinamento visual sem alterar regras comerciais ou fluxo.
+   ========================================================= */
+
+.cart-header {
+  min-height: 100px;
+  padding: 23px 25px 20px;
+  border-bottom: 1px solid rgba(212, 175, 124, .16);
+  background: linear-gradient(115deg, rgba(139, 30, 63, .16), transparent 72%);
+}
+.cart-kicker { font-size: 10px; font-weight: 600; letter-spacing: .2em; }
+.cart-header h2 { margin-top: 4px; font-size: 30px; line-height: 1.15; }
+.cart-items { padding: 12px 24px 24px; }
+.cart-item-name { font-size: 19px; line-height: 1.3; }
+.cart-item-category { font-size: 10px; letter-spacing: .12em; }
+.cart-item-price { font-size: 14px; line-height: 1.45; }
+.cart-qty { font-size: 15px; }
+.cart-remove { min-height: 40px; font-size: 12px; }
+.cart-empty p { font-size: 14px; line-height: 1.6; }
+
+.cart-footer {
+  padding: 20px 24px 24px;
+  border-top-color: rgba(212, 175, 124, .22);
+  background: linear-gradient(180deg, rgba(24, 17, 20, .98), rgba(11, 11, 11, .99));
+}
+.cart-total-row { gap: 14px; margin-bottom: 13px; font-size: 14px; line-height: 1.45; }
+.cart-total-row strong { font-size: 25px; white-space: nowrap; }
+
+.cart-fulfillment {
+  gap: 12px;
+  margin: 8px 0 18px;
+  padding: 17px;
+  border: 1px solid rgba(212, 175, 124, .28);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(212, 175, 124, .075), rgba(139, 30, 63, .07));
+}
+.cart-fulfillment h3 { margin-bottom: 2px; font-size: 21px; line-height: 1.25; }
+.cart-fulfillment > label,
+.cart-delivery-fields > label { font-size: 13px; font-weight: 500; letter-spacing: .01em; }
+.cart-fulfillment select {
+  min-height: 48px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.cart-delivery-fields { gap: 10px; }
+.cart-fulfillment-hint,
+.cart-fulfillment-note { font-size: 12px; line-height: 1.65; }
+.cart-fee-row { padding-top: 11px; }
+.cart-fee-row span { font-size: 13px; }
+.cart-fee-row strong { font-size: 15px; }
+.cart-grand-total-row { padding-top: 12px; }
+.cart-grand-total-row span { font-size: 14px; font-weight: 600; }
+.cart-grand-total-row strong { font-size: 27px; }
+
+.cart-checkout {
+  min-height: 58px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  box-shadow: 0 10px 26px rgba(139, 30, 63, .24);
+}
+.cart-clear { min-height: 44px; font-size: 12px; }
+.cart-note { margin-top: 9px; font-size: 12px; line-height: 1.65; }
+.cart-note a { color: var(--gold); text-underline-offset: 3px; }
+
+.customer-dialog {
+  border-color: rgba(212, 175, 124, .3);
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--surface2), rgba(139, 30, 63, .055));
+}
+.customer-dialog-header { padding-bottom: 14px; border-bottom: 1px solid rgba(212, 175, 124, .18); }
+.customer-dialog-header h2 { font-size: 30px; }
+.customer-intro { margin: 16px 0 10px; font-size: 14px; line-height: 1.7; }
+.customer-privacy-note { font-size: 12.5px; line-height: 1.6; }
+.customer-fieldset { margin-top: 26px; }
+.customer-fieldset legend { margin-bottom: 14px; font-size: 15px; letter-spacing: .025em; }
+.customer-grid { gap: 16px; }
+.customer-field { gap: 7px; }
+.customer-field label { font-size: 13.5px; line-height: 1.45; }
+.customer-field input,
+.customer-field select,
+.customer-field textarea {
+  min-height: 50px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.customer-cep-row .btn { min-height: 50px; font-size: 13px; }
+.customer-freight-info { padding: 12px 14px; font-size: 13px; line-height: 1.65; }
+.customer-consent label { font-size: 13px !important; line-height: 1.6 !important; }
+.customer-consent small { font-size: 12px !important; line-height: 1.55 !important; }
+.customer-status { padding: 12px 14px; font-size: 13px; line-height: 1.55; }
+.customer-actions { gap: 12px; margin-top: 24px; padding-top: 18px; }
+.customer-actions .btn { min-height: 52px; padding: 13px 18px; font-size: 14px; }
+.customer-message-preview { font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 600px) {
+  .cart-header { min-height: 86px; padding: 17px 18px 15px; }
+  .cart-header h2 { font-size: 28px; }
+  .cart-items { padding: 8px 16px 18px; }
+  .cart-item-name { font-size: 17px; }
+  .cart-item-price { font-size: 14px; }
+  .cart-footer { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .cart-total-row { margin-bottom: 11px; font-size: 13px; }
+  .cart-total-row strong { font-size: 24px; }
+  .cart-fulfillment { gap: 11px; padding: 14px; }
+  .cart-fulfillment h3 { font-size: 20px; }
+  .cart-fulfillment > label,
+  .cart-delivery-fields > label { font-size: 13px; }
+  .cart-fulfillment select { min-height: 50px; font-size: 16px; }
+  .cart-fulfillment-hint,
+  .cart-fulfillment-note { font-size: 12px; }
+  .cart-grand-total-row strong { font-size: 26px; }
+  .cart-checkout { min-height: 56px; padding: 14px 16px; font-size: 15px; }
+  .cart-note { font-size: 11.5px; line-height: 1.6; }
+  .customer-dialog { padding: 16px; border-radius: 14px; }
+  .customer-dialog-header { gap: 12px; padding-bottom: 12px; }
+  .customer-dialog-header h2 { font-size: 26px; }
+  .customer-intro,
+  .customer-privacy-note { font-size: 13.5px; line-height: 1.6; }
+  .customer-fieldset { margin-top: 22px; }
+  .customer-fieldset legend { font-size: 14.5px; }
+  .customer-field label { font-size: 13.5px; }
+  .customer-field input,
+  .customer-field select,
+  .customer-field textarea { min-height: 50px; font-size: 16px; }
+  .customer-freight-info { font-size: 12.5px; }
+  .customer-actions { gap: 10px; }
+  .customer-actions .btn { width: 100%; min-height: 52px; font-size: 14px; }
+}
+@media (max-width: 380px) {
+  .cart-fulfillment { padding: 12px; }
+  .cart-fulfillment h3 { font-size: 19px; }
+  .cart-total-row { gap: 8px; }
+  .customer-dialog { padding: 13px; }
+}
