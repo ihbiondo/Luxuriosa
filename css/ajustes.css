@@ -2795,3 +2795,32 @@ body.customer-open { overflow: hidden; }
   .cart-total-row { gap: 8px; }
   .customer-dialog { padding: 13px; }
 }
+
+
+/* O rodapé pode crescer com a seleção de entrega; mantém o CTA acessível
+   em viewports baixos usando rolagem interna, sem cortar conteúdo. */
+.cart {
+  min-height: 0;
+}
+
+.cart-items {
+  min-height: 0;
+}
+
+.cart-footer {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: calc(100dvh - 100px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 124, .42) transparent;
+}
+
+@media (max-width: 600px) {
+  .cart-footer {
+    max-height: calc(100dvh - 86px - env(safe-area-inset-top));
+  }
+}
