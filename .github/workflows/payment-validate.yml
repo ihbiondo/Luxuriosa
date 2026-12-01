@@ -43,6 +43,7 @@ on:
       - "js/consentimento.js"
       - "js/consentimento-area.js"
       - "tests/visitor-analytics.test.mjs"
+      - "tests/ga4-event-tracking.test.mjs"
       - "js/carrinho.js"
       - "supabase/functions/create-payment-order/index.ts"
       - "supabase/functions/cart-orders/index.ts"
@@ -128,6 +129,7 @@ on:
       - "js/consentimento.js"
       - "js/consentimento-area.js"
       - "tests/visitor-analytics.test.mjs"
+      - "tests/ga4-event-tracking.test.mjs"
       - "js/carrinho.js"
       - "supabase/functions/create-payment-order/index.ts"
       - "supabase/functions/cart-orders/index.ts"
@@ -243,6 +245,7 @@ jobs:
           node --check js/consentimento.js
           node --check js/consentimento-area.js
           node --test tests/visitor-analytics.test.mjs
+          node --test tests/ga4-event-tracking.test.mjs
           node --check js/carrinho.js
           node --check js/clube-precos.js
           node --test tests/club-promotions.test.mjs
