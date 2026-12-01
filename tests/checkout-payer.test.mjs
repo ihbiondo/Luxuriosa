@@ -2,7 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const checkoutPages = ["index.html", "catalogo/index.html"].map((path) => ({
+const checkoutPagePaths = [
+  "index.html",
+  "catalogo/index.html",
+  "catalogo/gels-e-estimulantes/index.html",
+  "catalogo/jogos-e-acessorios/index.html",
+  "catalogo/kits/index.html",
+  "catalogo/lingerie/index.html",
+  "catalogo/perfumes-e-higiene/index.html",
+  "catalogo/vibradores-e-masturbadores/index.html"
+];
+const checkoutPages = checkoutPagePaths.map((path) => ({
   path,
   html: readFileSync(path, "utf8")
 }));
@@ -13,10 +23,14 @@ const login = readFileSync("login.html", "utf8");
 const clubLegacy = readFileSync("clube.html", "utf8");
 const clubRoute = readFileSync("clube/index.html", "utf8");
 
-test("home e catálogo carregam a versão atual do checkout sem conta", () => {
+test("home, catálogo e todas as categorias carregam o checkout atual sem conta", () => {
   for (const { path, html } of checkoutPages) {
+    assert.ok(html.includes('src="js/inteligencia.js?v=20261123-visitor-session-v1'), path);
     assert.ok(html.includes('src="js/carrinho.js?v=20261124-whatsapp-icons-v1'), path);
     assert.ok(html.includes('src="js/clientes.js?v=20261130-whatsapp-order-persistence-v1'), path);
+    assert.ok(html.includes('src="js/app.js?v=20261124-whatsapp-no-account-v1'), path);
+    assert.ok(html.includes('href="css/responsive.css?v=20261119-modal-compact-v3'), path);
+    assert.ok(html.includes('href="css/ajustes.css?v=20261130-category-directory-v1'), path);
   }
 });
 
@@ -31,11 +45,14 @@ test("carrinho abre a coleta de dados sem exigir login ou cadastro", () => {
 
   for (const { path, html } of checkoutPages) {
     assert.match(html, /Cidade ou região da entrega/, path);
+    assert.match(html, /id="cartFulfillmentMethod"/, path);
+    assert.match(html, /id="cartDeliveryCity"/, path);
     assert.match(html, /id="cartDeliveryCity" required aria-required="true"/, path);
     assert.match(html, /id="cartDeliveryInfo"/, path);
     assert.doesNotMatch(html, /cartClubInfo|cartClubJoinLink/, path);
     assert.match(html, /id="customerForm"/, path);
     assert.match(html, /id="customerWhatsAppButton"/, path);
+    assert.doesNotMatch(html, /customerPaymentButton|PAGAR COM PIX OU CARTÃO/, path);
     assert.doesNotMatch(html, /id="customerAccountLoad"|id="customerPaymentButton"|id="customerPayerType"/, path);
     assert.doesNotMatch(html, /Entre ou crie sua conta|Cadastre-se para comprar|PAGAR COM PIX OU CARTÃO/, path);
     assert.match(html, /id="customerEmail"[^>]*maxlength="254"/, path);
