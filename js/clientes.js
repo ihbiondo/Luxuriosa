@@ -1,6 +1,6 @@
 /* =========================================================
    LUXURIOSA — DADOS DO CLIENTE E REVISÃO DO PEDIDO
-   Checkout autenticado, consulta de perfil e criação de pedido via Supabase.
+   Checkout manual e revisão do pedido via WhatsApp.
    ========================================================= */
 (function () {
   "use strict";
@@ -40,15 +40,15 @@
     var cidade = normalizarLocalidade(address && address.city);
     var distrito = normalizarLocalidade(address && address.district);
     if ((cidade === "bauru" && distrito === "tibirica") || cidade === "tibirica") {
-      return { nome: "Tibiriçá", comum: 20, clube: 15, pedagio: false };
+      return { nome: "Tibiriçá", comum: 20, pedagio: false };
     }
     var tarifas = {
-      "bauru": { nome: "Bauru", comum: 15, clube: 10, pedagio: false },
-      "agudos": { nome: "Agudos", comum: 25, clube: 20, pedagio: false },
-      "piratininga": { nome: "Piratininga", comum: 25, clube: 20, pedagio: false },
-      "pederneiras": { nome: "Pederneiras", comum: 25, clube: 20, pedagio: false },
-      "lencois paulista": { nome: "Lençóis Paulista", comum: 50, clube: 40, pedagio: true },
-      "borebi": { nome: "Borebi", comum: 50, clube: 40, pedagio: true }
+      "bauru": { nome: "Bauru", comum: 15, pedagio: false },
+      "agudos": { nome: "Agudos", comum: 25, pedagio: false },
+      "piratininga": { nome: "Piratininga", comum: 25, pedagio: false },
+      "pederneiras": { nome: "Pederneiras", comum: 25, pedagio: false },
+      "lencois paulista": { nome: "Lençóis Paulista", comum: 50, pedagio: true },
+      "borebi": { nome: "Borebi", comum: 50, pedagio: true }
     };
     return tarifas[cidade] || null;
   }
@@ -98,7 +98,6 @@
         fee: 0,
         total: subtotal,
         minimum: 0,
-        member: false,
         tollIncluded: false,
         locality: "Retirada agendada em Bauru"
       };
@@ -107,13 +106,6 @@
     var address = data.address || {};
     var tarifa = obterTarifasOficiais(address);
     var estado = String(address.state || "").trim().toUpperCase();
-    var memberState = window.LuxuriosaClubePrecos &&
-      typeof window.LuxuriosaClubePrecos.obterEstado === "function"
-      ? window.LuxuriosaClubePrecos.obterEstado()
-      : {};
-    var member = memberState.loaded === true &&
-      memberState.isMember === true &&
-      memberState.profileComplete === true;
     var minimum = minimoEntregaPorEndereco(address);
 
     if (!tarifa || estado !== "SP") {
@@ -121,38 +113,19 @@
         fee: null,
         total: null,
         minimum: minimum,
-        member: false,
         tollIncluded: false,
         locality: [address.city, estado].filter(Boolean).join("/")
       };
     }
 
-    var fee = member ? tarifa.clube : tarifa.comum;
+    var fee = tarifa.comum;
     return {
       fee: fee,
       total: subtotal + fee,
       minimum: minimum,
-      member: member,
       tollIncluded: tarifa.pedagio,
       locality: tarifa.nome
     };
-  }
-
-  function resumirCondicaoFrete(address, subtotal) {
-    var cidade = String(address && address.city || "").trim();
-    var estado = String(address && address.state || "").trim().toUpperCase();
-    var tarifa = obterTarifasOficiais(address);
-    if (!tarifa || estado !== "SP") {
-      return [
-        "Destino: " + (cidade || "cidade não informada") + (estado ? "/" + estado : ""),
-        "Frete sob consulta pelo atendimento."
-      ];
-    }
-    return [
-      "Destino: " + tarifa.nome + (estado ? "/" + estado : ""),
-      "Sem Clube: " + formatarPreco(tarifa.comum) + " | Clube gratuito: " + formatarPreco(tarifa.clube),
-      tarifa.pedagio ? "Pedágio incluído no valor." : "Valores fixos nas localidades listadas; demais regiões sob consulta pelo atendimento."
-    ];
   }
 
   function avisar(message, kind) {
@@ -382,20 +355,8 @@
       return;
     }
 
-    var memberState = window.LuxuriosaClubePrecos &&
-      typeof window.LuxuriosaClubePrecos.obterEstado === "function"
-      ? window.LuxuriosaClubePrecos.obterEstado()
-      : {};
-    var member = memberState.loaded === true &&
-      memberState.isMember === true &&
-      memberState.profileComplete === true;
-    var fee = member ? tarifa.clube : tarifa.comum;
+    var fee = tarifa.comum;
     var textoFrete = "Frete estimado em " + tarifa.nome + ": " + formatarPreco(fee) + ".";
-    if (!member) {
-      textoFrete += " Membros ativos do Clube: " + formatarPreco(tarifa.clube) + " (aplicado automaticamente).";
-    } else {
-      textoFrete += " Tarifa especial do Clube aplicada automaticamente.";
-    }
     if (tarifa.pedagio) textoFrete += " Pedágio já incluído.";
     var pedidoMinimo = minimoEntregaPorEndereco({ city: cidade, district: distrito, state: estado });
     var textoMinimo = pedidoMinimo > 0
@@ -603,10 +564,7 @@
       );
     }
 
-    if (freight.member) {
-      lines.push("   \u{1F3F7} Benefício de frete do Clube aplicado.");
-    }
-    if (freight.minimum > 0 && subtotal < freight.minimum) {
+if (freight.minimum > 0 && subtotal < freight.minimum) {
       lines.push("   \u{26A0}\u{FE0F} Pedido mínimo: " + formatarPreco(freight.minimum) + " em produtos.");
     }
     if (freight.tollIncluded) {
@@ -884,10 +842,7 @@
     if (payerType) payerType.addEventListener("change", atualizarCamposPagador);
     var fulfillmentMode = $("customerFulfillmentMode");
     if (fulfillmentMode) fulfillmentMode.addEventListener("change", atualizarModalidade);
-    window.addEventListener("luxuriosa:club-state-changed", function () {
-      if (overlay && !overlay.hidden) atualizarAvisoFrete();
-    });
-    form.addEventListener("submit", revisarPedido);
+form.addEventListener("submit", revisarPedido);
     $("customerClose").addEventListener("click", fechar);
     $("customerCancel").addEventListener("click", fechar);
     $("customerEditButton").addEventListener("click", function () { review.hidden = true; form.hidden = false; $("customerName").focus(); });
