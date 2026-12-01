@@ -727,19 +727,7 @@
         </select>
 
         <div class="cart-delivery-fields" id="cartDeliveryFields" hidden>
-          <label for="cartDeliveryCity">Cidade ou região da entrega <span aria-hidden="true">*</span></label>
-          <select id="cartDeliveryCity" required aria-required="true">
-            <option value="">Selecione sua cidade ou região</option>
-            <option value="bauru">Bauru (exceto Tibiriçá)</option>
-            <option value="tibirica">Tibiriçá</option>
-            <option value="agudos">Agudos</option>
-            <option value="piratininga">Piratininga</option>
-            <option value="pederneiras">Pederneiras</option>
-            <option value="lencois">Lençóis Paulista</option>
-            <option value="borebi">Borebi</option>
-            <option value="other">Outra localidade</option>
-          </select>
-          <p class="cart-fulfillment-hint" id="cartDeliveryInfo" role="status" aria-live="polite">Selecione a localidade para visualizar o valor estimado do frete. A confirmação final será feita pelo atendimento.</p>
+          <p class="cart-fulfillment-hint" id="cartDeliveryInfo" role="status" aria-live="polite">O frete será calculado pelo CEP na próxima etapa. Informe seu endereço para conferir o valor antes de enviar o pedido.</p>
                     </div>
 
         <div class="cart-total-row cart-fee-row">
@@ -987,8 +975,8 @@
 
   <script defer src="js/inteligencia.js?v=20261201-category-pages-v2"></script>
 
-  <script defer src="js/carrinho.js?v=20261201-friendly-checkout-v2"></script>
-  <script defer src="js/clientes.js?v=20261201-no-login-freight-v1"></script>
+  <script defer src="js/carrinho.js?v=20261201-cep-only-checkout-v1"></script>
+  <script defer src="js/clientes.js?v=20261201-cep-only-checkout-v1"></script>
   <script defer src="js/app.js?v=20261124-whatsapp-no-account-v1"></script>
 
   <script defer src="js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
