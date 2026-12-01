@@ -1920,7 +1920,7 @@
       if (String(campo.value || "").trim() &&
           window.LuxuriosaMedicao &&
           typeof window.LuxuriosaMedicao.registrar === "function") {
-        window.LuxuriosaMedicao.registrar("search");
+        window.LuxuriosaMedicao.registrar("catalog_search");
       }
       termoPesquisa = normalizarTexto(campo.value);
       renderizarProdutos();
