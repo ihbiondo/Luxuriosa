@@ -53,45 +53,6 @@
     return tarifas[cidade] || null;
   }
 
-  function obterRegiaoSelecionada() {
-    var campo = $("cartDeliveryCity");
-    return campo ? String(campo.value || "").trim() : "";
-  }
-
-  function obterNomeRegiaoSelecionada() {
-    var campo = $("cartDeliveryCity");
-    if (!campo || campo.selectedIndex < 0) return "";
-    return String(campo.options[campo.selectedIndex].textContent || "").trim();
-  }
-
-  function enderecoCorrespondeRegiaoSelecionada(address) {
-    var regiao = obterRegiaoSelecionada();
-    var cidade = normalizarLocalidade(address && address.city);
-    var distrito = normalizarLocalidade(address && address.district);
-    var estado = String(address && address.state || "").trim().toUpperCase();
-    var localidadesConhecidas = [
-      "bauru", "tibirica", "agudos", "piratininga",
-      "pederneiras", "lencois paulista", "borebi"
-    ];
-
-    if (!regiao) return false;
-    if (regiao === "other") {
-      return localidadesConhecidas.indexOf(cidade) === -1 &&
-        distrito !== "tibirica";
-    }
-    if (estado !== "SP") return false;
-
-    if (regiao === "bauru") {
-      return cidade === "bauru" && distrito !== "tibirica";
-    }
-    if (regiao === "tibirica") {
-      return (cidade === "bauru" && distrito === "tibirica") ||
-        cidade === "tibirica";
-    }
-    var aliases = { lencois: "lencois paulista" };
-    return cidade === (aliases[regiao] || regiao);
-  }
-
   function obterResumoFretePedido(data, subtotal) {
     if (data.fulfillmentType === "pickup") {
       return {
@@ -169,11 +130,8 @@
       info.textContent = "";
       return;
     }
-    var nome = obterNomeRegiaoSelecionada();
     info.hidden = false;
-    info.textContent = nome
-      ? "Região escolhida no carrinho: " + nome + ". O CEP e o endereço serão conferidos para garantir o frete correto."
-      : "Volte ao carrinho e selecione a cidade ou região da entrega antes de continuar.";
+    info.textContent = "O frete será calculado automaticamente pelo CEP informado nesta etapa. Para localidades fora da rota habitual, a equipe confirma o valor pelo WhatsApp.";
   }
 
   function atualizarModalidade() {
@@ -461,15 +419,6 @@
         "error"
       );
       primeiroErro.focus();
-      return false;
-    }
-    if (exigirEnderecoEntrega && !enderecoCorrespondeRegiaoSelecionada(data.address)) {
-      avisar(
-        !obterRegiaoSelecionada()
-          ? "Selecione a cidade ou região da entrega no carrinho antes de continuar."
-          : "O endereço informado não corresponde à região escolhida no carrinho. Volte ao carrinho para ajustar a região ou corrija o endereço pelo CEP.",
-        "error"
-      );
       return false;
     }
     limparAviso();
