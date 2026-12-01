@@ -18,9 +18,9 @@ test("eventos de interesse do GA4 não enviam nomes, IDs, categorias ou termos",
     );
   }
 
-  assert.match(measurement, /if \(!consent \|\| !consent\.analytics\)/);
+  assert.match(measurement, /if \(!consent \|\| !consent\.analytics \|\|/);
   assert.match(measurement, /var permitidos = \["page_type", "method", "step", "quantity"\]/);
-  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("search",\s*\{/);
+  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("catalog_search",\s*\{/);
   assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
   assert.doesNotMatch(cart, /LuxuriosaMedicao\.registrar\("(?:cart_opened|checkout_started)",\s*\{/);
 });
@@ -38,6 +38,6 @@ test("a etapa de compra distingue clique no WhatsApp de venda confirmada", () =>
 test("pesquisa e visualização só são medidas com consentimento analítico", () => {
   assert.match(measurement, /if \(!consent \|\| !consent\.analytics \|\|/);
   assert.match(catalog, /String\(campo\.value \|\| ""\)\.trim\(\)/);
-  assert.match(catalog, /window\.LuxuriosaMedicao\.registrar\("search"\)/);
+  assert.match(catalog, /window\.LuxuriosaMedicao\.registrar\("catalog_search"\)/);
   assert.match(catalog, /window\.LuxuriosaMedicao\.registrar\("product_detail_view"\)/);
 });
