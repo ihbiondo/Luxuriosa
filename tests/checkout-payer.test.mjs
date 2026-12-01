@@ -26,7 +26,7 @@ const clubRoute = readFileSync("clube/index.html", "utf8");
 test("home, catálogo e todas as categorias carregam o checkout atual sem conta", () => {
   for (const { path, html } of checkoutPages) {
     assert.ok(html.includes('src="js/inteligencia.js?v=20261123-visitor-session-v1'), path);
-    assert.ok(html.includes('src="js/carrinho.js?v=20261124-whatsapp-icons-v1'), path);
+    assert.ok(html.includes('src="js/carrinho.js?v=20261201-ga4-funnel-v1'), path);
     assert.ok(html.includes('src="js/clientes.js?v=20261130-whatsapp-order-persistence-v1'), path);
     assert.ok(html.includes('src="js/app.js?v=20261124-whatsapp-no-account-v1'), path);
     if (path !== "index.html") {
