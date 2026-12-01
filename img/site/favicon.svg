@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="background" cx="50%" cy="42%" r="72%">
+      <stop offset="0" stop-color="#260B16"/>
+      <stop offset="0.68" stop-color="#14060D"/>
+      <stop offset="1" stop-color="#0B0B0B"/>
+    </radialGradient>
+    <linearGradient id="letter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBE8EC"/>
+      <stop offset="0.52" stop-color="#F7D7D9"/>
+      <stop offset="1" stop-color="#D95A89"/>
+    </linearGradient>
+    <filter id="pinkGlow" x="-45%" y="-35%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-color="#ED4D91" flood-opacity=".58" result="pink"/>
+      <feComposite in="pink" in2="blur" operator="in" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="104" fill="url(#background)"/>
+  <rect x="22" y="22" width="468" height="468" rx="88"
+        fill="none" stroke="#D4AF7C" stroke-opacity=".72" stroke-width="5"/>
+  <rect x="34" y="34" width="444" height="444" rx="78"
+        fill="none" stroke="#F7D7D9" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M38 0V42H51Q85 42 109 54.5Q133 67 133 114V600Q133 647 109 659.5Q85 672 51 672H38V714H329V672H316Q283 672 258.5 660Q234 648 234 604V50H431Q461 50 479.5 63.5Q498 77 507 98Q516 119 519 140L529 215H581L574 0Z"
+        transform="matrix(0.42 0 0 -0.42 126 405)"
+        fill="url(#letter)" filter="url(#pinkGlow)"/>
+</svg>
