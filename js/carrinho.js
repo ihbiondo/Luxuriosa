@@ -30,22 +30,18 @@
 
   /* Tarifas públicas de entrega em Bauru e região, em centavos. */
   var DELIVERY_RATES = {
-    bauru: { label: "Bauru (exceto Tibiriçá)", standard: 1500, member: 1000, minimum: 2000 },
-    tibirica: { label: "Tibiriçá", standard: 2000, member: 1500, minimum: 5000 },
-    agudos: { label: "Agudos", standard: 2500, member: 2000, minimum: 5000 },
-    piratininga: { label: "Piratininga", standard: 2500, member: 2000, minimum: 5000 },
-    pederneiras: { label: "Pederneiras", standard: 2500, member: 2000, minimum: 5000 },
-    lencois: { label: "Lençóis Paulista", standard: 5000, member: 4000, minimum: 5000 },
-    borebi: { label: "Borebi", standard: 5000, member: 4000, minimum: 5000 }
+    bauru: { label: "Bauru (exceto Tibiriçá)", standard: 1500, minimum: 2000 },
+    tibirica: { label: "Tibiriçá", standard: 2000, minimum: 5000 },
+    agudos: { label: "Agudos", standard: 2500, minimum: 5000 },
+    piratininga: { label: "Piratininga", standard: 2500, minimum: 5000 },
+    pederneiras: { label: "Pederneiras", standard: 2500, minimum: 5000 },
+    lencois: { label: "Lençóis Paulista", standard: 5000, minimum: 5000 },
+    borebi: { label: "Borebi", standard: 5000, minimum: 5000 }
   };
 
   var carrinho = [];
   var catalogoSincronizado = false;
   var catalogoAtual = [];
-  var membroClubeAtivo = false;
-  var membroClubeVerificado = false;
-  var membroClubeAutenticado = false;
-  var membroClubeErro = false;
   var focoAnteriorCarrinho = null;
 
 
@@ -72,27 +68,8 @@
 
 
   function precoDoCliente(produto) {
-    if (window.LuxuriosaClubePrecos &&
-        typeof window.LuxuriosaClubePrecos.precoParaCliente === "function") {
-      return window.LuxuriosaClubePrecos.precoParaCliente(produto);
-    }
-    // Promoções de produtos são válidas para todos os clientes.
+    // O preço cadastrado no catálogo é o mesmo para todos os clientes.
     return Number(produto && produto.preco);
-  }
-
-  function atualizarControlesClube() {
-    var status = $("cartDeliveryInfo");
-    if (status) {
-      status.textContent = !membroClubeVerificado
-        ? "Confirmando sua condição de frete…"
-        : membroClubeErro
-          ? "Não foi possível confirmar a tarifa especial agora. O valor será confirmado no atendimento."
-          : membroClubeAtivo
-            ? "Tarifa especial de entrega aplicada automaticamente."
-            : membroClubeAutenticado
-              ? "Sua conta não possui condição especial ativa. Será aplicada a tarifa padrão."
-              : "A tarifa especial é aplicada somente quando a condição estiver ativa. A tarifa padrão será aplicada nos demais casos.";
-    }
   }
 
   function salvarPreferenciaRecebimento() {
@@ -312,18 +289,10 @@
       preco:
         precoNormalizado,
 
-      precoClube:
-        Number.isFinite(Number(item.precoClube)) && Number(item.precoClube) > 0
-          ? Number(item.precoClube)
-          : null,
-
       precoRegular:
         Number.isFinite(Number(item.precoRegular)) && Number(item.precoRegular) > 0
           ? Number(item.precoRegular)
           : null,
-
-      promocaoClube:
-        item.promocaoClube === true,
 
       imagem:
         String(
@@ -607,15 +576,8 @@
         preco:
           Number(precoProduto) || 0,
 
-        precoClube:
-          Number(produto.preco) || null,
-
         precoRegular:
           Number(produto.precoAntigo) || null,
-
-        promocaoClube:
-          Number.isFinite(Number(produto.precoAntigo)) &&
-          Number(produto.precoAntigo) > Number(produto.preco),
 
         imagem:
           produto.imagem ||
@@ -1101,24 +1063,6 @@
           )
         );
 
-        if (item.promocaoClube && Number(item.precoClube) > 0) {
-          var avisoPrecoClube = criarElemento(
-            "a",
-            "cart-item-club-promo",
-            membroClubeAtivo
-              ? "🏷️ Oferta disponível para todos"
-              : "🏷️ Oferta disponível para todos"
-          );
-          avisoPrecoClube.removeAttribute("href");
-          avisoPrecoClube.style.display = "block";
-          avisoPrecoClube.style.marginTop = "4px";
-          avisoPrecoClube.style.color = "#D4AF7C";
-          avisoPrecoClube.style.fontSize = "11px";
-          avisoPrecoClube.style.fontWeight = "600";
-          avisoPrecoClube.style.lineHeight = "1.4";
-          info.appendChild(avisoPrecoClube);
-        }
-
         if (item.kit_variant_name) {
           info.appendChild(
             criarElemento(
@@ -1554,11 +1498,10 @@
       return { valid: false, method: "delivery", city: "", freight: null, total: null };
     }
 
-    var membroClube = membroClubeVerificado && membroClubeAtivo;
     if (cidade === "other") {
       return {
         valid: true, method: "delivery", city: "other",
-        cityLabel: "Outra localidade", clubMember: membroClube,
+        cityLabel: "Outra localidade",
         freight: null, total: null, minimum: null, minimumMet: null
       };
     }
@@ -1568,7 +1511,7 @@
       return { valid: false, method: "delivery", city: cidade, freight: null, total: null };
     }
 
-    var freteCentavos = membroClube ? tarifa.member : tarifa.standard;
+    var freteCentavos = tarifa.standard;
     var minimo = tarifa.minimum;
 
     return {
@@ -1576,7 +1519,6 @@
       method: "delivery",
       city: cidade,
       cityLabel: tarifa.label,
-      clubMember: membroClube,
       freight: freteCentavos / 100,
       total: subtotal + (freteCentavos / 100),
       minimum: minimo / 100,
@@ -1626,9 +1568,6 @@
     if (valorTotalGeral) valorTotalGeral.textContent = formatarPreco(resumo.total);
 
     var notas = [];
-    if (resumo.clubMember) {
-      notas.push("🏷️ Tarifa especial de entrega aplicada automaticamente.");
-    }
     if (resumo.minimumMet === false) {
       notas.push("⚠️ Pedido mínimo nesta localidade: " + formatarPreco(resumo.minimum) + " em produtos.");
     } else {
@@ -1908,10 +1847,7 @@
       item.indisponivel = false;
       item.motivoIndisponibilidade = "";
 
-      var precoClubeAtual = Number(produtoAtual.preco) || null;
-      var precoRegularAtual = Number(produtoAtual.precoAntigo) || null;
-      var promocaoClubeAtual = Number.isFinite(precoRegularAtual) &&
-        Number.isFinite(precoClubeAtual) && precoRegularAtual > precoClubeAtual;
+        var precoRegularAtual = Number(produtoAtual.precoAntigo) || null;
       var nomeAtual = String(produtoAtual.nome || item.nome);
       var imagemAtual = String(produtoAtual.imagem || item.imagem || "");
       var categoriaAtual = String(produtoAtual.categoria || item.categoria || "");
@@ -1927,17 +1863,13 @@
 
       if (item.nome !== nomeAtual ||
           item.preco !== precoAtual ||
-          item.precoClube !== precoClubeAtual ||
           item.precoRegular !== precoRegularAtual ||
-          item.promocaoClube !== promocaoClubeAtual ||
           item.imagem !== imagemAtual ||
           item.categoria !== categoriaAtual ||
           item.tamanhos !== tamanhosAtual) {
         item.nome = nomeAtual;
         item.preco = precoAtual;
-        item.precoClube = precoClubeAtual;
         item.precoRegular = precoRegularAtual;
-        item.promocaoClube = promocaoClubeAtual;
         item.imagem = imagemAtual;
         item.categoria = categoriaAtual;
         item.tamanhos = tamanhosAtual;
@@ -1953,26 +1885,6 @@
     renderizar();
   }
 
-
-  function aplicarEstadoClubeNoCarrinho(detail) {
-    if (!detail) return;
-    membroClubeVerificado = detail.loaded === true;
-    membroClubeAutenticado = detail.authenticated === true;
-    membroClubeErro = detail.error === true;
-    membroClubeAtivo = membroClubeVerificado &&
-      detail.isMember === true && detail.profileComplete === true;
-    atualizarControlesClube();
-    if (catalogoAtual.length) sincronizarCatalogo(catalogoAtual);
-    else renderizar();
-  }
-
-  window.addEventListener("luxuriosa:club-state-changed", function (event) {
-    aplicarEstadoClubeNoCarrinho(event && event.detail);
-  });
-  if (window.LuxuriosaClubePrecos &&
-      typeof window.LuxuriosaClubePrecos.obterEstado === "function") {
-    aplicarEstadoClubeNoCarrinho(window.LuxuriosaClubePrecos.obterEstado());
-  }
 
 
   /* =======================================================
@@ -2031,8 +1943,6 @@
     restaurarPreferenciaRecebimento();
 
     configurarEventos();
-    atualizarControlesClube();
-
     renderizar();
     if (window.LuxuriosaInteligencia && typeof window.LuxuriosaInteligencia.registrarCarrinho === "function") {
       window.LuxuriosaInteligencia.registrarCarrinho(carrinho);
