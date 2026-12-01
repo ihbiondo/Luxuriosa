@@ -1420,6 +1420,9 @@
 
     if (!elemento.classList.contains("open")) {
       focoAnteriorCarrinho = document.activeElement;
+      if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
+        window.LuxuriosaMedicao.registrar("cart_opened");
+      }
     }
 
     elemento.classList.add(
@@ -1652,6 +1655,9 @@
     if (!resumoRecebimento.valid) {
       window.alert("Selecione a forma de recebimento e, para entrega, a localidade antes de continuar.");
       return;
+    }
+    if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
+      window.LuxuriosaMedicao.registrar("checkout_started");
     }
     enviarPedidoWhatsApp();
   }
