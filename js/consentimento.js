@@ -56,10 +56,10 @@
 
   function analyticsPageContext() {
     var path = String(window.location.pathname || "/").toLowerCase();
-    path = path.replace(/index\\.html$/i, "");
+    if (path.slice(-10) === "index.html") path = path.slice(0, -10);
     if (!path) path = "/";
     if (path.charAt(0) !== "/") path = "/";
-    if (path.length > 1 && path.charAt(path.length - 1) !== "/" && !/\\.html$/i.test(path)) path += "/";
+    if (path.length > 1 && path.charAt(path.length - 1) !== "/" && path.indexOf(".html") === -1) path += "/";
 
     var routes = {
       "/": { type: "inicio", path: "/navegacao/inicio", label: "Início" },
@@ -78,16 +78,16 @@
     };
 
     if (path === "/loja.html") return routes["/catalogo/"];
-    if (/^\\/produtos\\//i.test(path)) {
+    if (path.indexOf("/produtos/") === 0) {
       return { type: "produto", path: "/navegacao/produto", label: "Produto" };
     }
-    if (/^\\/educacao(?:\\/|$)/i.test(path)) {
+    if (path.indexOf("/educacao/") === 0 || path === "/educacao") {
       return { type: "educacao", path: "/navegacao/educacao", label: "Educação" };
     }
-    if (/^\\/experiencias(?:\\/|$)/i.test(path)) {
+    if (path.indexOf("/experiencias/") === 0 || path === "/experiencias") {
       return { type: "experiencias", path: "/navegacao/experiencias", label: "Experiências" };
     }
-    if (/^\\/cidades\\//i.test(path)) {
+    if (path.indexOf("/cidades/") === 0) {
       return { type: "localidade", path: "/navegacao/localidade", label: "Página local" };
     }
     return routes[path] || { type: "institucional", path: "/navegacao/institucional", label: "Institucional" };
