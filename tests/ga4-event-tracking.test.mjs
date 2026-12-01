@@ -21,7 +21,8 @@ test("eventos de interesse do GA4 não enviam nomes, IDs, categorias ou termos",
   assert.match(measurement, /if \(!consent \|\| !consent\.analytics \|\|/);
   assert.match(measurement, /var permitidos = \["page_type", "method", "step", "quantity"\]/);
   assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("catalog_search",\s*\{/);
-  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);\n  assert.doesNotMatch(productDetail, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
+  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
+  assert.doesNotMatch(productDetail, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
   assert.doesNotMatch(cart, /LuxuriosaMedicao\.registrar\("(?:cart_opened|checkout_started)",\s*\{/);
 });
 
