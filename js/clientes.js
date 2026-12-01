@@ -513,7 +513,7 @@
       );
     }
 
-if (freight.minimum > 0 && subtotal < freight.minimum) {
+    if (freight.minimum > 0 && subtotal < freight.minimum) {
       lines.push("   \u{26A0}\u{FE0F} Pedido mínimo: " + formatarPreco(freight.minimum) + " em produtos.");
     }
     if (freight.tollIncluded) {
@@ -651,14 +651,15 @@ if (freight.minimum > 0 && subtotal < freight.minimum) {
         paymentMinimumInfo.textContent = "Retirada gratuita em Bauru. Não há frete nem pedido mínimo de entrega.";
       } else {
         var minimoLocalidade = minimoEntregaPorEndereco(dadosAtuais.address);
-        if (minimoLocalidade === 20) {
-          paymentMinimumInfo.textContent = integridade.subtotal < 20
-            ? "Atenção: o pedido para essa localidade deve ter mínimo de R$ 20,00 em produtos. Seu pedido está em " + formatarPreco(integridade.subtotal) + "; acrescente pelo menos " + formatarPreco(20 - integridade.subtotal) + "."
-            : "Pedido mínimo nesta localidade: R$ 20,00 em produtos.";
+        if (minimoLocalidade > 0) {
+          var tarifaLocalidade = obterTarifasOficiais(dadosAtuais.address);
+          var nomeLocalidade = tarifaLocalidade ? tarifaLocalidade.nome : "região informada";
+          var valorFaltante = Math.max(0, minimoLocalidade - integridade.subtotal);
+          paymentMinimumInfo.textContent = valorFaltante > 0
+            ? "Atenção: pedido mínimo em " + nomeLocalidade + ": " + formatarPreco(minimoLocalidade) + " em produtos. Seu pedido está em " + formatarPreco(integridade.subtotal) + "; acrescente pelo menos " + formatarPreco(valorFaltante) + "."
+            : "Pedido mínimo em " + nomeLocalidade + ": " + formatarPreco(minimoLocalidade) + " em produtos.";
         } else {
-          paymentMinimumInfo.textContent = integridade.subtotal < 50
-            ? "Atenção: para entregas fora de Bauru, o pedido deve ter mínimo de R$ 50,00 em produtos. Seu pedido está em " + formatarPreco(integridade.subtotal) + "; acrescente pelo menos " + formatarPreco(50 - integridade.subtotal) + "."
-            : "Pedido mínimo fora de Bauru: mínimo de R$ 50,00 em produtos.";
+          paymentMinimumInfo.textContent = "Frete para esta localidade sob consulta. A equipe confirmará o valor mínimo e o valor final antes de aceitar o pedido.";
         }
       }
     }
