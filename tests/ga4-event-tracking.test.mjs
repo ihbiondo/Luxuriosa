@@ -6,6 +6,7 @@ const measurement = readFileSync("js/consentimento.js", "utf8");
 const catalog = readFileSync("js/catalogo.js", "utf8");
 const cart = readFileSync("js/carrinho.js", "utf8");
 const checkout = readFileSync("js/clientes.js", "utf8");
+const productDetail = readFileSync("js/produto-detalhe.js", "utf8");
 
 test("eventos de interesse do GA4 não enviam nomes, IDs, categorias ou termos", () => {
   for (const event of ["product_detail_view", "search", "cart_opened", "checkout_started"]) {
