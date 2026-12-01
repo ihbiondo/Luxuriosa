@@ -6,7 +6,6 @@
   <title>Redirecionando para o catálogo | Luxuriosa</title>
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://luxuriosa.com.br/catalogo/">
-  <meta http-equiv="refresh" content="0;url=/catalogo/">
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
@@ -19,8 +18,23 @@
         "Jogos e acessórios": "/catalogo/jogos-e-acessorios/",
         "Perfumes e higiene": "/catalogo/perfumes-e-higiene/"
       };
-      var destination = routes[category] || "/catalogo/" + (category === "Óleos para massagem" ? "?categoria=" + encodeURIComponent(category) : "");
-      window.location.replace(destination + window.location.hash);
+
+      var destination = routes[category] || "/catalogo/";
+      var target = new URL(destination, window.location.origin);
+      if (category === "Óleos para massagem") {
+        target.searchParams.set("categoria", category);
+      }
+
+      /* Mantém a intenção de abrir o carrinho e os parâmetros de campanha. */
+      ["abrirCarrinho", "utm_source", "utm_medium", "utm_campaign", "utm_content",
+        "utm_term", "gclid", "gbraid", "wbraid", "fbclid"].forEach(function (key) {
+        var value = params.get(key);
+        if (value && (key !== "abrirCarrinho" || value === "1")) {
+          target.searchParams.set(key, value.slice(0, 200));
+        }
+      });
+
+      window.location.replace(target.pathname + target.search + window.location.hash);
     }());
   </script>
 </head>
