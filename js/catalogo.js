@@ -1233,6 +1233,11 @@
       return;
     }
 
+    /* Mede interesse sem enviar ID, nome, imagem ou categoria do produto ao Google. */
+    if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
+      window.LuxuriosaMedicao.registrar("product_detail_view");
+    }
+
     if (window.LuxuriosaInteligencia && typeof window.LuxuriosaInteligencia.registrarEvento === "function") {
       window.LuxuriosaInteligencia.registrarEvento("product_view", { product_id: produto.id });
     }
@@ -1911,6 +1916,12 @@
 
     formulario.addEventListener("submit", function (evento) {
       evento.preventDefault();
+      /* Registra somente que houve uma pesquisa; nunca envia o termo digitado. */
+      if (String(campo.value || "").trim() &&
+          window.LuxuriosaMedicao &&
+          typeof window.LuxuriosaMedicao.registrar === "function") {
+        window.LuxuriosaMedicao.registrar("search");
+      }
       termoPesquisa = normalizarTexto(campo.value);
       renderizarProdutos();
       var catalogo = $("catalogo");
