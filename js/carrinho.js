@@ -1294,11 +1294,14 @@
     var resumoRecebimento = atualizarResumoRecebimento();
 
     if (finalizar) {
-      finalizar.disabled = carrinho.length === 0 || !resumoRecebimento.valid;
+      /* Mantém o botão acessível; a validação orienta o próximo campo necessário. */
+      finalizar.disabled = carrinho.length === 0;
       finalizar.setAttribute("aria-disabled", finalizar.disabled ? "true" : "false");
       finalizar.title = finalizar.disabled
-        ? "Adicione produtos e escolha a forma de recebimento para continuar."
-        : "Enviar o resumo do carrinho, frete e total estimado pelo WhatsApp.";
+        ? "Adicione produtos para continuar."
+        : !resumoRecebimento.valid
+          ? "Escolha a forma de recebimento e complete a localidade para continuar."
+          : "Enviar o resumo do carrinho, frete e total estimado pelo WhatsApp.";
     }
 
     if (contador) {
@@ -1592,7 +1595,20 @@
     if (!carrinho.length) return;
     var resumoRecebimento = obterResumoRecebimento();
     if (!resumoRecebimento.valid) {
-      window.alert("Selecione a forma de recebimento e, para entrega, a localidade antes de continuar.");
+      var metodo = $("cartFulfillmentMethod");
+      var cidade = $("cartDeliveryCity");
+      var nota = $("cartFulfillmentNote");
+      if (!metodo || !metodo.value) {
+        if (nota) nota.textContent = "Para continuar, escolha Entrega ou Retirada agendada.";
+        if (metodo) metodo.focus();
+        return;
+      }
+      if (metodo.value === "delivery" && (!cidade || !cidade.value)) {
+        if (nota) nota.textContent = "Selecione a cidade ou região da entrega para calcular o frete.";
+        if (cidade) cidade.focus();
+        return;
+      }
+      if (nota) nota.textContent = "Confira a forma de recebimento e a localidade antes de continuar.";
       return;
     }
     if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
