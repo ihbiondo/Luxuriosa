@@ -1665,8 +1665,7 @@
 
 
     var metodoRecebimento = $("cartFulfillmentMethod");
-    var cidadeEntrega = $("cartDeliveryCity");
-    [metodoRecebimento, cidadeEntrega].forEach(function (controle) {
+    [metodoRecebimento].forEach(function (controle) {
       if (controle) controle.addEventListener("change", function () {
         salvarPreferenciaRecebimento();
         renderizar();
