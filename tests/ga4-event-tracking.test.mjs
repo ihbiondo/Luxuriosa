@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const measurement = readFileSync("js/consentimento.js", "utf8");
+const catalog = readFileSync("js/catalogo.js", "utf8");
+const cart = readFileSync("js/carrinho.js", "utf8");
+const checkout = readFileSync("js/clientes.js", "utf8");
+
+test("eventos de interesse do GA4 não enviam nomes, IDs, categorias ou termos", () => {
+  for (const event of ["product_detail_view", "search", "cart_opened", "checkout_started"]) {
+    assert.ok(
+      [catalog, cart].some(source =>
+        source.includes('LuxuriosaMedicao.registrar("' + event + '")')
+      ),
+      "Evento ausente: " + event
+    );
+  }
+
+  assert.match(measurement, /if \(!consent \|\| !consent\.analytics\)/);
+  assert.match(measurement, /var permitidos = \["page_type", "method", "step", "quantity"\]/);
+  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("search",\s*\{/);
+  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
+  assert.doesNotMatch(cart, /LuxuriosaMedicao\.registrar\("(?:cart_opened|checkout_started)",\s*\{/);
+});
+
+test("a etapa de compra distingue clique no WhatsApp de venda confirmada", () => {
+  assert.match(cart, /LuxuriosaMedicao\.registrar\("checkout_started"\)/);
+  assert.match(checkout, /LuxuriosaMedicao\.registrar\("checkout_review"/);
+  assert.match(checkout, /LuxuriosaMedicao\.registrar\("checkout_whatsapp"/);
+  assert.doesNotMatch(
+    [catalog, cart, checkout].join("\n"),
+    /LuxuriosaMedicao\.registrar\(["']purchase["']/
+  );
+});
+
+test("pesquisa e visualização só são medidas com consentimento analítico", () => {
+  assert.match(measurement, /if \(!consent \|\| !consent\.analytics \|\|/);
+  assert.match(catalog, /String\(campo\.value \|\| ""\)\.trim\(\)/);
+  assert.match(catalog, /window\.LuxuriosaMedicao\.registrar\("search"\)/);
+  assert.match(catalog, /window\.LuxuriosaMedicao\.registrar\("product_detail_view"\)/);
+});
