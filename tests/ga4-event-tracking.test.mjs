@@ -21,13 +21,13 @@ test("eventos de interesse do GA4 não enviam nomes, IDs, categorias ou termos",
   assert.match(measurement, /if \(!consent \|\| !consent\.analytics \|\|/);
   assert.match(measurement, /var permitidos = \["page_type", "method", "step", "quantity"\]/);
   assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("catalog_search",\s*\{/);
-  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
+  assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);\n  assert.doesNotMatch(productDetail, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
   assert.doesNotMatch(cart, /LuxuriosaMedicao\.registrar\("(?:cart_opened|checkout_started)",\s*\{/);
 });
 
 test("a etapa de compra distingue clique no WhatsApp de venda confirmada", () => {
   assert.match(cart, /LuxuriosaMedicao\.registrar\("checkout_started"\)/);
-  assert.match(cart, /LuxuriosaMedicao\.registrar\("cart_item_added", \\{ quantity: quantidade \\}\\)/);
+  assert.match(cart, /LuxuriosaMedicao\.registrar\("cart_item_added", \{ quantity: quantidade \}\)/);
   assert.doesNotMatch(cart, /LuxuriosaMedicao\.registrar\("add_to_cart"/);
   assert.match(checkout, /LuxuriosaMedicao\.registrar\("checkout_review"/);
   assert.match(checkout, /LuxuriosaMedicao\.registrar\("checkout_whatsapp"/);
