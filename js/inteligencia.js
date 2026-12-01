@@ -374,7 +374,7 @@
     var path = window.location.pathname || "/";
     if (/\/produtos\//i.test(path)) return "product";
     if (path === "/" || /index\.html$/i.test(path)) return "home";
-    if (/loja\.html$/i.test(path)) return "catalog";
+    if (/loja\.html$/i.test(path) || path.indexOf("/catalogo/") === 0 || path === "/catalogo") return "catalog";
     if (/checkout|pedido/i.test(path)) return "checkout";
     if (/atendimento|sobre|privacidade|faq|cidades\//i.test(path)) return "institutional";
     return "other";
