@@ -88,6 +88,38 @@
 
       if (!produto) throw new Error("Este produto não foi encontrado no catálogo.");
 
+      /* Mede a visita à página do produto sem enviar ID, nome ou categoria ao Google. */
+      function registrarVisualizacaoProduto() {
+        try {
+          var consentimento = JSON.parse(localStorage.getItem("lux_cookie_consent_v1") || "null");
+          var atualizadoEm = consentimento && new Date(consentimento.updatedAt).getTime();
+          var consentimentoValido = consentimento &&
+            consentimento.version === 2 &&
+            consentimento.analytics === true &&
+            Number.isFinite(atualizadoEm) &&
+            atualizadoEm <= Date.now() &&
+            Date.now() - atualizadoEm <= 180 * 24 * 60 * 60 * 1000;
+          if (!consentimentoValido ||
+              !window.LuxuriosaMedicao ||
+              typeof window.LuxuriosaMedicao.registrar !== "function") {
+            return false;
+          }
+          window.LuxuriosaMedicao.registrar("product_detail_view");
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      if (!registrarVisualizacaoProduto()) {
+        function aguardarConsentimentoAnalitico() {
+          if (registrarVisualizacaoProduto()) {
+            window.removeEventListener("lux:consent-updated", aguardarConsentimentoAnalitico);
+          }
+        }
+        window.addEventListener("lux:consent-updated", aguardarConsentimentoAnalitico);
+      }
+
       /* Galeria compartilhada das páginas individuais: usa somente fotos cadastradas no catálogo. */
       var quadroProduto = document.querySelector(".product-detail-image");
       var imagemPrincipal = quadroProduto && quadroProduto.querySelector("img");
