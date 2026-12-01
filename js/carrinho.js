@@ -1562,7 +1562,7 @@
         if (metodo) metodo.focus();
         return;
       }
-      if (nota) nota.textContent = "Confira a forma de recebimento e a localidade antes de continuar.";
+      if (nota) nota.textContent = "Confira a forma de recebimento antes de continuar.";
       return;
     }
     if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
