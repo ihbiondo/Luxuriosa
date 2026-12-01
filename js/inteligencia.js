@@ -4,6 +4,7 @@
   var STORAGE_KEY = "luxuriosa_cart_session";
   var sessionKey = null;
   var pendingTimer = null;
+  var pendingCartSnapshot = null;
   var VISIT_STORAGE_KEY = "luxuriosa_visit_session_v1";
   var VISIT_IDLE_MS = 30 * 60 * 1000;
   var HEARTBEAT_INTERVAL_MS = 30 * 1000;
@@ -361,12 +362,24 @@
       document.addEventListener(eventName, markVisitActivity, true);
     });
     document.addEventListener("visibilitychange", function () {
-      if (!analyticsConsentGranted()) return;
-      if (document.visibilityState === "hidden") sendHeartbeat(true);
-      else sendHeartbeat(false);
+      if (!analyticsConsentGranted()) {
+        clearPendingCartSnapshot();
+        return;
+      }
+      if (document.visibilityState === "hidden") {
+        flushPendingCartSnapshot();
+        sendHeartbeat(true);
+      } else {
+        sendHeartbeat(false);
+      }
     });
     window.addEventListener("pagehide", function () {
-      if (analyticsConsentGranted()) sendHeartbeat(true);
+      if (!analyticsConsentGranted()) {
+        clearPendingCartSnapshot();
+        return;
+      }
+      flushPendingCartSnapshot();
+      sendHeartbeat(true);
     });
   }
 
@@ -377,7 +390,7 @@
     if (path === "/") return "home";
     if (/loja\.html$/i.test(path) || path.indexOf("/catalogo/") === 0 || path === "/catalogo") return "catalog";
     if (/checkout|pedido/i.test(path)) return "checkout";
-    if (/atendimento|sobre|privacidade|faq|cidades\//i.test(path)) return "institutional";
+    if (/atendimento|sobre|privacidade|faq|entregas|cidades\/|educacao|experiencias/i.test(path)) return "institutional";
     return "other";
   }
   function registrarEvento(eventName, options) {
@@ -398,16 +411,46 @@
         kit_variant_name: String(item.kit_variant_name || "").slice(0, 80) };
     });
   }
-  function registrarCarrinho(items) {
-    if (!analyticsConsentGranted()) return;
-    clearTimeout(pendingTimer);
-    var snapshot = normalizeItems(items);
-    pendingTimer = setTimeout(function () {
-      send({ action: "cart_snapshot", items: snapshot }).catch(function (error) {
-        console.warn("Luxuriosa: não foi possível sincronizar o carrinho.", error);
-      });
-    }, 900);
+  function clearPendingCartSnapshot() {
+    if (pendingTimer !== null) {
+      clearTimeout(pendingTimer);
+      pendingTimer = null;
+    }
+    pendingCartSnapshot = null;
   }
+
+  function flushPendingCartSnapshot() {
+    if (!analyticsConsentGranted()) {
+      clearPendingCartSnapshot();
+      return Promise.resolve({ skipped: true });
+    }
+    if (pendingTimer !== null) {
+      clearTimeout(pendingTimer);
+      pendingTimer = null;
+    }
+    if (!pendingCartSnapshot) return Promise.resolve({ skipped: true });
+
+    var snapshot = pendingCartSnapshot;
+    pendingCartSnapshot = null;
+    return send({ action: "cart_snapshot", items: snapshot }).catch(function (error) {
+      console.warn("Luxuriosa: não foi possível sincronizar o carrinho.", error);
+      return { error: true };
+    });
+  }
+
+  function registrarCarrinho(items) {
+    if (!analyticsConsentGranted()) {
+      clearPendingCartSnapshot();
+      return;
+    }
+    if (pendingTimer !== null) clearTimeout(pendingTimer);
+    pendingCartSnapshot = normalizeItems(items);
+    pendingTimer = window.setTimeout(flushPendingCartSnapshot, 900);
+  }
+
+  window.addEventListener("lux:consent-updated", function () {
+    if (!analyticsConsentGranted()) clearPendingCartSnapshot();
+  });
   function registrarEtapa(action, items, customer) {
     var explicitWhatsAppOptIn = action === "checkout_reviewed" && customer && customer.marketingWhatsappOptIn === true;
     if (!analyticsConsentGranted() && !explicitWhatsAppOptIn) return Promise.resolve({ skipped: true });
