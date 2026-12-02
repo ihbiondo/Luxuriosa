@@ -1,0 +1,114 @@
+# Mock editorial — cobertura da enciclopédia por produto
+
+**Status:** rascunho de planejamento; não publicado no site e não altera páginas públicas.  
+**Base da auditoria:** `data/produtos.json`, 13 páginas da enciclopédia e páginas individuais dos produtos, branch `main`.  
+**Objetivo:** cobrir todos os produtos e subtipos relevantes sem criar uma página educativa para cada SKU, cor ou kit.
+
+## 1. Resultado da varredura
+
+- 45 produtos cadastrados no catálogo (IDs 1–27, exceto 28–29, e 30–47).
+- 13 páginas de categoria na enciclopédia.
+- 38 produtos individuais já aparecem relacionados em uma ou mais páginas educativas.
+- 7 produtos são kits (IDs 10 e 22–27). Eles não precisam de artigos exclusivos: seus componentes já pertencem às categorias educativas existentes.
+- Não foram encontrados produtos individuais do catálogo sem vínculo com a enciclopédia. A lacuna atual é de **profundidade editorial e validação de especificações**, não de criação em massa de páginas.
+- Os IDs 28 e 29 não existem no arquivo atual; não presumir que sejam produtos ativos.
+
+## 2. Mock de cobertura — todos os produtos
+
+| Página educativa | Produtos do catálogo | Tratamento editorial |
+|---|---|---|
+| Vibradores | #17 Golfinho P rosa; #18 Golfinho P preto | Uma família de produto, duas cores. Explicar formato, alimentação por pilha, acionamento, proteção do compartimento e limpeza. Não criar páginas por cor. |
+| Próteses íntimas | #9 Prótese sem vibro com ventosa M | Um modelo; explicar com/sem vibração, ventosa, dimensões, material e fixação segura. Material e medidas precisam ser confirmados no produto/embalagem. |
+| Plugs anais | #19 LitePlug P rosa com pedra; #20 LitePlug P vermelho com pedra | Mesma família e tamanho, duas cores. Explicar base de segurança, formato, dimensões, lubrificante compatível, higiene e sinais para interromper. |
+| Lingerie | #31–35 bodies; #36, #39 cropped com persex; #37, #38, #40 conjuntos; #41–44 calcinhas | Agrupar por modelagem e construção: body, conjunto/cropped, calcinha fio dental, renda/tule, persex, forro e plus size. Não criar páginas por cor, frase ou SKU. |
+| Acessórios sensuais | #30 algemas cromadas; #45 máscara de tecido; #47 venda macia ajustável | Explicar função, ajuste, conforto, comunicação, palavra/sinal de pausa, circulação, visão e respiração. Separar máscara de rosto de venda para olhos. |
+| Estimulantes íntimos | #7 gel adstringente; #11 Hot Ball Xana Loka; #12 Gel Xana Loka; #14 Tesão de Vaca; #15 Tesão de Touro | Distinguir cosméticos/itens de uso externo de produtos alimentícios. Sem prometer aumento de libido, desempenho, alteração anatômica ou efeito farmacológico. Rótulo é fonte primária. |
+| Perfumes sensuais | #16 Perfume Sensual Melancia 40 ml | Aromatizador para lingerie/tecidos; diferenciar de perfume corporal e explicar teste em área discreta, tecidos permitidos e risco de irritação. |
+| Óleos de massagem | #46 Óleo Kama Sutra 120 ml | Óleo corporal/massagem; não presumir que seja lubrificante íntimo. Investigar composição, regiões permitidas e compatibilidade com preservativos e materiais. |
+| Anéis penianos | #4 Anel com vibro; #5 Anel comum/Mega Stretch | Comparar modelos com e sem vibração. Confirmar material, elasticidade, alimentação e instruções de uso na embalagem; orientar tempo, ajuste e sinais de alerta. |
+| Masturbadores | #8 Egg Magical Kiss — Stepper (linha com Spider e Twister citados no cadastro/página) | Uma família com variações de textura. Descrever somente as variantes comprovadas e deixar disponibilidade sujeita a confirmação. Confirmar material e instruções de limpeza na embalagem. |
+| Géis e lubrificantes | #7 Virgem Total; #11 Hot Ball; #12 Xana Loka; #13 Ku Loko | Separar lubrificante de gel funcional/sensorial. Cobrir base aquosa, silicone e óleo como conhecimento geral, sem sugerir que os SKUs atuais pertençam a uma base sem confirmação. |
+| Higiene íntima e duchas | #6 Ducha BIG preta 310 ml; #21 Ducha BIG azul 310 ml (cadastrada como indisponível) | Um modelo com variações de cor. Reforçar higiene externa, não recomendar duchas vaginais ou irrigação retal de rotina. Confirmar material e instruções do fabricante. |
+| Jogos para casais | #1 Dado do Prazer Gay; #2 Hétero; #3 Lésbico | Três versões temáticas do mesmo formato. Consentimento, adaptação de regras, privacidade e liberdade para pular/encerrar. Não presumir papéis ou práticas. |
+
+## 3. Kits — mock de composição, sem artigo exclusivo
+
+Os kits devem funcionar como agrupamentos comerciais que apontam para os artigos das categorias dos seus componentes. Não duplicar explicações educativas dentro de uma página por kit.
+
+| Kit | Componentes identificados no cadastro | Artigos educativos de apoio |
+|---|---|---|
+| #10 Kit Gel Funcional | #12 Xana Loka + #13 Ku Loko | Géis e lubrificantes; Estimulantes íntimos |
+| #22 Kit Descoberta | #16 perfume; #14 e #15 elixires; #12 e #13 géis; #1, #2 ou #3 dado à escolha | Perfumes; Estimulantes; Géis; Jogos para casais |
+| #23 Kit Essência | Componentes do #22 + #17/#18 vibrador Golfinho + #11 Hot Ball | Vibradores; Estimulantes; Géis; Perfumes; Jogos |
+| #24 Kit Intensidade | #16, #14, #15, #12, #13; #1–3 dado; #19 plug vermelho; #9 prótese | Perfumes; Estimulantes; Géis; Jogos; Plugs; Próteses |
+| #25 Kit Ela | #17 vibrador rosa; #11 Hot Ball; #12 gel; #19 plug rosa | Vibradores; Estimulantes; Géis; Plugs |
+| #26 Kit Ele | #8 Egg; #13 Ku Loko; #4 anel com vibro; #9 prótese | Masturbadores; Géis; Anéis; Próteses |
+| #27 Kit Êxtase | #12, #13; #1–3 dado; #19 plug vermelho; #9 prótese; #17 vibrador rosa; #7 gel adstringente; brindes #16, #14 e #15 | Géis; Jogos; Plugs; Próteses; Vibradores; Estimulantes; Perfumes |
+
+**Regra:** a composição comercial de um kit pode mudar. Antes de publicar ou atualizar uma lista de componentes, conferir a página do kit e o catálogo vigentes.
+
+## 4. Subtipos e aprofundamentos que faltam ou merecem revisão
+
+Prioridade alta = corrigir risco de informação incorreta ou lacuna que afeta a compreensão/segurança.  
+Prioridade média = melhorar cobertura de buscas e comparação de produtos sem criar páginas redundantes.
+
+### Prioridade alta — validação documental
+1. **Elixires #14 e #15:** a descrição cadastrada não deve ser ampliada com ingredientes ou benefícios até conferir foto legível do rótulo atual. Há descrições divergentes em lojas de terceiros; não reproduzir alegações afrodisíacas ou de desempenho.
+2. **Óleo #46:** composição e regiões de aplicação não confirmadas. Não chamar de lubrificante íntimo nem declarar compatibilidade com preservativos sem rótulo/fabricante.
+3. **Anel #4 e #5:** confirmar material, elasticidade, dimensões, alimentação e tempo máximo de uso. Não presumir que ambos tenham a mesma composição.
+4. **Prótese #9:** confirmar material e dimensões exatas; a ventosa exige superfície compatível e estável.
+5. **Ducha #6/#21:** confirmar instruções de limpeza, material e temperatura máxima. #21 azul consta como indisponível; não apresentar como pronta entrega.
+6. **Géis #7/#11/#12/#13:** fotografar rótulos e transcrever composição, região permitida, modo de uso e advertências. Não tratar gel funcional como lubrificante por padrão.
+7. **Vibradores #17/#18:** confirmar se o compartimento é resistente à água ou apenas lavável externamente, além de pilha e instruções de limpeza.
+8. **Egg #8:** confirmar material e variantes realmente fornecidas. O cadastro atual destaca Stepper e cita Spider/Twister; não importar outras texturas de catálogos de terceiros sem confirmação do fornecedor.
+
+### Prioridade média — conteúdo educativo a aprofundar
+- **Vibradores:** distinguir vibrador externo, interno, ponto G, bullet, rabbit e formatos anatômicos como conhecimento geral; deixar claro que o catálogo atual tem apenas a família Golfinho P.
+- **Plugs:** explicar diferenças entre base larga, joia decorativa, modelos com cauda e tamanhos; não sugerir que todos os formatos sejam equivalentes. Catálogo atual: LitePlug P com pedra, duas cores.
+- **Próteses:** explicar modelos com ventosa, sem ventosa, com vibração e sem vibração; indicar que o catálogo atual só confirma um modelo sem vibração com ventosa.
+- **Anéis:** aprofundar modelos fechados, ajustáveis/elásticos e com vibrador; evitar instruções universais de tempo sem fonte do fabricante.
+- **Masturbadores:** explicar sleeves/eggs, texturas internas e materiais; distinguir textura de material. Não declarar que o Egg é silicone/cyberskin até conferir a embalagem do lote.
+- **Géis e lubrificantes:** detalhar diferenças entre lubrificante aquoso, silicone e óleo, compatibilidade com preservativos e materiais de acessórios; destacar que gel funcional não substitui lubrificante automaticamente.
+- **Lingerie:** reforçar medidas reais, elasticidade, forro, transparência, regulagem e diferenças entre tamanho único e grade; jamais inferir medidas ausentes.
+- **Acessórios:** diferenciar algemas rígidas de acessórios macios; abordar liberação rápida e evitar pressão em nervos/articulações.
+- **Higiene:** explicar limpeza externa versus irrigação interna e os limites de duchas reutilizáveis.
+- **Perfume e óleo:** separar produto para tecido, cosmético corporal e lubrificante íntimo; nunca inferir aplicação pela palavra “sensual”.
+- **Jogos:** apresentar dados como estímulo para conversa, nunca como ordem ou obrigação.
+
+## 5. Pesquisa externa — fontes consultadas e limites
+
+As páginas de fabricantes/fornecedores e fontes oficiais ajudam a validar pontos específicos, mas não substituem o rótulo do lote efetivamente vendido pela Luxuriosa.
+
+- **LitePlug P vermelho:** fabricante Sexy Fantasy informa polipropileno, carga e pedra em acrílico; 17 g; 6,8 × 3,2 cm; diâmetro 2,68 cm; lubrificante à base de água e higienização conforme instrução. Confirmar se a versão rosa cadastrada é exatamente a mesma referência/material. Fonte: https://www.sexyfantasy.com.br/produto/lite-plug-vermelho-p-com-pedra-vermelha
+- **Egg Magical Kiss:** revendedor lista Stepper, Spider e Twister para Mega Import; outras texturas aparecem em páginas de terceiros. Usar somente variantes confirmadas no estoque/fornecedor Luxuriosa. Fonte: https://www.sexshopatacadao.com.br/masturbador-egg-magical-kiss-mega-import/p?skuId=705923800
+- **Egg — cuidados e material:** uma página de revenda menciona silicone e limpeza com água e sabão, mas não é fonte primária. Não publicar composição/material sem confirmação da embalagem. Fonte secundária: https://vx.facilite.mobi/?id_produto=142&view=produto_page
+- **Elixires e alegações:** a Anvisa alerta que alimentos/suplementos não podem prometer melhora do desempenho sexual. Não reproduzir textos promocionais de terceiros como evidência de eficácia. Fonte oficial: https://www.gov.br/anvisa/pt-br/assuntos/alimentos/suplementos-alimentares/cuidado-com-a-propaganda-enganosa
+- **Rotulagem de alimentos:** conferir lista de ingredientes, validade e informações obrigatórias diretamente na embalagem. Fonte oficial: https://www.gov.br/anvisa/pt-br/assuntos/alimentos/rotulagem
+- **Tesão de Vaca:** buscas em varejistas retornam composições diferentes para produtos com esse nome. Exigir foto do rótulo do lote antes de escrever ingredientes ou instruções específicas.
+
+## 6. Modelo de conteúdo a preencher antes da publicação
+
+Para cada família de produto, completar esta ficha editorial:
+
+- **Nome da categoria/subtipo:**
+- **Produtos do catálogo relacionados (IDs):**
+- **O que é / para que serve:**
+- **Formatos e variações realmente existentes:**
+- **Materiais e medidas confirmados:**
+- **Como comparar / escolher:**
+- **Uso e cuidados confirmados pelo fabricante:**
+- **Higienização e armazenamento:**
+- **Compatibilidade (preservativos, lubrificantes e acessórios):**
+- **O que não afirmar / informações ausentes:**
+- **Links dos produtos e páginas educativas:**
+- **Fonte primária e data de conferência:**
+
+## 7. Ordem sugerida para a próxima etapa
+
+1. Conferir fotos de rótulos/embalagens e dados do fornecedor dos itens sinalizados na prioridade alta.
+2. Corrigir as divergências documentais antes de ampliar textos.
+3. Aprofundar uma página por vez, começando por **Géis e lubrificantes**, **Vibradores**, **Plugs anais** e **Próteses**.
+4. Fazer revisão final de SEO, links de produto, segurança e consistência entre catálogo, páginas de produto e enciclopédia.
+5. Só então publicar os blocos de conteúdo revisados.
+
+**Este documento é apenas o mock editorial. Nenhuma nova página educativa foi publicada nesta etapa.**
