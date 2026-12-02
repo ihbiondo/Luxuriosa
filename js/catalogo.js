@@ -822,7 +822,7 @@
         criarElemento(
           "p",
           "product-progressive-offer",
-          "2ª unidade R$ 17,90 · 3ª+ R$ 15,90 cada"
+          "Leve 3 e economize R$ 6,00"
         )
       );
     }
