@@ -176,3 +176,23 @@ test("Vibrador Golfinho Rosa destaca formato, tamanho, alimentação e cuidados"
   assert.ok(article.includes('/produtos/18-vibrador-golfinho-tamanho-p-preto.html'));
   assert.ok(!html.includes("../loja.html"));
 });
+
+
+test("Vibrador Golfinho Preto destaca acabamento, tamanho, alimentação e cuidados", () => {
+  const product = products.get(18);
+  const html = readFileSync("produtos/18-vibrador-golfinho-tamanho-p-preto.html", "utf8");
+  const article = readFileSync("educacao/enciclopedia/vibradores.html", "utf8");
+  assert.ok(product);
+  for (const term of ["Preto", "tamanho P", "Mega Import", "1 pilha AA", "compartimento da pilha", "não compartilhe"]) {
+    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+      "Descrição do Golfinho Preto sem: " + term);
+  }
+  assert.ok(html.includes("<title>Vibrador Golfinho Preto Tamanho P — Mega Import | Luxuriosa</title>"));
+  assert.ok(html.includes("Funcionamento, higienização e cuidados"));
+  assert.ok(html.includes('"price": "39.90"'));
+  assert.ok(html.includes("../educacao/enciclopedia/vibradores.html"));
+  assert.ok(article.includes('/produtos/18-vibrador-golfinho-tamanho-p-preto.html'));
+  assert.ok(article.includes('/produtos/17-vibrador-golfinho-tamanho-p-rosa.html'));
+  assert.ok(!html.includes("../loja.html"));
+  assert.ok(!html.includes("club-promo-note"));
+});
