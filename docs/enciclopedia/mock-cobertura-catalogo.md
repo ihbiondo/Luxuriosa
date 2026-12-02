@@ -112,3 +112,30 @@ Para cada família de produto, completar esta ficha editorial:
 5. Só então publicar os blocos de conteúdo revisados.
 
 **Este documento é apenas o mock editorial. Nenhuma nova página educativa foi publicada nesta etapa.**
+
+## 8. Execução do conteúdo — atualização de 2 de dezembro de 2026
+
+**Conteúdo carregado nas páginas existentes:**
+- Géis e lubrificantes: diferenciação dos SKUs #7, #11, #12 e #13.
+- Vibradores: família Golfinho P, cores rosa/preta, pilha AA e limites de limpeza/vedação.
+- Plugs anais: LitePlug P rosa/vermelho, polipropileno, acrílico, medidas publicadas e cuidados.
+- Próteses íntimas: modelo #9 sem vibração com ventosa; material e dimensões continuam sem confirmação.
+- Lingerie: agrupamento dos 14 SKUs por modelagem e exemplos de composição/tamanho confirmados.
+- Acessórios sensuais: distinção entre algemas, máscara de tecido e venda para olhos.
+- Estimulantes íntimos: diferenciação entre géis tópicos, Hot Ball, gel adstringente e elixires; sem promessas de eficácia.
+- Perfumes sensuais: #16 Melancia 40 ml, aromatizador de tecidos.
+- Óleos de massagem: #46 Kama Sutra 120 ml, uso externo e ressalvas de compatibilidade.
+- Higiene íntima e duchas: Ducha BIG #6/#21, capacidade, materiais informados e higiene externa.
+- Anéis penianos: conteúdo de comparação já atualizado e relacionado aos SKUs #4 e #5.
+- Masturbadores: conteúdo atualizado para a família Egg e variantes confirmadas no cadastro/página.
+- Jogos para casais: três versões Dado do Prazer, com consentimento e adaptação das regras.
+
+**Verificação estática da enciclopédia:**
+- 13/13 páginas aparecem no índice.
+- 38/38 produtos individuais do catálogo têm link em uma página educativa.
+- Os 7 kits estão mapeados por componentes; não receberam artigos duplicados.
+- As 13 páginas mantêm canonical, Article Schema e estrutura balanceada de article/main.
+- A página de higiene íntima e duchas é uma página informativa geral e não utiliza o mesmo bloqueio etário explícito das demais; isso foi mantido conforme a implementação original.
+- Não foram executadas GitHub Actions e não foi feita validação de deploy/Google.
+
+**Pendências que dependem de evidência física do lote:** rótulos dos elixires #14/#15 e dos géis #7/#11/#12/#13; material e dimensões da prótese #9; composição/compatibilidade do óleo #46; dados completos dos anéis #4/#5 e do Egg #8. Não publicar especificações não confirmadas.
