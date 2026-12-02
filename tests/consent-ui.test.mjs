@@ -7,7 +7,7 @@ const consent = readFileSync("js/consentimento.js", "utf8");
 const app = readFileSync("js/app.js", "utf8");
 const home = readFileSync("index.html", "utf8");
 const shop = readFileSync("catalogo/index.html", "utf8");
-const cart = readFileSync("js/carrinho.js", "utf8");
+const checkout = readFileSync("js/clientes.js", "utf8");
 const visitorAnalytics = readFileSync("js/inteligencia.js", "utf8");
 const areaConsent = readFileSync("js/consentimento-area.js", "utf8");
 
@@ -32,9 +32,10 @@ test("remove o convite de cadastro e oculta a divulgação do Clube sem retirar 
   assert.ok(!shop.includes('href="clube/">Clube de Vantagens'));
   assert.doesNotMatch(home, /clube-precos\.js/);
   assert.doesNotMatch(shop, /clube-precos\.js/);
-  assert.match(cart, /var DELIVERY_RATES = \{/);
-  assert.match(cart, /bauru: \{ label: "Bauru \(exceto Tibiriçá\)"/);
-  assert.match(cart, /tibirica: \{ label: "Tibiriçá"/);
+  assert.match(checkout, /function obterTarifasOficiais/);
+  assert.match(checkout, /function obterResumoFretePedido/);
+  assert.match(checkout, /comum: 15/);
+  assert.match(checkout, /comum: 20/);
 });
 
 function listPublicHtml(directory = ".") {
