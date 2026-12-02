@@ -17,6 +17,7 @@ const checkoutPages = checkoutPagePaths.map((path) => ({
   html: readFileSync(path, "utf8")
 }));
 const cart = readFileSync("js/carrinho.js", "utf8");
+const catalog = readFileSync("js/catalogo.js", "utf8");
 const client = readFileSync("js/clientes.js", "utf8");
 const app = readFileSync("js/app.js", "utf8");
 const login = readFileSync("login.html", "utf8");
@@ -43,6 +44,13 @@ test("home, catálogo e todas as categorias carregam o checkout atual sem conta"
       );
     }
   }
+});
+
+test("catálogo não desvia o cliente para WhatsApp quando o carrinho está indisponível", () => {
+  const handler = catalog.match(/function adicionarAoCarrinho\\(produto\\) \\{([\\s\\S]*?)\\n  \\}/)?.[1] || "";
+  assert.match(handler, /carrinho\\.adicionar\\(produto,\\s*1\\)/);
+  assert.match(handler, /window\\.alert\\(/);
+  assert.doesNotMatch(handler, /abrirWhatsApp/);
 });
 
 test("carrinho abre a coleta de dados sem exigir login ou cadastro", () => {
