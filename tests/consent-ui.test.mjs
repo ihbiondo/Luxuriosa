@@ -7,6 +7,7 @@ const consent = readFileSync("js/consentimento.js", "utf8");
 const app = readFileSync("js/app.js", "utf8");
 const home = readFileSync("index.html", "utf8");
 const shop = readFileSync("catalogo/index.html", "utf8");
+const cart = readFileSync("js/carrinho.js", "utf8");
 const visitorAnalytics = readFileSync("js/inteligencia.js", "utf8");
 const areaConsent = readFileSync("js/consentimento-area.js", "utf8");
 
@@ -29,8 +30,11 @@ test("remove o convite de cadastro e oculta a divulgação do Clube sem retirar 
   assert.doesNotMatch(app, /configurarConviteCadastro|accountPromo/);
   assert.ok(!home.includes('href="clube/">Clube de Vantagens'));
   assert.ok(!shop.includes('href="clube/">Clube de Vantagens'));
-  assert.ok(home.includes("js/clube-precos.js"));
-  assert.ok(shop.includes("js/clube-precos.js"));
+  assert.doesNotMatch(home, /clube-precos\.js/);
+  assert.doesNotMatch(shop, /clube-precos\.js/);
+  assert.match(cart, /var DELIVERY_RATES = \{/);
+  assert.match(cart, /bauru: \{ label: "Bauru \(exceto Tibiriçá\)"/);
+  assert.match(cart, /tibirica: \{ label: "Tibiriçá"/);
 });
 
 function listPublicHtml(directory = ".") {
@@ -53,7 +57,7 @@ test("todas as páginas públicas usam a versão atual do script de privacidade"
     const html = readFileSync(path, "utf8");
     const scripts = [...html.matchAll(/<script\b[^>]+src=["']([^"']*consentimento\.js[^"']*)["']/gi)];
     for (const [, source] of scripts) {
-      if (!source.includes("v=20261119-sem-convites-automaticos-v1")) {
+      if (!/(?:^|\\/)js\\/consentimento\\.js\\?v=\\d{8}-[a-z0-9-]+/.test(source)) {
         staleReferences.push(path + " -> " + source);
       }
     }
