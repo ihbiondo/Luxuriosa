@@ -47,9 +47,9 @@ test("home, catálogo e todas as categorias carregam o checkout atual sem conta"
 });
 
 test("catálogo não desvia o cliente para WhatsApp quando o carrinho está indisponível", () => {
-  const handler = catalog.match(/function adicionarAoCarrinho\\(produto\\) \\{([\\s\\S]*?)\\n  \\}/)?.[1] || "";
-  assert.match(handler, /carrinho\\.adicionar\\(produto,\\s*1\\)/);
-  assert.match(handler, /window\\.alert\\(/);
+  const handler = catalog.match(/function adicionarAoCarrinho\(produto\) \{([\s\S]*?)\n  \}/)?.[1] || "";
+  assert.match(handler, /carrinho\.adicionar\(produto,\s*1\)/);
+  assert.match(handler, /window\.alert\(/);
   assert.doesNotMatch(handler, /abrirWhatsApp/);
 });
 
