@@ -202,7 +202,7 @@
       "tamanhos": "",
       "imagem": "img/produtos/novas/luxuriosa-xana-loka-hotball.jpg",
       "novo": false,
-      "destaque": false,
+      "destaque": true,
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Estimulantes",
