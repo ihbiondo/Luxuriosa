@@ -37,7 +37,7 @@ test("páginas comerciais do catálogo não exibem convites antigos do Clube", (
   for (const page of pages) {
     assert.doesNotMatch(page, /Clube de Vantagens|membros do Clube|benefício de frete do Clube|cartClubInfo|cartClubJoinLink/i);
     assert.doesNotMatch(page, /href=["'][^"']*clube(?:\.html|\/)/i);
-    assert.match(page, /js\/clube-precos\.js/);
+    assert.doesNotMatch(page, /js\/clube-precos\.js/);
   }
   assert.match(pages[0], /id="cartDeliveryInfo"/);
 });
