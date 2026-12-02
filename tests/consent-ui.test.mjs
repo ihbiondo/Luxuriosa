@@ -57,7 +57,7 @@ test("todas as páginas públicas usam a versão atual do script de privacidade"
     const html = readFileSync(path, "utf8");
     const scripts = [...html.matchAll(/<script\b[^>]+src=["']([^"']*consentimento\.js[^"']*)["']/gi)];
     for (const [, source] of scripts) {
-      if (!/(?:^|\\/)js\\/consentimento\\.js\\?v=\\d{8}-[a-z0-9-]+/.test(source)) {
+      if (!/(?:^|\/)js\/consentimento\.js\?v=\d{8}-[a-z0-9-]+/.test(source)) {
         staleReferences.push(path + " -> " + source);
       }
     }
