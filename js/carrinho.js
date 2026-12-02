@@ -795,32 +795,45 @@
   }
 
 
+  function obterResumoPrecoItem(item) {
+    var quantidadeInformada = Number(item && item.quantidade);
+    var quantidade = Number.isFinite(quantidadeInformada)
+      ? Math.min(MAX_QUANTIDADE, Math.max(1, Math.floor(quantidadeInformada)))
+      : 1;
+    var precoBase = Number(item && item.preco);
+    var precoBaseCentavos = Number.isFinite(precoBase) && precoBase > 0
+      ? Math.round((precoBase + Number.EPSILON) * 100)
+      : 0;
+    var progressivo = String(item && item.id) === "11";
+    var precosUnitariosCentavos = [];
+    var totalCentavos = 0;
+
+    for (var indice = 0; indice < quantidade; indice += 1) {
+      var precoUnitario = precoBaseCentavos;
+      if (progressivo && indice === 1) {
+        precoUnitario = Math.max(1, precoBaseCentavos - 200);
+      } else if (progressivo && indice >= 2) {
+        precoUnitario = Math.max(1, precoBaseCentavos - 400);
+      }
+      precosUnitariosCentavos.push(precoUnitario);
+      totalCentavos += precoUnitario;
+    }
+
+    return {
+      progressive: progressivo,
+      quantity: quantidade,
+      baseUnitPrice: precoBaseCentavos / 100,
+      unitPrices: precosUnitariosCentavos.map(function (valor) { return valor / 100; }),
+      total: totalCentavos / 100,
+      savings: Math.max(0, (precoBaseCentavos * quantidade - totalCentavos) / 100)
+    };
+  }
+
+
   function valorTotal() {
-
-    return carrinho.reduce(
-      function (
-        total,
-        item
-      ) {
-
-        return (
-          total +
-          (
-            Number(
-              item.preco
-            ) || 0
-          ) *
-          (
-            Number(
-              item.quantidade
-            ) || 0
-          )
-        );
-
-      },
-      0
-    );
-
+    return carrinho.reduce(function (total, item) {
+      return total + obterResumoPrecoItem(item).total;
+    }, 0);
   }
 
 
@@ -1044,15 +1057,39 @@
         );
 
 
+        var resumoPrecoItem = obterResumoPrecoItem(item);
+        var textoPrecoItem = formatarPreco(item.preco);
+
+        if (resumoPrecoItem.progressive) {
+          if (resumoPrecoItem.quantity === 1) {
+            textoPrecoItem = "1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
+              " · 2ª " + formatarPreco(resumoPrecoItem.baseUnitPrice - 2) +
+              " · 3ª+ " + formatarPreco(resumoPrecoItem.baseUnitPrice - 4);
+          } else if (resumoPrecoItem.quantity === 2) {
+            textoPrecoItem = "1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
+              " + 2ª " + formatarPreco(resumoPrecoItem.unitPrices[1]);
+          } else {
+            textoPrecoItem = "1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
+              " + 2ª " + formatarPreco(resumoPrecoItem.unitPrices[1]) +
+              " + " + (resumoPrecoItem.quantity - 2) + "× " +
+              formatarPreco(resumoPrecoItem.unitPrices[2]);
+          }
+        }
+
         info.appendChild(
-          criarElemento(
-            "span",
-            "cart-item-price",
-            formatarPreco(
-              item.preco
-            )
-          )
+          criarElemento("span", "cart-item-price", textoPrecoItem)
         );
+
+        if (resumoPrecoItem.progressive) {
+          var mensagemProgressiva = resumoPrecoItem.quantity === 1
+            ? "Adicione a 2ª por " + formatarPreco(resumoPrecoItem.baseUnitPrice - 2) +
+              "; da 3ª em diante, " + formatarPreco(resumoPrecoItem.baseUnitPrice - 4) + " cada."
+            : "Subtotal: " + formatarPreco(resumoPrecoItem.total) +
+              " · Economia: " + formatarPreco(resumoPrecoItem.savings);
+          info.appendChild(
+            criarElemento("span", "cart-item-progressive-note", mensagemProgressiva)
+          );
+        }
 
         if (item.kit_variant_name) {
           info.appendChild(
@@ -1889,6 +1926,9 @@
 
     obterTotal:
       valorTotal,
+
+    obterResumoPrecoItem:
+      obterResumoPrecoItem,
 
     obterQuantidade:
       quantidadeTotal,
