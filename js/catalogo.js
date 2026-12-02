@@ -817,6 +817,16 @@
       )
     );
 
+    if (String(produto.id) === "11") {
+      corpo.appendChild(
+        criarElemento(
+          "p",
+          "product-progressive-offer",
+          "2ª unidade R$ 17,90 · 3ª+ R$ 15,90 cada"
+        )
+      );
+    }
+
     if (produto.pagina) {
       var linkDetalhes = criarElemento("a", "btn ghost small product-detail-link", "Mais detalhes");
       linkDetalhes.href = urlDetalhesProduto;
