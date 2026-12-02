@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 const catalog = JSON.parse(readFileSync("data/produtos.json", "utf8"));
 const products = new Map(catalog.produtos.map(product => [product.id, product]));
 
-test("o catálogo mantém 47 produtos com descrição preenchida", () => {
-  assert.equal(catalog.produtos.length, 47);
+test("o catálogo mantém 45 produtos com descrição preenchida", () => {
+  assert.equal(catalog.produtos.length, 45);
   for (const product of catalog.produtos) {
     assert.ok(product.descricao && product.descricao.trim().length > 0, "Descrição ausente: " + product.nome);
   }
@@ -120,4 +120,23 @@ test("Gel Funcional Xana Loka destaca apresentação, proposta sensorial e cuida
   assert.ok(html.includes("Como usar e quais cuidados seguir"));
   assert.ok(html.includes("Não introduza o produto"));
   assert.ok(html.includes('"price": "34.90"'));
+});
+
+
+test("Gel Funcional Anal Ku Loko destaca apresentação, proposta sensorial e cuidados", () => {
+  const product = products.get(13);
+  const html = readFileSync("produtos/13-gel-funcional-anal-ku-loko.html", "utf8");
+  const article = readFileSync("educacao/enciclopedia/gels-e-lubrificantes.html", "utf8");
+  assert.ok(product);
+  for (const term of ["15 g", "refrescante", "pulsante", "uso externo", "Não ingerir", "mascarar dor"]) {
+    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+      "Descrição do Ku Loko sem: " + term);
+  }
+  assert.ok(html.includes("<title>Gel Funcional Anal Ku Loko 15g — Hot Flowers | Luxuriosa</title>"));
+  assert.ok(html.includes("Gel funcional anal da Hot Flowers, em apresentação de 15 g"));
+  assert.ok(html.includes("Como usar e quais cuidados seguir"));
+  assert.ok(html.includes("Não utilize o produto para mascarar dor ou desconforto"));
+  assert.ok(html.includes('"price": "34.90"'));
+  assert.ok(html.includes("../educacao/enciclopedia/gels-e-lubrificantes.html"));
+  assert.ok(article.includes('/produtos/13-gel-funcional-anal-ku-loko.html'));
 });
