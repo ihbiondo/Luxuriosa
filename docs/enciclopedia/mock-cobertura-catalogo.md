@@ -171,3 +171,22 @@ Auditoria estática das 13 páginas de categoria, com ajustes feitos diretamente
 
 ### Observação
 A contagem de caracteres é uma triagem editorial, não uma garantia de exibição integral no Google. A auditoria foi feita sobre os arquivos da branch `main`; não confirma deploy, rastreamento, indexação ou desempenho orgânico.
+
+## 11. Conexão entre páginas de produto e enciclopédia — 2 de dezembro de 2026
+
+Foi feita auditoria das páginas de produto cadastradas em `data/produtos.json`. A revisão identificou que diversos produtos não apontavam para o conteúdo educativo correspondente, apesar de já estarem mapeados na enciclopédia.
+
+### Correções
+- Adicionados links educativos contextuais às 31 páginas de produtos individuais que ainda não tinham essa ligação.
+- As 7 páginas individuais que já possuíam link educativo foram preservadas.
+- Os 6 kits sem guias dos componentes receberam links para as categorias relevantes.
+- O Kit Ela já tinha links educativos e foi preservado.
+- Os links foram colocados no bloco “Explore também”, sem alterar preço, descrição comercial, disponibilidade, carrinho ou checkout.
+- Atualizado o `lastmod` no sitemap para as 37 páginas de produto efetivamente alteradas.
+
+### Verificação
+- 38/38 produtos individuais possuem ao menos um link para sua categoria educativa.
+- 7/7 kits possuem links para guias de seus componentes.
+- Foram conferidos os destinos principais em todas as páginas: 45 páginas de produto verificadas, sem falhas nos links educativos esperados.
+
+A verificação foi feita nos arquivos da branch `main`. Não confirma publicação no domínio, rastreamento ou indexação pelo Google. Nenhuma GitHub Action foi executada.
