@@ -190,3 +190,20 @@ Foi feita auditoria das páginas de produto cadastradas em `data/produtos.json`.
 - Foram conferidos os destinos principais em todas as páginas: 45 páginas de produto verificadas, sem falhas nos links educativos esperados.
 
 A verificação foi feita nos arquivos da branch `main`. Não confirma publicação no domínio, rastreamento ou indexação pelo Google. Nenhuma GitHub Action foi executada.
+
+## 12. Auditoria SEO das páginas individuais de produto — 2 de dezembro de 2026
+
+Revisão estática das 45 páginas de produto cadastradas no catálogo. Todas as páginas analisadas apresentaram JSON-LD Product e BreadcrumbList válidos, exatamente um H1 e imagens com atributo alt. Os metadados de título e canonical foram inspecionados durante o levantamento; esta rodada concentrou correções nas descrições e na consistência editorial.
+
+### Correções realizadas
+- Reescritas as meta descriptions dos produtos 2, 11, 15, 21, 26, 32 e 47 para melhorar clareza, especificidade e evitar informação promocional ou disponibilidade que pode mudar.
+- Diferenciadas as descrições dos produtos 41 e 42, que antes compartilhavam o mesmo texto apesar de terem frases diferentes na peça.
+- Atualizadas também as descrições do Product JSON-LD nos produtos 11, 21, 41 e 42, preservando dados de preço, SKU, marca, imagem e disponibilidade.
+- As nove meta descriptions alteradas foram verificadas individualmente e ficaram entre 139 e 156 caracteres.
+- Atualizado o `lastmod` no sitemap das nove páginas modificadas.
+
+### Observações para próxima rodada
+- Preço e disponibilidade no Product/Offer são dados sensíveis a mudanças de estoque e preço; precisam de sincronização com a fonte comercial para evitar divergência entre schema e página.
+- Não foram adicionadas alegações de composição, desempenho, compatibilidade ou resistência sem documentação do fabricante.
+- A revisão foi estática nos arquivos da branch `main`; não substitui validação do HTML publicado, teste de rich results ou confirmação de indexação no Google.
+- Nenhuma GitHub Action foi executada.
