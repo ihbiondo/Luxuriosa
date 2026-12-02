@@ -151,3 +151,23 @@ A auditoria do sitemap encontrou apenas 6 das 13 páginas de categoria listadas 
 - `robots.txt` já aponta para `https://luxuriosa.com.br/sitemap.xml`.
 - O hub `/educacao/` já contém link para a enciclopédia.
 - Verificação feita no conteúdo da branch `main`; não confirma publicação, rastreamento ou indexação pelo Google.
+
+## 10. Revisão inicial de SEO on-page — 2 de dezembro de 2026
+
+Auditoria estática das 13 páginas de categoria, com ajustes feitos diretamente na branch `main`.
+
+### Verificações
+- 13/13 páginas com canonical correspondente ao próprio endereço.
+- 13/13 com exatamente um H1.
+- 13/13 com dados estruturados JSON-LD do tipo `Article` em JSON válido.
+- 13/13 com meta description exclusiva, entre 120 e 160 caracteres.
+- Links internos para produtos existentes e para conteúdos relacionados da enciclopédia foram identificados.
+- Não foram encontradas meta descriptions duplicadas.
+
+### Ajustes feitos
+- Encurtados os títulos de vibradores, próteses íntimas, acessórios sensuais, óleos de massagem e masturbadores.
+- Reescritas as descrições de estimulantes íntimos, perfumes sensuais, óleos de massagem, higiene íntima e duchas, masturbadores e jogos para casais.
+- Títulos e descrições foram mantidos fiéis ao conteúdo das páginas, sem inserir promessas de eficácia ou alegações não verificadas.
+
+### Observação
+A contagem de caracteres é uma triagem editorial, não uma garantia de exibição integral no Google. A auditoria foi feita sobre os arquivos da branch `main`; não confirma deploy, rastreamento, indexação ou desempenho orgânico.
