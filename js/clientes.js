@@ -449,7 +449,14 @@
           !Number.isInteger(quantidade) || quantidade < 1 || quantidade > 99) {
         return { valido: false, motivo: "O preço ou a quantidade de um produto não pôde ser confirmado. Feche esta janela, atualize a página e revise o carrinho." };
       }
-      subtotalCalculado += preco * quantidade;
+      if (typeof api.obterResumoPrecoItem !== "function") {
+        return { valido: false, motivo: "Não foi possível calcular os descontos do carrinho. Atualize a página e tente novamente." };
+      }
+      var resumoPreco = api.obterResumoPrecoItem(item);
+      if (!resumoPreco || !Number.isFinite(Number(resumoPreco.total))) {
+        return { valido: false, motivo: "Não foi possível confirmar o preço progressivo do pedido. Atualize o carrinho." };
+      }
+      subtotalCalculado += Number(resumoPreco.total);
     }
 
     var subtotalCarrinho = Number(api.obterTotal());
@@ -483,8 +490,20 @@
       var quantity = Number(item.quantidade) || 0;
       var price = Number(item.preco) || 0;
       var number = String(index + 1).padStart(2, "0");
+      var resumoPrecoItem = window.LuxuriosaCarrinho.obterResumoPrecoItem(item);
       lines.push("   " + number + ". " + item.nome);
-      lines.push("       " + quantity + "x — " + formatarPreco(price * quantity));
+      if (String(item.id) === "11" && resumoPrecoItem) {
+        lines.push("       " + quantity + "x — " + formatarPreco(resumoPrecoItem.total));
+        var faixaProgressiva = "       Oferta: 1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
+          " · 2ª " + formatarPreco(resumoPrecoItem.baseUnitPrice - 2) +
+          " · 3ª+ " + formatarPreco(resumoPrecoItem.baseUnitPrice - 4) + " cada";
+        if (resumoPrecoItem.quantity >= 2) {
+          faixaProgressiva += " · Economia " + formatarPreco(resumoPrecoItem.savings);
+        }
+        lines.push(faixaProgressiva);
+      } else {
+        lines.push("       " + quantity + "x — " + formatarPreco(price * quantity));
+      }
       if (item.kit_variant_name) {
         lines.push("       Variação: " + item.kit_variant_name);
       }
