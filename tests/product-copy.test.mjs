@@ -260,3 +260,22 @@ test("Duchas BIG preta e azul apresentam características e cuidados sem recomen
   assert.ok(article.includes("/produtos/21-ducha-higienica-azul.html"));
   assert.ok(index.includes("/educacao/enciclopedia/higiene-intima-e-duchas.html"));
 });
+
+
+test("Kit Ela descreve a composição confirmada, especificações e cuidados dos quatro itens", () => {
+  const product = products.get(25);
+  const html = readFileSync("produtos/25-kit-ela.html", "utf8");
+  assert.ok(product);
+  for (const term of ["4 produtos", "Vibrador Golfinho", "1 pilha AA", "duas unidades de 3 g", "15 g", "polipropileno", "6,8 × 3,2 cm", "lubrificante íntimo à base de água"]) {
+    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+      "Descrição do Kit Ela sem: " + term);
+  }
+  assert.ok(html.includes("<title>Kit Ela com Vibrador, Hot Ball, Gel e Plug Rosa | Luxuriosa</title>"));
+  assert.ok(html.includes('"price": "119.90"'));
+  assert.ok(html.includes("Plug Anal LitePlug Rosa com Pedra"));
+  assert.ok(html.includes("guia sobre vibradores"));
+  assert.ok(html.includes("guia sobre plugs anais"));
+  assert.ok(html.includes("guia sobre géis e lubrificantes"));
+  assert.ok(html.includes('https://luxuriosa.com.br/catalogo/'));
+  assert.ok(!html.includes("../loja.html"));
+});
