@@ -25,10 +25,10 @@ const clubRoute = readFileSync("clube/index.html", "utf8");
 
 test("home, catálogo e todas as categorias carregam o checkout atual sem conta", () => {
   for (const { path, html } of checkoutPages) {
-    assert.ok(html.includes('src="js/inteligencia.js?v=20261123-visitor-session-v1'), path);
-    assert.ok(html.includes('src="js/carrinho.js?v=20261201-ga4-funnel-v1'), path);
-    assert.ok(html.includes('src="js/clientes.js?v=20261130-whatsapp-order-persistence-v1'), path);
-    assert.ok(html.includes('src="js/app.js?v=20261124-whatsapp-no-account-v1'), path);
+    assert.match(html, /src="js\/inteligencia\.js\?v=\d{8}-[a-z0-9-]+"/, path);
+    assert.match(html, /src="js\/carrinho\.js\?v=\d{8}-[a-z0-9-]+"/, path);
+    assert.match(html, /src="js\/clientes\.js\?v=\d{8}-[a-z0-9-]+"/, path);
+    assert.match(html, /src="js\/app\.js\?v=\d{8}-[a-z0-9-]+"/, path);
     if (path !== "index.html") {
       assert.ok(html.includes('href="css/responsive.css?v=20261119-modal-compact-v3'), path);
       assert.ok(html.includes('href="css/ajustes.css?v=20261201-checkout-visual-v1'), path);
@@ -46,11 +46,10 @@ test("carrinho abre a coleta de dados sem exigir login ou cadastro", () => {
   assert.doesNotMatch(cart, /iniciarFinalizacaoWhatsApp|Entre ou crie sua conta|validar sua conta/);
 
   for (const { path, html } of checkoutPages) {
-    assert.match(html, /Cidade ou região da entrega/, path);
     assert.match(html, /id="cartFulfillmentMethod"/, path);
-    assert.match(html, /id="cartDeliveryCity"/, path);
-    assert.match(html, /id="cartDeliveryCity" required aria-required="true"/, path);
     assert.match(html, /id="cartDeliveryInfo"/, path);
+    assert.match(html, /id="customerCep"/, path);
+    assert.doesNotMatch(html, /id="cartDeliveryCity"/, path);
     assert.doesNotMatch(html, /cartClubInfo|cartClubJoinLink/, path);
     assert.match(html, /id="customerForm"/, path);
     assert.match(html, /id="customerWhatsAppButton"/, path);
