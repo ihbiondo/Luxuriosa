@@ -2813,3 +2813,94 @@ body.customer-open { overflow: hidden; }
     max-height: calc(100dvh - 86px - env(safe-area-inset-top));
   }
 }
+
+
+/* Oferta progressiva exclusiva da Hot Ball Xana Loka. */
+.product-progressive-offer {
+  margin: 7px 0 0;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.product-progressive-promo {
+  margin: 16px 0 20px;
+  padding: 16px;
+  border: 1px solid rgba(212, 175, 124, .38);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(139, 30, 63, .28), rgba(212, 175, 124, .07));
+}
+
+.product-progressive-promo .product-progressive-kicker {
+  margin: 0 0 6px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.product-progressive-promo h2 {
+  margin: 0 0 13px;
+  color: var(--blush);
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.5vw, 27px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.product-progressive-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-progressive-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(212, 175, 124, .2);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .2);
+}
+
+.product-progressive-steps span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.product-progressive-steps strong {
+  color: var(--gold);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.product-progressive-promo > p:last-child {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cart-item-progressive-note {
+  display: block;
+  margin-top: 5px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .product-progressive-promo { padding: 13px; }
+  .product-progressive-steps { gap: 6px; }
+  .product-progressive-steps li { padding: 8px 7px; }
+  .product-progressive-steps span { font-size: 9px; }
+  .product-progressive-steps strong { font-size: 12px; }
+}
