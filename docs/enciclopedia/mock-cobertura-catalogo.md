@@ -139,3 +139,15 @@ Para cada família de produto, completar esta ficha editorial:
 - Não foram executadas GitHub Actions e não foi feita validação de deploy/Google.
 
 **Pendências que dependem de evidência física do lote:** rótulos dos elixires #14/#15 e dos géis #7/#11/#12/#13; material e dimensões da prótese #9; composição/compatibilidade do óleo #46; dados completos dos anéis #4/#5 e do Egg #8. Não publicar especificações não confirmadas.
+
+## 9. Descoberta e sitemap — 2 de dezembro de 2026
+
+A auditoria do sitemap encontrou apenas 6 das 13 páginas de categoria listadas (além do índice). Foram incluídas as 7 páginas que faltavam: próteses íntimas, lingerie, acessórios sensuais, estimulantes íntimos, perfumes sensuais, óleos de massagem e higiene íntima e duchas.
+
+- Sitemap agora contém 14 URLs da enciclopédia (índice + 13 categorias).
+- Todas as 13 páginas de categoria têm `lastmod` de 2026-12-02.
+- O índice também recebeu `lastmod` de 2026-12-02.
+- Nenhuma URL duplicada foi encontrada.
+- `robots.txt` já aponta para `https://luxuriosa.com.br/sitemap.xml`.
+- O hub `/educacao/` já contém link para a enciclopédia.
+- Verificação feita no conteúdo da branch `main`; não confirma publicação, rastreamento ou indexação pelo Google.
