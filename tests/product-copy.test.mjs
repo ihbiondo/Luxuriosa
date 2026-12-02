@@ -234,3 +234,29 @@ test("Plug Anal LitePlug Vermelho P destaca composição, dimensões e cuidados 
   assert.ok(article.includes('/produtos/20-plug-anal-com-pedra-tamanho-p-vermelho.html'));
   assert.ok(!html.includes("../loja.html"));
 });
+
+
+test("Duchas BIG preta e azul apresentam características e cuidados sem recomendar higiene interna", () => {
+  for (const id of [6, 21]) {
+    const product = products.get(id);
+    assert.ok(product);
+    for (const term of ["310 ml", "PVC e ABS", "água e sabão neutro", "Não compartilhe", "higiene vaginal"]) {
+      assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+        "Descrição da ducha " + id + " sem: " + term);
+    }
+  }
+  const blue = readFileSync("produtos/21-ducha-higienica-azul.html", "utf8");
+  const black = readFileSync("produtos/6-ducha-higienica-unissex.html", "utf8");
+  const article = readFileSync("educacao/enciclopedia/higiene-intima-e-duchas.html", "utf8");
+  const index = readFileSync("educacao/enciclopedia/index.html", "utf8");
+  assert.ok(blue.includes("<title>Ducha Higiênica BIG Azul 310 ml — Mega Import | Luxuriosa</title>"));
+  assert.ok(blue.includes("schema.org/OutOfStock"));
+  assert.ok(blue.includes("versão azul está esgotada"));
+  assert.ok(blue.includes("../educacao/enciclopedia/higiene-intima-e-duchas.html"));
+  assert.ok(black.includes("../educacao/enciclopedia/higiene-intima-e-duchas.html"));
+  assert.ok(article.includes("A vagina tem um sistema natural de limpeza"));
+  assert.ok(article.includes("A irrigação interna do reto não é recomendada como rotina"));
+  assert.ok(article.includes("/produtos/6-ducha-higienica-unissex.html"));
+  assert.ok(article.includes("/produtos/21-ducha-higienica-azul.html"));
+  assert.ok(index.includes("/educacao/enciclopedia/higiene-intima-e-duchas.html"));
+});
