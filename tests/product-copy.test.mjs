@@ -215,3 +215,22 @@ test("Plug Anal LitePlug Rosa P destaca composição, dimensões e cuidados da f
   assert.ok(article.includes('/produtos/20-plug-anal-com-pedra-tamanho-p-vermelho.html'));
   assert.ok(!html.includes("../loja.html"));
 });
+
+
+test("Plug Anal LitePlug Vermelho P destaca composição, dimensões e cuidados da fabricante", () => {
+  const product = products.get(20);
+  const html = readFileSync("produtos/20-plug-anal-com-pedra-tamanho-p-vermelho.html", "utf8");
+  const article = readFileSync("educacao/enciclopedia/plugs-anais.html", "utf8");
+  assert.ok(product);
+  for (const term of ["Vermelho", "polipropileno", "pedra em acrílico", "6,8 × 3,2 cm", "2,68 cm", "17 g", "lubrificante íntimo à base de água", "não compartilhe"]) {
+    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+      "Descrição do LitePlug Vermelho sem: " + term);
+  }
+  assert.ok(html.includes("<title>Plug Anal LitePlug Vermelho com Pedra — Tamanho P | Luxuriosa</title>"));
+  assert.ok(html.includes("Como usar e quais cuidados seguir"));
+  assert.ok(html.includes('"price": "49.90"'));
+  assert.ok(html.includes("../educacao/enciclopedia/plugs-anais.html"));
+  assert.ok(article.includes('/produtos/19-plug-anal-com-pedra-tamanho-p-rosa.html'));
+  assert.ok(article.includes('/produtos/20-plug-anal-com-pedra-tamanho-p-vermelho.html'));
+  assert.ok(!html.includes("../loja.html"));
+});
