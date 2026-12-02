@@ -140,3 +140,20 @@ test("Gel Funcional Anal Ku Loko destaca apresentação, proposta sensorial e cu
   assert.ok(html.includes("../educacao/enciclopedia/gels-e-lubrificantes.html"));
   assert.ok(article.includes('/produtos/13-gel-funcional-anal-ku-loko.html'));
 });
+
+
+test("Perfume Sensual Melancia destaca finalidade para lingerie, volume e cuidados de aplicação", () => {
+  const product = products.get(16);
+  const html = readFileSync("produtos/16-perfume-sensual-melancia.html", "utf8");
+  assert.ok(product);
+  for (const term of ["40 ml", "aromatizador em spray", "peças de lingerie", "aguarde alguns segundos", "Não aplique diretamente na pele"]) {
+    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+      "Descrição do Perfume Sensual sem: " + term);
+  }
+  assert.ok(html.includes("<title>Perfume Sensual Melancia 40 ml — Apinil | Luxuriosa</title>"));
+  assert.ok(html.includes("desenvolvido para perfumar peças de lingerie"));
+  assert.ok(html.includes("Como usar e quais cuidados seguir"));
+  assert.ok(html.includes('"price": "9.90"'));
+  assert.ok(html.includes("../catalogo/perfumes-e-higiene/"));
+  assert.ok(!html.includes("../loja.html"));
+});
