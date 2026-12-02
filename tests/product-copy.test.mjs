@@ -105,3 +105,19 @@ test("a página do óleo mantém SEO, dados estruturados e navegação alinhados
   assert.ok(!html.includes('../loja.html'), "Links internos devem apontar para a rota canônica do catálogo.");
   assert.ok(!html.includes("Aromático e de toque suave"), "Não manter atributo sensorial que não foi confirmado no rótulo.");
 });
+
+
+test("Gel Funcional Xana Loka destaca apresentação, proposta sensorial e cuidados confirmados", () => {
+  const product = products.get(12);
+  const html = readFileSync("produtos/12-gel-funcional-xana-loka.html", "utf8");
+  assert.ok(product);
+  for (const term of ["15 g", "aquecimento", "refrescância", "pulsação", "vibração", "Não introduza", "Não ingerir"]) {
+    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+      "Descrição da Xana Loka sem: " + term);
+  }
+  assert.ok(html.includes("<title>Gel Funcional Xana Loka 15g — Hot Flowers | Luxuriosa</title>"));
+  assert.ok(html.includes("Gel funcional íntimo da Hot Flowers em bisnaga de 15 g"));
+  assert.ok(html.includes("Como usar e quais cuidados seguir"));
+  assert.ok(html.includes("Não introduza o produto"));
+  assert.ok(html.includes('"price": "34.90"'));
+});
