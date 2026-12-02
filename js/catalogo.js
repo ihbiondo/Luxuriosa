@@ -200,36 +200,24 @@
       return;
     }
 
-    /*
-     * O carrinho é carregado depois deste arquivo.
-     *
-     * Por isso verificamos se a API já está disponível
-     * antes de tentar utilizá-la.
-     */
+    var carrinho = window.LuxuriosaCarrinho;
 
     if (
-      window.LuxuriosaCarrinho &&
-      typeof window.LuxuriosaCarrinho.adicionar === "function"
+      carrinho &&
+      typeof carrinho.adicionar === "function"
     ) {
-
-      window.LuxuriosaCarrinho.adicionar(
-        produto,
-        1
-      );
-
+      carrinho.adicionar(produto, 1);
       return;
     }
 
-
     /*
-     * Fallback de segurança.
-     *
-     * Caso o carrinho ainda não esteja disponível,
-     * não quebramos o catálogo.
+     * Não desvia a compra para uma conversa isolada no WhatsApp.
+     * Sem a API do carrinho, o fluxo de pedido não pode ser concluído
+     * com segurança; o cliente recebe uma orientação explícita.
      */
-
-    abrirWhatsApp(
-      mensagemProduto(produto)
+    console.error("Luxuriosa: API do carrinho indisponível nesta página.");
+    window.alert(
+      "O carrinho não ficou disponível agora. Atualize a página e tente novamente. Nenhum pedido foi enviado."
     );
   }
 
