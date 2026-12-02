@@ -19,7 +19,8 @@ test("eventos de interesse do GA4 não enviam nomes, IDs, categorias ou termos",
   }
 
   assert.match(measurement, /if \(!consent \|\| !consent\.analytics \|\|/);
-  assert.match(measurement, /var permitidos = \["page_type", "method", "step", "quantity"\]/);
+  assert.match(measurement, /var permitidos = \["method", "step", "quantity"\]/);
+  assert.match(measurement, /page_type: contexto\.type/);
   assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("catalog_search",\s*\{/);
   assert.doesNotMatch(catalog, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
   assert.doesNotMatch(productDetail, /LuxuriosaMedicao\.registrar\("product_detail_view",\s*\{/);
