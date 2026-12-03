@@ -388,6 +388,7 @@ try {
 
         const navigation = measurements.desktopNavigation;
         const expectedItems = [
+          "Minha conta",
           "Loja",
           "Atendimento",
           "Entregas",
@@ -398,7 +399,7 @@ try {
         assert.deepEqual(
           navigation.items.map(item => item.label),
           expectedItems,
-          "A navegação desktop deve reproduzir a lista plana aprovada no mobile."
+          "A navegação desktop deve exibir os mesmos sete destinos aprovados no menu mobile."
         );
         assert.equal(navigation.display, "flex", "Menu desktop não está visível.");
         assert.equal(navigation.position, "static", "Menu desktop não deve funcionar como painel flutuante.");

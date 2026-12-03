@@ -42,7 +42,10 @@ test("o histórico explica como associar compras feitas antes da conta", () => {
   const html = read("meus-pedidos/index.html");
   assert.ok(html.includes('href="/minha-conta/"'));
   assert.ok(html.includes('href="/atendimento.html"'));
-  assert.ok(html.includes("confirmação de titularidade"));
+  assert.ok(html.includes("Associar compras anteriores"));
+  assert.ok(html.includes("nome completo e o WhatsApp usados na compra"));
+  assert.ok(html.includes("A consulta só é feita depois que você entra na sua conta"));
+  assert.ok(html.includes("podem precisar de conferência pelo"));
 });
 
 test("a loja e o catálogo oferecem acesso à conta sem obrigar cadastro na compra", () => {

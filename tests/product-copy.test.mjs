@@ -203,8 +203,9 @@ test("Plug Anal LitePlug Rosa P destaca composição, dimensões e cuidados da f
   const html = readFileSync("produtos/19-plug-anal-com-pedra-tamanho-p-rosa.html", "utf8");
   const article = readFileSync("educacao/enciclopedia/plugs-anais.html", "utf8");
   assert.ok(product);
+  const description = product.descricao.replace(/\*\*/g, "");
   for (const term of ["polipropileno", "pedra em acrílico", "6,8 × 3,2 cm", "2,68 cm", "17 g", "lubrificante íntimo à base de água", "não compartilhe"]) {
-    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+    assert.ok(description.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
       "Descrição do LitePlug Rosa sem: " + term);
   }
   assert.ok(html.includes("<title>Plug Anal LitePlug Rosa com Pedra — Tamanho P | Luxuriosa</title>"));
@@ -222,8 +223,9 @@ test("Plug Anal LitePlug Vermelho P destaca composição, dimensões e cuidados 
   const html = readFileSync("produtos/20-plug-anal-com-pedra-tamanho-p-vermelho.html", "utf8");
   const article = readFileSync("educacao/enciclopedia/plugs-anais.html", "utf8");
   assert.ok(product);
+  const description = product.descricao.replace(/\*\*/g, "");
   for (const term of ["Vermelho", "polipropileno", "pedra em acrílico", "6,8 × 3,2 cm", "2,68 cm", "17 g", "lubrificante íntimo à base de água", "não compartilhe"]) {
-    assert.ok(product.descricao.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
+    assert.ok(description.toLocaleLowerCase("pt-BR").includes(term.toLocaleLowerCase("pt-BR")),
       "Descrição do LitePlug Vermelho sem: " + term);
   }
   assert.ok(html.includes("<title>Plug Anal LitePlug Vermelho com Pedra — Tamanho P | Luxuriosa</title>"));
