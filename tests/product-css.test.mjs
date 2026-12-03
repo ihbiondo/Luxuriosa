@@ -4,13 +4,19 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const productCss = readFileSync("css/produto.css", "utf8");
+const catalog = JSON.parse(readFileSync("data/produtos.json", "utf8"));
+const catalogProducts = catalog.produtos ?? catalog;
 const productDirectory = "produtos";
 const productPages = readdirSync(productDirectory)
   .filter((name) => name.toLowerCase().endsWith(".html"))
   .sort();
 
 test("todas as páginas de produto usam a folha compartilhada com cache versionado", () => {
-  assert.equal(productPages.length, 47, "A quantidade de páginas individuais mudou; revisar o escopo deste teste.");
+  assert.equal(
+    productPages.length,
+    catalogProducts.length,
+    "Cada produto do catálogo deve ter exatamente uma página individual."
+  );
   const failures = [];
   for (const name of productPages) {
     const html = readFileSync(join(productDirectory, name), "utf8");
