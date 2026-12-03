@@ -180,10 +180,24 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .navlinks > .nav-link-shop {
-    transition: none;
+@media (max-width: 1199px) {
+  /* Em telas menores, a conta fica junto ao carrinho como atalho de acesso. */
+  header .nav-right > .account-trigger {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(212, 175, 124, .45);
+    background: rgba(139, 30, 63, .2);
+    color: var(--gold);
+    text-decoration: none;
   }
+  header .account-trigger-icon { display: inline-flex; align-items: center; justify-content: center; }
+  header .account-trigger-icon svg { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navlinks > .nav-link-shop,
+  header .nav-right > .account-trigger { transition: none; }
 }
 
 
@@ -617,9 +631,46 @@
     white-space: nowrap;
   }
 
-  /* Minha conta já é o primeiro link da navegação principal. */
+  /* Acesso à conta permanece visível no cabeçalho desktop. */
   header .nav-right > .account-trigger {
-    display: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid rgba(212, 175, 124, .48);
+    border-radius: 999px;
+    background: rgba(139, 30, 63, .22);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  header .nav-right > .account-trigger:hover,
+  header .nav-right > .account-trigger:focus-visible {
+    border-color: var(--gold);
+    background: rgba(139, 30, 63, .38);
+    color: var(--blush);
+  }
+  header .account-trigger-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  header .account-trigger-icon svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   header .nav-right > .burger {
