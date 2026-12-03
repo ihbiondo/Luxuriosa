@@ -245,7 +245,16 @@ try {
   );
   await page.waitForFunction(() => window.__luxuriosaOpenedUrls.length === 1);
 
+  // Reabrir o mesmo resumo não pode registrar um segundo pedido no painel.
+  await page.locator("#customerWhatsAppButton").click();
+  await page.waitForFunction(() => window.__luxuriosaOpenedUrls.length === 2);
+  assert.equal(orderRequests.length, 1,
+    "Reabrir o WhatsApp não pode duplicar o registro do mesmo pedido.");
+
   const finalUrls = await page.evaluate(() => window.__luxuriosaOpenedUrls.slice());
+  assert.equal(finalUrls.length, 2);
+  assert.equal(finalUrls[1], finalUrls[0],
+    "A reabertura deve reutilizar exatamente o mesmo resumo.");
   openedUrls.push(...finalUrls);
 
   const whatsapp = new URL(finalUrls[0]);
