@@ -1621,7 +1621,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       const params = new URLSearchParams(window.location.search);
       const next = params.get("next") || "";
       const requestedPage = params.get("redirect") || "";
-      const allowedNext = new Set(["clube.html", "portal/conquistas/", "portal/"]);
+      const allowedNext = new Set(["portal/"]);
       const allowedRedirects = new Set(["acompanhar-pedido/", "minha-conta/", "meus-pedidos/"]);
       const emailRedirectUrl = new URL(window.location.pathname, window.location.origin);
       if (allowedNext.has(next)) emailRedirectUrl.searchParams.set("next", next);
