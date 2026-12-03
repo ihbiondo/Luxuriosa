@@ -229,17 +229,17 @@ def main() -> int:
         if audit.forbidden_media:
             # A página de índice da Enciclopédia pode exibir somente miniaturas
             # locais do catálogo, com texto alternativo e carregamento otimizado.
-            photo_tags = re.findall(r"<img\\b[^>]*>", page_text, flags=re.IGNORECASE)
+            photo_tags = re.findall(r"<img\b[^>]*>", page_text, flags=re.IGNORECASE)
             allowed_catalog_photos = (
                 rel.as_posix() == "educacao/enciclopedia/index.html"
                 and len(photo_tags) == 13
                 and audit.forbidden_media == ["img"] * 13
                 and all(
-                    re.search(r'class=["\\']ed-card-icon ed-card-photo["\\']', tag)
-                    and re.search(r'src=["\\']/img/produtos/novas/[^"\\']+["\\']', tag)
-                    and re.search(r'alt=["\\'][^"\\']+["\\']', tag)
-                    and re.search(r'loading=["\\']lazy["\\']', tag)
-                    and re.search(r'decoding=["\\']async["\\']', tag)
+                    re.search(r"""class=["']ed-card-icon ed-card-photo["']""", tag)
+                    and re.search(r"""src=["']/img/produtos/novas/[^"']+["']""", tag)
+                    and re.search(r"""alt=["'][^"']+["']""", tag)
+                    and re.search(r"""loading=["']lazy["']""", tag)
+                    and re.search(r"""decoding=["']async["']""", tag)
                     for tag in photo_tags
                 )
             )
