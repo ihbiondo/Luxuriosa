@@ -23,8 +23,6 @@ on:
       - "tests/product-css.test.mjs"
       - "clube.html"
       - "clube/index.html"
-      - "js/clube.js"
-      - "js/clube-precos.js"
       - "tests/club-promotions.test.mjs"
       - "supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql"
       - "supabase/migrations/20261124150000_cleanup_profile_after_auth_deletion.sql"
@@ -32,8 +30,6 @@ on:
       - "supabase/tests/database/account_deletion_cleanup.test.sql"
       - "tests/checkout-payer.test.mjs"
       - "tests/club-promotions.test.mjs"
-      - "js/clube-precos.js"
-      - "js/clube.js"
       - "supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql"
       - "portal/**"
       - "experiencias/**"
@@ -114,8 +110,6 @@ on:
       - "tests/checkout-payer.test.mjs"
       - "clube.html"
       - "clube/index.html"
-      - "js/clube.js"
-      - "js/clube-precos.js"
       - "tests/club-promotions.test.mjs"
       - "supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql"
       - "supabase/migrations/20261124150000_cleanup_profile_after_auth_deletion.sql"
@@ -380,8 +374,8 @@ jobs:
           assert "interval '18 years'" in club_membership_migration
           assert "Endereço não é obrigatório" in club_membership_migration
           assert "tibirica" in freight_backend and "freight_quote_required" in freight_backend
-          assert "R$ 15,00" in delivery_page and "R$ 10,00" in delivery_page
-          assert "R$ 50,00" in delivery_page and "R$ 40,00" in delivery_page
+          assert "R$ 15,00" in delivery_page and "R$ 20,00" in delivery_page
+          assert "R$ 25,00" in delivery_page and "R$ 50,00" in delivery_page
           assert "o pedágio já está incluído" in delivery_page
           assert "cotado pelo atendimento" in delivery_faq
           assert "55 km pela rota" not in delivery_page
@@ -520,7 +514,6 @@ jobs:
               "sb_publishable_LaMBeWQ1PNANEQ85SD_35Q_wDzswy8y",
           ]
           files = [
-              "js/clube-precos.js",
               "js/portal.js",
               "js/conquistas.js",
               "js/experiencias-salvar.js",

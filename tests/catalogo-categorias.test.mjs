@@ -58,7 +58,7 @@ test("atalhos da página inicial levam à página SEO de perfumes e higiene", ()
 
 
 test("a navegação de lingerie usa a página de categoria canônica", () => {
-  assert.match(home, /<span>Catálogo<\/span>/);
+  assert.match(home, /<span>Loja<\/span>/);
   assert.match(home, /href="\/catalogo\/lingerie\/">Lingerie/);
   assert.doesNotMatch(home, /href="\/catalogo\/\?categoria=Lingerie"/);
   for (const page of pages) {
@@ -69,8 +69,11 @@ test("a navegação de lingerie usa a página de categoria canônica", () => {
 test("a rota antiga da loja encaminha para o catálogo e preserva categorias conhecidas", () => {
   const legacyShop = read("loja.html");
   assert.match(legacyShop, /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\//);
-  assert.match(legacyShop, /http-equiv="refresh" content="0;url=\/catalogo\//);
-  assert.match(legacyShop, /window\.location\.replace\(destination \+ window\.location\.hash\)/);
+  assert.match(legacyShop, /new URLSearchParams\(window\.location\.search\)/);
+  assert.match(legacyShop, /var target = new URL\(destination, window\.location\.origin\)/);
+  assert.match(legacyShop, /window\.location\.replace\(target\.pathname \+ target\.search \+ window\.location\.hash\)/);
+  assert.match(legacyShop, /"abrirCarrinho", "utm_source", "utm_medium", "utm_campaign"/);
+  assert.match(legacyShop, /value\.slice\(0, 200\)/);
   assert.ok(legacyShop.includes('"Lingerie": "/catalogo/lingerie/"'));
   assert.ok(legacyShop.includes('"Kits": "/catalogo/kits/"'));
   assert.ok(legacyShop.includes('"Perfumes e higiene": "/catalogo/perfumes-e-higiene/"'));
