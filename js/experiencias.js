@@ -450,7 +450,6 @@ function finishExperience(){
   byId("experienceResultTitle").focus({ preventScroll: false });
 }
 function restartExperience(){
-  byId("experienceSavePanel").hidden=true;
   byId("experienceResult").hidden=true;
   byId("experienceRunner").hidden=false;
   questionIndex=0;
