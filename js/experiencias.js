@@ -468,6 +468,7 @@ function setupAge(){
   let approved=false;
   try{approved=localStorage.getItem(AGE_KEY)==="1";}catch(_){}
   if(approved)return;
+  ageGate.addEventListener("cancel",event=>event.preventDefault());
   ageGate.showModal();
   byId("ageConfirm").addEventListener("click",()=>{
     try{localStorage.setItem(AGE_KEY,"1");}catch(_){}
