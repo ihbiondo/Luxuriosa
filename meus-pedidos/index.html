@@ -69,7 +69,7 @@
         <p>Acompanhe suas compras com transparência, desde a confirmação até a entrega. Suas informações são privadas e exibimos somente pedidos vinculados à sua conta.</p>
       </section>
       <div class="toolbar"><span id="lastUpdated" class="muted">Consultando seus pedidos…</span><button id="refresh" type="button">ATUALIZAR</button></div>
-      <form id="claimHistoryForm" class="history-note">
+      <form id="claimHistoryForm" class="history-note" hidden>
         <strong>Associar compras anteriores</strong>
         <p>Informe o nome completo e o WhatsApp usados na compra. A consulta só é feita depois que você entra na sua conta.</p>
         <p class="share-help">Digite os dados como foram informados no pedido. Compras muito antigas ou com dados diferentes podem precisar de conferência pelo <a href="/atendimento.html">atendimento</a>.</p>
@@ -293,10 +293,12 @@
         const {data:{session},error:sessionError}=await supabase.auth.getSession();
         if(sessionError)throw sessionError;
         if(!session?.user){
+          $("claimHistoryForm").hidden = true;
           $("orders").replaceChildren();
           const box=el("div","message empty");box.append(el("strong","","Entre na sua conta para acompanhar seus pedidos."),el("p","","Por segurança, o histórico não é consultado por número de pedido ou link público."),Object.assign(el("a","button","ENTRAR NA MINHA CONTA"),{href:"/minha-conta/?redirect=meus-pedidos/"}));
           $("orders").append(box);$("lastUpdated").textContent="Acesso restrito a clientes autenticados.";return;
         }
+        $("claimHistoryForm").hidden = false;
         const user=session.user;
         const {data:orders,error}=await supabase.from("orders")
           .select("id,order_number,status,payment_status,payment_checkout_url,payment_expires_at,subtotal,shipping_amount,total_amount,club_discount_amount_cents,club_discount_percent,customer_name,customer_phone,payment_payer_type,payment_payer_name,payment_payer_phone,payment_method,fulfillment_type,delivery_address,created_at,paid_at,dispatch_started_at,dispatched_at,route_started_at,delivered_at,updated_at")
