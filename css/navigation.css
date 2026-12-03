@@ -192,7 +192,8 @@
     text-decoration: none;
   }
   header .account-trigger-icon { display: inline-flex; align-items: center; justify-content: center; }
-  header .account-trigger-icon svg { display: block; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+  header .account-trigger-icon svg { display: block !important; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+  header .account-trigger-icon::before { content: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
