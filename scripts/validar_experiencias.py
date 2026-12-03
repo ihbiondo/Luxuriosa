@@ -108,6 +108,10 @@ def main() -> int:
         errors.append("experiencias/index.html: declaração de maioridade ausente")
     if "/js/experiencias.js" not in index:
         errors.append("experiencias/index.html: script principal das experiências ausente")
+
+    restart = re.search(r"function restartExperience\(\)\s*\{([^}]*)\}", script)
+    if not restart or "experienceSavePanel" in restart.group(1):
+        errors.append("js/experiencias.js: reinício não pode acessar painel de salvamento removido")
     if "/js/experiencias-salvar.js" in index or 'id="experienceSavePanel"' in index:
         errors.append("experiencias/index.html: painel ou módulo de salvamento pessoal não deve estar ativo")
 
