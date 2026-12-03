@@ -23,6 +23,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/navigation.css?v=20261203-account-menu-v4">
   <style>
     .skip-link { position:fixed; top:12px; left:12px; z-index:10000; padding:12px 16px; transform:translateY(calc(-100% - 24px)); border:2px solid var(--gold); border-radius:8px; background:#0B0B0B; color:#fff; font-weight:700; text-decoration:none; box-shadow:0 4px 18px rgba(0,0,0,.35); }
     .skip-link:focus,.skip-link:focus-visible { transform:translateY(0); outline:3px solid #fff; outline-offset:3px; }
@@ -91,15 +92,22 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
-  <main class="about-page" id="conteudo-principal" tabindex="-1">
-    <div class="about-page-top">
-      <a class="about-page-brand" href="index.html">Luxuriosa</a>
-      <nav class="about-page-nav" aria-label="Navegação principal">
-        <a href="index.html">Início</a><a href="loja.html">Loja</a><a href="sobre.html" aria-current="page">Sobre</a><a href="atendimento.html">Atendimento</a><a href="faq.html">Dúvidas frequentes</a><a href="privacidade.html">Privacidade</a>
-      </nav>
+  <header>
+  <div class="container nav">
+    <a class="logo" href="/" aria-label="Luxuriosa — início">LUXURIOSA</a>
+    <nav class="navlinks" id="navlinks" aria-label="Menu principal">
+      <div class="nav-drawer-top">
+        <span class="nav-drawer-title">LUXURIOSA</span>
+        <button class="nav-drawer-close" type="button" aria-label="Fechar menu">×</button>
+      </div>
+    </nav>
+    <div class="nav-right">
+      <button class="btn ghost small" type="button" data-wa aria-label="Falar com a Luxuriosa pelo WhatsApp">WhatsApp</button>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks">☰</button>
     </div>
-
-    <section class="about-hero">
+  </div>
+</header>
+  <main class="about-page" id="conteudo-principal" tabindex="-1"><section class="about-hero">
       <div class="about-hero-copy">
         <div class="kicker">Nossa essência</div>
         <h1>Intimidade com liberdade, respeito e <em class="gold">naturalidade.</em></h1>
@@ -129,17 +137,17 @@
     <section class="about-signature" aria-label="Conheça a Luxuriosa">
       <p>Luxuriosa. <em class="gold">Sinta-se ainda mais você.</em></p>
       <div class="about-actions">
-        <a class="btn primary" href="loja.html">Conhecer a loja</a>
-        <a class="btn ghost" href="atendimento.html">Falar com a gente</a>
+        <a class="btn primary" href="/catalogo/">Conhecer a loja</a>
+        <a class="btn ghost" href="/atendimento.html">Falar com a gente</a>
       </div>
     </section>
 
     <footer class="about-page-footer">
       <span>© <span id="anoAtual">2026</span> Luxuriosa · Bauru/SP · Exclusivo para maiores de 18 anos.</span>
-      <span><a href="atendimento.html">Atendimento</a> · <a href="faq.html">Dúvidas frequentes</a> · <a href="privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Facebook</a></span>
+      <span><a href="/atendimento.html">Atendimento</a> · <a href="/faq.html">Dúvidas frequentes</a> · <a href="/privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Facebook</a></span>
     </footer>
   </main>
-  <script src="js/app.js?v=20261120-desktop-backdrop-v1"></script>
+  <script src="js/app.js?v=20261203-menu-account-v4"></script>
   <script src="js/inteligencia.js"></script>
   <script src="js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 </body>
