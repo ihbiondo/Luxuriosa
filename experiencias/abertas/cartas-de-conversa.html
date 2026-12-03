@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>Cartas de conversa: perguntas para criar conexão | Luxuriosa</title><meta name="description" content="Um baralho de perguntas leves e reflexivas para conversas a dois, entre amigos ou para conhecer melhor alguém. Sem cadastro e sem respostas armazenadas."><link rel="canonical" href="https://luxuriosa.com.br/experiencias/abertas/cartas-de-conversa.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Luxuriosa"><meta property="og:title" content="Cartas de conversa: perguntas para criar conexão | Luxuriosa"><meta property="og:description" content="Um baralho de perguntas leves e reflexivas para conversas a dois, entre amigos ou para conhecer melhor alguém. Sem cadastro e sem respostas armazenadas."><meta property="og:url" content="https://luxuriosa.com.br/experiencias/abertas/cartas-de-conversa.html"><link rel="icon" type="image/svg+xml" href="/img/site/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/experiencias-abertas.css"></head><body><header class="ea-header"><a class="ea-brand" href="/">Luxuriosa<small>EXPERIÊNCIAS</small></a><nav class="ea-nav" aria-label="Navegação do Portal"><a href="/portal/">Meu Portal</a><a href="/educacao/">Educação</a><a href="/experiencias/">Experiências</a><a href="/">Loja</a></nav></header><main class="ea-wrap">
+<section class="ea-hero"><span class="ea-kicker">DINÂMICA · CONVERSA E AFINIDADE</span><h1>Uma pergunta pode abrir <em>uma boa conversa.</em></h1><p>Escolha um tema e tire uma carta. Use as perguntas para conversar a dois, entre amigos ou com alguém que você está conhecendo. Também vale responder individualmente, passar a vez ou mudar de assunto.</p></section>
+<section class="ea-panel"><div class="ea-field"><label for="category">ESCOLHA UM TEMA</label><select class="ea-select" id="category"><option value="all">Misturar todos os temas</option><option value="leve">Quebra-gelo</option><option value="memorias">Memórias e histórias</option><option value="cuidado">Afeto e cuidado</option><option value="planos">Planos e descobertas</option><option value="conexao">Conexão e intimidade emocional</option></select></div><div class="ea-result" aria-live="polite"><span class="ea-tag" id="tag">SUA CARTA</span><h3 id="question">Pronto para descobrir a primeira pergunta?</h3><p id="counter">As cartas podem ser puladas ou repetidas.</p></div><div class="ea-actions"><button class="ea-button" id="draw" type="button">Tirar uma carta</button><button class="ea-button secondary" id="next" type="button" disabled>Outra pergunta</button></div></section>
+<p class="ea-note">Não existe obrigação de responder. Evite pressionar alguém a compartilhar algo pessoal. Uma conversa boa também respeita silêncio, privacidade e limites.</p><a class="ea-back" href="/experiencias/abertas/">← Voltar para todas as experiências</a></main><footer class="ea-footer">Luxuriosa · Sinta-se ainda mais você. · <a href="/privacidade.html">Privacidade</a></footer><script>
+(()=>{const cards=[
+["Quebra-gelo","leve","Qual foi uma pequena coisa boa que aconteceu com você nesta semana?"],
+["Quebra-gelo","leve","Que música combina com seu humor de hoje?"],
+["Quebra-gelo","leve","Qual programa simples sempre melhora seu dia?"],
+["Quebra-gelo","leve","Que assunto faz você perder a noção do tempo?"],
+["Quebra-gelo","leve","Qual seria um dia perfeito sem grandes planos?"],
+["Memórias","memorias","Qual lembrança da infância ainda traz um sorriso?"],
+["Memórias","memorias","Quem ensinou algo importante a você sem perceber?"],
+["Memórias","memorias","Que lugar marcou uma fase especial da sua vida?"],
+["Memórias","memorias","Qual experiência mudou seu jeito de enxergar alguma coisa?"],
+["Memórias","memorias","Que tradição ou costume você gostaria de manter?"],
+["Cuidado","cuidado","Que gesto simples faz você se sentir acolhido(a)?"],
+["Cuidado","cuidado","Como você costuma perceber que precisa de uma pausa?"],
+["Cuidado","cuidado","O que alguém pode fazer para demonstrar apoio sem invadir seu espaço?"],
+["Cuidado","cuidado","Que tipo de cuidado você gostaria de oferecer mais a si mesmo(a)?"],
+["Cuidado","cuidado","Como prefere receber ajuda quando um dia não está fácil?"],
+["Planos","planos","Que experiência nova você gostaria de viver nos próximos meses?"],
+["Planos","planos","Qual habilidade seria divertida aprender junto com alguém?"],
+["Planos","planos","Que passeio simples ainda está na sua lista?"],
+["Planos","planos","O que você gostaria de fazer mais vezes, mesmo que por pouco tempo?"],
+["Planos","planos","Que projeto pequeno merece sair do papel?"],
+["Conexão","conexao","O que ajuda você a se sentir ouvido(a) de verdade?"],
+["Conexão","conexao","Como você prefere conversar quando existe uma diferença de opinião?"],
+["Conexão","conexao","Que limite pessoal é importante que as pessoas respeitem?"],
+["Conexão","conexao","O que torna um vínculo confiável para você?"],
+["Conexão","conexao","Como demonstrar carinho sem presumir o que a outra pessoa deseja?"],
+["Conexão","conexao","O que significa ter espaço individual dentro de uma relação?"],
+["Conexão","conexao","Que conversa importante pode ficar mais leve quando existe escuta?"],
+["Conexão","conexao","Como vocês podem sinalizar que uma conversa precisa de pausa?"]
+];const cat=document.getElementById("category"),q=document.getElementById("question"),tag=document.getElementById("tag"),counter=document.getElementById("counter"),draw=document.getElementById("draw"),next=document.getElementById("next");let last=-1;function pick(){const pool=cards.map((c,i)=>({...{c,i}})).filter(x=>cat.value==="all"||x.c[1]===cat.value).filter(x=>x.i!==last);const chosen=pool[Math.floor(Math.random()*pool.length)];last=chosen.i;tag.textContent=chosen.c[0].toUpperCase();q.textContent=chosen.c[2];counter.textContent="Carta "+(chosen.i+1)+" de "+cards.length+" · Você pode passar sem explicar o motivo.";next.disabled=false;}draw.addEventListener("click",pick);next.addEventListener("click",pick);cat.addEventListener("change",()=>{last=-1;next.disabled=true;q.textContent="Tema alterado. Tire uma nova carta.";tag.textContent="SUA CARTA";counter.textContent="Escolha livremente quando começar.";});})();</script></body></html>
