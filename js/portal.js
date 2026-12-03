@@ -36,15 +36,7 @@ async function boot() {
     const meta = user.user_metadata || {};
     const firstName = String(meta.display_name || meta.full_name || "").trim().split(/\s+/)[0];
     const greeting = document.getElementById("welcomeTitle");
-    const greetingName = document.getElementById("portalGreetingName");
-    const sidebarName = document.getElementById("portalSidebarName");
-
-    if (firstName) {
-      greetingName.textContent = firstName;
-    } else {
-      greeting.textContent = "Que bom ter você aqui.";
-    }
-    sidebarName.textContent = firstName || "Seu espaço";
+    greeting.textContent = firstName ? "Olá, " + firstName + "." : "Que bom ter você aqui.";
 
     loading.hidden = true;
     app.hidden = false;
