@@ -379,16 +379,16 @@ try {
               navigationCssVersion: [...document.querySelectorAll('link[rel="stylesheet"]')]
                 .find(link => (link.href || "").includes("navigation.css"))?.href || "",
               visibleLinks: links.map(link => link.textContent.trim()),
-              expectedLinks: ["Loja", "Atendimento", "Entregas",
+              expectedLinks: ["Minha conta", "Loja", "Atendimento", "Entregas",
                 "Dúvidas frequentes", "Educação", "Experiências"],
-              accountRemoved: !account,
+              accountIsFirst: Boolean(account && links[0] === account),
               hiddenSubmenus,
               visibleToggles,
               categoryGridVisible: Boolean(categoryGrid && getComputedStyle(categoryGrid).display !== "none"),
               firstDivider: help ? getComputedStyle(help).borderTopStyle : "none",
               secondDivider: discover ? getComputedStyle(discover).borderTopStyle : "none",
-              uniformHeights: heights.length === 6 && heights.every(value => value === heights[0]),
-              uniformTypography: fontSizes.length === 6 &&
+              uniformHeights: heights.length === 7 && heights.every(value => value === heights[0]),
+              uniformTypography: fontSizes.length === 7 &&
                 fontSizes.every(value => value === "14px") &&
                 fontWeights.every(value => value === "500")
             };
@@ -399,7 +399,7 @@ try {
               !audit.appScriptVersion.includes("/js/app.js?v=") ||
               !audit.navigationCssVersion.includes("/css/navigation.css?v=") ||
               audit.visibleLinks.join("|") !== audit.expectedLinks.join("|") ||
-              !audit.accountRemoved || !audit.hiddenSubmenus || audit.visibleToggles ||
+              !audit.accountIsFirst || !audit.hiddenSubmenus || audit.visibleToggles ||
               audit.categoryGridVisible || audit.firstDivider !== "solid" ||
               audit.secondDivider !== "solid" || !audit.uniformHeights ||
               !audit.uniformTypography) {
@@ -792,6 +792,7 @@ try {
   await page.waitForTimeout(250);
   result.mobileMenu = await page.evaluate(() => {
     const menu = document.querySelector("#navlinks");
+    const account = menu?.querySelector(".nav-drawer-account-area > .nav-account-primary");
     const shop = menu?.querySelector(":scope > .nav-link-shop");
     const help = menu?.querySelector(".nav-menu-group--help");
     const discover = menu?.querySelector(".nav-menu-group--discover");
@@ -812,7 +813,7 @@ try {
     )].some(item => getComputedStyle(item).display !== "none");
     const firstDivider = help ? getComputedStyle(help).borderTopStyle : "none";
     const secondDivider = discover ? getComputedStyle(discover).borderTopStyle : "none";
-    const links = [shop, ...[...(help?.querySelectorAll(":scope > a") || [])],
+    const links = [account, shop, ...[...(help?.querySelectorAll(":scope > a") || [])],
       ...[...(discover?.querySelectorAll(":scope > a") || [])]].filter(Boolean);
     const heights = links.map(item => Math.round(item.getBoundingClientRect().height));
     const fontSizes = links.map(item => getComputedStyle(item).fontSize);
@@ -821,10 +822,10 @@ try {
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
       visibleLinks,
-      expectedLinks: ["Loja", "Atendimento", "Entregas",
+      expectedLinks: ["Minha conta", "Loja", "Atendimento", "Entregas",
         "Dúvidas frequentes", "Educação", "Experiências"],
       shop: rect(shop),
-      noAccountLinks: !menu.querySelector("[data-nav-account], .nav-account-primary, .nav-drawer-account-area"),
+      accountFirst: Boolean(account && links[0] === account),
       hiddenSubmenus,
       visibleToggles,
       categoryGridVisible: (() => {
@@ -833,8 +834,8 @@ try {
       })(),
       firstDivider,
       secondDivider,
-      uniformHeights: heights.length === 6 && heights.every(value => value === heights[0]),
-      uniformTypography: fontSizes.every(value => value === "14px") &&
+      uniformHeights: heights.length === 7 && heights.every(value => value === heights[0]),
+      uniformTypography: fontSizes.length === 7 && fontSizes.every(value => value === "14px") &&
         fontWeights.every(value => value === "500")
     };
   });
@@ -845,7 +846,7 @@ try {
   );
   result.mobileMenu.navigationHierarchyCorrect =
     result.mobileMenu.visibleLinks.join("|") === result.mobileMenu.expectedLinks.join("|") &&
-    result.mobileMenu.noAccountLinks &&
+    result.mobileMenu.accountFirst &&
     result.mobileMenu.hiddenSubmenus &&
     !result.mobileMenu.visibleToggles &&
     !result.mobileMenu.categoryGridVisible &&
@@ -853,7 +854,7 @@ try {
     result.mobileMenu.secondDivider === "solid" &&
     result.mobileMenu.uniformHeights &&
     result.mobileMenu.uniformTypography;
-  await capture(page, "menu-mobile-sem-conta-390");
+  await capture(page, "menu-mobile-lista-aprovada-390");
 
   // Confere abertura, dimensões, rolagem, conteúdo e fechamento do menu em páginas representativas.
   const unifiedMenuSamples = [
@@ -881,7 +882,38 @@ try {
     }, null, { timeout: 10000 });
 
     await page.locator("#burger").click();
-    await page.locator("#navlinks.open").waitFor({ state: "visible", timeout: 8000 });
+    await page.waitForFunction(() => {
+      const nav = document.querySelector("#navlinks");
+      const button = document.querySelector("#burger");
+      const style = nav && getComputedStyle(nav);
+      return Boolean(
+        nav?.classList.contains("open") &&
+        button?.getAttribute("aria-expanded") === "true" &&
+        style && style.display !== "none" && style.visibility !== "hidden"
+      );
+    }, null, { timeout: 8000 }).catch(async () => {
+      const state = await page.evaluate(() => {
+        const nav = document.querySelector("#navlinks");
+        const button = document.querySelector("#burger");
+        const backdrop = document.querySelector(".nav-drawer-backdrop");
+        const style = nav ? getComputedStyle(nav) : null;
+        return {
+          route: location.pathname,
+          buttonExists: Boolean(button),
+          buttonDisabled: button?.disabled ?? null,
+          buttonExpanded: button?.getAttribute("aria-expanded") ?? null,
+          buttonLabel: button?.getAttribute("aria-label") ?? null,
+          menuExists: Boolean(nav),
+          menuClasses: nav?.className ?? null,
+          menuDisplay: style?.display ?? null,
+          menuVisibility: style?.visibility ?? null,
+          menuTransform: style?.transform ?? null,
+          backdropClasses: backdrop?.className ?? null,
+          headerClasses: nav?.closest("header")?.className ?? null
+        };
+      });
+      throw new Error("O menu mobile não abriu após o clique: " + JSON.stringify(state));
+    });
     await page.waitForFunction(() => {
       const nav = document.querySelector("#navlinks");
       if (!nav) return false;
@@ -911,7 +943,7 @@ try {
         backgroundLocked: document.body.classList.contains("mobile-menu-open"),
         visibleLinks,
         approvedLinksOnly: visibleLinks.join("|") === [
-          "Loja", "Atendimento", "Entregas",
+          "Minha conta", "Loja", "Atendimento", "Entregas",
           "Dúvidas frequentes", "Educação", "Experiências"
         ].join("|"),
         hiddenSubmenus,
