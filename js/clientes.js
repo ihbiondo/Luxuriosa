@@ -12,10 +12,53 @@
   var cepConsultaId = 0;
   var ultimoEnderecoViaCep = "";
   var registroPedidoTentado = false;
+  var freteAtual = null;
+  var cotacaoFreteId = 0;
+  var SUPABASE_URL = "https://byiykxfugvxuowueuxca.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LaMbeWQ1PNANEQ85SD_35Q_wDzswy8y";
 
   function $(id) { return document.getElementById(id); }
   function texto(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
   function definirValor(id, value) { var el = $(id); if (el) el.value = value == null ? "" : String(value); }
+
+  function obterTokenAcesso() {
+    try {
+      var raw = localStorage.getItem("sb-byiykxfugvxuowueuxca-auth-token");
+      var parsed = raw ? JSON.parse(raw) : null;
+      return parsed && parsed.access_token ? parsed.access_token : "";
+    } catch (_) { return ""; }
+  }
+
+  function obterCotacaoFrete(address, fulfillmentType) {
+    var token = obterTokenAcesso();
+    var headers = {
+      "content-type": "application/json",
+      "apikey": SUPABASE_PUBLISHABLE_KEY
+    };
+    if (token) headers.authorization = "Bearer " + token;
+    return fetch(SUPABASE_URL + "/rest/v1/rpc/get_checkout_delivery_quote", {
+      method: "POST",
+      headers: headers,
+      body: JSON.stringify({
+        p_city: String(address && address.city || ""),
+        p_district: String(address && address.district || ""),
+        p_state: String(address && address.state || "").toUpperCase(),
+        p_fulfillment_type: fulfillmentType || "express"
+      })
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok) throw new Error(data && data.message || "Não foi possível calcular o frete.");
+        if (!data || typeof data !== "object") throw new Error("Cotação de frete inválida.");
+        return {
+          fee: data.fee_cents === null || data.fee_cents === undefined
+            ? null : Number(data.fee_cents) / 100,
+          locality: String(data.locality || address.city || ""),
+          tollIncluded: data.toll_included === true,
+          requiresConfirmation: data.requires_confirmation === true
+        };
+      });
+    });
+  }
 
   function formatarPreco(value) {
     return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -54,7 +97,7 @@
     return tarifas[cidade] || null;
   }
 
-  function obterResumoFretePedido(data, subtotal) {
+  function obterResumoFretePedido(data, subtotal, quote) {
     if (data.fulfillmentType === "pickup") {
       return {
         fee: 0,
@@ -70,6 +113,16 @@
     var estado = String(address.state || "").trim().toUpperCase();
     var minimum = minimoEntregaPorEndereco(address);
 
+    if (quote) {
+      return {
+        fee: quote.fee,
+        total: quote.fee === null ? null : subtotal + quote.fee,
+        minimum: minimum,
+        tollIncluded: quote.tollIncluded === true,
+        locality: quote.locality || [address.city, estado].filter(Boolean).join("/")
+      };
+    }
+
     if (!tarifa || estado !== "SP") {
       return {
         fee: null,
@@ -80,10 +133,9 @@
       };
     }
 
-    var fee = tarifa.comum;
     return {
-      fee: fee,
-      total: subtotal + fee,
+      fee: tarifa.comum,
+      total: subtotal + tarifa.comum,
       minimum: minimum,
       tollIncluded: tarifa.pedagio,
       locality: tarifa.nome
@@ -291,38 +343,70 @@
     var aviso = $("customerFreightInfo");
     if (!aviso) return;
     if (modalidadeRetirada()) {
+      cotacaoFreteId += 1;
+      freteAtual = { fee: 0, locality: "Retirada agendada em Bauru", tollIncluded: false };
       aviso.textContent = "Retirada gratuita em Bauru. Sem cobrança de frete.";
       return;
     }
 
-    var cidade = texto("customerCity");
-    var estado = texto("customerState").toUpperCase();
-    var distrito = texto("customerDistrict");
+    var address = {
+      city: texto("customerCity"),
+      state: texto("customerState").toUpperCase(),
+      district: texto("customerDistrict")
+    };
     var api = window.LuxuriosaCarrinho;
     var subtotal = api && typeof api.obterTotal === "function" ? Number(api.obterTotal()) : 0;
 
-    if (!cidade || !estado) {
+    if (!address.city || !address.state) {
+      cotacaoFreteId += 1;
+      freteAtual = null;
       aviso.textContent = "Informe o CEP para preencher a cidade e o bairro e conferir o valor de entrega.";
       return;
     }
 
-    var tarifa = obterTarifasOficiais({ city: cidade, district: distrito });
-    if (!tarifa || estado !== "SP") {
-      aviso.textContent = "Entrega para " + cidade + "/" + estado + ": frete sob consulta pelo atendimento.";
+    var tarifa = obterTarifasOficiais(address);
+    if (!tarifa || address.state !== "SP") {
+      cotacaoFreteId += 1;
+      freteAtual = null;
+      aviso.textContent = "Entrega para " + address.city + "/" + address.state + ": frete sob consulta pelo atendimento.";
       return;
     }
 
-    var fee = tarifa.comum;
-    var textoFrete = "Frete estimado em " + tarifa.nome + ": " + formatarPreco(fee) + ".";
-    if (tarifa.pedagio) textoFrete += " Pedágio já incluído.";
-    var pedidoMinimo = minimoEntregaPorEndereco({ city: cidade, district: distrito, state: estado });
-    var textoMinimo = pedidoMinimo > 0
-      ? " Pedido mínimo: " + formatarPreco(pedidoMinimo) + " em produtos."
-      : "";
-    if (pedidoMinimo > 0 && subtotal > 0 && subtotal < pedidoMinimo) {
-      textoMinimo += " Faltam " + formatarPreco(pedidoMinimo - subtotal) + " para atingir o mínimo.";
-    }
-    aviso.textContent = textoFrete + textoMinimo;
+    var requestId = ++cotacaoFreteId;
+    aviso.textContent = "Calculando o frete...";
+    obterCotacaoFrete(address, "express").then(function (quote) {
+      if (requestId !== cotacaoFreteId || overlay && overlay.hidden) return;
+      freteAtual = quote;
+      var fee = quote && quote.fee !== null ? quote.fee : null;
+      if (fee === null) {
+        aviso.textContent = "Entrega para " + address.city + "/" + address.state + ": frete sob consulta pelo atendimento.";
+        return;
+      }
+      var textoFrete = "Frete estimado em " + (quote.locality || tarifa.nome) + ": " + formatarPreco(fee) + ".";
+      if (quote.tollIncluded || tarifa.pedagio) textoFrete += " Pedágio já incluído.";
+      var pedidoMinimo = minimoEntregaPorEndereco(address);
+      var textoMinimo = pedidoMinimo > 0
+        ? " Pedido mínimo: " + formatarPreco(pedidoMinimo) + " em produtos."
+        : "";
+      if (pedidoMinimo > 0 && subtotal > 0 && subtotal < pedidoMinimo) {
+        textoMinimo += " Faltam " + formatarPreco(pedidoMinimo - subtotal) + " para atingir o mínimo.";
+      }
+      aviso.textContent = textoFrete + textoMinimo;
+    }).catch(function () {
+      if (requestId !== cotacaoFreteId || overlay && overlay.hidden) return;
+      freteAtual = null;
+      var fee = tarifa.comum;
+      var textoFrete = "Frete estimado em " + tarifa.nome + ": " + formatarPreco(fee) + ".";
+      if (tarifa.pedagio) textoFrete += " Pedágio já incluído.";
+      var pedidoMinimo = minimoEntregaPorEndereco(address);
+      var textoMinimo = pedidoMinimo > 0
+        ? " Pedido mínimo: " + formatarPreco(pedidoMinimo) + " em produtos."
+        : "";
+      if (pedidoMinimo > 0 && subtotal > 0 && subtotal < pedidoMinimo) {
+        textoMinimo += " Faltam " + formatarPreco(pedidoMinimo - subtotal) + " para atingir o mínimo.";
+      }
+      aviso.textContent = textoFrete + textoMinimo;
+    });
   }
 
   function formatarTelefone(value) {
@@ -460,7 +544,7 @@
     return { valido: true, subtotal: subtotalCalculado };
   }
 
-  function preencherMensagem(data) {
+  function preencherMensagem(data, quote) {
     var api = window.LuxuriosaCarrinho;
     var items = api && typeof api.obterItens === "function" ? api.obterItens() : [];
     var integridade = validarIntegridadePedido(items);
@@ -471,7 +555,7 @@
     if (!items.length) return "";
 
     var subtotal = integridade.subtotal;
-    var freight = obterResumoFretePedido(data, subtotal);
+    var freight = obterResumoFretePedido(data, subtotal, quote);
     var lines = [
       "\u{2764}\u{FE0F} *PEDIDO | LUXURIOSA*",
       "",
@@ -576,6 +660,8 @@
     cepConsultaId += 1;
     focusBeforeOpen = document.activeElement;
     registroPedidoTentado = false;
+    freteAtual = null;
+    cotacaoFreteId += 1;
     limparAviso();
     review.hidden = true;
     form.hidden = false;
@@ -610,6 +696,8 @@
     /* Limpa dados pessoais temporários ao fechar a etapa do pedido. */
     dadosAtuais = null;
     mensagemAtual = "";
+    freteAtual = null;
+    cotacaoFreteId += 1;
     ultimoEnderecoViaCep = "";
     if (form) form.reset();
     if (messagePreview) messagePreview.textContent = "";
@@ -628,7 +716,7 @@
     focusBeforeOpen = null;
   }
 
-  function revisarPedido(event) {
+  async function revisarPedido(event) {
     if (event) event.preventDefault();
     if (!window.LuxuriosaCarrinho || !window.LuxuriosaCarrinho.obterQuantidade()) {
       avisar("Seu carrinho está vazio. Adicione um produto antes de continuar.", "error");
@@ -662,8 +750,19 @@
       $("customerPickupDate").focus();
       return;
     }
+    if (freteAtual && formData.fulfillmentType === "pickup") freteAtual = null;
+    if (formData.fulfillmentType !== "pickup") {
+      try {
+        freteAtual = await obterCotacaoFrete(formData.address, "express");
+      } catch (_) {
+        // Falha temporária na cotação: mantém a tarifa pública normal no checkout.
+        freteAtual = null;
+      }
+    } else {
+      freteAtual = { fee: 0, locality: "Retirada agendada em Bauru", tollIncluded: false };
+    }
     dadosAtuais = formData;
-    mensagemAtual = preencherMensagem(dadosAtuais);
+    mensagemAtual = preencherMensagem(dadosAtuais, freteAtual);
     if (!mensagemAtual) {
       avisar("Não foi possível montar o pedido. Confira se ainda há produtos no carrinho.", "error");
       return;
@@ -773,7 +872,7 @@
       if (!integridade.valido) avisar(integridade.motivo, "error");
       return;
     }
-    mensagemAtual = preencherMensagem(dadosAtuais);
+    mensagemAtual = preencherMensagem(dadosAtuais, freteAtual);
     if (!mensagemAtual) return;
     messagePreview.textContent = mensagemAtual;
     var url = "https://api.whatsapp.com/send?phone=5514996355924&text=" + encodeURIComponent(mensagemAtual);
@@ -826,6 +925,10 @@
     if (payerType) payerType.addEventListener("change", atualizarCamposPagador);
     var fulfillmentMode = $("customerFulfillmentMode");
     if (fulfillmentMode) fulfillmentMode.addEventListener("change", atualizarModalidade);
+    ["customerCity", "customerDistrict", "customerState"].forEach(function (id) {
+      var field = $(id);
+      if (field) field.addEventListener("change", atualizarAvisoFrete);
+    });
 form.addEventListener("submit", revisarPedido);
     $("customerClose").addEventListener("click", fechar);
     $("customerCancel").addEventListener("click", fechar);
