@@ -91,6 +91,9 @@
       if (!cssLink.isConnected) document.head.appendChild(cssLink);
     });
 
+    if (menu.dataset.navUnified === "true") return cssReady;
+    menu.dataset.navUnified = "true";
+
     var caminho = window.location.pathname || "/";
     var produto = caminho.indexOf("/produtos/") === 0;
     var loja = caminho === "/loja.html" || caminho.indexOf("/catalogo/") === 0 || produto;
@@ -228,11 +231,14 @@
     var botao = $("burger");
     var menu = $("navlinks");
     if (!botao || !menu) return;
-    botao.disabled = false;
+    if (botao.dataset.navMenuConfigured === "true") return;
 
     var header = botao.closest("header");
-    var closeButton = menu.querySelector(".nav-drawer-close");
     if (!header) return;
+    botao.dataset.navMenuConfigured = "true";
+    botao.disabled = false;
+
+    var closeButton = menu.querySelector(".nav-drawer-close");
 
     /* O menu mobile é uma lista plana: sem acordeões ou submenus. */
 
