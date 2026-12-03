@@ -115,7 +115,7 @@
       '<a class="nav-primary-link nav-link-shop" href="/catalogo/"' + (loja ? ' aria-current="page"' : '') + '>',
         '<span class="nav-link-icon" aria-hidden="true">',
           '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>',
-        '</span><span>Loja</span>',
+        '</span><span>Catálogo</span>',
       '</a>',
       '<details class="nav-submenu nav-store-submenu" open>',
         '<summary>Categorias da loja</summary>',
