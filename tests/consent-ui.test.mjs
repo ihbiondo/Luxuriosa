@@ -11,6 +11,7 @@ const checkout = readFileSync("js/clientes.js", "utf8");
 const visitorAnalytics = readFileSync("js/inteligencia.js", "utf8");
 const areaConsent = readFileSync("js/consentimento-area.js", "utf8");
 const account = readFileSync("minha-conta/index.html", "utf8");
+const privacy = readFileSync("privacidade.html", "utf8");
 
 test("mantém confirmação 18+ e preferências de cookies", () => {
   assert.match(consent, /function ensureAgeGate/);
@@ -74,6 +75,13 @@ test("disponibiliza preferências de privacidade em Educação e Experiências s
   assert.ok(areaConsent.includes("data-lux-skip-global-age-gate"));
   assert.ok(areaConsent.includes("if (skipGlobalAgeGate)"));
   assert.ok(areaConsent.includes('var gate = document.getElementById("gate");'));
+});
+
+test("explica o compartilhamento estatístico separado de dados pessoais na política", () => {
+  assert.match(privacy, /autorização opcional de compartilhamento estatístico/);
+  assert.match(privacy, /indicadores estatísticos que tenham sido efetivamente agregados e anonimizados/);
+  assert.match(privacy, /não inclui nome, e-mail, telefone, endereço, identificador de conta ou sessão/);
+  assert.match(privacy, /recusá-la não impede o cadastro, as compras ou o atendimento/);
 });
 
 test("explica quando uma autorização antiga precisa ser revisada", () => {
