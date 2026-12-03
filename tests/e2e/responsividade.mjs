@@ -881,7 +881,38 @@ try {
     }, null, { timeout: 10000 });
 
     await page.locator("#burger").click();
-    await page.locator("#navlinks.open").waitFor({ state: "visible", timeout: 8000 });
+    await page.waitForFunction(() => {
+      const nav = document.querySelector("#navlinks");
+      const button = document.querySelector("#burger");
+      const style = nav && getComputedStyle(nav);
+      return Boolean(
+        nav?.classList.contains("open") &&
+        button?.getAttribute("aria-expanded") === "true" &&
+        style && style.display !== "none" && style.visibility !== "hidden"
+      );
+    }, null, { timeout: 8000 }).catch(async () => {
+      const state = await page.evaluate(() => {
+        const nav = document.querySelector("#navlinks");
+        const button = document.querySelector("#burger");
+        const backdrop = document.querySelector(".nav-drawer-backdrop");
+        const style = nav ? getComputedStyle(nav) : null;
+        return {
+          route: location.pathname,
+          buttonExists: Boolean(button),
+          buttonDisabled: button?.disabled ?? null,
+          buttonExpanded: button?.getAttribute("aria-expanded") ?? null,
+          buttonLabel: button?.getAttribute("aria-label") ?? null,
+          menuExists: Boolean(nav),
+          menuClasses: nav?.className ?? null,
+          menuDisplay: style?.display ?? null,
+          menuVisibility: style?.visibility ?? null,
+          menuTransform: style?.transform ?? null,
+          backdropClasses: backdrop?.className ?? null,
+          headerClasses: nav?.closest("header")?.className ?? null
+        };
+      });
+      throw new Error("O menu mobile não abriu após o clique: " + JSON.stringify(state));
+    });
     await page.waitForFunction(() => {
       const nav = document.querySelector("#navlinks");
       if (!nav) return false;
