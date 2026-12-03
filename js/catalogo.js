@@ -880,7 +880,7 @@
 
     botao.type = "button";
 
-    /* Ícone compacto para adicionar ao carrinho; outros estados mantêm texto. */
+    /* Ícone e rótulo explícito para adicionar ao carrinho; outros estados mantêm seus avisos. */
     if (!produto.esgotado && !produto.sobConsulta) {
       var iconeCarrinho = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       iconeCarrinho.setAttribute("viewBox", "0 0 24 24");
