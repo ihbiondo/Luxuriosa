@@ -24,6 +24,9 @@
     .section-label{grid-column:1/-1;margin:10px 0 -3px;padding-top:14px;border-top:1px solid rgba(212,175,124,.14);color:var(--gold);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
     .colors{display:flex;flex-wrap:wrap;gap:8px}.color-option{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(212,175,124,.18);border-radius:7px;color:var(--muted);font-size:10px}.color-option input{width:14px;height:14px;accent-color:var(--wine)}
     .actions{margin-top:22px}.primary{width:100%;min-height:48px;border:1px solid var(--wine);border-radius:7px;background:var(--wine);color:#fff;font:600 10px var(--sans);letter-spacing:.12em;cursor:pointer;transition:.2s}.primary:hover{background:#a32950}.primary:disabled{opacity:.55;cursor:wait}.text-action{display:block;margin:16px auto 0;padding:4px;border:0;background:none;color:var(--gold);font:500 11px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.legal{margin:18px 0 0;color:#887980;font-size:9px;text-align:center}.message{display:none;margin:0 0 18px;padding:12px 14px;border:1px solid rgba(212,175,124,.25);border-radius:8px;background:rgba(212,175,124,.07);color:var(--blush);font-size:11px}.message.show{display:block}.message.error{border-color:rgba(224,100,120,.35);background:rgba(150,35,60,.12);color:#ffc3cc}
+    .age-confirmation{display:flex;align-items:flex-start;gap:10px;margin:15px 0 4px;color:var(--muted);font-size:11px;line-height:1.6}
+    .age-confirmation input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:var(--wine)}
+
     .hidden{display:none!important}.account-box{padding:20px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.18)}.account-box p{color:var(--muted);font-size:12px}.account-email{margin:0 0 18px}.account-email strong{color:var(--blush);font-weight:600}.email-change-form{padding-bottom:18px;border-bottom:1px solid rgba(212,175,124,.14)}.email-change-help{margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.6}.email-change-form .actions{margin:14px 0 0}.email-change-form .secondary:disabled{opacity:.55;cursor:wait}.cep-status{display:block;min-height:16px;margin-top:5px;color:var(--muted);font-size:10px}.cep-status.error{color:#ffc3cc}.cep-status.success{color:var(--gold)}.account-form .section-label{margin-top:20px}.account-form .grid{margin-top:12px}.account-form .actions{margin-bottom:22px}.account-actions{display:flex;gap:10px;flex-wrap:wrap}.secondary{min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--gold);font:600 10px var(--sans);cursor:pointer}
     .orders-panel{margin:22px 0 26px;padding:18px;border:1px solid var(--line);border-radius:13px;background:rgba(11,11,11,.34)}
     .orders-intro{margin:6px 0 14px;color:var(--muted);font-size:12px;line-height:1.6}
@@ -837,16 +840,16 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
 
           <form id="signupForm" class="hidden">
             <h2>Crie sua conta.</h2>
-            <p class="lead">É gratuito. Informe os dados básicos para acessar sua conta e fazer seus pedidos.</p>
+            <p class="lead">É gratuito e leva menos de um minuto. Você só precisa de um e-mail e uma senha.</p>
             <div class="grid">
-              <div class="field full"><label for="username">Usuário</label><input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="24" pattern="[a-z0-9][a-z0-9._]{2,23}" placeholder="seu.usuario" aria-describedby="usernameStatus" required><small id="usernameStatus" aria-live="polite">De 3 a 24 caracteres: letras minúsculas, números, ponto ou sublinhado.</small></div>
-              <div class="field full"><label for="signupEmail">E-mail</label><input id="signupEmail" type="email" autocomplete="email" placeholder="voce@exemplo.com.br" required></div>
-              <div class="field full"><label for="phone">WhatsApp</label><input id="phone" type="tel" autocomplete="tel" placeholder="(14) 99999-9999" maxlength="30" required></div>
-              <div class="field"><label for="signupPassword">Senha (mínimo 8 caracteres)</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" title="Use pelo menos 8 caracteres, incluindo letras e números." required></div>
+              <div class="field full"><label for="signupName">Como gostaria de ser chamado? <span aria-hidden="true">(opcional)</span></label><input id="signupName" type="text" autocomplete="given-name" maxlength="80" placeholder="Seu nome"></div>
+              <div class="field full"><label for="signupEmail">E-mail</label><input id="signupEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com.br" required></div>
+              <div class="field"><label for="signupPassword">Senha</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" title="Use pelo menos 8 caracteres, incluindo letras e números." aria-describedby="signupPasswordHelp" required><small id="signupPasswordHelp">Pelo menos 8 caracteres, com letras e números.</small></div>
               <div class="field"><label for="confirmPassword">Confirme a senha</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+              <div class="field full"><label class="age-confirmation" for="signupAgeConfirmation"><input id="signupAgeConfirmation" type="checkbox" required><span>Confirmo que tenho 18 anos ou mais.</span></label></div>
             </div>
             <div class="actions"><button class="primary" type="submit">CRIAR MINHA CONTA</button></div>
-            <p class="legal">Ao criar sua conta, você confirma que tem 18 anos ou mais. O e-mail será usado para autenticação e gestão da conta; o WhatsApp, para atendimento e contato sobre pedidos. Mensagens promocionais só serão enviadas com autorização específica. Para aderir ao Clube gratuito, será necessário informar nome completo e data de nascimento para validar a maioridade. Consulte a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+            <p class="legal">Não é necessário informar WhatsApp, endereço ou preferências para criar sua conta. Você poderá completar os dados pessoais depois. Usaremos seu e-mail para autenticação e gestão do acesso; mensagens promocionais só serão enviadas com autorização específica. Consulte a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
           </form>
 
           <form id="resetForm" class="hidden">
@@ -917,7 +920,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             <form id="accountForm" class="account-form">
               <div class="section-label">Dados pessoais</div>
               <div class="grid">
-                <div class="field"><label for="accountUsername">Usuário</label><input id="accountUsername" type="text" readonly aria-readonly="true"><small>Use este usuário ou seu e-mail para entrar.</small></div>
+                <div class="field"><label for="accountUsername">Identificador da conta</label><input id="accountUsername" type="text" readonly aria-readonly="true"><small>Identificador interno. Use seu e-mail para entrar.</small></div>
                 <div class="field full"><label for="accountFullName">Nome completo</label><input id="accountFullName" autocomplete="name" maxlength="160" required></div>
                 <div class="field"><label for="accountBirthDate">Data de nascimento</label><input id="accountBirthDate" type="date" autocomplete="bday" required></div>
                 <div class="field"><label for="accountPhone">WhatsApp</label><input id="accountPhone" type="tel" autocomplete="tel" maxlength="30" required></div>
@@ -1231,29 +1234,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       }
       return result;
     }
-
-    $("username").addEventListener("input", () => {
-      $("username").value = $("username").value.toLowerCase().replace(/[^a-z0-9._]/g, "").slice(0, 24);
-      $("usernameStatus").textContent = "Verificaremos a disponibilidade ao criar sua conta.";
-      $("usernameStatus").dataset.kind = "";
-    });
-    $("username").addEventListener("blur", async () => {
-      const username = $("username").value.trim().toLowerCase();
-      if (!/^[a-z0-9][a-z0-9._]{2,23}$/.test(username)) {
-        $("usernameStatus").textContent = "Use de 3 a 24 caracteres: letras minúsculas, números, ponto ou sublinhado.";
-        $("usernameStatus").dataset.kind = "error";
-        return;
-      }
-      $("usernameStatus").textContent = "Verificando disponibilidade…";
-      try {
-        const result = await requestUsernameIdentity("availability", username);
-        $("usernameStatus").textContent = result.available ? "Usuário disponível." : "Este usuário já está em uso.";
-        $("usernameStatus").dataset.kind = result.available ? "success" : "error";
-      } catch (error) {
-        $("usernameStatus").textContent = "Não foi possível verificar agora. Tentaremos novamente ao criar a conta.";
-        $("usernameStatus").dataset.kind = "error";
-      }
-    });
 
     const ACCOUNT_CONSENT_VERSION = "luxuriosa-account-data-v2-2026-11";
     const CONTACT_MARKETING_CONSENT_VERSION = "luxuriosa-contact-marketing-v1-2026-11";
@@ -1810,55 +1790,46 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     });
 
     signupForm.addEventListener("submit", async (event) => {
-      event.preventDefault(); clearMessage();
-      const username = $("username").value.trim().toLowerCase();
-      if (!/^[a-z0-9][a-z0-9._]{2,23}$/.test(username)) {
-        $("username").focus();
-        return message("Escolha um usuário com 3 a 24 caracteres: letras minúsculas, números, ponto ou sublinhado.", true);
+      event.preventDefault();
+      clearMessage();
+
+      const email = $("signupEmail").value.trim().toLowerCase();
+      const password = $("signupPassword").value;
+      const confirmation = $("confirmPassword").value;
+      const displayName = $("signupName").value.trim();
+
+      if (!/(?=.*[A-Za-z])(?=.*[0-9]).{8,}/.test(password)) {
+        $("signupPassword").focus();
+        return message("Use uma senha com pelo menos 8 caracteres, incluindo letras e números.", true);
       }
-      if (!/(?=.*[A-Za-z])(?=.*[0-9]).{8,}/.test($("signupPassword").value)) return message("Use uma senha com pelo menos 8 caracteres, incluindo letras e números.", true);
-      if ($("signupPassword").value !== $("confirmPassword").value) return message("As senhas não coincidem.", true);
-      const phone = $("phone").value.trim();
-      const phoneDigits = phone.replace(/\D/g, "");
-      if (!/^(?:[1-9][0-9]{9,10}|55[1-9][0-9]{9,10})$/.test(phoneDigits)) {
-        $("phone").focus();
-        return message("Informe um número de WhatsApp válido com DDD.", true);
+      if (password !== confirmation) {
+        $("confirmPassword").focus();
+        return message("As senhas não coincidem.", true);
       }
-      try {
-        $("usernameStatus").textContent = "Verificando disponibilidade…";
-        const availability = await requestUsernameIdentity("availability", username);
-        if (!availability.available) {
-          $("usernameStatus").textContent = "Este usuário já está em uso.";
-          $("usernameStatus").dataset.kind = "error";
-          $("username").focus();
-          return message("Este usuário já está em uso. Escolha outro.", true);
-        }
-        $("usernameStatus").textContent = "Usuário disponível.";
-        $("usernameStatus").dataset.kind = "success";
-      } catch (error) {
-        console.error("Falha ao verificar usuário:", error);
-        return message(error.message || "Não foi possível verificar o usuário. Tente novamente.", true);
+      if (!$("signupAgeConfirmation").checked) {
+        $("signupAgeConfirmation").focus();
+        return message("Confirme que você tem 18 anos ou mais para criar sua conta.", true);
       }
 
-      if (new URLSearchParams(window.location.search).get("next") === "clube.html") {
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get("next") || "";
+      const allowedNext = new Set(["clube.html", "portal/conquistas/", "portal/"]);
+      const emailRedirectUrl = new URL(window.location.pathname, window.location.origin);
+      if (allowedNext.has(next)) emailRedirectUrl.searchParams.set("next", next);
+
+      if (next === "clube.html") {
         try { localStorage.setItem("luxuriosa_after_auth", "clube.html"); } catch (_) {}
       }
+
       setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       let signupResult;
       try {
         signupResult = await supabase.auth.signUp({
-          email: $("signupEmail").value.trim().toLowerCase(),
-          password: $("signupPassword").value,
+          email,
+          password,
           options: {
-            emailRedirectTo: window.location.origin + window.location.pathname +
-              (new URLSearchParams(window.location.search).get("next") === "clube.html" ? "?next=clube.html" :
-                new URLSearchParams(window.location.search).get("next") === "portal/conquistas/" ? "?next=portal%2Fconquistas%2F" :
-                new URLSearchParams(window.location.search).get("next") === "portal/" ? "?next=portal%2F" : ""),
-            data: {
-              username,
-              display_name: username,
-              phone
-            }
+            emailRedirectTo: emailRedirectUrl.toString(),
+            data: displayName ? { display_name: displayName } : {}
           }
         });
       } catch (error) {
@@ -1868,15 +1839,15 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       } finally {
         setBusy(signupForm, false);
       }
+
       const { data, error } = signupResult;
       if (error) return message(friendlyError(error), true);
       if (data.session && data.user) {
         await showSignedIn(data.user);
       } else {
         signupForm.reset();
-        $("usernameStatus").textContent = "De 3 a 24 caracteres: letras minúsculas, números, ponto ou sublinhado.";
         showForm("login");
-        message("Cadastro recebido! Enviamos um link de confirmação para seu e-mail. Abra a mensagem para ativar sua conta e concluir o acesso.");
+        message("Cadastro recebido! Enviamos um link de confirmação para seu e-mail. Abra a mensagem para ativar sua conta e acessar o Portal.");
       }
     });
 
@@ -1988,7 +1959,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         Promise.resolve().then(() => showSignedIn(session.user));
       } else if (event === "SIGNED_OUT") {
         activeUserId = null;
-        window.location.replace("/login.html?redirect=minha-conta/");
+        window.location.replace("/minha-conta/");
       }
     });
 
@@ -2001,7 +1972,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     } else if (new URLSearchParams(window.location.search).get("cadastro") === "1") {
       showForm("signup");
     } else {
-      window.location.replace("/login.html?redirect=minha-conta/");
+      showForm("login");
     }
   </script>
 <script src="/js/inteligencia.js"></script>
