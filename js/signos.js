@@ -497,7 +497,7 @@
     try {
       const response = await fetch(DATA_URL, {
         headers: { Accept: "application/json" },
-        cache: "no-cache"
+        cache: "default"
       });
       if (!response.ok) throw new Error("Falha ao carregar a base astrológica.");
       const data = await response.json();
