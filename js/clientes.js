@@ -158,7 +158,6 @@
       pickupRequestedAt: pickup && date && time ? new Date(date + "T" + time + ":00-03:00").toISOString() : null,
       name: texto("customerName"),
       phone: texto("customerPhone"),
-      email: texto("customerEmail").toLowerCase(),
       paymentPayerType: texto("customerPayerType") === "third_party" ? "third_party" : "account_holder",
       paymentPayerName: texto("customerPayerName"),
       paymentPayerPhone: texto("customerPayerPhone"),
@@ -185,7 +184,6 @@
     }
     definirValor("customerName", data.name);
     definirValor("customerPhone", formatarTelefone(data.phone));
-    definirValor("customerEmail", data.email || "");
     definirValor("customerPayerType", data.paymentPayerType === "third_party" ? "third_party" : "account_holder");
     definirValor("customerPayerName", data.paymentPayerName || "");
     definirValor("customerPayerPhone", data.paymentPayerPhone || "");
@@ -386,13 +384,6 @@
     }
     if (campoEstado && estado) campoEstado.value = estado.toUpperCase();
 
-    var email = $("customerEmail");
-    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-      email.setAttribute("aria-invalid", "true");
-      avisar("Informe um e-mail válido para receber os dados do pagamento.", "error");
-      email.focus();
-      return false;
-    }
 
     var phone = $("customerPhone");
     if (data.phone && !validarTelefone(data.phone)) {
@@ -542,7 +533,6 @@
     lines.push("", "\u{1F464} *DADOS DE CONTATO*");
     lines.push("   Nome: " + data.name);
     lines.push("   WhatsApp: " + data.phone);
-    if (data.email) lines.push("   E-mail: " + data.email);
 
     if (data.fulfillmentType === "pickup") {
       lines.push(
@@ -650,6 +640,21 @@
     }
     if (!validarDados({ exigirEndereco: true })) return;
     var formData = dadosDoFormulario();
+    if (formData.fulfillmentType !== "pickup") {
+      var minimoLocalidade = minimoEntregaPorEndereco(formData.address);
+      if (minimoLocalidade > 0 && integridade.subtotal < minimoLocalidade) {
+        var tarifaLocalidade = obterTarifasOficiais(formData.address);
+        var nomeLocalidade = tarifaLocalidade ? tarifaLocalidade.nome : "esta localidade";
+        var valorFaltante = minimoLocalidade - integridade.subtotal;
+        avisar(
+          "Para entrega em " + nomeLocalidade + ", o pedido mínimo é " +
+          formatarPreco(minimoLocalidade) + " em produtos. Acrescente " +
+          formatarPreco(valorFaltante) + " para continuar ou escolha retirada agendada em Bauru.",
+          "error"
+        );
+        return;
+      }
+    }
     if (modalidadeRetirada() && !formData.pickupRequestedAt) {
       avisar("Informe a data e o horário pretendidos para a retirada.", "error");
       $("customerPickupDate").focus();
