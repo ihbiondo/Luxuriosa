@@ -59,12 +59,12 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
 /* Cabeçalho das páginas descontinuadas: a marca não ultrapassa telas estreitas. */
-.topbar > .brand{
+.retired-page .topbar > .brand{
   display:block;
   width:min(360px,100%);
   max-width:100%;
 }
-.topbar > .brand img{
+.retired-page .topbar > .brand img{
   display:block;
   width:100%;
   max-width:100%;
