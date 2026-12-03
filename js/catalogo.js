@@ -907,6 +907,7 @@
       });
 
       botao.appendChild(iconeCarrinho);
+      botao.appendChild(criarElemento("span", "product-cart-label", "Adicionar"));
     }
 
 
@@ -920,6 +921,7 @@
             ? "Consultar no WhatsApp sobre " + produto.nome
             : "Adicionar " + produto.nome + " ao carrinho"
     );
+    botao.title = botao.getAttribute("aria-label");
 
 
     botao.addEventListener(
