@@ -1046,3 +1046,25 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.38),transpare
 
 /* Atalho de acesso à conta em desktop e mobile. */
 .header nav a.global-nav-link--account{border:1px solid rgba(212,175,124,.5);background:rgba(139,30,63,.24);color:#f7d7d9;font-weight:750}.header nav a.global-nav-link--account:hover{border-color:#d4af7c;background:rgba(139,30,63,.42);color:#fff}
+
+
+/* Miniaturas fotográficas reais dos produtos na Enciclopédia. */
+.ed-resource-grid .ed-card-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:160px;
+  max-height:220px;
+  padding:10px;
+  object-fit:contain;
+  object-position:center;
+  filter:none;
+  transition:transform .25s ease;
+}
+.ed-resource-grid .ed-card:hover .ed-card-photo{transform:scale(1.035)}
+@media(max-width:700px){
+  .ed-resource-grid .ed-card-photo{min-height:145px;max-height:200px;padding:8px}
+}
+@media(max-width:380px){
+  .ed-resource-grid .ed-card-photo{min-height:130px;max-height:180px;padding:6px}
+}
