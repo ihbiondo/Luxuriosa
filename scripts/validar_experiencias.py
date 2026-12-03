@@ -109,6 +109,17 @@ def main() -> int:
     if "/js/experiencias.js" not in index:
         errors.append("experiencias/index.html: script principal das experiências ausente")
 
+    if 'ageGate.addEventListener("cancel",event=>event.preventDefault())' not in script:
+        errors.append("js/experiencias.js: confirmação de maioridade não pode ser dispensada com Escape")
+
+    signs_script = read(ROOT / "js" / "signos.js", errors)
+    if 'gate.addEventListener("cancel", function (event)' not in signs_script:
+        errors.append("js/signos.js: confirmação de maioridade deve bloquear Escape")
+
+    detail_script = read(ROOT / "js" / "signo-detalhe.js", errors)
+    if 'gate.addEventListener("cancel", function (event)' not in detail_script:
+        errors.append("js/signo-detalhe.js: confirmação de maioridade deve bloquear Escape")
+
     restart = re.search(r"function restartExperience\(\)\s*\{([^}]*)\}", script)
     if not restart or "experienceSavePanel" in restart.group(1):
         errors.append("js/experiencias.js: reinício não pode acessar painel de salvamento removido")
