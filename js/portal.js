@@ -17,9 +17,9 @@ function showError() {
   const detail = document.createElement("small");
   detail.textContent = "Confira sua conexão e tente novamente.";
   const link = document.createElement("a");
-  link.href = "/login.html?next=portal%2F";
+  link.href = "/minha-conta/?next=portal%2F";
   link.className = "primary";
-  link.textContent = "Entrar novamente";
+  link.textContent = "Entrar ou criar conta";
   loading.append(title, detail, link);
 }
 
@@ -29,7 +29,7 @@ async function boot() {
     if (error) throw error;
     const user = data?.session?.user;
     if (!user) {
-      window.location.replace("/login.html?next=portal%2F");
+      window.location.replace("/minha-conta/?next=portal%2F");
       return;
     }
 
@@ -60,7 +60,7 @@ exitButton.addEventListener("click", async () => {
   try {
     const { error } = await supabase.auth.signOut();
     if (error) throw error;
-    window.location.replace("/login.html");
+    window.location.replace("/minha-conta/");
   } catch (error) {
     console.error("Falha ao sair da conta:", error);
     exitButton.disabled = false;
@@ -69,7 +69,7 @@ exitButton.addEventListener("click", async () => {
 });
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT" || !session) window.location.replace("/login.html");
+  if (event === "SIGNED_OUT" || !session) window.location.replace("/minha-conta/");
 });
 
 boot();
