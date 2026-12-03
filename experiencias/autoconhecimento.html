@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Autoconhecimento e autoestima: um encontro com você | Luxuriosa</title>
+<meta name="description" content="Uma experiência breve para refletir sobre autoestima, respeito ao próprio corpo, confiança e autoconhecimento. Gratuita, sem cadastro.">
+<link rel="canonical" href="https://luxuriosa.com.br/experiencias/autoconhecimento.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Luxuriosa">
+<meta property="og:title" content="Um encontro com você | Luxuriosa">
+<meta property="og:description" content="Seis perguntas para refletir sobre autoestima, confiança e autoconhecimento.">
+<meta property="og:url" content="https://luxuriosa.com.br/experiencias/autoconhecimento.html">
+<link rel="icon" type="image/svg+xml" href="/img/site/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#8b1e3f;--gold:#d4af7c;--ink:#24141d;--muted:#6d5d65;--paper:#fbf7f8;--line:#eadde2;--serif:"Playfair Display",Georgia,serif;--sans:Montserrat,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.7 var(--sans)}a{color:inherit;text-decoration:none}
+header{padding:16px max(22px,calc((100vw - 900px)/2));background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font:500 24px var(--serif);color:var(--wine)}.brand small{display:block;color:#96764d;font:700 8px var(--sans);letter-spacing:.2em}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:10px;color:#66545e}
+main{width:min(760px,calc(100% - 36px));margin:auto}.intro{padding:55px 0 25px}.kicker{color:#9b6d78;font-size:9px;font-weight:700;letter-spacing:.2em}
+h1{font:400 clamp(38px,7vw,58px)/1.1 var(--serif);margin:12px 0}h1 em{color:var(--wine);font-style:normal}.intro p{max-width:620px;color:var(--muted)}
+.progress{height:4px;background:#eadde2;border-radius:8px;overflow:hidden;margin:12px 0 24px}.progress span{display:block;height:100%;width:0;background:var(--wine);transition:width .2s}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,34px);margin:0 0 50px}
+.meta{font-size:9px;font-weight:700;letter-spacing:.14em;color:#98734f}.question{font:400 27px/1.25 var(--serif);margin:10px 0 22px}
+.options{display:grid;gap:10px}.option{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:12px;transition:border-color .2s,background .2s}
+.option:has(input:checked){border-color:var(--wine);background:#fcf5f7}.option input{accent-color:var(--wine);margin-top:3px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px;align-items:center}
+button{border:0;border-radius:30px;padding:13px 22px;background:var(--wine);color:white;font:600 10px var(--sans);cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}.back{background:#f4edf0;color:var(--wine)}
+.hint{font-size:10px;color:var(--muted)}.result{display:none}.result h2{font:400 34px/1.15 var(--serif);margin:10px 0}.result p{color:var(--muted)}.reflection{padding:18px;background:#fbf7f1;border-left:3px solid var(--gold);margin:20px 0;color:#65564d;font-size:12px}
+footer{padding:22px;text-align:center;color:#887780;font-size:9px;border-top:1px solid var(--line)}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.intro{padding:38px 0 20px}.question{font-size:24px}}
+</style></head>
+<body>
+<header><a class="brand" href="/">Luxuriosa<small>EXPERIÊNCIAS</small></a><nav aria-label="Navegação"><a href="/experiencias/abertas/">Todas as experiências</a><a href="/educacao/">Educação</a></nav></header>
+<main>
+<section class="intro"><span class="kicker">EXPERIÊNCIA 03 · 3 MINUTOS</span><h1>Um encontro <em>com você.</em></h1><p>Autoestima não precisa significar se sentir bem o tempo todo. Também pode ser aprender a se tratar com respeito nos dias comuns, reconhecer seus limites e descobrir o que faz sentido para você.</p><p>Responda pensando no seu momento atual. Não existe resposta certa.</p></section>
+<section class="panel" id="quiz">
+<div class="meta" id="counter">PERGUNTA 1 DE 6</div><div class="progress"><span id="bar"></span></div>
+<h2 class="question" id="question"></h2><div class="options" id="options"></div>
+<div class="actions"><button class="back" id="back" type="button" disabled>Voltar</button><span class="hint" id="hint">Escolha uma resposta para continuar.</span><button id="next" type="button" disabled>Continuar</button></div>
+</section>
+<section class="panel result" id="result" aria-live="polite"><span class="kicker">SUA REFLEXÃO</span><h2 id="resultTitle"></h2><p id="resultText"></p><div class="reflection" id="reflection"></div><div class="actions"><a href="/experiencias/abertas/"><button type="button">Ver outras experiências</button></a><button class="back" id="again" type="button">Refazer</button></div></section>
+</main><footer>Luxuriosa · Sinta-se ainda mais você.</footer>
+<script>
+(()=>{
+const questions=[
+{q:"Quando você pensa em si, qual atitude gostaria de praticar mais?",a:[["Acolhimento","Me tratar com mais gentileza, inclusive quando erro."],["Confiança","Reconhecer minhas qualidades sem me diminuir."],["Autonomia","Respeitar minhas vontades e escolher por mim."]]},
+{q:"Ao perceber algo no seu corpo de que não gosta, o que costuma ajudar?",a:[["Acolhimento","Lembrar que meu valor não depende da aparência."],["Confiança","Olhar para meu corpo com menos comparação."],["Autonomia","Decidir o que quero mudar ou manter sem pressão externa."]]},
+{q:"Qual situação mais merece sua atenção neste momento?",a:[["Acolhimento","Tenho sido muito exigente comigo."],["Confiança","Tenho dificuldade em reconhecer o que faço bem."],["Autonomia","Às vezes deixo expectativas alheias guiarem minhas escolhas."]]},
+{q:"O que faz você se sentir mais confortável sendo quem é?",a:[["Acolhimento","Ter espaço para descansar e não precisar dar conta de tudo."],["Confiança","Ser reconhecido(a) e valorizado(a) pelo que sou."],["Autonomia","Poder expressar minhas ideias, gostos e limites."]]},
+{q:"Quando se compara com outras pessoas, qual lembrete seria mais útil?",a:[["Acolhimento","Minha jornada merece paciência."],["Confiança","Não preciso competir para ter valor."],["Autonomia","Posso construir meus próprios critérios de satisfação."]]},
+{q:"Que pequeno passo parece possível para esta semana?",a:[["Acolhimento","Reservar um momento de descanso sem culpa."],["Confiança","Anotar algo de que me orgulho."],["Autonomia","Dizer com clareza um desejo ou limite importante."]]}
+];
+const labels=["Acolhimento","Confiança","Autonomia"];
+const outcomes={
+"Acolhimento":["Gentileza também é força","Talvez seu próximo passo seja diminuir a cobrança. Você não precisa transformar tudo de uma vez. Comece observando como fala consigo e permita-se o mesmo cuidado que ofereceria a alguém querido.","Experimente escolher uma pausa pequena e realista. Descansar, pedir ajuda ou reconhecer um dia difícil também são formas de autocuidado."],
+"Confiança":["Reconheça o que já existe","Você pode estar precisando enxergar suas qualidades com mais justiça. Confiança não é ausência de insegurança: é não deixar que ela conte a história inteira sobre você.","Registre uma conquista, habilidade ou atitude sua — mesmo que pareça simples. Dê a ela o devido valor."],
+"Autonomia":["Suas escolhas merecem espaço","Pode ser um bom momento para se aproximar do que você realmente deseja, sem viver apenas para corresponder a expectativas externas.","Escolha uma situação pequena para expressar uma preferência ou estabelecer um limite com respeito."]
+};
+let index=0,answers=[];
+const $=id=>document.getElementById(id);
+function render(){
+$("counter").textContent="PERGUNTA "+(index+1)+" DE "+questions.length;
+$("bar").style.width=((index)/questions.length*100)+"%";
+$("question").textContent=questions[index].q;
+$("options").innerHTML=questions[index].a.map((a,i)=>'<label class="option"><input type="radio" name="answer" value="'+i+'" '+(answers[index]===i?"checked":"")+'><span><strong>'+a[0]+'</strong><br>'+a[1]+'</span></label>').join("");
+$("back").disabled=index===0;$("next").disabled=answers[index]===undefined;
+$("next").textContent=index===questions.length-1?"Ver minha reflexão":"Continuar";
+$("hint").textContent=answers[index]===undefined?"Escolha uma resposta para continuar.":"Resposta selecionada.";
+$("options").querySelectorAll("input").forEach(input=>input.addEventListener("change",()=>{answers[index]=Number(input.value);$("next").disabled=false;$("hint").textContent="Resposta selecionada.";}));
+}
+function finish(){
+const counts=[0,0,0];answers.forEach(a=>counts[a]++);
+const max=Math.max(...counts),winner=counts.indexOf(max),data=outcomes[labels[winner]];
+$("quiz").style.display="none";$("result").style.display="block";$("bar").style.width="100%";
+$("resultTitle").textContent=data[0];$("resultText").textContent=data[1];$("reflection").textContent=data[2];
+}
+$("next").addEventListener("click",()=>{if(answers[index]===undefined)return;if(index<questions.length-1){index++;render()}else finish()});
+$("back").addEventListener("click",()=>{if(index>0){index--;render()}});
+$("again").addEventListener("click",()=>{index=0;answers=[];$("result").style.display="none";$("quiz").style.display="block";render()});
+render();
+})();
+</script></body></html>
