@@ -143,7 +143,10 @@ try {
     .filter({ hasText: product.nome })
     .first();
   await card.waitFor({ state: "visible" });
-  await card.locator("button.product-cart-button").click();
+  const addButton = card.locator("button.product-cart-button");
+  assert.equal(await addButton.locator(".product-cart-label").textContent(), "Adicionar",
+    "A ação de compra precisa exibir o rótulo Adicionar.");
+  await addButton.click();
 
   await page.locator("#cart.open").waitFor({ state: "visible" });
   await page.waitForFunction(() =>
@@ -167,6 +170,10 @@ try {
   await page.locator("#cartFulfillmentMethod").selectOption("delivery");
   await page.locator("#cartCheckout").click();
   await page.locator("#customerOverlay:not([hidden])").waitFor({ state: "visible" });
+  assert.equal(await page.locator("#customerEmail").count(), 0,
+    "O checkout não deve solicitar e-mail.");
+  assert.equal(await page.locator("#customerMarketingWhatsAppOptIn").isChecked(), false,
+    "A autorização de mensagens deve começar desmarcada.");
 
   await page.locator("#customerName").fill("Cliente de Teste");
   await page.locator("#customerPhone").fill("(14) 99999-9999");
