@@ -133,6 +133,8 @@ test("o WhatsApp recebe resumo completo com emojis, indentação e quebras de li
 test("checkout mantém somente os dados necessários para a solicitação pelo WhatsApp", () => {
   assert.match(client, /function iniciarFinalizacao\(\)/);
   assert.match(client, /function abrir\(\)/);
+  assert.match(client, /var registroPedidoTentado = false;/);
+  assert.match(client, /var registrarPedidoAgora = !registroPedidoTentado;/);
   assert.match(client, /form\.addEventListener\("submit", revisarPedido\)/);
   assert.match(client, /customerWhatsAppButton/);
   for (const field of [
