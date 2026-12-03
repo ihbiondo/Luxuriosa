@@ -849,6 +849,13 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <div class="field"><label for="signupPassword">Senha</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" title="Use pelo menos 8 caracteres, incluindo letras e números." aria-describedby="signupPasswordHelp" required><small id="signupPasswordHelp">Pelo menos 8 caracteres, com letras e números.</small></div>
               <div class="field"><label for="confirmPassword">Confirme a senha</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
               <div class="field full"><label class="age-confirmation" for="signupAgeConfirmation"><input id="signupAgeConfirmation" type="checkbox" required><span>Confirmo que tenho 18 anos ou mais.</span></label></div>
+              <div class="field full">
+                <label for="signupAggregatedConsent" style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
+                  <input id="signupAggregatedConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
+                  <span>Permitir uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui nome, contato, endereço ou histórico individual de compras.</span>
+                </label>
+                <small>Autorização opcional, que pode ser alterada depois em Privacidade e autorizações.</small>
+              </div>
             </div>
             <div class="actions"><button class="primary" type="submit">CRIAR MINHA CONTA</button></div>
             <p class="legal">Não é necessário informar WhatsApp, endereço ou preferências para criar sua conta. Você poderá completar os dados pessoais depois. Usaremos seu e-mail para autenticação e gestão do acesso; mensagens promocionais só serão enviadas com autorização específica. Consulte a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
@@ -1634,7 +1641,12 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
           password,
           options: {
             emailRedirectTo: emailRedirectUrl.toString(),
-            data: displayName ? { display_name: displayName } : {}
+            data: {
+              ...(displayName ? { display_name: displayName } : {}),
+              account_aggregated_consent: $("signupAggregatedConsent").checked === true,
+              account_consent_version: ACCOUNT_CONSENT_VERSION,
+              account_aggregated_consent_event_key: crypto.randomUUID()
+            }
           }
         });
       } catch (error) {
