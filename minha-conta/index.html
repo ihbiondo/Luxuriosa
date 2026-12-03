@@ -1626,12 +1626,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       const emailRedirectUrl = new URL(window.location.pathname, window.location.origin);
       if (allowedNext.has(next)) emailRedirectUrl.searchParams.set("next", next);
       if (allowedRedirects.has(requestedPage)) emailRedirectUrl.searchParams.set("redirect", requestedPage);
-
-      if (next === "clube.html") {
-        try { localStorage.setItem("luxuriosa_after_auth", "clube.html"); } catch (_) {}
-      }
-
-      setBusy(signupForm, true, "CRIANDO SUA CONTA...");
+setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       let signupResult;
       try {
         signupResult = await supabase.auth.signUp({
