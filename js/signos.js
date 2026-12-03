@@ -90,6 +90,9 @@
     const confirm = document.getElementById("ageConfirm");
     if (!gate || !confirm || typeof gate.showModal !== "function") return;
 
+    gate.addEventListener("cancel", function (event) {
+      event.preventDefault();
+    });
     gate.showModal();
     confirm.addEventListener("click", function () {
       try { localStorage.setItem(AGE_KEY, "1"); } catch (_) {}
