@@ -241,7 +241,7 @@
     setupAgeGate();
     if (!root || !signId) return;
     try {
-      const response = await fetch(DATA_URL, { headers: { Accept: "application/json" }, cache: "no-cache" });
+      const response = await fetch(DATA_URL, { headers: { Accept: "application/json" }, cache: "default" });
       if (!response.ok) throw new Error("Não foi possível carregar os dados dos signos.");
       const data = await response.json();
       if (data.schemaVersion !== 1 || !Array.isArray(data.signs)) throw new Error("Base de signos inválida.");
