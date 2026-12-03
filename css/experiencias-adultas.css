@@ -1,0 +1,22 @@
+
+.ea-adult-kicker{color:#98706e;font-size:9px;font-weight:700;letter-spacing:.2em}
+.ea-adult-label{display:inline-flex;padding:5px 9px;border-radius:30px;background:#f6eaf0;color:#8b1e3f;font-size:9px;font-weight:700;letter-spacing:.1em}
+.ea-age-dialog{width:min(calc(100% - 30px),520px);padding:26px;border:1px solid #d4af7c;border-radius:16px;background:#21151c;color:#fff7f8;box-shadow:0 24px 90px #000b}
+.ea-age-dialog::backdrop{background:#090609e8;backdrop-filter:blur(5px)}
+.ea-age-mark{display:grid;place-items:center;width:44px;height:44px;margin-bottom:16px;border:1px solid #d4af7c;border-radius:50%;color:#d4af7c;font:25px "Playfair Display",Georgia,serif}
+.ea-age-dialog small{color:#d4af7c;font-size:8px;font-weight:700;letter-spacing:.17em}
+.ea-age-dialog h2{margin:9px 0;font:400 clamp(27px,5vw,35px)/1.2 "Playfair Display",Georgia,serif}
+.ea-age-dialog p{color:#d7c8cf;font-size:12px;line-height:1.8}
+.ea-age-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:21px}
+.ea-age-actions button{min-height:46px;padding:10px 16px;border:1px solid #d4af7c;border-radius:8px;background:#d4af7c;color:#21151c;font:700 11px Montserrat,Arial,sans-serif;cursor:pointer}
+.ea-age-actions a{color:#e0cdd4;font-size:11px;text-decoration:underline}
+.ea-adult-card{border-color:#d8bdc8;background:linear-gradient(145deg,#fff,#fcf5f7)}
+.ea-adult-card .tag{background:#f6eaf0;color:#8b1e3f}
+.ea-adult-card strong{color:#8b1e3f}
+.ea-adult-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 40px}
+.ea-adult-page .ea-hero{padding-top:54px}
+.ea-scale{display:grid;gap:8px;margin:12px 0}
+.ea-scale label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--ea-line);border-radius:9px;cursor:pointer}
+.ea-scale input{margin-top:4px;accent-color:var(--ea-wine)}
+.ea-copy{padding:15px;border:1px solid var(--ea-line);border-radius:10px;background:#fff;color:var(--ea-ink);font-size:13px;line-height:1.8;white-space:pre-wrap}
+@media(max-width:640px){.ea-adult-grid{grid-template-columns:1fr}.ea-age-actions{display:grid}.ea-age-actions button{width:100%}}
