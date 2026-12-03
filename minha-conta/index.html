@@ -1257,17 +1257,24 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       if (metadataResult.error) throw metadataResult.error;
     }
 
+    let preservedFavoriteColors = [];
+
     async function loadAccountData(user) {
-      const [profileResult, addressResult, consentResult, contactConsentResult] = await Promise.all([
+      const [profileResult, addressResult, preferencesResult, consentResult, contactConsentResult] = await Promise.all([
         supabase.from("profiles").select("username, full_name, display_name, phone, birth_date").eq("id", user.id).maybeSingle(),
         supabase.from("addresses").select("id, postal_code, street, number, complement, neighborhood, city, state").eq("user_id", user.id).eq("is_default", true).maybeSingle(),
+        supabase.from("preferences").select("favorite_colors").eq("user_id", user.id).maybeSingle(),
         supabase.from("account_data_consents").select("purpose, granted, consent_text_version, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
         supabase.from("contact_consents").select("granted, consent_text_version, created_at").eq("user_id", user.id).eq("channel", "whatsapp").eq("purpose", "marketing").order("created_at", { ascending: false }).limit(1).maybeSingle()
       ]);
       if (profileResult.error) throw profileResult.error;
       if (addressResult.error) throw addressResult.error;
+      if (preferencesResult.error) throw preferencesResult.error;
       if (consentResult.error) throw consentResult.error;
       if (contactConsentResult.error) throw contactConsentResult.error;
+      preservedFavoriteColors = Array.isArray(preferencesResult.data?.favorite_colors)
+        ? preferencesResult.data.favorite_colors
+        : [];
       const latestConsent = new Map();
       (consentResult.data || []).forEach(row => {
         if (!latestConsent.has(row.purpose)) latestConsent.set(row.purpose, row);
@@ -1524,7 +1531,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             p_full_name: fullName,
             p_birth_date: birth,
             p_phone: $("accountPhone").value.trim(),
-            p_favorite_colors: [],
+            p_favorite_colors: preservedFavoriteColors,
             p_postal_code: address.postalCode,
             p_street: address.street,
             p_number: address.number,
