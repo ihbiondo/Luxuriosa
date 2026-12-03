@@ -684,7 +684,4 @@
 }
 
 
-/* Conta aparece no painel mobile, mas fica no botão do cabeçalho em desktop. */
-@media (min-width: 1200px) {
-  header .navlinks .nav-drawer-account-area { display: none !important; }
-}
+/* Minha conta permanece como item normal da navegação desktop e mobile. */
