@@ -51,7 +51,7 @@
   <div class="wrap">
     <header>
       <a href="/" aria-label="Luxuriosa - início" style="text-decoration:none"><span class="brand">LUXURIOSA<small>LINGERIE &amp; INTIMIDADE</small></span></a>
-      <a class="back" href="/login.html">Voltar à minha conta</a>
+      <a class="back" href="/minha-conta/">Voltar à minha conta</a>
     </header>
     <main>
       <section class="intro">
@@ -270,7 +270,7 @@
         if(sessionError)throw sessionError;
         if(!session?.user){
           $("orders").replaceChildren();
-          const box=el("div","message empty");box.append(el("strong","","Entre na sua conta para acompanhar seus pedidos."),el("p","","Por segurança, o histórico não é consultado por número de pedido ou link público."),Object.assign(el("a","button","ENTRAR NA MINHA CONTA"),{href:"/login.html?redirect=meus-pedidos/"}));
+          const box=el("div","message empty");box.append(el("strong","","Entre na sua conta para acompanhar seus pedidos."),el("p","","Por segurança, o histórico não é consultado por número de pedido ou link público."),Object.assign(el("a","button","ENTRAR NA MINHA CONTA"),{href:"/minha-conta/?redirect=meus-pedidos/"}));
           $("orders").append(box);$("lastUpdated").textContent="Acesso restrito a clientes autenticados.";return;
         }
         const user=session.user;
@@ -281,7 +281,7 @@
         const ids=(orders||[]).map(o=>o.id);let items=[];
         if(ids.length){const result=await supabase.from("order_items").select("order_id,product_id,product_name,quantity,unit_price,line_total").in("order_id",ids);if(result.error)throw result.error;items=result.data||[];}
         const container=$("orders");container.replaceChildren();
-        if(!orders||!orders.length){const empty=el("div","message empty");empty.append(el("strong","","Você ainda não tem pedidos."),el("p","","Quando concluir uma compra com sua conta Luxuriosa, ela aparecerá aqui."),Object.assign(el("a","button","IR PARA A LOJA"),{href:"/loja.html"}));container.append(empty);}
+        if(!orders||!orders.length){const empty=el("div","message empty");empty.append(el("strong","","Você ainda não tem pedidos vinculados."),el("p","","As compras realizadas enquanto você estiver conectado à sua conta aparecem automaticamente aqui. Compras anteriores feitas como visitante podem precisar de uma conferência para serem associadas com segurança."),Object.assign(el("a","button","IR PARA A LOJA"),{href:"/loja.html"}));container.append(empty);}
         else orders.forEach(order=>container.append(renderOrder(order,items)));
         $("lastUpdated").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR");
       }catch(error){console.error("Falha ao carregar acompanhamento:",error);$("orders").replaceChildren(el("div","message","Não foi possível consultar seus pedidos agora. Atualize a página ou entre novamente na sua conta."));$("lastUpdated").textContent="Consulta indisponível";}
