@@ -17,6 +17,26 @@ test("a página de acesso não oferece cadastro nem login de conta", () => {
   }
 });
 
+
+test("a conta exibe cadastro simplificado e acesso ao histórico", () => {
+  const html = read("minha-conta/index.html");
+  assert.ok(html.includes('<div id="authArea">'));
+  assert.ok(!/#authArea\\s*\\{\\s*display\\s*:\\s*none/i.test(html), "A autenticação não pode ficar escondida para visitantes.");
+  for (const id of ["signupEmail", "signupPassword", "confirmPassword", "signupAgeConfirmation"]) {
+    assert.ok(html.includes('id="' + id + '"'), "Campo de cadastro ausente: " + id);
+  }
+  assert.ok(!html.includes('id="username"'), "Usuário não é exigido no cadastro simplificado.");
+  assert.ok(!html.includes('id="phone"'), "WhatsApp não é exigido no cadastro simplificado.");
+  assert.ok(html.includes('class="account-orders-link" href="/meus-pedidos/"'));
+});
+
+test("o histórico de compras exige sessão e direciona visitantes ao cadastro real", () => {
+  const html = read("meus-pedidos/index.html");
+  assert.ok(html.includes('.eq("customer_id",user.id)'));
+  assert.ok(html.includes('/minha-conta/?redirect=meus-pedidos/'));
+  assert.ok(html.includes('href="/minha-conta/"'));
+});
+
 test("o perfil existente continua com endereço opcional", () => {
   const html = read("minha-conta/index.html");
   for (const id of [
