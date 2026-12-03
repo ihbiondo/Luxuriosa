@@ -812,7 +812,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
   <div class="shell">
     <header class="top">
       <a class="brand brand-logo" href="/" aria-label="Luxuriosa — início"><img src="/img/site/logo-usuario-luxuriosa.webp" alt="Luxuriosa"></a>
-      <a class="back" href="/loja.html">← Voltar à loja</a>
+      <a class="back" href="/catalogo/">← Voltar à loja</a>
     </header>
 
     <main>
@@ -1344,25 +1344,13 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         activeUserId = user.id;
         const requestedPage = new URLSearchParams(window.location.search).get("redirect");
         let resumeCheckout = false;
-        let returnToClub = new URLSearchParams(window.location.search).get("next") === "clube.html";
-        const returnToConquistas = new URLSearchParams(window.location.search).get("next") === "portal/conquistas/";
         const returnToPortal = new URLSearchParams(window.location.search).get("next") === "portal/";
         try {
           resumeCheckout = localStorage.getItem("luxuriosa_checkout_after_login") === "1";
           if (resumeCheckout) localStorage.removeItem("luxuriosa_checkout_after_login");
-          returnToClub = returnToClub || localStorage.getItem("luxuriosa_after_auth") === "clube.html";
-          if (returnToClub) localStorage.removeItem("luxuriosa_after_auth");
         } catch (_) {}
         if (resumeCheckout) {
           window.location.replace("/loja.html?retomar-checkout=1");
-          return;
-        }
-        if (returnToClub) {
-          window.location.replace("/clube.html");
-          return;
-        }
-        if (returnToConquistas) {
-          window.location.replace("/portal/conquistas/");
           return;
         }
         if (returnToPortal) {
