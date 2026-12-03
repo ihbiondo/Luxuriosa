@@ -1395,11 +1395,11 @@ assert.ok(result.mobileMenu?.navigationHierarchyCorrect,
   "O menu mobile deve exibir somente os sete links aprovados, em lista plana e sem destaques ou submenus: " +
   JSON.stringify(result.mobileMenu));
 assert.deepEqual(result.experiencesPresentationOrder?.categories,
-  ["Conexão a dois", "Astrologia", "Quizzes", "Desafios"],
-  "As categorias da página Experiências devem priorizar Conexão a dois e Astrologia.");
+  ["Conexão a dois", "Astrologia", "Quizzes", "Desafios", "Mais experiências", "Área 18+"],
+  "A vitrine deve priorizar Conexão a dois e Astrologia e preservar as demais categorias.");
 assert.deepEqual(result.experiencesPresentationOrder?.featured,
-  ["Conexão a dois.", "Seu signo, suas descobertas.", "Descubra seu estilo.", "Mitos ou verdades?", "Pequenas descobertas."],
-  "Os cards em destaque da página Experiências devem seguir a nova prioridade.");
+  ["Conexão a dois.", "Seu signo, suas descobertas.", "Descubra seu estilo.", "Mitos ou verdades?", "Pequenas descobertas.", "Mais experiências, no seu ritmo."],
+  "Os cards em destaque da página Experiências devem seguir a ordem atual.");
 assert.deepEqual(result.experiencesPresentationOrder?.filters,
   ["all", "couple", "astrology", "quiz", "challenge", "favorites"],
   "Os filtros devem seguir a nova prioridade de categorias.");
