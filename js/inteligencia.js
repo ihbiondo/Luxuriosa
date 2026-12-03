@@ -300,6 +300,11 @@
     }, visitRequestFields(visit));
     if (options.product_id != null) payload.product_id = String(options.product_id).slice(0, 100);
     if (Number.isInteger(options.quantity) && options.quantity >= 1 && options.quantity <= 99) payload.quantity = options.quantity;
+    if (["navigation", "product", "cta", "whatsapp"].indexOf(options.target_type) >= 0) payload.target_type = options.target_type;
+    if (options.target_path === "whatsapp") payload.target_path = "whatsapp";
+    else if (typeof options.target_path === "string" && options.target_path.charAt(0) === "/" &&
+             options.target_path.length <= 300 && options.target_path.indexOf("?") === -1 &&
+             options.target_path.indexOf("#") === -1) payload.target_path = options.target_path;
     return send(payload).then(function (result) {
       if (eventName === "page_view") lastPageViewVisitId = visit.visit_id;
       visit.last_activity_at = Date.now();
@@ -355,12 +360,62 @@
     }, HEARTBEAT_INTERVAL_MS);
   }
 
+  var lastAnalyticsClickAt = 0;
+  function trackAnalyticsClick(event) {
+    if (!analyticsConsentGranted()) return;
+    var target = event.target;
+    var cta = target && target.closest ? target.closest("button[data-analytics-track='cta']") : null;
+    var timestamp = Date.now();
+    if (cta && !cta.closest("form,[data-no-analytics]")) {
+      if (timestamp - lastAnalyticsClickAt >= 500) {
+        lastAnalyticsClickAt = timestamp;
+        registrarEvento("cta_click", { target_type: "cta" });
+      }
+      return;
+    }
+    var link = target && target.closest ? target.closest("a[href]") : null;
+    if (!link || link.closest("form,[data-no-analytics]")) return;
+    var href = link.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || /^javascript:/i.test(href)) return;
+    var destination;
+    try { destination = new URL(href, window.location.href); } catch (_) { return; }
+    var host = String(destination.hostname || "").toLowerCase();
+    if (/(^|\.)wa\.me$/.test(host) || /(^|\.)whatsapp\.com$/.test(host)) {
+      if (timestamp - lastAnalyticsClickAt >= 500) {
+        lastAnalyticsClickAt = timestamp;
+        registrarEvento("whatsapp_click", { target_type: "whatsapp", target_path: "whatsapp" });
+      }
+      return;
+    }
+    if (destination.origin !== window.location.origin) return;
+    var targetPath = destination.pathname || "/";
+    if (!targetPath.startsWith("/") || targetPath.length > 300 ||
+        targetPath.indexOf("?") >= 0 || targetPath.indexOf("#") >= 0) return;
+    if (targetPath === (window.location.pathname || "/") && !destination.hash) return;
+    var productNode = link.closest("[data-product-id]");
+    var productId = productNode ? productNode.getAttribute("data-product-id") : link.getAttribute("data-product-id");
+    var productMatch = targetPath.match(/^\/produtos\/(\d+)(?:-|\/|$)/i);
+    if (!productId && productMatch) productId = productMatch[1];
+    if (productId && /^[-a-z0-9_]{1,100}$/i.test(String(productId))) {
+      if (timestamp - lastAnalyticsClickAt >= 500) {
+        lastAnalyticsClickAt = timestamp;
+        registrarEvento("product_click", {
+          product_id: String(productId), target_type: "product", target_path: targetPath
+        });
+      }
+    } else if (timestamp - lastAnalyticsClickAt >= 500) {
+      lastAnalyticsClickAt = timestamp;
+      registrarEvento("navigation_click", { target_type: "navigation", target_path: targetPath });
+    }
+  }
+
   function installVisitActivityListeners() {
     if (activityListenersInstalled) return;
     activityListenersInstalled = true;
     ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (eventName) {
       document.addEventListener(eventName, markVisitActivity, true);
     });
+    document.addEventListener("click", trackAnalyticsClick, true);
     document.addEventListener("visibilitychange", function () {
       if (!analyticsConsentGranted()) {
         clearPendingCartSnapshot();
