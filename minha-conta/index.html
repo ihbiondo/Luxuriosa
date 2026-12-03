@@ -581,7 +581,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
   
   
     /* Página dedicada de cadastro */
-    #authArea{display:none!important}
+    /* Acesso público à conta: os formulários de login e cadastro são exibidos quando não há sessão. */
     #signedInArea .account-home,#signedInArea .orders-panel{display:none!important}
     #signedInArea .account-box{display:block!important;max-width:900px;margin:0 auto;padding:clamp(18px,3vw,30px)}
     #signedInArea .account-section{display:block!important;margin:14px 0}
@@ -804,6 +804,9 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     }
     @media(prefers-reduced-motion:reduce){#signedInArea *{scroll-behavior:auto!important;transition:none!important}}
 
+    .account-orders-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin:14px 0 20px;padding:12px 15px;border:1px solid rgba(139,30,63,.32);border-radius:9px;background:rgba(139,30,63,.08);color:var(--gold);font-size:11px;font-weight:700;text-decoration:none}
+    .account-orders-link:hover{border-color:var(--gold);background:rgba(139,30,63,.14)}
+    .account-orders-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   </style>
 </head>
 <body>
@@ -871,6 +874,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         <div id="signedInArea" class="hidden">
           <div class="account-box">
             <p class="account-email">Conta vinculada a <strong id="accountEmail"></strong></p>
+            <a class="account-orders-link" href="/meus-pedidos/">Acompanhar histórico de compras <span aria-hidden="true">→</span></a>
             <p><a id="adminDashboardLink" class="hidden" href="#" rel="nofollow">Acessar Gestão Luxuriosa →</a></p>
             <form id="emailChangeForm" class="account-form email-change-form">
               <div class="section-label">E-mail de acesso</div>
