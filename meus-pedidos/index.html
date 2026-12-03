@@ -71,8 +71,12 @@
       <div class="toolbar"><span id="lastUpdated" class="muted">Consultando seus pedidos…</span><button id="refresh" type="button">ATUALIZAR</button></div>
       <form id="claimHistoryForm" class="history-note">
         <strong>Associar compras anteriores</strong>
-        <p>Entre com o mesmo e-mail informado ao gerar o pagamento e compartilhe o WhatsApp usado no pedido. Conferimos os dois dados antes de liberar o histórico.</p>
-        <p class="share-help">Compras antigas sem esses dados registrados podem precisar de conferência pelo <a href="/atendimento.html">atendimento</a>.</p>
+        <p>Informe o nome completo e o WhatsApp usados na compra. A consulta só é feita depois que você entra na sua conta.</p>
+        <p class="share-help">Digite os dados como foram informados no pedido. Compras muito antigas ou com dados diferentes podem precisar de conferência pelo <a href="/atendimento.html">atendimento</a>.</p>
+        <div class="share-field">
+          <label for="historyName">Nome completo usado na compra</label>
+          <input id="historyName" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Nome informado no pedido" required>
+        </div>
         <div class="share-field">
           <label for="historyPhone">WhatsApp usado na compra, com DDD</label>
           <input id="historyPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="(14) 99999-9999" required>
@@ -311,6 +315,7 @@
       event.preventDefault();
       const button = $("claimHistoryButton");
       const feedback = $("claimHistoryFeedback");
+      const name = $("historyName").value.trim();
       const phone = $("historyPhone").value.trim();
       button.disabled = true;
       button.textContent = "CONFERINDO DADOS...";
@@ -325,7 +330,7 @@
           throw new Error("Confirme o e-mail da sua conta antes de associar compras.");
         }
         const { data, error } = await supabase.functions.invoke("claim-order-history", {
-          body: { phone }
+          body: { name, phone }
         });
         if (error) throw error;
         if (data?.linked_count > 0 || data?.already_linked_count > 0) {
