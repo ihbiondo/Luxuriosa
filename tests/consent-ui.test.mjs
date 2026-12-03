@@ -79,8 +79,8 @@ test("disponibiliza preferências de privacidade em Educação e Experiências s
 
 test("explica o compartilhamento estatístico separado de dados pessoais na política", () => {
   assert.match(privacy, /autorização opcional de compartilhamento estatístico/);
-  assert.match(privacy, /indicadores estatísticos que tenham sido efetivamente agregados e anonimizados/);
-  assert.match(privacy, /não inclui nome, e-mail, telefone, endereço, identificador de conta ou sessão/);
+  assert.match(privacy, /indicadores estatísticos que tenham sido\\s+efetivamente agregados e anonimizados/);
+  assert.match(privacy, /não inclui\\s+nome, e-mail, telefone, endereço, identificador de conta ou sessão/);
   assert.match(privacy, /recusá-la não impede o cadastro, as compras ou o atendimento/);
 });
 
