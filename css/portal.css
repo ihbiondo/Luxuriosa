@@ -57,3 +57,16 @@ button{font:inherit}
 }
 :focus-visible{outline:3px solid rgba(139,30,63,.35);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Cabeçalho das páginas descontinuadas: a marca não ultrapassa telas estreitas. */
+.retired-page .topbar > .brand{
+  display:block;
+  width:min(360px,100%);
+  max-width:100%;
+}
+.retired-page .topbar > .brand img{
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+}

@@ -208,6 +208,7 @@ const result = {
   pageErrors: [],
   productGalleries: [],
   productGalleryFailures: [],
+  retiredBrandChecks: [],
   simpleSignup: {
     checks: [],
     failures: []
@@ -225,6 +226,44 @@ page.on("pageerror", error => {
 });
 
 try {
+  // Verifica que as páginas descontinuadas não ampliam a tela por causa da logo.
+  for (const route of ["/clube/", "/portal/conquistas/"]) {
+    for (const width of [320, 360, 390]) {
+      const viewport = { name: "mobile-" + width, width, height: 844 };
+      const response = await openPage(page, route, viewport);
+      assert.ok(!response || response.status() < 400, route + " deve responder sem erro");
+
+      const logo = page.locator("body.retired-page .topbar > .brand img");
+      await logo.waitFor({ state: "visible" });
+      await page.waitForFunction(() => {
+        const image = document.querySelector("body.retired-page .topbar > .brand img");
+        return Boolean(image && image.complete && image.naturalWidth > 0);
+      });
+
+      const audit = await page.evaluate(() => {
+        const brand = document.querySelector("body.retired-page .topbar > .brand");
+        const image = brand?.querySelector("img");
+        const brandRect = brand?.getBoundingClientRect();
+        const imageRect = image?.getBoundingClientRect();
+        return {
+          viewport: innerWidth,
+          documentWidth: document.documentElement.scrollWidth,
+          brandWidth: Math.round(brandRect?.width || 0),
+          imageWidth: Math.round(imageRect?.width || 0),
+          imageRight: Math.round(imageRect?.right || 0),
+          imageLoaded: Boolean(image?.complete && image.naturalWidth > 0)
+        };
+      });
+
+      result.retiredBrandChecks.push({ route, ...audit });
+      assert.ok(audit.documentWidth <= width + 1, route + " não deve ter overflow em " + width + "px");
+      assert.ok(audit.imageRight <= width + 1, "Logo não deve ultrapassar a tela em " + route + " a " + width + "px");
+      assert.ok(audit.imageWidth <= audit.brandWidth + 1, "Logo deve respeitar a largura do link em " + route);
+      assert.ok(audit.imageLoaded, "Logo deve carregar em " + route);
+    }
+  }
+  console.log("[retired-brand-responsive]", JSON.stringify(result.retiredBrandChecks));
+
   // Verifica que a antiga tela de login não oferece criação de conta.
   const accountFreeViewports = [
     { name: "mobile-320", width: 320, height: 740 },
