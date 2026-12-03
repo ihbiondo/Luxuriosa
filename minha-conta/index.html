@@ -1286,7 +1286,12 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       (consentResult.data || []).forEach(row => {
         if (!latestConsent.has(row.purpose)) latestConsent.set(row.purpose, row);
       });
-      $("accountAggregatedConsent").checked = latestConsent.get("aggregated_insights_sharing")?.granted === true && latestConsent.get("aggregated_insights_sharing")?.consent_text_version === ACCOUNT_CONSENT_VERSION;
+      const aggregatedConsent = latestConsent.get("aggregated_insights_sharing");
+      const aggregatedConsentCurrent = aggregatedConsent?.granted === true &&
+        aggregatedConsent?.consent_text_version === ACCOUNT_CONSENT_VERSION;
+      const aggregatedConsentNeedsReview = aggregatedConsent?.granted === true &&
+        aggregatedConsent?.consent_text_version !== ACCOUNT_CONSENT_VERSION;
+      $("accountAggregatedConsent").checked = aggregatedConsentCurrent;
       const contactConsent = contactConsentResult.data;
       const whatsappMarketingActive = contactConsent?.granted === true &&
         contactConsent?.consent_text_version === CONTACT_MARKETING_CONSENT_VERSION;
@@ -1298,9 +1303,11 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
           : contactConsent.granted
             ? "Existe um registro anterior de autorização. Revise e salve sua escolha para atualizar a preferência."
             : "Sem autorização ativa para ofertas por WhatsApp.";
-      $("accountConsentStatus").textContent = consentResult.data?.length
-        ? "Autorizações opcionais registradas. Última atualização: " + new Date(consentResult.data[0].created_at).toLocaleString("pt-BR") + "."
-        : "Nenhuma autorização opcional ativa. Os recursos essenciais da conta continuam funcionando.";
+      $("accountConsentStatus").textContent = aggregatedConsentNeedsReview
+        ? "Sua autorização anterior foi registrada em uma versão anterior do aviso. Leia o texto atualizado acima e marque novamente a opção caso deseje manter essa autorização."
+        : consentResult.data?.length
+          ? "Autorizações opcionais registradas. Última atualização: " + new Date(consentResult.data[0].created_at).toLocaleString("pt-BR") + "."
+          : "Nenhuma autorização opcional ativa. Os recursos essenciais da conta continuam funcionando.";
       const profile = profileResult.data || {};
       const address = addressResult.data || {};
       $("accountEmail").textContent = user.email || "";
