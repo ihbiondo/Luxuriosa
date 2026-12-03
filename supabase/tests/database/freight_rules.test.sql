@@ -22,9 +22,15 @@ select is((select club_delivery_fee_cents from public.fulfillment_sla_rules wher
 select is((select automatic_payment_enabled from public.fulfillment_sla_rules where city_normalized = 'borebi'), false, 'Pagamento automático de Borebi permanece desativado até configurar os prazos');
 select is((select active from public.fulfillment_sla_rules where city_normalized = 'borebi'), true, 'Borebi permanece disponível para consulta administrativa');
 
--- Cenários reais da cotação: visitante, membro sem perfil completo, revogação e consentimento antigo.
+-- Cenários da cotação. Os eventos são inseridos pelo papel de teste e revertidos no fim.
 insert into auth.users (id, email)
 values ('32000000-0000-4000-8000-000000000003', 'club-shipping-test@test.invalid');
+
+insert into public.account_data_consents
+  (user_id, purpose, granted, source, consent_text_version, event_key)
+values
+  ('32000000-0000-4000-8000-000000000003', 'aggregated_insights_sharing', true, 'signup',
+   'luxuriosa-account-data-v2-2026-11', '42000000-0000-4000-8000-000000000001');
 
 set local role anon;
 set local request.jwt.claim.sub = '';
@@ -44,16 +50,6 @@ reset role;
 set local role authenticated;
 set local request.jwt.claim.sub = '32000000-0000-4000-8000-000000000003';
 
-select ok(
-  public.record_account_data_consent(
-    'aggregated_insights_sharing',
-    true,
-    'signup',
-    '42000000-0000-4000-8000-000000000001',
-    'luxuriosa-account-data-v2-2026-11'
-  ) is not null,
-  'consentimento atual pode ser registrado no cadastro'
-);
 select is(
   (public.get_club_membership_state()->>'profile_complete')::boolean,
   false,
@@ -80,16 +76,16 @@ select is(
   'membro recebe o valor diferenciado de Tibiriçá'
 );
 
-select ok(
-  public.record_account_data_consent(
-    'aggregated_insights_sharing',
-    false,
-    'account_settings',
-    '42000000-0000-4000-8000-000000000002',
-    'luxuriosa-account-data-v2-2026-11'
-  ) is not null,
-  'revogação do consentimento atual pode ser registrada'
-);
+reset role;
+insert into public.account_data_consents
+  (user_id, purpose, granted, source, consent_text_version, event_key)
+values
+  ('32000000-0000-4000-8000-000000000003', 'aggregated_insights_sharing', false, 'account_settings',
+   'luxuriosa-account-data-v2-2026-11', '42000000-0000-4000-8000-000000000002');
+
+set local role authenticated;
+set local request.jwt.claim.sub = '32000000-0000-4000-8000-000000000003';
+
 select is(
   (public.get_checkout_delivery_quote('Bauru', null, 'SP', 'express')->>'fee')::numeric,
   15.00::numeric,
@@ -101,20 +97,30 @@ select is(
   'consentimento revogado não mantém participação'
 );
 
-select ok(
-  public.record_account_data_consent(
-    'aggregated_insights_sharing',
-    true,
-    'account_settings',
-    '42000000-0000-4000-8000-000000000003',
-    'luxuriosa-account-data-v1-2026-11'
-  ) is not null,
-  'consentimento legado permanece armazenável para histórico'
+reset role;
+insert into public.account_data_consents
+  (user_id, purpose, granted, source, consent_text_version, event_key)
+values
+  ('32000000-0000-4000-8000-000000000003', 'aggregated_insights_sharing', true, 'account_settings',
+   'luxuriosa-account-data-v1-2026-11', '42000000-0000-4000-8000-000000000003');
+
+set local role authenticated;
+set local request.jwt.claim.sub = '32000000-0000-4000-8000-000000000003';
+
+select is(
+  (public.get_club_membership_state()->>'is_member')::boolean,
+  false,
+  'consentimento de versão antiga não concede participação'
+);
+select is(
+  (public.get_checkout_delivery_quote('Bauru', null, 'SP', 'express')->>'fee')::numeric,
+  15.00::numeric,
+  'versão antiga mantém o frete público'
 );
 select is(
   (public.get_checkout_delivery_quote('Bauru', null, 'SP', 'express')->>'is_member_rate')::boolean,
   false,
-  'consentimento de versão antiga não concede a tarifa diferenciada'
+  'versão antiga não ativa a tarifa de membro'
 );
 select ok(
   (public.get_checkout_delivery_quote('Marília', null, 'SP', 'express')->>'fee') is null,
