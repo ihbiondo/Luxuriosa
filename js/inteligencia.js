@@ -373,6 +373,30 @@
       }
       return;
     }
+    var button = target && target.closest ? target.closest("button,[role='button']") : null;
+    if (button && !button.closest("form,[data-no-analytics]") &&
+        button.getAttribute("type") !== "submit") {
+      var signature = [
+        button.id || "",
+        typeof button.className === "string" ? button.className : "",
+        button.getAttribute("aria-label") || "",
+        button.getAttribute("data-action") || "",
+        button.getAttribute("onclick") || ""
+      ].join(" ").toLowerCase();
+      if (!/adicionar.?ao.?carrinho|adicionarCarrinho|add.?to.?cart|addtocart/.test(signature)) {
+        var buttonTarget = "button:other";
+        if (/menu|navigation|nav-toggle/.test(signature)) buttonTarget = "button:menu";
+        else if (/carrinho|cart|bag/.test(signature)) buttonTarget = "button:cart";
+        else if (/filtro|filter|sort|ordenar/.test(signature)) buttonTarget = "button:filter";
+        else if (/conta|account|login|user/.test(signature)) buttonTarget = "button:account";
+        else if (/close|fechar|dismiss/.test(signature)) buttonTarget = "button:close";
+        if (timestamp - lastAnalyticsClickAt >= 500) {
+          lastAnalyticsClickAt = timestamp;
+          registrarEvento("button_click", { target_type: "button", target_path: buttonTarget });
+        }
+      }
+      return;
+    }
     var link = target && target.closest ? target.closest("a[href]") : null;
     if (!link || link.closest("form,[data-no-analytics]")) return;
     var href = link.getAttribute("href") || "";
