@@ -500,3 +500,7 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
   .header { align-items: flex-start; flex-wrap: wrap; }
   .header nav { width: 100%; max-width: 100%; justify-content: flex-start; }
 }
+
+
+/* Atalho de acesso à conta em desktop e mobile. */
+.header nav a.global-nav-link--account{border:1px solid rgba(212,175,124,.5);background:rgba(139,30,63,.24);color:#f7d7d9;font-weight:750}.header nav a.global-nav-link--account:hover{border-color:#d4af7c;background:rgba(139,30,63,.42);color:#fff}
