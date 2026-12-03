@@ -1398,7 +1398,7 @@ assert.deepEqual(result.experiencesPresentationOrder?.categories,
   ["Conexão a dois", "Astrologia", "Quizzes", "Desafios", "Mais experiências", "Área 18+"],
   "A vitrine deve priorizar Conexão a dois e Astrologia e preservar as demais categorias.");
 assert.deepEqual(result.experiencesPresentationOrder?.featured,
-  ["Conexão a dois.", "Seu signo, suas descobertas.", "Descubra seu estilo.", "Mitos ou verdades?", "Pequenas descobertas.", "Mais experiências, no seu ritmo."],
+  ["Conexão a dois.", "Seu signo, suas descobertas.", "Descubra seu estilo.", "Mitos ou verdades?", "Pequenas descobertas."],
   "Os cards em destaque da página Experiências devem seguir a ordem atual.");
 assert.deepEqual(result.experiencesPresentationOrder?.filters,
   ["all", "couple", "astrology", "quiz", "challenge", "favorites"],
