@@ -32,7 +32,7 @@ test("home, catálogo e todas as categorias carregam o checkout atual sem conta"
     assert.match(html, /src="js\/app\.js\?v=\d{8}-[a-z0-9-]+"/, path);
     if (path !== "index.html") {
       assert.ok(html.includes('href="css/responsive.css?v=20261119-modal-compact-v3'), path);
-      assert.ok(html.includes('href="css/ajustes.css?v=20261201-checkout-visual-v1'), path);
+      assert.match(html, /href="css\/ajustes\.css\?v=\d{8}-[a-z0-9-]+"/, path);
 
       const sharedScriptOrder = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)]
         .map(match => match[1].split("?")[0].split("/").pop())
@@ -73,15 +73,16 @@ test("carrinho abre a coleta de dados sem exigir login ou cadastro", () => {
     assert.doesNotMatch(html, /customerPaymentButton|PAGAR COM PIX OU CARTÃO/, path);
     assert.doesNotMatch(html, /id="customerAccountLoad"|id="customerPaymentButton"|id="customerPayerType"/, path);
     assert.doesNotMatch(html, /Entre ou crie sua conta|Cadastre-se para comprar|PAGAR COM PIX OU CARTÃO/, path);
-    assert.match(html, /id="customerEmail"[^>]*maxlength="254"/, path);
-    assert.doesNotMatch(html, /id="customerEmail"[^>]*required/, path);
+    assert.doesNotMatch(html, /id="customerEmail"/, path);
     assert.match(html, /id="customerName"[^>]*required/, path);
     assert.match(html, /id="customerPhone"[^>]*required/, path);
   }
 });
 
-test("a antiga área de conta e os convites de cadastro não aparecem na navegação", () => {
-  assert.doesNotMatch(app, /nav-drawer-account-area|nav-account-primary|Minha conta/);
+test("o menu público oferece Minha conta e o checkout continua sem exigir cadastro", () => {
+  assert.match(app, /nav-drawer-account-area/);
+  assert.match(app, /nav-account-primary/);
+  assert.match(app, /Minha conta/);
   assert.match(app, /data-nav-account/);
   assert.match(app, /\.account-trigger/);
   assert.doesNotMatch(app, /supabase\.auth\.getSession\(\)/);
@@ -134,7 +135,7 @@ test("checkout mantém somente os dados necessários para a solicitação pelo W
   assert.match(client, /form\.addEventListener\("submit", revisarPedido\)/);
   assert.match(client, /customerWhatsAppButton/);
   for (const field of [
-    "customerName", "customerPhone", "customerEmail", "customerCep",
+    "customerName", "customerPhone", "customerCep",
     "customerStreet", "customerNumber", "customerDistrict",
     "customerCity", "customerState"
   ]) assert.ok(client.includes(field), "Campo ausente: " + field);
@@ -145,7 +146,7 @@ test("checkout mantém somente os dados necessários para a solicitação pelo W
   const requiredBlock = client.slice(requiredStart, requiredEnd);
   assert.ok(requiredStart >= 0 && requiredEnd > requiredStart, "A lista de campos obrigatórios deve existir.");
   assert.ok(requiredBlock.includes("customerName") && requiredBlock.includes("customerPhone"));
-  assert.ok(!requiredBlock.includes("customerEmail"), "E-mail deve ser opcional.");
+  assert.ok(!requiredBlock.includes("customerEmail"), "O checkout não deve exigir nem solicitar e-mail.");
 });
 
 test("abrir o WhatsApp registra o pedido no painel com os dados do cliente", () => {
@@ -155,4 +156,16 @@ test("abrir o WhatsApp registra o pedido no painel com os dados do cliente", () 
   assert.ok(intelligence.includes("function registrarPedido(items, customer, shippingAmount)"));
   assert.ok(intelligence.includes("customer: customer"));
   assert.ok(intelligence.includes('action: "whatsapp_opened", items: normalizeItems(items),'));
+});
+
+test("pedido mínimo das localidades com tarifa fixa é aplicado antes de revisar", () => {
+  const reviewStart = client.indexOf("function revisarPedido(event)");
+  const reviewEnd = client.indexOf("function copiarMensagem()", reviewStart);
+  const review = client.slice(reviewStart, reviewEnd);
+  assert.ok(reviewStart >= 0 && reviewEnd > reviewStart, "A rotina de revisão do pedido deve existir.");
+  assert.match(review, /minimoEntregaPorEndereco\(formData\.address\)/);
+  assert.match(review, /integridade\.subtotal\s*<\s*minimoLocalidade/);
+  assert.match(review, /avisar\(/);
+  assert.match(review, /return;/);
+  assert.match(review, /formData\.fulfillmentType\s*!==\s*"pickup"/);
 });
