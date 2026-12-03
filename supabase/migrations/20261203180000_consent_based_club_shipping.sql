@@ -171,5 +171,22 @@ $function$;
 revoke all on function public.get_checkout_delivery_quote(text, text, text, text) from public;
 grant execute on function public.get_checkout_delivery_quote(text, text, text, text) to anon, authenticated;
 
+
+-- Mantém os valores legados de gestão alinhados com a tarifa diferenciada vigente.
+update public.fulfillment_sla_rules
+set club_delivery_fee_cents = case city_normalized
+  when 'bauru' then 1200
+  when 'agudos' then 2000
+  when 'piratininga' then 2000
+  when 'pederneiras' then 2000
+  when 'lencois paulista' then 4500
+  when 'borebi' then 4500
+  else club_delivery_fee_cents
+end,
+updated_at = now()
+where state = 'SP'
+  and fulfillment_mode = 'delivery'
+  and city_normalized in ('bauru','agudos','piratininga','pederneiras','lencois paulista','borebi');
+
 comment on function public.get_checkout_delivery_quote(text, text, text, text) is
   'Calcula o frete no servidor. Clientes anônimos recebem apenas a tarifa normal; a tarifa diferenciada exige sessão autenticada e consentimento de compartilhamento vigente.';
