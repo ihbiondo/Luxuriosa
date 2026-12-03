@@ -48,26 +48,6 @@
 #portalApp .desktop-nav a:hover{color:var(--portal-wine)}
 #portalApp .desktop-nav a:hover:after{transform:scaleX(1)}
 #portalApp .top-actions{gap:9px}
-#portalApp .top-actions .account-link{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:42px;
-  padding:0 17px;
-  border:1px solid var(--portal-wine);
-  border-radius:999px;
-  background:var(--portal-wine);
-  color:white;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:.025em;
-  transition:background .18s ease,border-color .18s ease,transform .18s ease;
-}
-#portalApp .top-actions .account-link:hover{
-  border-color:var(--portal-wine-deep);
-  background:var(--portal-wine-deep);
-  transform:translateY(-1px);
-}
 #portalApp .top-actions button{
   min-height:42px;
   padding:0 15px;
@@ -266,7 +246,6 @@
   #portalApp .topbar{gap:18px;padding-inline:18px}
   #portalApp .brand img{width:116px}
   #portalApp .desktop-nav{gap:16px}
-  #portalApp .top-actions .account-link{padding-inline:13px}
   .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .portal-card--account{grid-column:1/-1}
   .portal-card--account>p{min-height:0}
@@ -331,12 +310,12 @@
   #portalApp .mobile-menu-panel a:hover{background:#fbf0f2;color:var(--portal-wine)}
   #portalApp .mobile-menu-panel .mobile-account-link{
     margin-top:4px;
-    background:var(--portal-wine);
-    color:#fff;
+    border-top:1px solid #f0e8ea;
+    color:var(--portal-wine);
+    font-weight:750;
   }
-  #portalApp .mobile-menu-panel .mobile-account-link:hover{background:var(--portal-wine-deep)}
+  #portalApp .mobile-menu-panel .mobile-account-link:hover{background:#fbf0f2;color:var(--portal-wine-deep)}
   #portalApp .top-actions{gap:6px}
-  #portalApp .top-actions .account-link{display:none}
   #portalApp .top-actions button{min-height:40px;padding:0 11px;font-size:9px}
   #portalApp .main{width:min(100% - 26px,560px);padding:20px 0 38px}
   .portal-hero{min-height:0;padding:26px 21px;border-radius:18px}
