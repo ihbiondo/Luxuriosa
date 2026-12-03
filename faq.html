@@ -27,6 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/navigation.css?v=20261203-account-menu-v4">
   <style>
     .skip-link { position:fixed; top:12px; left:12px; z-index:10000; padding:12px 16px; transform:translateY(calc(-100% - 24px)); border:2px solid var(--gold); border-radius:8px; background:#0B0B0B; color:#fff; font-weight:700; text-decoration:none; box-shadow:0 4px 18px rgba(0,0,0,.35); }
     .skip-link:focus,.skip-link:focus-visible { transform:translateY(0); outline:3px solid #fff; outline-offset:3px; }
@@ -100,9 +101,22 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <header>
+  <div class="container nav">
+    <a class="logo" href="/" aria-label="Luxuriosa — início">LUXURIOSA</a>
+    <nav class="navlinks" id="navlinks" aria-label="Menu principal">
+      <div class="nav-drawer-top">
+        <span class="nav-drawer-title">LUXURIOSA</span>
+        <button class="nav-drawer-close" type="button" aria-label="Fechar menu">×</button>
+      </div>
+    </nav>
+    <div class="nav-right">
+      <button class="btn ghost small" type="button" data-wa aria-label="Falar com a Luxuriosa pelo WhatsApp">WhatsApp</button>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+    </div>
+  </div>
+</header>
   <main class="faq-page" id="conteudo-principal" tabindex="-1">
-    <nav class="back page-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="loja.html">Loja</a><a href="sobre.html">Sobre</a><a href="atendimento.html">Atendimento</a><a href="entregas/">Entregas</a><a href="faq.html" aria-current="page">Dúvidas frequentes</a><a href="privacidade.html">Privacidade</a></nav>
-
     <section class="faq-hero" aria-labelledby="faq-title">
     <div class="kicker">Estamos aqui para ajudar</div>
     <h1 id="faq-title">Dúvidas frequentes</h1>
@@ -143,7 +157,7 @@
       <h2 id="faq-entrega">Frete e entrega</h2>
       <details class="faq-item">
         <summary>Onde vejo os valores e as cidades atendidas?</summary>
-        <div class="faq-answer"><p>Consulte a <a href="entregas/">página de entregas</a> para comparar as tarifas padrão e especiais por localidade. Para outros destinos, a disponibilidade e o valor são consultados pelo atendimento.</p></div>
+        <div class="faq-answer"><p>Consulte a <a href="/entregas/">página de entregas</a> para comparar as tarifas padrão e especiais por localidade. Para outros destinos, a disponibilidade e o valor são consultados pelo atendimento.</p></div>
       </details>
       <details class="faq-item">
         <summary>Existe pedido mínimo?</summary>
@@ -151,7 +165,7 @@
       </details>
       <details class="faq-item">
         <summary>A entrega é discreta?</summary>
-        <div class="faq-answer"><p>Sim. Você pode escolher entre uma apresentação neutra ou a embalagem personalizada Luxuriosa. Combinamos dia, período e local com você. Saiba mais sobre o <a href="atendimento.html">atendimento e a apresentação dos pedidos</a>.</p></div>
+        <div class="faq-answer"><p>Sim. Você pode escolher entre uma apresentação neutra ou a embalagem personalizada Luxuriosa. Combinamos dia, período e local com você. Saiba mais sobre o <a href="/atendimento.html">atendimento e a apresentação dos pedidos</a>.</p></div>
       </details>
       <details class="faq-item">
         <summary>Qual é o prazo de entrega?</summary>
@@ -167,7 +181,7 @@
       </details>
       <details class="faq-item">
         <summary>O valor do carrinho já inclui o frete?</summary>
-        <div class="faq-answer"><p>Não. O subtotal mostrado no carrinho corresponde apenas aos produtos. O frete é calculado conforme a localidade informada. Para regiões não listadas, o valor é cotado pelo atendimento. Consulte a <a href="entregas/">tabela de entregas</a>.</p></div>
+        <div class="faq-answer"><p>Não. O subtotal mostrado no carrinho corresponde apenas aos produtos. O frete é calculado conforme a localidade informada. Para regiões não listadas, o valor é cotado pelo atendimento. Consulte a <a href="/entregas/">tabela de entregas</a>.</p></div>
       </details>
     </section>
 
@@ -199,7 +213,7 @@
       <h2 id="faq-privacidade">Privacidade e atendimento</h2>
       <details class="faq-item">
         <summary>Minha compra é tratada com discrição?</summary>
-        <div class="faq-answer"><p>Sim. Tratamos as informações do pedido com discrição e usamos os dados necessários para atendimento e entrega. Você pode consultar nossa <a href="privacidade.html">Política de Privacidade</a> para saber mais sobre o tratamento dos seus dados.</p></div>
+        <div class="faq-answer"><p>Sim. Tratamos as informações do pedido com discrição e usamos os dados necessários para atendimento e entrega. Você pode consultar nossa <a href="/privacidade.html">Política de Privacidade</a> para saber mais sobre o tratamento dos seus dados.</p></div>
       </details>
       <details class="faq-item">
         <summary>Como entro em contato?</summary>
@@ -218,9 +232,10 @@
     </div>
     <footer class="faq-footer">
       <span>© 2026 Luxuriosa · Bauru/SP · Exclusivo para maiores de 18 anos.</span>
-      <span><a href="index.html">Início</a> · <a href="loja.html">Loja</a> · <a href="atendimento.html">Atendimento</a> · <a href="entregas/">Entregas</a> · <a href="privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Facebook</a></span>
+      <span><a href="/">Início</a> · <a href="/catalogo/">Loja</a> · <a href="/atendimento.html">Atendimento</a> · <a href="/entregas/">Entregas</a> · <a href="/privacidade.html">Privacidade</a> · <a href="https://www.instagram.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Luxuriosa014/" target="_blank" rel="noopener noreferrer">Facebook</a></span>
     </footer>
   </main>
+  <script src="js/app.js?v=20261203-menu-account-v4"></script>
   <script src="js/inteligencia.js"></script>
 <script src="js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 </body>
