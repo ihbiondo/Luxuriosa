@@ -11,6 +11,7 @@
   var mensagemAtual = "";
   var cepConsultaId = 0;
   var ultimoEnderecoViaCep = "";
+  var registroPedidoTentado = false;
 
   function $(id) { return document.getElementById(id); }
   function texto(id) { var el = $(id); return el ? String(el.value || "").trim() : ""; }
@@ -574,6 +575,7 @@
     /* Invalida qualquer consulta de CEP pendente de uma etapa anterior. */
     cepConsultaId += 1;
     focusBeforeOpen = document.activeElement;
+    registroPedidoTentado = false;
     limparAviso();
     review.hidden = true;
     form.hidden = false;
@@ -778,11 +780,19 @@
     if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
       window.LuxuriosaMedicao.registrar("checkout_whatsapp", { method: "whatsapp", step: "pedido_encaminhado" });
     }
-    var pedidoRegistro = window.LuxuriosaInteligencia &&
-      typeof window.LuxuriosaInteligencia.registrarPedido === "function"
-      ? window.LuxuriosaInteligencia.registrarPedido(itensAtuais, dadosAtuais)
-      : Promise.reject(new Error("Registro de pedidos indisponível."));
+    var registrarPedidoAgora = !registroPedidoTentado;
+    registroPedidoTentado = true;
+    var pedidoRegistro = registrarPedidoAgora
+      ? (window.LuxuriosaInteligencia &&
+        typeof window.LuxuriosaInteligencia.registrarPedido === "function"
+          ? window.LuxuriosaInteligencia.registrarPedido(itensAtuais, dadosAtuais)
+          : Promise.reject(new Error("Registro de pedidos indisponível.")))
+      : null;
     window.open(url, "_blank", "noopener,noreferrer");
+    if (!pedidoRegistro) {
+      avisar("O WhatsApp foi aberto novamente com a mensagem pronta. Revise e toque em Enviar para encaminhar sua solicitação.", "success");
+      return;
+    }
     avisar("O WhatsApp foi aberto com a mensagem pronta. Revise o pedido e toque em Enviar para encaminhar sua solicitação.", "success");
     pedidoRegistro.then(function (result) {
       if (!result || result.ok !== true) throw new Error("Pedido não confirmado no painel.");
