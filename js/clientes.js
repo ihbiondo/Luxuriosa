@@ -820,7 +820,7 @@
       return;
     }
 
-    mensagemAtual = preencherMensagem(dadosAtuais);
+    mensagemAtual = preencherMensagem(dadosAtuais, freteAtual);
     if (!mensagemAtual) {
       avisar("Não foi possível atualizar o resumo do pedido. Revise o carrinho e tente novamente.", "error");
       return;
