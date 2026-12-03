@@ -67,3 +67,10 @@ test("usa preço unitário quando o total da linha não está gravado", () => {
   const message = montarResumoPedidoWhatsApp(order, olderItem, true);
   assert.ok(message.includes("25,00"));
 });
+
+test("desconto histórico aparece sem referência ao Clube", () => {
+  const discountedOrder = { ...order, club_discount_amount_cents: 500, total_amount: 65 };
+  const message = montarResumoPedidoWhatsApp(discountedOrder, items);
+  assert.match(message, /Desconto aplicado: -R\$\s*5,00/);
+  assert.doesNotMatch(message, /Clube/i);
+});
