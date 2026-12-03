@@ -28,73 +28,105 @@
     <img src="/img/site/logo-usuario-luxuriosa.webp" alt="Luxuriosa">
   </a>
   <nav class="desktop-nav" aria-label="Navegação principal">
-    <a href="/experiencias/"><span aria-hidden="true">✦</span> Experiências</a>
-    <a href="/educacao/"><span aria-hidden="true">◇</span> Educação</a>
-    <a href="/minha-conta/"><span aria-hidden="true">○</span> Minha conta</a>
+    <a href="/educacao/">Educação</a>
+    <a href="/experiencias/">Experiências</a>
   </nav>
   <details class="mobile-menu">
     <summary aria-label="Abrir menu de navegação"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></summary>
     <nav class="mobile-menu-panel" aria-label="Navegação do portal">
-      <a href="/experiencias/">✦ Experiências</a>
-      <a href="/educacao/">◇ Educação</a>
-      <a href="/minha-conta/">○ Minha conta</a>
+      <a href="/educacao/">Educação</a>
+      <a href="/experiencias/">Experiências</a>
+      <a class="mobile-account-link" href="/minha-conta/">Minha conta</a>
+      <a href="/meus-pedidos/">Histórico de compras</a>
     </nav>
   </details>
-  <div class="top-actions"><button id="portalSignOut" type="button">Sair</button></div>
+  <div class="top-actions">
+    <a class="account-link" href="/minha-conta/">Minha conta</a>
+    <button id="portalSignOut" type="button">Sair</button>
+  </div>
 </header>
 <main id="portalMain" class="main">
-  <section class="welcome" aria-labelledby="welcomeTitle">
-    <div class="welcome-copy">
-      <span class="eyebrow">SEU ESPAÇO NA LUXURIOSA</span>
+  <section class="portal-hero" aria-labelledby="welcomeTitle">
+    <div class="portal-hero-copy">
+      <span class="portal-eyebrow">PORTAL LUXURIOSA <span aria-hidden="true">/</span> SEU ESPAÇO</span>
       <h1 id="welcomeTitle">Olá, <span id="portalGreetingName">por aqui</span>.</h1>
-      <p>Que bom ter você por perto. Descubra, aprenda e aproveite no seu ritmo.</p>
+      <p>Um lugar para conhecer, descobrir e acompanhar sua jornada com a Luxuriosa.</p>
+      <div class="portal-hero-actions">
+        <a class="portal-action portal-action--primary" href="/educacao/">Explorar Educação <span aria-hidden="true">↗</span></a>
+        <a class="portal-action portal-action--secondary" href="/experiencias/">Descobrir Experiências <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <span class="welcome-mark" aria-hidden="true">✦</span>
-  </section>
-
-
-  <section class="discover-section portal-more" aria-labelledby="discoverTitle">
-    <div class="section-heading"><span class="eyebrow">OUTRAS ÁREAS</span><h2 id="discoverTitle">Explore o seu espaço</h2><p class="section-intro">A mesma navegação simples para tudo o que a Luxuriosa oferece.</p></div>
-    <div class="portal-destinations">
-<details class="portal-destination-disclosure portal-destination-card--education">
-        <summary class="priority-card portal-destination-card">
-          <span class="priority-icon" aria-hidden="true">◇</span>
-          <span class="priority-copy"><span class="priority-kicker">CONHECIMENTO E BEM-ESTAR</span><strong>Educação</strong><span class="priority-description">Guias, temas e informação confiável para aprender no seu ritmo.</span><span class="priority-action">Escolher uma categoria <span aria-hidden="true">⌄</span></span></span>
-        </summary>
-        <div class="portal-submenu" aria-label="Categorias educativas">
-          <a href="/educacao/temas/"><strong>Temas educativos</strong><span>Saúde, prevenção, corpo e relações</span></a>
-          <a href="/educacao/enciclopedia/"><strong>Enciclopédia</strong><span>Referências, produtos e materiais</span></a>
-          <a href="/educacao/curiosidades/"><strong>Curiosidades</strong><span>Explicações rápidas e descobertas</span></a>
-          <a href="/educacao/guias/"><strong>Guias práticos</strong><span>Cuidados, escolha e conservação</span></a>
-          <a href="/educacao/"><strong>Biblioteca completa</strong><span>Ver todos os conteúdos educativos</span></a>
-        </div>
-      </details>
-<details class="portal-destination-disclosure portal-destination-card--experience">
-        <summary class="priority-card portal-destination-card">
-          <span class="priority-icon" aria-hidden="true">✦</span>
-          <span class="priority-copy"><span class="priority-kicker">INTERAÇÃO E DESCOBERTA</span><strong>Experiências</strong><span class="priority-description">Quizzes, desafios, descobertas e momentos a dois.</span><span class="priority-action">Escolher uma categoria <span aria-hidden="true">⌄</span></span></span>
-        </summary>
-        <div class="portal-submenu" aria-label="Categorias de experiências">
-          <a href="/experiencias/?tipo=quiz"><strong>Quizzes</strong><span>Autoconhecimento e curiosidades</span></a>
-          <a href="/experiencias/?tipo=couple"><strong>A dois</strong><span>Conversas e conexão</span></a>
-          <a href="/experiencias/?tipo=challenge"><strong>Desafios</strong><span>Pequenas descobertas</span></a>
-          <a href="/experiencias/?tipo=astrology"><strong>Astrologia</strong><span>Signos e compatibilidade</span></a>
-          <a href="/experiencias/"><strong>Todas as experiências</strong><span>Ver a coleção completa</span></a>
-        </div>
-      </details>
-      <details class="portal-destination-disclosure portal-destination-card--account">
-        <summary class="priority-card portal-destination-card">
-          <span class="priority-icon" aria-hidden="true">○</span>
-          <span class="priority-copy"><span class="priority-kicker">SEU ESPAÇO E SUAS COMPRAS</span><strong>Área Pessoal</strong><span class="priority-description">Acesse sua conta, atualize seus dados e acompanhe seu histórico de compras.</span><span class="priority-action">Explorar área pessoal <span aria-hidden="true">⌄</span></span></span>
-        </summary>
-        <div class="portal-submenu" aria-label="Opções da área pessoal">
-          <a href="/minha-conta/"><strong>Minha conta</strong><span>Cadastro e configurações de acesso</span></a>
-          <a href="/meus-pedidos/"><strong>Histórico de compras</strong><span>Acompanhe seus pedidos associados à conta</span></a>
-        </div>
-      </details>
+    <div class="portal-hero-ornament" aria-hidden="true">
+      <span class="portal-ornament-orbit portal-ornament-orbit--outer"></span>
+      <span class="portal-ornament-orbit portal-ornament-orbit--inner"></span>
+      <span class="portal-ornament-core">L</span>
+      <span class="portal-ornament-caption">SINTA-SE AINDA MAIS VOCÊ</span>
     </div>
   </section>
-  <p class="footnote">Experiências e educação para descobrir no seu ritmo.</p>
+
+  <section class="portal-content-section" aria-labelledby="discoverTitle">
+    <div class="portal-section-heading">
+      <div>
+        <span class="portal-eyebrow">ESCOLHA SEU CAMINHO</span>
+        <h2 id="discoverTitle">Conheça as áreas do Portal</h2>
+      </div>
+      <p>Três espaços, cada um com um propósito. Acesse diretamente o conteúdo que procura.</p>
+    </div>
+
+    <div class="portal-grid">
+      <article class="portal-card portal-card--education" aria-labelledby="educationTitle">
+        <div class="portal-card-header">
+          <span class="portal-card-index">01</span>
+          <div>
+            <span class="portal-card-kicker">CONHECIMENTO E BEM-ESTAR</span>
+            <h3 id="educationTitle">Educação</h3>
+          </div>
+        </div>
+        <p>Informação clara para aprender no seu ritmo sobre saúde, prevenção, corpo, relações e cuidados.</p>
+        <a class="portal-card-main-link" href="/educacao/">Acessar Educação <span aria-hidden="true">↗</span></a>
+        <div class="portal-card-links" aria-label="Atalhos de Educação">
+          <a href="/educacao/temas/">Temas educativos <span aria-hidden="true">→</span></a>
+          <a href="/educacao/enciclopedia/">Enciclopédia <span aria-hidden="true">→</span></a>
+          <a href="/educacao/curiosidades/">Curiosidades <span aria-hidden="true">→</span></a>
+          <a href="/educacao/guias/">Guias práticos <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="portal-card portal-card--experience" aria-labelledby="experienceTitle">
+        <div class="portal-card-header">
+          <span class="portal-card-index">02</span>
+          <div>
+            <span class="portal-card-kicker">INTERAÇÃO E DESCOBERTA</span>
+            <h3 id="experienceTitle">Experiências</h3>
+          </div>
+        </div>
+        <p>Quizzes, conversas, desafios e conteúdos interativos para explorar novas ideias no seu tempo.</p>
+        <a class="portal-card-main-link" href="/experiencias/">Acessar Experiências <span aria-hidden="true">↗</span></a>
+        <div class="portal-card-links" aria-label="Atalhos de Experiências">
+          <a href="/experiencias/?tipo=quiz">Quizzes <span aria-hidden="true">→</span></a>
+          <a href="/experiencias/?tipo=couple">A dois <span aria-hidden="true">→</span></a>
+          <a href="/experiencias/?tipo=challenge">Desafios <span aria-hidden="true">→</span></a>
+          <a href="/experiencias/?tipo=astrology">Astrologia <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="portal-card portal-card--account" aria-labelledby="accountTitle">
+        <div class="portal-card-header">
+          <span class="portal-card-index">03</span>
+          <div>
+            <span class="portal-card-kicker">SEU ESPAÇO E SUAS COMPRAS</span>
+            <h3 id="accountTitle">Área Pessoal</h3>
+          </div>
+        </div>
+        <p>Gerencie seu acesso, mantenha seus dados atualizados e acompanhe as compras vinculadas à sua conta.</p>
+        <a class="portal-card-main-link" href="/minha-conta/">Acessar minha conta <span aria-hidden="true">↗</span></a>
+        <div class="portal-card-links" aria-label="Atalhos da Área Pessoal">
+          <a href="/minha-conta/">Cadastro e configurações <span aria-hidden="true">→</span></a>
+          <a href="/meus-pedidos/">Histórico de compras <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
   <span id="portalSidebarName" hidden aria-hidden="true">Seu espaço</span>
 </main>
 <footer class="footer"><a href="/">Luxuriosa</a><span>Sinta-se ainda mais você.</span><a href="/privacidade.html">Privacidade</a></footer>
