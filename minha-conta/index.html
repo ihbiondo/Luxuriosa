@@ -1302,46 +1302,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       $("accountNeighborhood").value = address.neighborhood || "";
       $("accountCity").value = address.city || "";
       $("accountState").value = address.state || "";
-      const displayName = profile.display_name || profile.full_name?.trim().split(/\s+/)[0] || user.user_metadata?.display_name || user.email || "cliente";
-      $("accountGreeting").textContent = "Olá, " + displayName + "!";
-    }
-
-    async function loadAccountOrders(user) {
-      const container = $("accountOrders");
-      container.replaceChildren();
-      const { data: orders, error } = await supabase.from("orders")
-        .select("id, order_number, status, subtotal, shipping_amount, total_amount, created_at")
-        .eq("customer_id", user.id).order("created_at", { ascending: false }).limit(20);
-      if (error) throw error;
-      if (!orders || !orders.length) {
-        const empty = document.createElement("p");
-        empty.className = "orders-empty";
-        empty.textContent = "Ainda não há pedidos vinculados à sua conta. Quando você fizer uma solicitação pelo site estando conectado, ela aparecerá aqui.";
-        container.append(empty);
-        return;
-      }
-      const ids = orders.map((order) => order.id);
-      const { data: lines, error: linesError } = await supabase.from("order_items")
-        .select("order_id, product_name, quantity").in("order_id", ids);
-      if (linesError) throw linesError;
-      const labels = { awaiting_confirmation: "Aguardando confirmação", confirmed: "Confirmado", processing: "Em preparação", out_for_delivery: "Saiu para entrega", delivered: "Entregue", cancelled: "Cancelado" };
-      const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
-      orders.forEach((order) => {
-        const card = document.createElement("article"); card.className = "order-card";
-        const top = document.createElement("div"); top.className = "order-top";
-        const number = document.createElement("strong"); number.className = "order-number"; number.textContent = "Pedido #" + order.order_number;
-        const status = document.createElement("span"); status.className = "order-status"; status.textContent = labels[order.status] || "Em atualização";
-        top.append(number, status);
-        const meta = document.createElement("div"); meta.className = "order-meta";
-        const date = document.createElement("span"); date.textContent = new Date(order.created_at).toLocaleDateString("pt-BR");
-        const amount = document.createElement("strong"); amount.textContent = order.shipping_amount == null ? "Produtos: " + money.format(Number(order.subtotal) || 0) + " · frete a confirmar" : money.format(Number(order.total_amount) || 0);
-        meta.append(date, amount);
-        const list = document.createElement("ul"); list.className = "order-products";
-        (lines || []).filter((line) => line.order_id === order.id).forEach((line) => {
-          const item = document.createElement("li"); item.textContent = line.quantity + "x " + line.product_name; list.append(item);
-        });
-        card.append(top, meta, list); container.append(card);
-      });
     }
 
     async function loadAdminAccess(user) {
