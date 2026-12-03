@@ -32,6 +32,12 @@ AGE_REQUIRED_PAGES = {
     "educacao/enciclopedia/vibradores.html",
     "educacao/guias/limpeza-e-conservacao.html",
     "educacao/guias/primeiro-acessorio.html",
+    "educacao/enciclopedia/acessorios-sensuais.html",
+    "educacao/enciclopedia/estimulantes-intimos.html",
+    "educacao/enciclopedia/lingerie.html",
+    "educacao/enciclopedia/oleos-de-massagem.html",
+    "educacao/enciclopedia/perfumes-sensuais.html",
+    "educacao/enciclopedia/proteses-intimas.html",
 }
 
 
@@ -178,7 +184,7 @@ def main() -> int:
         has_age_marker = 'data-ed-age-required="true"' in page_text
         if has_age_marker != age_required:
             errors.append(f"{rel}: marcação de público adulto incompatível com a política de acesso")
-        if (
+        if age_required and (
             'document.documentElement.getAttribute("data-ed-age-required")' not in page_text
             or 'localStorage.getItem("lux18")' not in page_text
             or "ed-age-pending" not in page_text
