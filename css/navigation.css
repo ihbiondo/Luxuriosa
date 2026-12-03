@@ -682,3 +682,9 @@
     display: none !important;
   }
 }
+
+
+/* Conta aparece no painel mobile, mas fica no botão do cabeçalho em desktop. */
+@media (min-width: 1200px) {
+  header .navlinks .nav-drawer-account-area { display: none !important; }
+}
