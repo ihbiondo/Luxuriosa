@@ -43,7 +43,7 @@ export function montarResumoPedidoWhatsApp(order, items, includeProducts = false
   }
   lines.push("", "Subtotal: " + brl.format(Number(order.subtotal) || 0));
   const discount = Number(order.club_discount_amount_cents || 0) / 100;
-  if (discount > 0) lines.push("Benefício Clube: -" + brl.format(discount));
+  if (discount > 0) lines.push("Desconto aplicado: -" + brl.format(discount));
   lines.push("Entrega: " + (order.shipping_amount == null ? "A combinar" : brl.format(Number(order.shipping_amount) || 0)));
   lines.push("Total do pedido: " + brl.format(Number(order.total_amount) || 0));
   lines.push("Modalidade: " + fulfillment);
