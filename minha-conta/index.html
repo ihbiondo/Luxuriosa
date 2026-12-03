@@ -901,12 +901,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <p class="email-change-help">Estas escolhas não afetam sua conta, seus pedidos ou o atendimento. Você pode alterá-las gratuitamente.</p>
               <div class="field full" style="margin:12px 0">
                 <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
-                  <input id="accountExperienceConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
-                  <span>Permitir o uso das categorias favoritas, cores, faixa de preço e preferências de ofertas que informei para recomendações, vantagens e melhor seleção de produtos.</span>
-                </label>
-              </div>
-              <div class="field full" style="margin:12px 0">
-                <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
                   <input id="accountAggregatedConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
                   <span>Permitir uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui nome, contato, endereço ou histórico individual de compras.</span>
                 </label>
@@ -940,55 +934,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
                 <div class="field"><label for="accountComplement">Complemento (opcional)</label><input id="accountComplement" maxlength="100"></div>
                 <div class="field"><label for="accountCity">Cidade</label><input id="accountCity" autocomplete="address-level2" maxlength="100"></div>
                 <div class="field"><label for="accountState">UF</label><input id="accountState" autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}"></div>
-              </div>
-              <div class="section-label">Preferências</div>
-              <div class="field">
-                <label>Cores favoritas — escolha até 3</label>
-                <div class="colors">
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteColor" value="Preto"> Preto</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteColor" value="Vermelho"> Vermelho</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteColor" value="Rosa"> Rosa</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteColor" value="Vinho"> Vinho</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteColor" value="Branco"> Branco</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteColor" value="Outra"> Outra</label>
-                </div>
-              </div>
-              <div class="section-label">Perfil de preferências</div>
-              <div class="field full">
-                <label>Categorias favoritas — escolha até 3</label>
-                <div class="colors interest-grid">
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="lingerie"> Lingerie</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="cosmeticos_sensuais"> Cosméticos sensuais</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="geles_lubrificantes"> Géis e lubrificantes</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="acessorios_casais"> Acessórios para casais</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="jogos_brincadeiras"> Jogos e brincadeiras</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="massagem_relaxamento"> Massagem e relaxamento</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="estimulacao"> Produtos de estimulação</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="fantasias_acessorios"> Fantasias e acessórios</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="kits_presentes"> Kits e presentes</label>
-                  <label class="color-option"><input type="checkbox" name="accountFavoriteCategory" value="novidades_lancamentos"> Novidades e lançamentos</label>
-                </div>
-              </div>
-              <div class="field">
-                <label for="accountPreferredPriceRange">Faixa de preço preferida</label>
-                <select id="accountPreferredPriceRange"><option value="">Não defini uma faixa</option>
-                  <option value="ate_50">Até R$ 50</option>
-                  <option value="50_100">R$ 50 a R$ 100</option>
-                  <option value="100_200">R$ 100 a R$ 200</option>
-                  <option value="acima_200">Acima de R$ 200</option></select>
-              </div>
-              <div class="field">
-                <label for="accountPreferredOfferType">Tipo de oferta preferida</label>
-                <select id="accountPreferredOfferType"><option value="">Sem preferência</option>
-                  <option value="descontos">Descontos e oportunidades</option>
-                  <option value="kits">Kits e combinações</option>
-                  <option value="novidades">Novidades e lançamentos</option>
-                  <option value="recomendacoes">Recomendações personalizadas</option></select>
-              </div>
-              <div class="profile-progress field full" id="profileCompletion" aria-live="polite">
-                <div class="profile-progress-head"><span id="profileProgressLabel">Seu perfil está começando</span><strong id="profileProgressValue">0%</strong></div>
-                <div class="profile-progress-track"><span id="profileProgressBar"></span></div>
-                <small id="profileProgressHint">Escolha categorias, faixa de preço e ofertas para receber recomendações mais alinhadas às suas preferências.</small>
               </div>
               <div class="actions"><button class="primary" id="saveAccountButton" type="submit">SALVAR ALTERAÇÕES</button></div>
             </form>
@@ -1243,49 +1188,21 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     const ACCOUNT_CONSENT_VERSION = "luxuriosa-account-data-v2-2026-11";
     const CONTACT_MARKETING_CONSENT_VERSION = "luxuriosa-contact-marketing-v1-2026-11";
 
-    function updatePreferenceProgress(categories, priceRange, offerType) {
-      const selectedCategories = Array.isArray(categories) ? categories : [];
-      const currentPrice = priceRange ?? $("accountPreferredPriceRange")?.value ?? "";
-      const currentOffer = offerType ?? $("accountPreferredOfferType")?.value ?? "";
-      const progress = (selectedCategories.length ? 50 : 0) + (currentPrice ? 25 : 0) + (currentOffer ? 25 : 0);
-      const label = progress === 100 ? "Perfil completo" : progress >= 50 ? "Perfil personalizado" : "Seu perfil está começando";
-      const hint = progress === 100
-        ? "Pronto. Suas preferências estão completas para recomendações, combinações e oportunidades mais relevantes."
-        : progress >= 50
-          ? "Continue preenchendo sua faixa de preço e o tipo de oferta para refinar suas recomendações."
-          : "Escolha até três categorias, sua faixa de preço e o tipo de oferta que prefere.";
-      if ($("profileProgressLabel")) $("profileProgressLabel").textContent = label;
-      if ($("profileProgressValue")) $("profileProgressValue").textContent = progress + "%";
-      if ($("profileProgressBar")) $("profileProgressBar").style.width = progress + "%";
-      if ($("profileProgressHint")) $("profileProgressHint").textContent = hint;
-    }
-
     async function syncSignupConsents(user) {
       const meta = user?.user_metadata || {};
       if (meta.account_data_consents_recorded === true ||
           meta.account_consent_version !== ACCOUNT_CONSENT_VERSION ||
-          typeof meta.account_experience_consent !== "boolean" ||
           typeof meta.account_aggregated_consent !== "boolean") return;
-      const results = await Promise.all([
-        supabase.rpc("record_account_data_consent", {
-          p_purpose: "experience_personalization",
-          p_granted: meta.account_experience_consent,
-          p_source: "signup",
-          p_event_key: meta.account_experience_consent_event_key,
-          p_text_version: ACCOUNT_CONSENT_VERSION
-        }),
-        supabase.rpc("record_account_data_consent", {
-          p_purpose: "aggregated_insights_sharing",
-          p_granted: meta.account_aggregated_consent,
-          p_source: "signup",
-          p_event_key: meta.account_aggregated_consent_event_key,
-          p_text_version: ACCOUNT_CONSENT_VERSION
-        })
-      ]);
-      const failure = results.find(result => result.error);
-      if (failure) throw failure.error;
-      const { error } = await supabase.auth.updateUser({ data: { account_data_consents_recorded: true } });
+      const { error } = await supabase.rpc("record_account_data_consent", {
+        p_purpose: "aggregated_insights_sharing",
+        p_granted: meta.account_aggregated_consent,
+        p_source: "signup",
+        p_event_key: meta.account_aggregated_consent_event_key,
+        p_text_version: ACCOUNT_CONSENT_VERSION
+      });
       if (error) throw error;
+      const update = await supabase.auth.updateUser({ data: { account_data_consents_recorded: true } });
+      if (update.error) throw update.error;
     }
 
     async function syncNewAccountData(user) {
@@ -1294,14 +1211,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       if (meta.account_setup_completed) return;
 
       const hasProfileData = Boolean(meta.full_name || meta.phone || meta.birth_date);
-      const hasPreferenceData = Array.isArray(meta.favorite_colors) ||
-        Array.isArray(meta.favorite_categories) ||
-        Object.prototype.hasOwnProperty.call(meta, "preferred_price_range") ||
-        Object.prototype.hasOwnProperty.call(meta, "preferred_offer_type");
       const hasAddressData = Boolean(meta.address_postal_code || meta.address_street ||
         meta.address_number || meta.address_neighborhood || meta.address_city);
-
-      if (!hasProfileData && !hasPreferenceData && !hasAddressData) return;
 
       if (hasProfileData) {
         const profileResult = await supabase.from("profiles").update({
@@ -1310,16 +1221,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
           birth_date: meta.birth_date || null
         }).eq("id", user.id);
         if (profileResult.error) throw profileResult.error;
-      }
-
-      if (hasPreferenceData) {
-        const preferencesResult = await supabase.from("preferences").update({
-          favorite_colors: Array.isArray(meta.favorite_colors) ? meta.favorite_colors.slice(0, 3) : [],
-          favorite_categories: Array.isArray(meta.favorite_categories) ? meta.favorite_categories.slice(0, 3) : [],
-          preferred_price_range: meta.preferred_price_range || null,
-          preferred_offer_type: meta.preferred_offer_type || null
-        }).eq("user_id", user.id);
-        if (preferencesResult.error) throw preferencesResult.error;
       }
 
       // Preserve address metadata from older registrations and migrate it only when supplied.
@@ -1358,23 +1259,20 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     }
 
     async function loadAccountData(user) {
-      const [profileResult, addressResult, preferencesResult, consentResult, contactConsentResult] = await Promise.all([
+      const [profileResult, addressResult, consentResult, contactConsentResult] = await Promise.all([
         supabase.from("profiles").select("username, full_name, display_name, phone, birth_date").eq("id", user.id).maybeSingle(),
         supabase.from("addresses").select("id, postal_code, street, number, complement, neighborhood, city, state").eq("user_id", user.id).eq("is_default", true).maybeSingle(),
-        supabase.from("preferences").select("favorite_colors, favorite_categories, preferred_price_range, preferred_offer_type").eq("user_id", user.id).maybeSingle(),
         supabase.from("account_data_consents").select("purpose, granted, consent_text_version, created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
         supabase.from("contact_consents").select("granted, consent_text_version, created_at").eq("user_id", user.id).eq("channel", "whatsapp").eq("purpose", "marketing").order("created_at", { ascending: false }).limit(1).maybeSingle()
       ]);
       if (profileResult.error) throw profileResult.error;
       if (addressResult.error) throw addressResult.error;
-      if (preferencesResult.error) throw preferencesResult.error;
       if (consentResult.error) throw consentResult.error;
       if (contactConsentResult.error) throw contactConsentResult.error;
       const latestConsent = new Map();
       (consentResult.data || []).forEach(row => {
         if (!latestConsent.has(row.purpose)) latestConsent.set(row.purpose, row);
       });
-      $("accountExperienceConsent").checked = latestConsent.get("experience_personalization")?.granted === true && latestConsent.get("experience_personalization")?.consent_text_version === ACCOUNT_CONSENT_VERSION;
       $("accountAggregatedConsent").checked = latestConsent.get("aggregated_insights_sharing")?.granted === true && latestConsent.get("aggregated_insights_sharing")?.consent_text_version === ACCOUNT_CONSENT_VERSION;
       const contactConsent = contactConsentResult.data;
       const whatsappMarketingActive = contactConsent?.granted === true &&
@@ -1388,12 +1286,10 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             ? "Existe um registro anterior de autorização. Revise e salve sua escolha para atualizar a preferência."
             : "Sem autorização ativa para ofertas por WhatsApp.";
       $("accountConsentStatus").textContent = consentResult.data?.length
-        ? "Preferências registradas. Última atualização: " + new Date(consentResult.data[0].created_at).toLocaleString("pt-BR") + "."
+        ? "Autorizações opcionais registradas. Última atualização: " + new Date(consentResult.data[0].created_at).toLocaleString("pt-BR") + "."
         : "Nenhuma autorização opcional ativa. Os recursos essenciais da conta continuam funcionando.";
       const profile = profileResult.data || {};
       const address = addressResult.data || {};
-      const colors = preferencesResult.data?.favorite_colors || [];
-      const categories = preferencesResult.data?.favorite_categories || [];
       $("accountEmail").textContent = user.email || "";
       $("accountUsername").value = profile.username || user.user_metadata?.username || "";
       $("accountFullName").value = profile.full_name || user.user_metadata?.full_name || "";
@@ -1406,15 +1302,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       $("accountNeighborhood").value = address.neighborhood || "";
       $("accountCity").value = address.city || "";
       $("accountState").value = address.state || "";
-      document.querySelectorAll('input[name="accountFavoriteColor"]').forEach((input) => {
-        input.checked = colors.includes(input.value);
-      });
-      document.querySelectorAll('input[name="accountFavoriteCategory"]').forEach((input) => {
-        input.checked = categories.includes(input.value);
-      });
-      $("accountPreferredPriceRange").value = preferencesResult.data?.preferred_price_range || "";
-      $("accountPreferredOfferType").value = preferencesResult.data?.preferred_offer_type || "";
-      updatePreferenceProgress(categories, $("accountPreferredPriceRange").value, $("accountPreferredOfferType").value);
       const displayName = profile.display_name || profile.full_name?.trim().split(/\s+/)[0] || user.user_metadata?.display_name || user.email || "cliente";
       $("accountGreeting").textContent = "Olá, " + displayName + "!";
     }
@@ -1610,13 +1497,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       try {
         const results = await Promise.all([
           supabase.rpc("record_account_data_consent", {
-            p_purpose: "experience_personalization",
-            p_granted: $("accountExperienceConsent").checked,
-            p_source: "account_settings",
-            p_event_key: crypto.randomUUID(),
-            p_text_version: ACCOUNT_CONSENT_VERSION
-          }),
-          supabase.rpc("record_account_data_consent", {
             p_purpose: "aggregated_insights_sharing",
             p_granted: $("accountAggregatedConsent").checked,
             p_source: "account_settings",
@@ -1672,12 +1552,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         return message("Para salvar o endereço, preencha CEP, rua, número, bairro, cidade e UF. Caso não vá usar entrega agora, deixe os campos em branco.", true);
       }
 
-      const colors = Array.from(document.querySelectorAll('input[name="accountFavoriteColor"]:checked')).map((input) => input.value);
-      if (colors.length > 3) return message("Escolha no máximo três cores favoritas.", true);
-      const categories = Array.from(document.querySelectorAll('input[name="accountFavoriteCategory"]:checked')).map((input) => input.value);
-      if (categories.length > 3) return message("Escolha no máximo três categorias favoritas.", true);
-      const preferredPriceRange = $("accountPreferredPriceRange").value;
-      const preferredOfferType = $("accountPreferredOfferType").value;
       const button = $("saveAccountButton");
       button.disabled = true;
       button.textContent = "SALVANDO...";
@@ -1691,7 +1565,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             p_full_name: fullName,
             p_birth_date: birth,
             p_phone: $("accountPhone").value.trim(),
-            p_favorite_colors: colors,
+            p_favorite_colors: [],
             p_postal_code: address.postalCode,
             p_street: address.street,
             p_number: address.number,
@@ -1711,17 +1585,10 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
           if (profileResult.error) throw profileResult.error;
         }
 
-        const preferencesResult = await supabase.from("preferences").update({
-          favorite_colors: colors,
-          favorite_categories: categories,
-          preferred_price_range: preferredPriceRange || null,
-          preferred_offer_type: preferredOfferType || null
-        }).eq("user_id", userData.user.id);
-        if (preferencesResult.error) throw preferencesResult.error;
         await loadAccountData(userData.user);
         message(hasCompleteAddress
-          ? "Seus dados, endereço e preferências foram atualizados."
-          : "Seus dados pessoais e preferências foram atualizados. O endereço continua opcional até você escolher entrega.");
+          ? "Seus dados e endereço foram atualizados."
+          : "Seus dados pessoais foram atualizados. O endereço continua opcional até você escolher entrega.");
       } catch (error) {
         console.error("Falha ao atualizar conta:", error);
         message("Não foi possível salvar todas as alterações. " + friendlyError(error), true);
@@ -1732,25 +1599,6 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     });
 
 
-
-    ["favoriteCategory", "accountFavoriteCategory"].forEach((name) => {
-      document.querySelectorAll('input[name="' + name + '"]').forEach((input) => {
-        input.addEventListener("change", () => {
-          const selected = document.querySelectorAll('input[name="' + name + '"]:checked');
-          if (selected.length > 3) {
-            input.checked = false;
-            message("Escolha no máximo três categorias favoritas.", true);
-          }
-        });
-      });
-    });
-
-    document.querySelectorAll('input[name="accountFavoriteCategory"], #accountPreferredPriceRange, #accountPreferredOfferType').forEach((control) => {
-      control.addEventListener("change", () => {
-        const categories = Array.from(document.querySelectorAll('input[name="accountFavoriteCategory"]:checked')).map((input) => input.value);
-        updatePreferenceProgress(categories);
-      });
-    });
 
     $("loginTab").addEventListener("click", () => showForm("login"));
     $("signupTab").addEventListener("click", () => showForm("signup"));
