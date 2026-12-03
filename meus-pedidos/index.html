@@ -45,6 +45,13 @@
     .empty{padding:28px;text-align:center}.empty strong{display:block;color:var(--pink);margin-bottom:8px}
     .history-note{margin:16px 0;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#171316;color:var(--muted);font-size:11px;line-height:1.7}
      .history-note a{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .history-note strong{display:block;color:var(--pink);font-size:13px;margin-bottom:6px}
+    .history-note .share-field{display:grid;gap:6px;margin:12px 0}
+    .history-note .share-field label{font-size:10px;font-weight:700;color:var(--pink)}
+    .history-note input{width:100%;min-height:44px;border:1px solid #5a424b;border-radius:7px;padding:10px;background:#181316;color:#f8f3f4;font:12px Montserrat,Arial,sans-serif}
+    .history-note button{min-height:42px}
+    .history-note button:disabled{opacity:.55;cursor:wait}
+    #claimHistoryFeedback{min-height:16px;margin-bottom:0}
      footer{border-top:1px solid var(--line);padding-top:18px;margin-top:34px;color:#8d8187;font-size:10px;text-align:center}
     @media(max-width:560px){.wrap{width:min(100% - 24px,920px);padding-top:18px}.brand{font-size:22px}.order{padding:15px}.steps{gap:3px}.step-labels span{font-size:8px}.toolbar{align-items:flex-start;flex-direction:column}}
   </style>
@@ -62,7 +69,16 @@
         <p>Acompanhe suas compras com transparência, desde a confirmação até a entrega. Suas informações são privadas e exibimos somente pedidos vinculados à sua conta.</p>
       </section>
       <div class="toolbar"><span id="lastUpdated" class="muted">Consultando seus pedidos…</span><button id="refresh" type="button">ATUALIZAR</button></div>
-      <p class="history-note">Já comprou antes de criar sua conta? Use os mesmos dados em <a href="/minha-conta/">Minha conta</a> e <a href="/atendimento.html">solicite ao atendimento a associação das compras anteriores</a>. Os pedidos só serão exibidos após a confirmação de titularidade.</p>
+      <form id="claimHistoryForm" class="history-note">
+        <strong>Associar compras anteriores</strong>
+        <p>Entre com o mesmo e-mail informado ao gerar o pagamento e compartilhe o WhatsApp usado no pedido. Conferimos os dois dados antes de liberar o histórico.</p>
+        <div class="share-field">
+          <label for="historyPhone">WhatsApp usado na compra, com DDD</label>
+          <input id="historyPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="(14) 99999-9999" required>
+        </div>
+        <button id="claimHistoryButton" type="submit">LOCALIZAR COMPRAS ANTERIORES</button>
+        <p id="claimHistoryFeedback" class="share-help" role="status" aria-live="polite"></p>
+      </form>
       <section id="orders" aria-live="polite"><div class="message">Carregando seus pedidos com segurança…</div></section>
     </main>
     <footer>Luxuriosa · Sinta-se ainda mais você. · Atendimento discreto.</footer>
@@ -290,6 +306,41 @@
       }catch(error){console.error("Falha ao carregar acompanhamento:",error);$("orders").replaceChildren(el("div","message","Não foi possível consultar seus pedidos agora. Atualize a página ou entre novamente na sua conta."));$("lastUpdated").textContent="Consulta indisponível";}
       finally{button.disabled=false;}
     }
+    $("claimHistoryForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = $("claimHistoryButton");
+      const feedback = $("claimHistoryFeedback");
+      const phone = $("historyPhone").value.trim();
+      button.disabled = true;
+      button.textContent = "CONFERINDO DADOS...";
+      feedback.textContent = "";
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session?.user) {
+          throw new Error("Entre na sua conta antes de localizar compras anteriores.");
+        }
+        if (!sessionData.session.user.email_confirmed_at) {
+          throw new Error("Confirme o e-mail da sua conta antes de associar compras.");
+        }
+        const { data, error } = await supabase.functions.invoke("claim-order-history", {
+          body: { phone }
+        });
+        if (error) throw error;
+        if (data?.linked_count > 0 || data?.already_linked_count > 0) {
+          feedback.textContent = "Compras localizadas e associadas. Seu histórico foi atualizado abaixo.";
+          await load();
+        } else {
+          feedback.textContent = "Não encontramos compras com essa combinação. Confira o e-mail da conta e o WhatsApp usado no pagamento.";
+        }
+      } catch (error) {
+        console.error("Falha ao associar compras anteriores:", error);
+        feedback.textContent = error?.message || "Não foi possível conferir os dados agora. Tente novamente.";
+      } finally {
+        button.disabled = false;
+        button.textContent = "LOCALIZAR COMPRAS ANTERIORES";
+      }
+    });
     $("refresh").addEventListener("click",load);
     supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")load();});
     load();
