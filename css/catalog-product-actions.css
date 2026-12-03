@@ -1,0 +1,42 @@
+/* Ação de compra explícita nos cards do catálogo. */
+.product .product-purchase-row .product-cart-button {
+  width: auto;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0 14px;
+  gap: 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.product .product-purchase-row .product-cart-button svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.product-cart-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .04em;
+}
+
+@media (max-width: 600px) {
+  .product .product-purchase-row .product-cart-button {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .product-cart-label {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product .product-purchase-row .product-cart-button {
+    transition: none;
+  }
+}
