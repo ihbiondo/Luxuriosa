@@ -109,6 +109,13 @@ def main() -> int:
     if "/js/experiencias.js" not in index:
         errors.append("experiencias/index.html: script principal das experiências ausente")
 
+    signs_landing = read(EXPERIENCES / "signos.html", errors)
+    if '"@type":"CollectionPage"' not in signs_landing or '"numberOfItems":12' not in signs_landing:
+        errors.append("experiencias/signos.html: dados estruturados devem descrever a coleção dos 12 signos")
+    for slug in SIGN_SLUGS:
+        if f"https://luxuriosa.com.br/experiencias/signos/{slug}.html" not in signs_landing:
+            errors.append(f"experiencias/signos.html: item estruturado ausente para {slug}")
+
     if 'ageGate.addEventListener("cancel",event=>event.preventDefault())' not in script:
         errors.append("js/experiencias.js: confirmação de maioridade não pode ser dispensada com Escape")
 
