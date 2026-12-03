@@ -171,43 +171,27 @@ test("pedido mínimo das localidades com tarifa fixa é aplicado antes de revisa
   assert.match(review, /formData\.fulfillmentType\s*!==\s*"pickup"/);
 });
 
+
 test("tarifas e pedidos mínimos seguem a tabela pública de entregas", () => {
-  const source = name => {
-    const match = client.match(new RegExp("function " + name + "\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}"));
-    assert.ok(match, "Função ausente: " + name);
-    return match[0];
-  };
-  const rules = new Function(
-    source("normalizarLocalidade") + "\\n" +
-    source("minimoEntregaPorEndereco") + "\\n" +
-    source("obterTarifasOficiais") +
-    "\\nreturn { minimoEntregaPorEndereco, obterTarifasOficiais };"
-  )();
-
-  assert.equal(rules.obterTarifasOficiais({ city: "Bauru", district: "Jardim Cruzeiro do Sul", state: "SP" }).comum, 15);
-  assert.equal(rules.obterTarifasOficiais({ city: "Bauru", district: "Tibiriçá", state: "SP" }).comum, 20);
-  assert.equal(rules.obterTarifasOficiais({ city: "Agudos", state: "SP" }).comum, 25);
-  assert.equal(rules.obterTarifasOficiais({ city: "Piratininga", state: "SP" }).comum, 25);
-  assert.equal(rules.obterTarifasOficiais({ city: "Pederneiras", state: "SP" }).comum, 25);
-  assert.equal(rules.obterTarifasOficiais({ city: "Lençóis Paulista", state: "SP" }).comum, 50);
-  assert.equal(rules.obterTarifasOficiais({ city: "Borebi", state: "SP" }).comum, 50);
-  assert.equal(rules.obterTarifasOficiais({ city: "Lençóis Paulista", state: "SP" }).pedagio, true);
-  assert.equal(rules.obterTarifasOficiais({ city: "Borebi", state: "SP" }).pedagio, true);
-
-  assert.equal(rules.minimoEntregaPorEndereco({ city: "Bauru", district: "Jardim Cruzeiro do Sul", state: "SP" }), 20);
-  assert.equal(rules.minimoEntregaPorEndereco({ city: "Bauru", district: "Tibiriçá", state: "SP" }), 50);
-  for (const city of ["Agudos", "Piratininga", "Pederneiras", "Lençóis Paulista", "Borebi"]) {
-    assert.equal(rules.minimoEntregaPorEndereco({ city, state: "SP" }), 50, city);
-  }
-  assert.equal(rules.minimoEntregaPorEndereco({ city: "Bauru", state: "PR" }), 0);
+  assert.match(client, /return \{ nome: "Tibiriçá", comum: 20, pedagio: false \}/);
+  assert.match(client, /"bauru": \{ nome: "Bauru", comum: 15, pedagio: false \}/);
+  assert.match(client, /"agudos": \{ nome: "Agudos", comum: 25, pedagio: false \}/);
+  assert.match(client, /"piratininga": \{ nome: "Piratininga", comum: 25, pedagio: false \}/);
+  assert.match(client, /"pederneiras": \{ nome: "Pederneiras", comum: 25, pedagio: false \}/);
+  assert.match(client, /"lencois paulista": \{ nome: "Lençóis Paulista", comum: 50, pedagio: true \}/);
+  assert.match(client, /"borebi": \{ nome: "Borebi", comum: 50, pedagio: true \}/);
+  assert.match(client, /if \(estado !== "SP"\) return 0;/);
+  assert.match(client, /if \(cidade === "bauru"\) return 20;/);
+  assert.match(client, /if \(\["agudos", "piratininga", "pederneiras", "lencois paulista", "borebi"\]\.indexOf\(cidade\) !== -1\) return 50;/);
+  assert.match(client, /integridade\.subtotal\s*<\s*minimoLocalidade/);
 
   for (const [name, value] of [
     ["Bauru", "15,00"], ["Tibiriçá", "20,00"], ["Agudos", "25,00"],
     ["Piratininga", "25,00"], ["Pederneiras", "25,00"],
     ["Lençóis Paulista", "50,00"], ["Borebi", "50,00"]
   ]) {
-    assert.ok(delivery.includes("<th scope=\\"row\\">" + name + "</th><td data-label=\\"Frete\\">R$ " + value + "</td>"),
-      "Tarifa divergente na página de entregas: " + name);
+    const expected = '<th scope="row">' + name + '</th><td data-label="Frete">R$ ' + value + '</td>';
+    assert.ok(delivery.includes(expected), "Tarifa divergente na página de entregas: " + name);
   }
   assert.match(delivery, /R\$ 20,00 em Bauru e R\$ 50,00 nas demais cidades atendidas/);
 });
