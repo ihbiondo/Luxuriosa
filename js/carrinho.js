@@ -28,17 +28,6 @@
   };
   var DICE_CHOICE_IDS = { "1": "2", "2": "1", "3": "3" };
 
-  /* Tarifas públicas de entrega em Bauru e região, em centavos. */
-  var DELIVERY_RATES = {
-    bauru: { label: "Bauru (exceto Tibiriçá)", standard: 1500, minimum: 2000 },
-    tibirica: { label: "Tibiriçá", standard: 2000, minimum: 5000 },
-    agudos: { label: "Agudos", standard: 2500, minimum: 5000 },
-    piratininga: { label: "Piratininga", standard: 2500, minimum: 5000 },
-    pederneiras: { label: "Pederneiras", standard: 2500, minimum: 5000 },
-    lencois: { label: "Lençóis Paulista", standard: 5000, minimum: 5000 },
-    borebi: { label: "Borebi", standard: 5000, minimum: 5000 }
-  };
-
   var carrinho = [];
   var catalogoSincronizado = false;
   var catalogoAtual = [];
