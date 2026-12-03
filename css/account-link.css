@@ -1,0 +1,6 @@
+/* Link compartilhado de acesso à conta nas páginas internas. */
+.lux-account-link,.ed-menu nav a.lux-account-link,.ea-nav a.lux-account-link,.top nav a.lux-account-link,.header nav a.lux-account-link{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid #d4af7c;border-radius:999px;background:#fff;color:#8b1e3f;font:700 10px/1.2 Montserrat,Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.lux-account-link:hover,.ed-menu nav a.lux-account-link:hover,.ea-nav a.lux-account-link:hover,.top nav a.lux-account-link:hover,.header nav a.lux-account-link:hover{border-color:#8b1e3f;background:#8b1e3f;color:#fff}
+.lux-account-link:focus-visible{outline:2px solid #d4af7c;outline-offset:3px}
+@media(max-width:700px){.lux-account-link,.ed-menu nav a.lux-account-link,.ea-nav a.lux-account-link,.top nav a.lux-account-link,.header nav a.lux-account-link{min-height:40px}}
+@media(prefers-reduced-motion:reduce){.lux-account-link{transition:none}}
