@@ -893,7 +893,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <div class="field full">
                 <label for="signupAggregatedConsent" style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
                   <input id="signupAggregatedConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
-                  <span>Permitir uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui nome, contato, endereço ou histórico individual de compras.</span>
+                  <span><strong>Participar do Clube Luxuriosa.</strong> Autorizo o uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui meu nome, contato, endereço ou histórico individual de compras. A participação habilita condições especiais de frete para membros.</span>
                 </label>
                 <small>Autorização opcional, que pode ser alterada depois em Privacidade e autorizações.</small>
               </div>
@@ -957,6 +957,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
                   <span>Permitir uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui nome, contato, endereço ou histórico individual de compras.</span>
                 </label>
               </div>
+              <p id="accountClubStatus" class="email-change-help" aria-live="polite">Consultando sua participação no Clube...</p>
               <div class="field full" style="margin:12px 0">
                 <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
                   <input id="accountWhatsappMarketingConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
@@ -1374,6 +1375,17 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       $("accountNeighborhood").value = address.neighborhood || "";
       $("accountCity").value = address.city || "";
       $("accountState").value = address.state || "";
+
+      try {
+        const { data: clubState, error: clubError } = await supabase.rpc("get_club_membership_state");
+        if (clubError) throw clubError;
+        $("accountClubStatus").textContent = clubState?.is_member
+          ? "Sua participação no Clube está ativa. As condições especiais de frete serão aplicadas conforme as regras vigentes."
+          : "Você ainda não participa do Clube. Marque a opção acima e salve para aderir.";
+      } catch (clubError) {
+        console.warn("Não foi possível consultar a participação no Clube:", clubError);
+        $("accountClubStatus").textContent = "Não foi possível consultar sua participação no Clube agora.";
+      }
     }
 
     async function loadAdminAccess(user) {
