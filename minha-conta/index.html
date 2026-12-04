@@ -1941,6 +1941,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       } else if (session?.user && !passwordRecoveryInProgress) {
         Promise.resolve().then(() => showSignedIn(session.user));
       } else if (event === "SIGNED_OUT") {
+        passwordRecoveryInProgress = false;
         activeUserId = null;
         if (!signedInArea.classList.contains("hidden")) {
           authArea.classList.remove("hidden");
