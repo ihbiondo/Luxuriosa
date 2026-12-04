@@ -55,9 +55,9 @@
   <!-- CSS -->
   <link rel="stylesheet" href="css/style.css?v=20261114-pre-venda-v1">
   <link rel="stylesheet" href="css/responsive.css?v=20261119-modal-compact-v3">
-  <link rel="stylesheet" href="css/ajustes.css?v=20261204-card-size-info-v1">
+  <link rel="stylesheet" href="css/ajustes.css?v=20261204-mobile-category-nav-v1">
 <link rel="stylesheet" href="css/navigation.css?v=20261203-account-menu-v4">
-  <link rel="stylesheet" href="css/catalog-product-actions.css?v=20261203-cart-label-v1">
+  <link rel="stylesheet" href="css/catalog-product-actions.css?v=20261204-mobile-cta-v1">
   <style>
     .delivery-fee-note {
       margin: 0 0 28px;
@@ -377,19 +377,6 @@
 
         </div>
 
-        <nav class="catalog-category-directory" aria-label="Acesse as páginas de categorias do catálogo">
-          <strong>Explore por categoria</strong>
-          <ul>
-            <li><a href="/catalogo/lingerie/">Lingerie</a></li>
-            <li><a href="/catalogo/kits/">Kits</a></li>
-            <li><a href="/catalogo/vibradores-e-masturbadores/">Vibradores e masturbadores</a></li>
-            <li><a href="/catalogo/gels-e-estimulantes/">Géis e estimulantes</a></li>
-            <li><a href="/catalogo/jogos-e-acessorios/">Jogos e acessórios</a></li>
-            <li><a href="/catalogo/perfumes-e-higiene/">Perfumes e higiene</a></li>
-            <li><a href="/catalogo/?categoria=%C3%93leos%20para%20massagem">Óleos para massagem</a></li>
-          </ul>
-        </nav>
-
         <form class="catalog-search" id="catalogSearchForm" role="search">
           <label class="sr-only" for="catalogSearch">Pesquisar produtos</label>
           <span class="catalog-search-icon" aria-hidden="true">⌕</span>
@@ -403,6 +390,22 @@
           >
           <button type="button" id="clearCatalogSearch" class="catalog-search-clear" aria-label="Limpar pesquisa" hidden>Limpar</button>
         </form>
+
+        <nav class="catalog-category-directory" aria-label="Acesse as páginas de categorias do catálogo">
+          <div class="catalog-category-directory-heading">
+            <strong>Explore por categoria</strong>
+            <small>Deslize para ver todas</small>
+          </div>
+          <ul>
+            <li><a href="/catalogo/lingerie/">Lingerie</a></li>
+            <li><a href="/catalogo/kits/">Kits</a></li>
+            <li><a href="/catalogo/vibradores-e-masturbadores/">Vibradores e masturbadores</a></li>
+            <li><a href="/catalogo/gels-e-estimulantes/">Géis e estimulantes</a></li>
+            <li><a href="/catalogo/jogos-e-acessorios/">Jogos e acessórios</a></li>
+            <li><a href="/catalogo/perfumes-e-higiene/">Perfumes e higiene</a></li>
+            <li><a href="/catalogo/?categoria=%C3%93leos%20para%20massagem">Óleos para massagem</a></li>
+          </ul>
+        </nav>
 
         <div class="catalog-filter-panel" aria-label="Filtros do catálogo">
           <div class="catalog-filter-panel-head">

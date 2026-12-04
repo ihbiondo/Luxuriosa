@@ -867,8 +867,11 @@
        IMAGEM
        ===================================================== */
 
-    /* Todos os produtos usam o mesmo quadro visual no catálogo. */
+    /* Lingerie usa quadro vertical; os demais produtos mantêm o formato padrão. */
     var imagem = criarElemento("div", "product-img");
+    if (produtoEhLingerie(produto)) {
+      imagem.classList.add("product-img--portrait");
+    }
 
 
     preencherImagem(
