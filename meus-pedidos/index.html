@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="theme-color" content="#0B0B0B">
-  <title>Meus pedidos | Luxuriosa</title>
+  <meta name="theme-color" content="#fff8f9">
+  <title>Minhas compras | Luxuriosa</title>
   <link rel="icon" href="/img/site/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,18 +54,114 @@
     #claimHistoryFeedback{min-height:16px;margin-bottom:0}
      footer{border-top:1px solid var(--line);padding-top:18px;margin-top:34px;color:#8d8187;font-size:10px;text-align:center}
     @media(max-width:560px){.wrap{width:min(100% - 24px,920px);padding-top:18px}.brand{font-size:22px}.order{padding:15px}.steps{gap:3px}.step-labels span{font-size:8px}.toolbar{align-items:flex-start;flex-direction:column}}
+  
+    /* Identidade visual alinhada ao Portal e à área pessoal */
+    :root{
+      color-scheme:light;
+      --bg:#fff8f9;
+      --panel:#ffffff;
+      --line:#eadfe2;
+      --wine:#8b1e3f;
+      --gold:#8b1e3f;
+      --pink:#f7d7d9;
+      --muted:#70656a;
+      --ok:#28734a;
+      --warn:#8a5b16;
+    }
+    body{
+      background:linear-gradient(180deg,#fff9fa 0%,#f7f2f4 100%);
+      color:#21191d;
+    }
+    a{color:var(--wine)}
+    header{border-bottom-color:var(--line)}
+    .brand{color:var(--wine)}
+    .brand small{color:#8b6872}
+    .back{color:var(--wine);font-weight:700}
+    .eyebrow{color:var(--wine)}
+    h1{color:#21191d}
+    .intro p,.muted,.meta,.payment-note,.share-help{color:#70656a}
+    button,.button{
+      border-color:#d9bac2;
+      background:#fff;
+      color:var(--wine);
+      box-shadow:0 2px 7px rgba(61,26,39,.04);
+    }
+    button:hover,.button:hover{background:#fff3f5;border-color:#bd7182}
+    button:disabled{background:#f7f1f3}
+    .message{
+      border-color:var(--line);
+      background:#fff;
+      color:#70656a;
+      box-shadow:0 5px 18px rgba(61,26,39,.035);
+    }
+    .order{
+      border-color:var(--line);
+      background:#fff;
+      box-shadow:0 8px 24px rgba(61,26,39,.045);
+    }
+    .order-number{color:var(--wine)}
+    .status{
+      border-color:#e4cbd1;
+      background:#fff6f7;
+      color:var(--wine);
+    }
+    .items{border-color:var(--line);color:#3a3034}
+    .total{color:var(--wine)}
+    .steps .step{background:#eadfe2}
+    .steps .step.done{background:#8b1e3f}
+    .steps .step.active{background:#d4af7c;box-shadow:0 0 0 2px rgba(139,30,63,.12)}
+    .step-labels span{color:#8a7b81}
+    .step-labels span.done,.step-labels span.active{color:var(--wine)}
+    .step-labels small{color:#8a7b81}
+    .share-panel{
+      border-color:#ead5dc;
+      background:#fff9fa;
+    }
+    .share-panel h3{color:var(--wine)}
+    .share-panel p{color:#70656a}
+    .share-field label{color:#51434a}
+    .share-field select,.share-field input,.share-field textarea,
+    .history-note input{
+      border-color:#ddcbd0;
+      background:#fff;
+      color:#21191d;
+    }
+    .share-toggle{color:#51464b}
+    .share-toggle input{accent-color:var(--wine)}
+    .share-actions .button-primary{
+      border-color:#8b1e3f;
+      background:#8b1e3f;
+      color:#fff;
+    }
+    .share-actions .button-primary:hover{background:#68152f;color:#fff}
+    .empty{color:#70656a}
+    .empty strong{color:var(--wine)}
+    .history-note{
+      border-color:var(--line);
+      background:#fff;
+      color:#70656a;
+    }
+    .history-note strong{color:var(--wine)}
+    .history-note .share-field label{color:#51434a}
+    .history-note button{border-color:#d9bac2;background:#fff;color:var(--wine)}
+    footer{border-top-color:var(--line);color:#8a7b81}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+      outline:3px solid rgba(139,30,63,.28);
+      outline-offset:3px;
+    }
+
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <a href="/" aria-label="Luxuriosa - início" style="text-decoration:none"><span class="brand">LUXURIOSA<small>LINGERIE &amp; INTIMIDADE</small></span></a>
-      <a class="back" href="/minha-conta/">Voltar à minha conta</a>
+      <a class="back" href="/portal/">Voltar ao meu portal</a>
     </header>
     <main>
       <section class="intro">
         <div class="eyebrow">Área do cliente</div>
-        <h1>Meus pedidos.</h1>
+        <h1>Minhas compras.</h1>
         <p>Acompanhe suas compras com transparência, desde a confirmação até a entrega. Suas informações são privadas e exibimos somente pedidos vinculados à sua conta.</p>
       </section>
       <div class="toolbar"><span id="lastUpdated" class="muted">Consultando seus pedidos…</span><button id="refresh" type="button">ATUALIZAR</button></div>
