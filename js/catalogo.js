@@ -27,6 +27,12 @@
     "Ofertas"
   ];
 
+  /*
+   * Curadoria da vitrine: alterna categorias e mantém acessórios de
+   * descoberta entre os primeiros produtos, sem mexer no cadastro.
+   */
+  var ORDEM_VITRINE = [45, 7, 46, 17, 30, 10, 31, 47, 11, 1, 6, 22, 16, 4, 32, 12, 8, 23, 2, 19, 13, 33, 24, 3, 14, 18, 5, 34, 9, 15, 20, 35, 25, 36, 26, 37, 38, 39, 40, 41, 42, 43, 44, 21, 27];
+
   var GRUPOS_CATEGORIAS = {
     "Óleos para massagem": ["Óleos para massagem"],
     "Géis e estimulantes": [
@@ -274,9 +280,8 @@
        * O object-fit: cover elimina as faixas vazias; a foto original
        * permanece intacta e pode receber foco personalizado pelo JSON.
        */
-      imagemPrincipal.style.objectFit = "cover";
-      imagemPrincipal.style.objectPosition =
-        produto.imagemCardPosicao || (produtoEhLingerie ? "center center" : "50% 66%");
+      imagemPrincipal.style.objectFit = "contain";
+      imagemPrincipal.style.objectPosition = "center center";
       container.appendChild(imagemPrincipal);
       imagemPrincipal.onerror = function () {
         this.style.display = "none";
@@ -481,6 +486,25 @@
     });
 
     itensOrdenados.sort(function (a, b) {
+      if (ordenarAtual === "alfabetica") {
+        var nomeA = normalizarTexto(a.produto.nome);
+        var nomeB = normalizarTexto(b.produto.nome);
+        var comparacaoNome = nomeA.localeCompare(nomeB, "pt-BR");
+        if (comparacaoNome) return comparacaoNome;
+      }
+
+      if (ordenarAtual === "categoria") {
+        var categoriaA = normalizarTexto(a.produto.categoria || a.produto.tipoProduto);
+        var categoriaB = normalizarTexto(b.produto.categoria || b.produto.tipoProduto);
+        var comparacaoCategoria = categoriaA.localeCompare(categoriaB, "pt-BR");
+        if (comparacaoCategoria) return comparacaoCategoria;
+
+        var nomeCategoriaA = normalizarTexto(a.produto.nome);
+        var nomeCategoriaB = normalizarTexto(b.produto.nome);
+        var comparacaoNomeCategoria = nomeCategoriaA.localeCompare(nomeCategoriaB, "pt-BR");
+        if (comparacaoNomeCategoria) return comparacaoNomeCategoria;
+      }
+
       if (ordenarAtual === "menor-preco" || ordenarAtual === "maior-preco") {
         var precoA = typeof a.produto.preco === "number" ? a.produto.preco : null;
         var precoB = typeof b.produto.preco === "number" ? b.produto.preco : null;
@@ -492,11 +516,12 @@
         }
       }
 
-      var destaqueA = a.produto.destaque ? 1 : 0;
-      var destaqueB = b.produto.destaque ? 1 : 0;
-      return ordenarAtual === "relevancia"
-        ? (destaqueB - destaqueA || a.indice - b.indice)
-        : a.indice - b.indice;
+      /* Empates e modo padrão respeitam a curadoria manual da vitrine. */
+      var ordemA = ORDEM_VITRINE.indexOf(Number(a.produto.id));
+      var ordemB = ORDEM_VITRINE.indexOf(Number(b.produto.id));
+      if (ordemA === -1) ordemA = ORDEM_VITRINE.length + a.indice;
+      if (ordemB === -1) ordemB = ORDEM_VITRINE.length + b.indice;
+      return ordemA - ordemB || a.indice - b.indice;
     });
 
     return itensOrdenados.map(function (item) {
@@ -744,15 +769,8 @@
        IMAGEM
        ===================================================== */
 
-    var produtoEhLingerie =
-      produto.categoria === "Lingerie" ||
-      produto.tipoProduto === "Lingerie";
-
-    var imagem =
-      criarElemento(
-        "div",
-        "product-img" + (produtoEhLingerie ? " product-img--portrait" : "")
-      );
+    /* Todos os produtos usam o mesmo quadro visual no catálogo. */
+    var imagem = criarElemento("div", "product-img");
 
 
     preencherImagem(
