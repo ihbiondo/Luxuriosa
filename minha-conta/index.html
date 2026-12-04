@@ -1971,7 +1971,10 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       showForm("newPassword");
     } else if (sessionData.session?.user) {
       await showSignedIn(sessionData.session.user);
-    } else if (new URLSearchParams(window.location.search).get("cadastro") === "1") {
+      if (queryParams.get("auth_flow") === "signup") {
+        message("E-mail confirmado com sucesso. Sua conta está ativa.");
+      }
+    } else if (queryParams.get("cadastro") === "1") {
       showForm("signup");
     } else {
       showForm("login");
