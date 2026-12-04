@@ -3048,3 +3048,96 @@ body.customer-open { overflow: hidden; }
     font-size: 9px;
   }
 }
+
+/* =========================================================
+   FAIXA DE CONFIANÇA — PÁGINA INICIAL
+   ========================================================= */
+.home-assurance {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(212, 175, 124, .12);
+  border-bottom: 1px solid rgba(212, 175, 124, .12);
+  background: linear-gradient(90deg, rgba(139, 30, 63, .055), rgba(212, 175, 124, .035), rgba(139, 30, 63, .055));
+}
+
+.home-assurance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+
+.home-assurance-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 4px 18px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .035em;
+  text-align: left;
+}
+
+.home-assurance-item + .home-assurance-item {
+  border-left: 1px solid rgba(212, 175, 124, .2);
+}
+
+.home-assurance-icon {
+  display: inline-flex;
+  flex: 0 0 27px;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  color: var(--gold);
+}
+
+.home-assurance-icon svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 600px) {
+  .home-assurance-grid {
+    padding-top: 13px;
+    padding-bottom: 13px;
+  }
+
+  .home-assurance-item {
+    flex-direction: column;
+    gap: 5px;
+    padding: 3px 5px;
+    font-size: 10px;
+    line-height: 1.35;
+    letter-spacing: .015em;
+    text-align: center;
+  }
+
+  .home-assurance-icon {
+    flex-basis: 23px;
+    width: 23px;
+    height: 23px;
+  }
+
+  .home-assurance-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 340px) {
+  .home-assurance-item {
+    font-size: 9px;
+  }
+}
+
