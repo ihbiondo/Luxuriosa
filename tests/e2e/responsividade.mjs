@@ -610,7 +610,8 @@ try {
     })
   );
   result.catalogImageFailures = result.catalogCards.filter(item => !item.loaded);
-  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "cover");
+  // O catálogo preserva a foto inteira; contain é o comportamento esperado.
+  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "contain");
   result.catalogCardFrameFailures = result.catalogCards.filter(item => item.frameWidth <= 0 || item.frameHeight <= 0);
   await capture(page, "catalogo-completo-mobile-390");
 
@@ -1037,6 +1038,7 @@ try {
         naturalHeight: image.naturalHeight,
         frameWidth,
         frameHeight,
+        frameAspectRatio: frameHeight ? frameWidth / frameHeight : 0,
         portraitCard: frame?.classList.contains("product-img--portrait") ?? false,
         objectFit: getComputedStyle(image).objectFit,
         objectPosition: getComputedStyle(image).objectPosition,
@@ -1048,8 +1050,11 @@ try {
   await capture(page, "lingerie-cards-mobile-390");
 
   const missingLingerieImages = result.lingerieCards.filter(item => !item.loaded);
-  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "cover");
-  const missingPortraitClass = result.lingerieCards.filter(item => !item.portraitCard);
+  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "contain");
+  const invalidPortraitFrame = result.lingerieCards.filter(item =>
+    !item.portraitCard || !item.frameAspectRatio ||
+    Math.abs(item.frameAspectRatio - (2 / 3)) > 0.04
+  );
   result.lingerieCropWarnings = result.lingerieCards.filter(item =>
     item.estimatedCropPercent !== null && item.estimatedCropPercent > 20
   );
@@ -1059,8 +1064,8 @@ try {
   if (wrongFit.length) {
     result.imageFitFailures = wrongFit;
   }
-  if (missingPortraitClass.length) {
-    result.portraitCardFailures = missingPortraitClass;
+  if (invalidPortraitFrame.length) {
+    result.portraitCardFailures = invalidPortraitFrame;
   }
 
   // Registra a geometria da tabela de entregas na menor largura testada.
