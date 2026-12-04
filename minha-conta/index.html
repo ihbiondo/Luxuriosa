@@ -1224,7 +1224,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       notice.textContent = "";
       notice.className = "message";
     }
-    function showForm(name) {
+    function showForm(name, preserveMessage = false) {
       [loginForm, signupForm, resetForm, newPasswordForm].forEach((form) => form.classList.add("hidden"));
       if (name === "login") loginForm.classList.remove("hidden");
       if (name === "signup") signupForm.classList.remove("hidden");
@@ -1233,7 +1233,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       $("loginTab").setAttribute("aria-selected", String(name === "login"));
       $("signupTab").setAttribute("aria-selected", String(name === "signup"));
       $("loginTab").closest(".tabs").classList.toggle("hidden", name === "reset" || name === "newPassword");
-      clearMessage();
+      if (!preserveMessage) clearMessage();
     }
     function setBusy(form, busy, label) {
       const button = form.querySelector('button[type="submit"]');
@@ -1252,6 +1252,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       if (/invalid login credentials/i.test(text)) return "E-mail ou senha incorretos.";
       if (/email not confirmed/i.test(text)) return "Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada.";
       if (/user already registered/i.test(text)) return "Este e-mail já possui cadastro. Tente entrar ou recuperar sua senha.";
+      if (/already confirmed|email already confirmed|user is already confirmed/i.test(text)) return "Este e-mail já está confirmado. Entre usando seu e-mail e senha.";
+      if (/rate limit|too many requests|email rate limit exceeded/i.test(text)) return "Você solicitou mensagens recentemente. Aguarde alguns minutos antes de tentar novamente.";
       if (/password should be at least/i.test(text)) return "A senha precisa ter pelo menos 8 caracteres.";
       if (/profiles_username_key|duplicate key|username.*(unique|duplicate)/i.test(text)) return "Este usuário já está em uso. Escolha outro.";
       if (/username/i.test(text)) return "Não foi possível concluir o cadastro com os dados informados. Tente novamente.";
@@ -1947,7 +1949,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
           authArea.classList.remove("hidden");
           signedInArea.classList.add("hidden");
           setAccountNavigation(false);
-          showForm("login");
+          showForm("login", true);
+          message("Você saiu da sua conta.");
         }
       }
     });
