@@ -2938,3 +2938,85 @@ body.customer-open { overflow: hidden; }
 .shop-page #grid.products .product-purchase-row {
   margin-top: auto;
 }
+
+
+/* CATÁLOGO — FILTRO DE TAMANHOS DA LINGERIE */
+.shop-page .catalog-size-filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(212, 175, 124, .22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .025);
+}
+
+.shop-page .catalog-size-filter-row[hidden] {
+  display: none !important;
+}
+
+.shop-page .catalog-size-filter-control {
+  display: grid;
+  gap: 5px;
+  min-width: 190px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.shop-page .catalog-size-filter-control select {
+  width: 210px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 8px 32px 8px 11px;
+  border: 1px solid rgba(212, 175, 124, .28);
+  border-radius: 8px;
+  color: var(--text);
+  background: rgba(8, 8, 8, .72);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.shop-page .catalog-size-filter-control select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.shop-page .catalog-size-filter-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .shop-page .catalog-size-filter-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    margin: 10px 0 14px;
+    padding: 11px;
+  }
+
+  .shop-page .catalog-size-filter-control {
+    min-width: 0;
+    font-size: 9px;
+  }
+
+  .shop-page .catalog-size-filter-control select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .shop-page .catalog-size-filter-note {
+    font-size: 11px;
+  }
+}
