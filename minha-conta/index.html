@@ -879,7 +879,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <div class="field full"><label for="loginEmail">E-mail ou usuário</label><input id="loginEmail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Seu e-mail ou usuário" required></div>
               <div class="field full"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></div>
             </div>
-            <div class="actions"><button class="primary" type="submit">ENTRAR NA MINHA CONTA</button><button class="text-action" id="forgotButton" type="button">Esqueci minha senha</button></div>
+            <div class="actions"><button class="primary" type="submit">ENTRAR NA MINHA CONTA</button><button class="text-action" id="forgotButton" type="button">Esqueci minha senha</button><button class="text-action" id="resendConfirmationButton" type="button">Reenviar e-mail de confirmação</button></div>
           </form>
 
           <form id="signupForm" class="hidden">
@@ -1186,6 +1186,34 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     const authArea = $("authArea");
     const signedInArea = $("signedInArea");
     let activeUserId = null;
+
+    const AUTH_ALLOWED_NEXT = new Set(["portal/"]);
+    const AUTH_ALLOWED_REDIRECTS = new Set(["acompanhar-pedido/", "minha-conta/", "meus-pedidos/"]);
+
+    function buildAuthReturnUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const returnUrl = new URL(window.location.pathname, window.location.origin);
+      const next = params.get("next") || "";
+      const requestedPage = params.get("redirect") || "";
+      if (AUTH_ALLOWED_NEXT.has(next)) returnUrl.searchParams.set("next", next);
+      if (AUTH_ALLOWED_REDIRECTS.has(requestedPage)) returnUrl.searchParams.set("redirect", requestedPage);
+      return returnUrl.toString();
+    }
+
+    function getAuthLinkErrorMessage() {
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const queryParams = new URLSearchParams(window.location.search);
+      const errorCode = hashParams.get("error_code") || queryParams.get("error_code") ||
+        hashParams.get("error") || queryParams.get("error") || "";
+      const errorDescription = hashParams.get("error_description") || queryParams.get("error_description") || "";
+      if (!errorCode && !errorDescription) return "";
+
+      const isRecovery = hashParams.get("type") === "recovery" || queryParams.get("type") === "recovery";
+      if (isRecovery) {
+        return "Este link de recuperação expirou ou já foi utilizado. Solicite outro em “Esqueci minha senha”.";
+      }
+      return "Não foi possível confirmar seu e-mail com este link. Confira se ele ainda está válido ou solicite um novo e-mail de confirmação.";
+    }
 
     function message(text, error = false) {
       notice.textContent = text;
@@ -1738,22 +1766,15 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         return message("Confirme que você tem 18 anos ou mais para criar sua conta.", true);
       }
 
-      const params = new URLSearchParams(window.location.search);
-      const next = params.get("next") || "";
-      const requestedPage = params.get("redirect") || "";
-      const allowedNext = new Set(["portal/"]);
-      const allowedRedirects = new Set(["acompanhar-pedido/", "minha-conta/", "meus-pedidos/"]);
-      const emailRedirectUrl = new URL(window.location.pathname, window.location.origin);
-      if (allowedNext.has(next)) emailRedirectUrl.searchParams.set("next", next);
-      if (allowedRedirects.has(requestedPage)) emailRedirectUrl.searchParams.set("redirect", requestedPage);
-setBusy(signupForm, true, "CRIANDO SUA CONTA...");
+      const emailRedirectTo = buildAuthReturnUrl();
+      setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       let signupResult;
       try {
         signupResult = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: emailRedirectUrl.toString(),
+            emailRedirectTo,
             data: {
               ...(displayName ? { display_name: displayName } : {}),
               account_aggregated_consent: $("signupAggregatedConsent").checked === true,
@@ -1776,8 +1797,34 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
         await showSignedIn(data.user);
       } else {
         signupForm.reset();
+        $("loginEmail").value = email;
         showForm("login");
-        message("Cadastro recebido! Enviamos um link de confirmação para seu e-mail. Abra a mensagem para ativar sua conta e acessar o Portal.");
+        message("Cadastro recebido! Enviamos um link de confirmação para seu e-mail. Abra a mensagem para ativar sua conta. Caso não encontre o e-mail, você pode solicitar outro por aqui.");
+      }
+    });
+
+    $("resendConfirmationButton").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim().toLowerCase();
+      if (!email || !email.includes("@")) {
+        return message("Informe seu e-mail no campo de acesso para solicitar uma nova confirmação.", true);
+      }
+      const button = $("resendConfirmationButton");
+      button.disabled = true;
+      button.textContent = "ENVIANDO...";
+      try {
+        const { error } = await supabase.auth.resend({
+          type: "signup",
+          email,
+          options: { emailRedirectTo: buildAuthReturnUrl() }
+        });
+        if (error) throw error;
+        message("Se houver uma confirmação pendente para esse e-mail, enviaremos uma nova mensagem. Confira também o spam.");
+      } catch (error) {
+        console.error("Falha ao reenviar confirmação:", error);
+        message(friendlyError(error), true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Reenviar e-mail de confirmação";
       }
     });
 
@@ -1787,7 +1834,7 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       setBusy(resetForm, true, "ENVIANDO...");
       try {
         const { error } = await supabase.auth.resetPasswordForEmail($("resetEmail").value.trim(), {
-          redirectTo: window.location.origin + window.location.pathname
+          redirectTo: buildAuthReturnUrl()
         });
         if (error) throw error;
         message("Se houver uma conta associada a esse endereço, enviaremos um link para redefinir a senha. Confira sua caixa de entrada.");
@@ -1809,9 +1856,12 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
         const { error } = await supabase.auth.updateUser({ password: $("newPassword").value });
         if (error) throw error;
         newPasswordForm.reset();
+        await supabase.auth.signOut();
+        authArea.classList.remove("hidden");
+        signedInArea.classList.add("hidden");
+        setAccountNavigation(false);
         showForm("login");
         message("Senha alterada com sucesso. Entre com sua nova senha.");
-        await supabase.auth.signOut();
       } catch (error) {
         console.error("Falha ao redefinir senha:", error);
         message(friendlyError(error), true);
@@ -1890,13 +1940,20 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
         Promise.resolve().then(() => showSignedIn(session.user));
       } else if (event === "SIGNED_OUT") {
         activeUserId = null;
-        window.location.replace("/minha-conta/");
+        authArea.classList.remove("hidden");
+        signedInArea.classList.add("hidden");
+        setAccountNavigation(false);
+        showForm("login");
       }
     });
 
     const { data: sessionData } = await supabase.auth.getSession();
     const recovery = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("type") === "recovery";
-    if (recovery) {
+    const authLinkError = getAuthLinkErrorMessage();
+    if (authLinkError) {
+      showForm("login");
+      message(authLinkError, true);
+    } else if (recovery) {
       showForm("newPassword");
     } else if (sessionData.session?.user) {
       await showSignedIn(sessionData.session.user);
