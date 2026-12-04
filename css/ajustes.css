@@ -2904,3 +2904,37 @@ body.customer-open { overflow: hidden; }
   .product-progressive-steps span { font-size: 9px; }
   .product-progressive-steps strong { font-size: 12px; }
 }
+
+
+/* CATÁLOGO — QUADROS DE PRODUTO UNIFORMES (DESKTOP E MOBILE) */
+.shop-page #grid.products > .product {
+  min-width: 0;
+  height: 100%;
+}
+
+.shop-page #grid.products > .product > .product-image-link,
+.shop-page #grid.products > .product > .product-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.shop-page #grid.products .product-img img.product-card-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.shop-page #grid.products > .product > .product-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.shop-page #grid.products .product-purchase-row {
+  margin-top: auto;
+}
