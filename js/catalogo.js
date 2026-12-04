@@ -933,6 +933,19 @@
       )
     );
 
+    /* Tamanho visível no card: ajuda a pessoa a decidir sem abrir cada peça. */
+    if (produtoEhLingerie(produto)) {
+      var tamanhosCard = obterTamanhosProduto(produto);
+      if (tamanhosCard.length) {
+        var textoTamanhoCard = tamanhosCard.indexOf("U") !== -1
+          ? "Tamanho único (U) · veste do P ao G"
+          : "Tamanho " + tamanhosCard.join(", ");
+        corpo.appendChild(
+          criarElemento("p", "product-size-info", textoTamanhoCard)
+        );
+      }
+    }
+
     if (String(produto.id) === "11") {
       corpo.appendChild(
         criarElemento(
