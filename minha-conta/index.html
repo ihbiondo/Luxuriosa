@@ -1191,13 +1191,14 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     const AUTH_ALLOWED_NEXT = new Set(["portal/"]);
     const AUTH_ALLOWED_REDIRECTS = new Set(["acompanhar-pedido/", "minha-conta/", "meus-pedidos/"]);
 
-    function buildAuthReturnUrl() {
+    function buildAuthReturnUrl(flow = "") {
       const params = new URLSearchParams(window.location.search);
       const returnUrl = new URL(window.location.pathname, window.location.origin);
       const next = params.get("next") || "";
       const requestedPage = params.get("redirect") || "";
       if (AUTH_ALLOWED_NEXT.has(next)) returnUrl.searchParams.set("next", next);
       if (AUTH_ALLOWED_REDIRECTS.has(requestedPage)) returnUrl.searchParams.set("redirect", requestedPage);
+      if (flow === "signup" || flow === "recovery") returnUrl.searchParams.set("auth_flow", flow);
       return returnUrl.toString();
     }
 
@@ -1209,7 +1210,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       const errorDescription = hashParams.get("error_description") || queryParams.get("error_description") || "";
       if (!errorCode && !errorDescription) return "";
 
-      const isRecovery = hashParams.get("type") === "recovery" || queryParams.get("type") === "recovery";
+      const isRecovery = hashParams.get("type") === "recovery" ||
+        queryParams.get("type") === "recovery" || queryParams.get("auth_flow") === "recovery";
       if (isRecovery) {
         return "Este link de recuperação expirou ou já foi utilizado. Solicite outro em “Esqueci minha senha”.";
       }
@@ -1769,7 +1771,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         return message("Confirme que você tem 18 anos ou mais para criar sua conta.", true);
       }
 
-      const emailRedirectTo = buildAuthReturnUrl();
+      const emailRedirectTo = buildAuthReturnUrl("signup");
       setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       let signupResult;
       try {
@@ -1818,7 +1820,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         const { error } = await supabase.auth.resend({
           type: "signup",
           email,
-          options: { emailRedirectTo: buildAuthReturnUrl() }
+          options: { emailRedirectTo: buildAuthReturnUrl("signup") }
         });
         if (error) throw error;
         message("Se houver uma confirmação pendente para esse e-mail, enviaremos uma nova mensagem. Confira também o spam.");
@@ -1837,7 +1839,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       setBusy(resetForm, true, "ENVIANDO...");
       try {
         const { error } = await supabase.auth.resetPasswordForEmail($("resetEmail").value.trim(), {
-          redirectTo: buildAuthReturnUrl()
+          redirectTo: buildAuthReturnUrl("recovery")
         });
         if (error) throw error;
         message("Se houver uma conta associada a esse endereço, enviaremos um link para redefinir a senha. Confira sua caixa de entrada.");
@@ -1958,7 +1960,9 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     const { data: sessionData } = await supabase.auth.getSession();
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const queryParams = new URLSearchParams(window.location.search);
-    const recovery = hashParams.get("type") === "recovery" || queryParams.get("type") === "recovery" || passwordRecoveryInProgress;
+    const recovery = hashParams.get("type") === "recovery" ||
+      queryParams.get("type") === "recovery" || queryParams.get("auth_flow") === "recovery" ||
+      passwordRecoveryInProgress;
     const authLinkError = getAuthLinkErrorMessage();
     if (authLinkError) {
       showForm("login");
