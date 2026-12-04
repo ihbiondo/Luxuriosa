@@ -830,6 +830,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     #signedInArea .account-email{border-color:#e6ddec!important;background:#faf8fc!important;color:#766e7c!important}
     #signedInArea .account-email strong{color:#493451!important}
     body:has(#signedInArea:not(.hidden)) .panel{color:#39333e}
+    body:has(#signedInArea:not(.hidden)) .top .back{color:#8B1E3F;font-weight:700}
     #signedInArea #account-profile-section>summary{color:#493451!important;border-color:#e6ddec!important;background:transparent!important}
     #signedInArea #account-profile-section .account-subsection{border-color:#e6ddec!important;background:#fff!important;box-shadow:0 5px 16px rgba(57,35,67,.035)!important}
     #signedInArea #account-profile-section .account-subsection>summary{color:#493451!important}
@@ -975,7 +976,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
                 <div class="field full"><label for="accountFullName">Nome completo</label><input id="accountFullName" autocomplete="name" maxlength="160" required><small>Usado para identificar seu cadastro e facilitar o atendimento.</small></div>
               </div>
               <details class="account-inline-details">
-                <summary>Dados adicionais <span>(opcionais)</span></summary>
+                <summary>Contato e endereço <span>(opcionais)</span></summary>
                 <p class="email-change-help">Preencha apenas o que desejar. Essas informações não são necessárias para manter sua conta ativa.</p>
                 <div class="section-label">Contato e informações pessoais</div>
                 <div class="grid">
@@ -1054,6 +1055,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       }
 
       const dataSection = createDisclosure("account-data-section", "Meus dados", $("accountForm"), "account-data-section");
+      dataSection.details.open = true;
       const privacySection = createDisclosure("account-consent-section", "Opções da conta", $("accountDataConsentForm"), "account-privacy-section");
       const settingsSection = createDisclosure("account-settings-section", "Configurações da conta", null, "account-settings-section");
 
@@ -1405,6 +1407,16 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
 
     let loadingUserId = null;
 
+    function setAccountNavigation(signedIn) {
+      const backLink = document.querySelector(".top .back");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (backLink) {
+        backLink.href = signedIn ? "/portal/" : "/catalogo/";
+        backLink.textContent = signedIn ? "Meu Portal" : "← Voltar à loja";
+      }
+      if (themeColor) themeColor.content = signedIn ? "#fff8f9" : "#190e1e";
+    }
+
     async function showSignedIn(user) {
       organizeAccountSections();
       if (activeUserId === user.id) {
@@ -1415,6 +1427,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       loadingUserId = user.id;
       authArea.classList.add("hidden");
       signedInArea.classList.remove("hidden");
+      setAccountNavigation(true);
       try {
         await syncNewAccountData(user);
         await loadAccountData(user);
@@ -1838,6 +1851,7 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
         $("deleteAccountForm").reset();
         signedInArea.classList.add("hidden");
         authArea.classList.remove("hidden");
+        setAccountNavigation(false);
         showForm("login");
         message("Sua conta foi excluída com segurança.");
       } catch (error) {
