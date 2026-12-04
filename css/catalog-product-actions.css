@@ -40,3 +40,44 @@
     transition: none;
   }
 }
+
+/* CATÁLOGO MOBILE — CTA DE COMPRA */
+@media (max-width: 600px) {
+  .shop-page #grid.products > .product .product-purchase-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .shop-page #grid.products > .product .product-purchase-row > .price {
+    width: 100%;
+    flex: 0 0 auto;
+    text-align: left;
+  }
+
+  .shop-page #grid.products > .product .product-purchase-row > .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    flex: 0 0 auto;
+    margin: 0;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .shop-page #grid.products > .product .product-body {
+    padding: 10px;
+  }
+
+  .shop-page #grid.products > .product h3 {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}
