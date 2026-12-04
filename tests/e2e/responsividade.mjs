@@ -495,15 +495,15 @@ try {
     }
   }
 
-  // Verifica os quatro kits em destaque da home após forçar o carregamento lazy real.
+  // Verifica as quatro imagens da seleção atual da Home após forçar o carregamento lazy real.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
-  const homeKitImages = page.locator("#destaques-grid .home-kit-static-media img");
+  const homeKitImages = page.locator("#destaques-grid .product-card-main-image");
   const homeKitCount = await homeKitImages.count();
   if (homeKitCount !== 4) {
     result.homeFeaturedImageFailures.push({
       expected: 4,
       actual: homeKitCount,
-      reason: "Quantidade inesperada de imagens nos kits em destaque."
+      reason: "Quantidade inesperada de imagens na seleção da Home."
     });
   }
   for (let index = 0; index < homeKitCount; index++) {
@@ -511,7 +511,7 @@ try {
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       currentIndex => {
-        const current = document.querySelectorAll("#destaques-grid .home-kit-static-media img")[currentIndex];
+        const current = document.querySelectorAll("#destaques-grid .product-card-main-image")[currentIndex];
         return Boolean(current && current.complete);
       },
       index,
