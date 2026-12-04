@@ -1202,6 +1202,15 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       return returnUrl.toString();
     }
 
+    function clearRecoveryReturnState() {
+      const url = new URL(window.location.href);
+      ["auth_flow", "type", "error", "error_code", "error_description"].forEach((key) => {
+        url.searchParams.delete(key);
+      });
+      url.hash = "";
+      window.history.replaceState(window.history.state, "", url.pathname + url.search);
+    }
+
     function getAuthLinkErrorMessage() {
       const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
       const queryParams = new URLSearchParams(window.location.search);
@@ -1860,6 +1869,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       try {
         const { error } = await supabase.auth.updateUser({ password: $("newPassword").value });
         if (error) throw error;
+        clearRecoveryReturnState();
         newPasswordForm.reset();
         await supabase.auth.signOut();
         authArea.classList.remove("hidden");
@@ -1960,9 +1970,12 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     const { data: sessionData } = await supabase.auth.getSession();
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     const queryParams = new URLSearchParams(window.location.search);
-    const recovery = hashParams.get("type") === "recovery" ||
-      queryParams.get("type") === "recovery" || queryParams.get("auth_flow") === "recovery" ||
-      passwordRecoveryInProgress;
+    const recovery = passwordRecoveryInProgress ||
+      (Boolean(sessionData.session?.user) && (
+        hashParams.get("type") === "recovery" ||
+        queryParams.get("type") === "recovery" ||
+        queryParams.get("auth_flow") === "recovery"
+      ));
     const authLinkError = getAuthLinkErrorMessage();
     if (authLinkError) {
       showForm("login");
