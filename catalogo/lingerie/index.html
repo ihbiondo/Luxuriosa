@@ -55,7 +55,7 @@
   <!-- CSS -->
   <link rel="stylesheet" href="css/style.css?v=20261114-pre-venda-v1">
   <link rel="stylesheet" href="css/responsive.css?v=20261119-modal-compact-v3">
-  <link rel="stylesheet" href="css/ajustes.css?v=20261202-hotball-progressive-v1">
+  <link rel="stylesheet" href="css/ajustes.css?v=20261204-filtro-tamanhos-v1">
   <link rel="stylesheet" href="css/navigation.css?v=20261203-account-menu-v4">
   <link rel="stylesheet" href="css/catalog-product-actions.css?v=20261203-cart-label-v1">
   <style>
@@ -408,6 +408,22 @@
           >
           <button type="button" id="clearCatalogSearch" class="catalog-search-clear" aria-label="Limpar pesquisa" hidden>Limpar</button>
         </form>
+
+        <div class="catalog-size-filter-row" id="catalogSizeFilterWrap">
+          <label class="catalog-size-filter-control" for="catalogSizeFilter">
+            <span>Filtrar por tamanho</span>
+            <select id="catalogSizeFilter" name="tamanho">
+              <option value="Todos">Todos os tamanhos</option>
+              <option value="P">P</option>
+              <option value="M">M</option>
+              <option value="G">G</option>
+              <option value="GG">GG</option>
+              <option value="G1">G1</option>
+              <option value="U">U</option>
+            </select>
+          </label>
+          <small class="catalog-size-filter-note">U = tamanho único, veste do P ao G.</small>
+        </div>
 
         <p class="catalogo-status" id="catalogoStatus" role="status" aria-live="polite" aria-atomic="true"></p>
 
@@ -792,7 +808,7 @@
   <script src="js/inteligencia.js?v=20261201-category-pages-v2"></script>
   <script src="js/carrinho.js?v=20261202-hotball-progressive-v1"></script>
   <script src="js/clientes.js?v=20261203-consent-freight-v1"></script>
-  <script src="js/catalogo.js?v=20261203-visible-cart-label-v1"></script>
+  <script src="js/catalogo.js?v=20261204-filtro-tamanhos-v1"></script>
   <script src="js/app.js?v=20261203-menu-account-v4"></script>
   <script src="js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 </body>
