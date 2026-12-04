@@ -1546,7 +1546,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         if (userError) throw userError;
         if (!userData.user) throw new Error("Sua sessão expirou. Entre novamente.");
 
-        if (hasCompleteAddress) {
+        if (hasCompleteAddress && birth) {
           const { error } = await supabase.rpc("update_account_data", {
             p_full_name: fullName,
             p_birth_date: birth || null,
@@ -1569,6 +1569,34 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             phone: $("accountPhone").value.trim() || null
           }).eq("id", userData.user.id);
           if (profileResult.error) throw profileResult.error;
+
+          if (hasCompleteAddress) {
+            const addressResult = await supabase.from("addresses")
+              .select("id")
+              .eq("user_id", userData.user.id)
+              .eq("is_default", true)
+              .maybeSingle();
+            if (addressResult.error) throw addressResult.error;
+
+            const addressPayload = {
+              user_id: userData.user.id,
+              label: "Principal",
+              recipient_name: fullName,
+              postal_code: address.postalCode,
+              street: address.street,
+              number: address.number,
+              complement: $("accountComplement").value.trim() || null,
+              neighborhood: address.neighborhood,
+              city: address.city,
+              state: address.state,
+              country: "Brasil",
+              is_default: true
+            };
+            const savedAddress = addressResult.data?.id
+              ? await supabase.from("addresses").update(addressPayload).eq("id", addressResult.data.id).eq("user_id", userData.user.id)
+              : await supabase.from("addresses").insert(addressPayload);
+            if (savedAddress.error) throw savedAddress.error;
+          }
         }
 
         await loadAccountData(userData.user);
