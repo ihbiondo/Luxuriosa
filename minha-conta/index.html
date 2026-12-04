@@ -925,10 +925,11 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <div class="section-label">Dados pessoais</div>
               <div class="grid">
                 <div class="field"><label for="accountUsername">Identificador da conta</label><input id="accountUsername" type="text" readonly aria-readonly="true"><small>Identificador interno. Use seu e-mail para entrar.</small></div>
-                <div class="field full"><label for="accountFullName">Nome completo</label><input id="accountFullName" autocomplete="name" maxlength="160" required></div>
-                <div class="field"><label for="accountBirthDate">Data de nascimento</label><input id="accountBirthDate" type="date" autocomplete="bday" required></div>
-                <div class="field"><label for="accountPhone">WhatsApp</label><input id="accountPhone" type="tel" autocomplete="tel" maxlength="30" required></div>
-                <p class="email-change-help field full">Use o mesmo nome e WhatsApp informados nas compras anteriores. Para proteger seu histórico, pedidos feitos antes da criação da conta são associados após confirmação pelo atendimento.</p>
+                <div class="field full"><label for="accountFullName">Nome completo</label><input id="accountFullName" autocomplete="name" maxlength="160" required><small>Usado para identificar seu cadastro e facilitar o atendimento.</small></div>
+                <div class="section-label field full">Dados adicionais <span aria-hidden="true">(opcionais)</span></div>
+                <div class="field"><label for="accountPhone">WhatsApp</label><input id="accountPhone" type="tel" autocomplete="tel" maxlength="30"><small>Para facilitar o contato sobre seus pedidos.</small></div>
+                <div class="field"><label for="accountBirthDate">Data de nascimento</label><input id="accountBirthDate" type="date" autocomplete="bday"><small>Não é necessária para usar a conta.</small></div>
+                <p class="email-change-help field full">WhatsApp, data de nascimento e endereço são opcionais. Você pode preencher essas informações quando desejar.</p>
               </div>
               <div class="section-label">Endereço principal</div>
               <small class="email-change-help">Opcional no cadastro. O endereço será necessário quando você escolher entrega no checkout; para retirada agendada, não precisa preencher.</small>
@@ -1498,11 +1499,13 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       const birth = $("accountBirthDate").value;
       const birthDate = birth ? new Date(birth + "T00:00:00") : null;
       if (!fullName) return message("Informe seu nome completo.", true);
-      if (!birthDate || Number.isNaN(birthDate.getTime()) || birthDate >= new Date()) return message("Informe uma data de nascimento válida.", true);
-      const today = new Date();
-      let age = today.getFullYear() - birthDate.getFullYear();
-      if (today.getMonth() < birthDate.getMonth() || (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate())) age--;
-      if (age < 18) return message("A conta Luxuriosa é permitida somente para maiores de 18 anos.", true);
+      if (birth) {
+        if (!birthDate || Number.isNaN(birthDate.getTime()) || birthDate >= new Date()) return message("Informe uma data de nascimento válida.", true);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        if (today.getMonth() < birthDate.getMonth() || (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate())) age--;
+        if (age < 18) return message("A data informada precisa corresponder a uma pessoa maior de 18 anos.", true);
+      }
 
       const address = {
         postalCode: $("accountPostalCode").value.replace(/\D/g, ""),
@@ -1531,8 +1534,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         if (hasCompleteAddress) {
           const { error } = await supabase.rpc("update_account_data", {
             p_full_name: fullName,
-            p_birth_date: birth,
-            p_phone: $("accountPhone").value.trim(),
+            p_birth_date: birth || null,
+            p_phone: $("accountPhone").value.trim() || null,
             p_favorite_colors: preservedFavoriteColors,
             p_postal_code: address.postalCode,
             p_street: address.street,
@@ -1547,8 +1550,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
           const profileResult = await supabase.from("profiles").update({
             full_name: fullName,
             display_name: fullName.split(/\s+/)[0],
-            birth_date: birth,
-            phone: $("accountPhone").value.trim()
+            birth_date: birth || null,
+            phone: $("accountPhone").value.trim() || null
           }).eq("id", userData.user.id);
           if (profileResult.error) throw profileResult.error;
         }
