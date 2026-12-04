@@ -1186,6 +1186,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     const authArea = $("authArea");
     const signedInArea = $("signedInArea");
     let activeUserId = null;
+    let passwordRecoveryInProgress = false;
 
     const AUTH_ALLOWED_NEXT = new Set(["portal/"]);
     const AUTH_ALLOWED_REDIRECTS = new Set(["acompanhar-pedido/", "minha-conta/", "meus-pedidos/"]);
@@ -1933,22 +1934,27 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
 
     supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
+        passwordRecoveryInProgress = true;
         authArea.classList.remove("hidden");
         signedInArea.classList.add("hidden");
         showForm("newPassword");
-      } else if (session?.user) {
+      } else if (session?.user && !passwordRecoveryInProgress) {
         Promise.resolve().then(() => showSignedIn(session.user));
       } else if (event === "SIGNED_OUT") {
         activeUserId = null;
-        authArea.classList.remove("hidden");
-        signedInArea.classList.add("hidden");
-        setAccountNavigation(false);
-        showForm("login");
+        if (!signedInArea.classList.contains("hidden")) {
+          authArea.classList.remove("hidden");
+          signedInArea.classList.add("hidden");
+          setAccountNavigation(false);
+          showForm("login");
+        }
       }
     });
 
     const { data: sessionData } = await supabase.auth.getSession();
-    const recovery = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("type") === "recovery";
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const queryParams = new URLSearchParams(window.location.search);
+    const recovery = hashParams.get("type") === "recovery" || queryParams.get("type") === "recovery" || passwordRecoveryInProgress;
     const authLinkError = getAuthLinkErrorMessage();
     if (authLinkError) {
       showForm("login");
