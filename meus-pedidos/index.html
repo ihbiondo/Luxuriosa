@@ -383,14 +383,14 @@
       if(order.payment_status==="review_required"){
         card.append(el("p","payment-note","Estamos conferindo a confirmação do pagamento. A expedição ficará bloqueada até a validação."));
       } else if(order.payment_status!=="paid"){
-        card.append(el("p","payment-note","O pagamento é realizado no ambiente seguro da InfinitePay. A preparação começa após a confirmação."));
+        card.append(el("p","payment-note","A forma de pagamento é combinada diretamente pelo WhatsApp da Luxuriosa. Se houver um link de pagamento ativo para este pedido, ele aparecerá aqui. A preparação começa após a confirmação."));
         if(order.payment_status==="pending"&&order.payment_checkout_url){
           try{
             const paymentUrl=new URL(order.payment_checkout_url);
             const validPaymentUrl=paymentUrl.protocol==="https:"&&["checkout.infinitepay.io","checkout.infinitepay.com.br"].includes(paymentUrl.hostname);
             const notExpired=!order.payment_expires_at||new Date(order.payment_expires_at).getTime()>Date.now();
             if(validPaymentUrl&&notExpired){
-              const pay=el("a","button","CONTINUAR PAGAMENTO NA INFINITEPAY");
+              const pay=el("a","button","ABRIR LINK DE PAGAMENTO");
               pay.href=paymentUrl.toString();pay.target="_blank";pay.rel="noopener noreferrer";pay.style.display="inline-block";pay.style.marginTop="12px";
               card.append(pay);
             }
