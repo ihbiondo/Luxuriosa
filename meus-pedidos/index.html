@@ -245,6 +245,12 @@
       if(order.payment_status==="paid") return 2;
       return 1;
     }
+    function addOrderSupportLink(card, label="FALAR COM ATENDIMENTO"){
+      const link=el("a","button",label);
+      link.href="/atendimento.html";
+      link.style.marginTop="12px";
+      card.append(link);
+    }
     function abrirPainelCompartilhamento(card, order, items) {
       const existing = card.querySelector(".share-panel");
       if (existing) {
@@ -382,9 +388,10 @@
       const total=el("div","total");total.append(el("span","","Total do pedido"),el("span","",money.format(Number(order.total_amount)||0)));card.append(total);
       if(order.payment_status==="review_required"){
         card.append(el("p","payment-note","Estamos conferindo a confirmação do pagamento. A expedição ficará bloqueada até a validação."));
-      } else if(order.payment_status!=="paid"){
+        addOrderSupportLink(card,"TIRAR DÚVIDAS COM O ATENDIMENTO");
+      } else if(order.payment_status==="pending"){
         card.append(el("p","payment-note","A forma de pagamento é combinada diretamente pelo WhatsApp da Luxuriosa. Se houver um link de pagamento ativo para este pedido, ele aparecerá aqui. A preparação começa após a confirmação."));
-        if(order.payment_status==="pending"&&order.payment_checkout_url){
+        if(order.payment_checkout_url){
           try{
             const paymentUrl=new URL(order.payment_checkout_url);
             const validPaymentUrl=paymentUrl.protocol==="https:"&&["checkout.infinitepay.io","checkout.infinitepay.com.br"].includes(paymentUrl.hostname);
@@ -396,6 +403,10 @@
             }
           }catch(_){}
         }
+        addOrderSupportLink(card,"COMBINAR PAGAMENTO PELO WHATSAPP");
+      } else if(order.payment_status==="failed"){
+        card.append(el("p","payment-note","Não identificamos a confirmação do pagamento. Entre em contato com o atendimento para conferir a situação do pedido."));
+        addOrderSupportLink(card);
       }
       if(order.status!=="cancelled" && order.payment_status!=="cancelled"){
         const index=stageIndex(order), bars=el("div","steps"), labels=el("div","step-labels");
