@@ -82,6 +82,8 @@
   var filtroAtual = "Todos";
   var termoPesquisa = "";
   var ordenarAtual = "relevancia";
+  var tamanhoAtual = "Todos";
+  var ORDEM_TAMANHOS = ["P", "M", "G", "GG", "G1", "U"];
   var elementoQueAbriuModal = null;
 
 
@@ -446,6 +448,42 @@
       .trim();
   }
 
+  function produtoEhLingerie(produto) {
+    return produto && (
+      produto.categoria === "Lingerie" ||
+      produto.tipoProduto === "Lingerie"
+    );
+  }
+
+  function obterTamanhosProduto(produto) {
+    if (!produto || !produto.tamanhos) return [];
+
+    var valores = Array.isArray(produto.tamanhos)
+      ? produto.tamanhos
+      : String(produto.tamanhos).split(/[,;/|]+/);
+
+    return valores.map(function (valor) {
+      return String(valor || "").trim().toUpperCase();
+    }).filter(function (valor, indice, lista) {
+      return ORDEM_TAMANHOS.indexOf(valor) !== -1 && lista.indexOf(valor) === indice;
+    });
+  }
+
+  function produtoCombinaTamanho(produto, tamanho) {
+    if (!tamanho || tamanho === "Todos") return true;
+    if (!produtoEhLingerie(produto)) return false;
+
+    var tamanhosProduto = obterTamanhosProduto(produto);
+    if (tamanhosProduto.indexOf(tamanho) !== -1) return true;
+
+    /*
+     * U é tamanho único e, conforme a modelagem da Luxuriosa,
+     * veste do P ao G. Por isso entra nesses três filtros.
+     */
+    return tamanhosProduto.indexOf("U") !== -1 &&
+      ["P", "M", "G"].indexOf(tamanho) !== -1;
+  }
+
   function produtoCombinaPesquisa(produto, termo) {
     if (!termo) return true;
     var campos = [
@@ -470,7 +508,8 @@
         function (produto) {
 
           return produtoPertenceCategoria(produto, filtroAtual) &&
-            produtoCombinaPesquisa(produto, termoPesquisa);
+            produtoCombinaPesquisa(produto, termoPesquisa) &&
+            produtoCombinaTamanho(produto, tamanhoAtual);
         }
       );
 
@@ -533,6 +572,65 @@
   /* =======================================================
      FILTROS
      ======================================================= */
+
+  function atualizarFiltroTamanho() {
+    var linha = $("catalogSizeFilterWrap");
+    var seletor = $("catalogSizeFilter");
+    if (!linha || !seletor) return;
+
+    var caminho = window.location.pathname.replace(/\/+$/, "") || "/";
+    var paginaLingerie = caminho === "/catalogo/lingerie";
+    var filtroDeLingerie = paginaLingerie || filtroAtual === "Lingerie";
+
+    linha.hidden = !filtroDeLingerie;
+    if (!filtroDeLingerie) {
+      tamanhoAtual = "Todos";
+      seletor.value = "Todos";
+      return;
+    }
+
+    var tamanhosDisponiveis = [];
+    produtos.filter(produtoEhLingerie).forEach(function (produto) {
+      obterTamanhosProduto(produto).forEach(function (tamanho) {
+        if (tamanhosDisponiveis.indexOf(tamanho) === -1) {
+          tamanhosDisponiveis.push(tamanho);
+        }
+      });
+    });
+
+    tamanhosDisponiveis.sort(function (a, b) {
+      return ORDEM_TAMANHOS.indexOf(a) - ORDEM_TAMANHOS.indexOf(b);
+    });
+
+    var opcoesValidas = ["Todos"].concat(tamanhosDisponiveis);
+    if (opcoesValidas.indexOf(tamanhoAtual) === -1) {
+      tamanhoAtual = "Todos";
+    }
+
+    seletor.textContent = "";
+    [
+      { value: "Todos", label: "Todos os tamanhos" }
+    ].concat(tamanhosDisponiveis.map(function (tamanho) {
+      return { value: tamanho, label: tamanho };
+    })).forEach(function (opcao) {
+      var elemento = document.createElement("option");
+      elemento.value = opcao.value;
+      elemento.textContent = opcao.label;
+      seletor.appendChild(elemento);
+    });
+
+    seletor.value = tamanhoAtual;
+  }
+
+  function configurarFiltroTamanho() {
+    var seletor = $("catalogSizeFilter");
+    if (!seletor) return;
+
+    seletor.addEventListener("change", function () {
+      tamanhoAtual = seletor.value || "Todos";
+      renderizarProdutos();
+    });
+  }
 
   function categoriaTemProdutos(categoria) {
     return produtos.some(function (produto) {
@@ -1115,6 +1213,7 @@
       return;
     }
 
+    atualizarFiltroTamanho();
 
     grid.textContent =
       "";
@@ -1980,6 +2079,7 @@
     configurarPesquisaCatalogo();
     configurarOrdenacaoCatalogo();
     configurarToggleFiltros();
+    configurarFiltroTamanho();
     renderizarFiltros();
 
     configurarWhatsApp();
