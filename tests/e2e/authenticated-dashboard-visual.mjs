@@ -117,7 +117,7 @@ async function reviewAccount(browser, viewport) {
       contactAndAddressAreOptional: Boolean(document.querySelector(".account-inline-details > summary")?.textContent.includes("opcionais")),
       educationClass: Boolean(document.querySelector(".account-tile-education")),
       experienceClass: Boolean(document.querySelector(".account-tile-experience")),
-      achievementsText: document.querySelector(".account-tile-achievements")?.innerText.replace(/\\s+/g, " ").trim() || "",
+      achievementsText: document.querySelector(".account-tile-achievements")?.innerText.replace(/\s+/g, " ").trim() || "",
       logoBackground: logo ? getComputedStyle(logo).backgroundColor : "",
       logoLoaded: Boolean(image?.complete && image.naturalWidth > 0),
       backLink: document.querySelector(".top .back")?.getAttribute("href") || ""
@@ -182,7 +182,7 @@ async function reviewPortal(browser, viewport) {
   });
 
   assert.equal(result.appVisible, true, "O Portal precisa abrir após a sessão simulada.");
-  assert.match(result.greeting, /Olá, Cliente\\./, "O Portal deve usar o primeiro nome da conta.");
+  assert.match(result.greeting, /Olá, Cliente\./, "O Portal deve usar o primeiro nome da conta.");
   assert.deepEqual(result.cardTitles, ["Minhas compras", "Meu cadastro", "Educação", "Experiências", "Conquistas"]);
   assert.equal(result.educationAccent, "rgb(141, 108, 163)", "Educação deve ficar em lilás.");
   assert.equal(result.experienceAccent, "rgb(227, 68, 157)", "Experiências deve ficar em rosa.");
