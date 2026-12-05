@@ -857,7 +857,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       --black:#fff8f9;
       --surface:#ffffff;
       --surface2:#faf3f5;
-      --gold:#B9955C;
+      --gold:#D4AF7C;
       --blush:#F7D7D9;
       --text:#292126;
       --muted:#74666c;
@@ -1109,6 +1109,48 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       #signedInArea *,#authArea *{scroll-behavior:auto!important;transition:none!important}
     }
   
+
+    /* Separação de paletas nos atalhos da conta */
+    #signedInArea .account-home .account-tile-featured{
+      border-color:#e6cbd2!important;
+      background:#fff8f9!important;
+    }
+    #signedInArea .account-home .account-tile-featured .tile-icon{
+      border-color:#efd9de!important;
+      background:#fff2f4!important;
+      color:#8B1E3F!important;
+    }
+    #signedInArea .account-home .account-tile-education{
+      border-color:#e6d9ee!important;
+      background:#f8f3fb!important;
+    }
+    #signedInArea .account-home .account-tile-education .tile-icon{
+      border-color:#e6d9ee!important;
+      background:#f1eaf6!important;
+      color:#77558A!important;
+    }
+    #signedInArea .account-home .account-tile-education:after{color:#77558A}
+    #signedInArea .account-home .account-tile-experience{
+      border-color:#f2c8db!important;
+      background:#fff1f6!important;
+    }
+    #signedInArea .account-home .account-tile-experience .tile-icon{
+      border-color:#f2c8db!important;
+      background:#ffe6ef!important;
+      color:#bd2f78!important;
+    }
+    #signedInArea .account-home .account-tile-experience:after{color:#bd2f78}
+    #signedInArea .account-home .account-tile-achievements{
+      border-color:#eadfc8!important;
+      background:#faf6ed!important;
+    }
+    #signedInArea .account-home .account-tile-achievements .tile-icon{
+      border-color:#eadfc8!important;
+      background:#f7f0df!important;
+      color:#987643!important;
+    }
+    #signedInArea .account-home .account-tile-achievements:after{color:#987643}
+
 </style>
 </head>
 <body>
@@ -1194,13 +1236,13 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <a class="account-tile-featured" href="/meus-pedidos/">
                 <span class="tile-icon" aria-hidden="true">▤</span><strong>Minhas compras</strong><span>Histórico e acompanhamento dos pedidos</span>
               </a>
-              <a href="/educacao/">
+              <a class="account-tile-education" href="/educacao/">
                 <span class="tile-icon" aria-hidden="true">✧</span><strong>Educação</strong><span>Conteúdos e informação para aprender no seu ritmo</span>
               </a>
-              <a href="/experiencias/">
+              <a class="account-tile-experience" href="/experiencias/">
                 <span class="tile-icon" aria-hidden="true">◇</span><strong>Experiências</strong><span>Atividades, descobertas e interação</span>
               </a>
-              <a href="/portal/conquistas/">
+              <a class="account-tile-achievements" href="/portal/conquistas/">
                 <span class="tile-icon" aria-hidden="true">◈</span><strong>Conquistas</strong><span>Área pessoal em preparação</span>
               </a>
             </nav>
