@@ -48,11 +48,12 @@ const mockSupabaseModule = [
   "export function createClient() {",
   "  return {",
   "    auth: {",
-  "      getSession: async () => ({ data: { session: { user: mockUser } }, error: null }),",
+  "      getSession: async () => ({ data: { session: localStorage.getItem("luxuriosa-visual-session") === "1" ? { user: mockUser } : null }, error: null }),
+      signInWithPassword: async () => { localStorage.setItem("luxuriosa-visual-session", "1"); return { data: { user: mockUser }, error: null }; },",
   "      getUser: async () => ({ data: { user: mockUser }, error: null }),",
   "      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),",
   "      updateUser: async () => ({ data: { user: mockUser }, error: null }),",
-  "      signOut: async () => ({ error: null })",
+  "      signOut: async () => { localStorage.removeItem("luxuriosa-visual-session"); return { error: null }; }",
   "    },",
   "    from: table => queryBuilder(table),",
   '    rpc: async name => { rpcCalls.push(name); window.__LUXURIOSA_VISUAL_RPC_CALLS__ = [...rpcCalls]; return { data: name === "get_club_membership_state" ? { is_member: false } : null, error: null }; },',
@@ -85,6 +86,7 @@ async function reviewAccount(browser, viewport) {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await installSupabaseMock(page);
+  await page.addInitScript(() => localStorage.setItem("luxuriosa-visual-session", "1"));
   const response = await page.goto(new URL("/minha-conta/", BASE_URL).href, {
     waitUntil: "domcontentloaded",
     timeout: 20000
@@ -165,6 +167,7 @@ async function reviewPortal(browser, viewport) {
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await installSupabaseMock(page);
+  await page.addInitScript(() => localStorage.setItem("luxuriosa-visual-session", "1"));
   const response = await page.goto(new URL("/portal/", BASE_URL).href, {
     waitUntil: "domcontentloaded",
     timeout: 20000
@@ -233,6 +236,53 @@ async function reviewPortal(browser, viewport) {
   return result;
 }
 
+
+async function reviewLoginRedirect(browser, destination) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await installSupabaseMock(page);
+
+  const query = destination === "portal"
+    ? "next=portal%2F"
+    : "redirect=meus-pedidos%2F";
+  const targetPath = destination === "portal" ? "/portal/" : "/meus-pedidos/";
+  const response = await page.goto(new URL("/minha-conta/?" + query, BASE_URL).href, {
+    waitUntil: "domcontentloaded",
+    timeout: 20000
+  });
+  assert.ok(!response || response.status() < 400, "A tela de login deve carregar sem erro HTTP.");
+  await page.locator("#authArea:not(.hidden)").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#loginForm").waitFor({ state: "visible" });
+
+  await page.locator("#loginEmail").fill("cliente.visual@luxuriosa.test");
+  await page.locator("#loginPassword").fill("senha-ficticia-123");
+  await page.locator("#loginForm button[type='submit']").click();
+  await page.waitForURL(url => url.pathname === targetPath, { timeout: 15000 });
+
+  if (destination === "portal") {
+    await page.locator("#portalApp:not([hidden])").waitFor({ state: "visible", timeout: 10000 });
+  } else {
+    await page.locator("#orders").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#lastUpdated").waitFor({ state: "visible", timeout: 10000 });
+  }
+
+  const result = {
+    destination,
+    finalPath: new URL(page.url()).pathname,
+    authenticatedLandingVisible: destination === "portal"
+      ? await page.locator("#portalApp:not([hidden])").isVisible()
+      : await page.locator("#orders").isVisible(),
+    loginFormSubmitted: true,
+    pageErrors
+  };
+  assert.equal(result.finalPath, targetPath, "O login deve retornar ao destino solicitado.");
+  assert.equal(result.authenticatedLandingVisible, true, "O destino autenticado deve abrir após o login.");
+  assert.deepEqual(pageErrors, [], "O redirecionamento não deve gerar erros JavaScript: " + pageErrors.join(" | "));
+  await page.close();
+  return result;
+}
+
 const browser = await chromium.launch({
   headless: true,
   args: ["--no-sandbox", "--disable-dev-shm-usage"]
@@ -243,7 +293,8 @@ try {
     mode: "synthetic-session-only-no-production-auth-or-data",
     checkedAt: new Date().toISOString(),
     account: [],
-    portal: []
+    portal: [],
+    loginRedirects: []
   };
 
   for (const viewport of [
@@ -252,6 +303,10 @@ try {
   ]) {
     report.account.push(await reviewAccount(browser, viewport));
     report.portal.push(await reviewPortal(browser, viewport));
+  }
+
+  for (const destination of ["meus-pedidos", "portal"]) {
+    report.loginRedirects.push(await reviewLoginRedirect(browser, destination));
   }
 
   if (REPORT_PATH) {
