@@ -41,6 +41,19 @@ test("a conta exibe cadastro simplificado e acesso ao histórico", () => {
   assert.ok(html.includes('data-scroll-account="account-profile-section"'));
 });
 
+test("o status do Clube usa o consentimento vigente já consultado, sem RPC privado", () => {
+  const html = read("minha-conta/index.html");
+  const loadStart = html.indexOf("async function loadAccountData(user)");
+  const loadEnd = html.indexOf("async function loadAdminAccess(user)", loadStart);
+  assert.ok(loadStart >= 0 && loadEnd > loadStart, "Função de leitura do cadastro ausente.");
+  const load = html.slice(loadStart, loadEnd);
+  assert.ok(load.includes('const aggregatedConsentCurrent = aggregatedConsent?.granted === true'));
+  assert.ok(load.includes('$("accountClubStatus").textContent = aggregatedConsentCurrent'));
+  assert.ok(load.includes("aggregatedConsentNeedsReview"));
+  assert.ok(!load.includes('supabase.rpc("get_club_membership_state")'),
+    "A consulta não deve chamar uma função privada pelo endpoint público.");
+});
+
 test("o Portal apresenta cinco áreas e mantém Conquistas identificada como em preparação", () => {
   const portal = read("portal/index.html");
   const css = read("css/portal-hub.css");
