@@ -504,3 +504,160 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
 
 /* Atalho de acesso à conta em desktop e mobile. */
 .header nav a.global-nav-link--account{border:1px solid rgba(212,175,124,.5);background:rgba(139,30,63,.24);color:#f7d7d9;font-weight:750}.header nav a.global-nav-link--account:hover{border-color:#d4af7c;background:rgba(139,30,63,.42);color:#fff}
+
+
+/* Identidade de Experiências: rosa, vinho e preto; lilás reservado à Educação */
+:root{
+  --bg:#0B0B0B;
+  --panel:#1D1015;
+  --wine:#8B1E3F;
+  --pink:#F04FA8;
+  --gold:#D4AF7C;
+  --lilac:#F04FA8;
+  --lilac-light:#FCE6EF;
+  --text:#FBF1F1;
+  --muted:#D9BEC5;
+  --line:rgba(212,175,124,.22);
+}
+body{
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(240,79,168,.18),transparent 38%),
+    radial-gradient(ellipse at 94% 80%,rgba(139,30,63,.20),transparent 34%),
+    linear-gradient(145deg,#0B0B0B,#210B14 55%,#17090F);
+  color:var(--text);
+}
+.header{
+  background:rgba(11,11,11,.97);
+  border-bottom-color:rgba(212,175,124,.22);
+}
+.brand{color:#FBF1F1}
+.brand small{color:#D4AF7C}
+.header nav a{color:#F7D7D9}
+.header nav a:hover{color:#FF8AC7}
+.hero{
+  background:
+    radial-gradient(ellipse at 85% 0%,rgba(240,79,168,.22),transparent 45%),
+    linear-gradient(120deg,rgba(57,13,32,.68),transparent 72%);
+}
+.hero>small,.section-head small,.note small{color:#D4AF7C}
+.hero h1{color:#FBF1F1}
+.hero h1 em{color:#FF8AC7}
+.hero>p{color:#D9BEC5}
+.primary{border-color:#E3449D;background:#E3449D;color:#fff}
+.primary:hover{border-color:#C92F85;background:#C92F85;color:#fff}
+.secondary{color:#F7D7D9}
+.section-head h2,.note h2{color:#FBF1F1}
+.section-label{
+  border-color:rgba(240,79,168,.45);
+  background:rgba(240,79,168,.12);
+  color:#FFC0DD;
+}
+.search{
+  border-color:rgba(240,79,168,.35);
+  background:#21121A;
+  color:#FBEAF1;
+}
+.search input{color:#fff}
+.search input::placeholder{color:#C9A8B7}
+.filters button{border-color:rgba(240,79,168,.32);color:#F3DCE6}
+.filters button:hover,.filters button.active{
+  border-color:#E3449D;
+  background:rgba(240,79,168,.18);
+  color:#fff;
+}
+.filters button span{color:#D4AF7C}
+.card,.card.pink,.card.gold,.card.soft{
+  min-height:260px;
+  border-color:#F0C9D8;
+  background:linear-gradient(145deg,#FFF8FA,#FCEBF2);
+  color:#3A1826;
+  box-shadow:0 12px 30px rgba(0,0,0,.17);
+}
+.card:hover{border-color:#E3449D;box-shadow:0 15px 34px rgba(0,0,0,.23)}
+.card-top>small,.type{color:#B52E78}
+.favorite{border-color:#F0C9D8;background:#fff;color:#B52E78}
+.favorite:hover,.favorite[aria-pressed=true]{
+  border-color:#E3449D;background:#FFF0F6;color:#B52E78;
+}
+.card h3{color:#3A1826}
+.card p{color:#70515F}
+.card-bottom{border-top-color:#F1DCE4}
+.card-bottom small{color:#92717E}
+.card-bottom button,.card-bottom a{color:#B52E78}
+.card-bottom button:hover,.card-bottom a:hover{color:#8B1E3F}
+.empty{border-color:#EFC9D9;background:#FFF4F7;color:#70515F}
+.note{
+  border-color:#F0C9D8;
+  background:linear-gradient(110deg,#FCE8F0,#FFF7FA);
+  color:#3A1826;
+}
+.note h2{color:#3A1826}
+.note p{color:#70515F}
+.note>a{color:#B52E78}
+.footer{
+  border-top-color:rgba(212,175,124,.2);
+  background:rgba(11,11,11,.92);
+  color:#D9BEC5;
+}
+.footer a:first-child{color:#D4AF7C}
+.footer a:last-child{color:#F7D7D9}
+.age-dialog,.experience-dialog{
+  border-color:#F0C9D8;
+  background:#FFF8FA;
+  color:#3A1826;
+}
+.age-dialog h2,.experience-dialog h2,.experience-dialog h3{color:#3A1826}
+.age-dialog p,.experience-dialog p{color:#70515F}
+.age-dialog>small,.dialog-head>div>small{color:#B52E78}
+.mark{border-color:#D4AF7C;color:#8B1E3F}
+.dialog-head>div>span{color:#806471}
+.dialog-head>button{border-color:#F0C9D8;color:#8B1E3F}
+.experience-progress{background:#F5DCE6}
+.experience-progress span{background:linear-gradient(90deg,#8B1E3F,#F04FA8)}
+.dialog-meta span{border-color:#F0C9D8;color:#806471;background:#fff}
+.step-label{color:#B52E78}
+.experience-options button{
+  border-color:#EFD4DE;background:#fff;color:#3A1826;
+}
+.experience-options button:hover,.experience-options button[aria-pressed=true]{
+  border-color:#E3449D;background:#FFF0F6;color:#8B1E3F;
+}
+.experience-feedback{
+  border-left-color:#E3449D;
+  background:#FFF0F6;
+  color:#704C5D;
+}
+.result-advice{border-left-color:#D4AF7C;background:#FBF4E8;color:#554047}
+.source-links{border-color:#F0C9D8;background:#fff}
+.source-links>small{color:#987643}
+.source-links a{color:#B52E78}
+.secondary-button{border-color:#EFD4DE;background:#fff;color:#8B1E3F}
+:focus-visible{outline:3px solid #FF8AC7;outline-offset:3px}
+.experience-category-heading>small{color:#D4AF7C}
+.experience-category-heading h2{color:#FBF1F1}
+.experience-category-heading p{color:#D9BEC5}
+.experience-category-card{
+  border-color:#F0C9D8;
+  background:linear-gradient(120deg,#FFF8FA,#FCEBF2);
+  color:#3A1826;
+}
+.experience-category-card:hover{border-color:#E3449D;color:#3A1826}
+.experience-category-icon{
+  border-color:#F0C9D8;
+  background:#FFF0F6;
+  color:#B52E78;
+}
+.experience-category-index{color:#987643}
+.experience-category-copy strong{color:#3A1826}
+.experience-category-copy small{color:#70515F}
+.experience-category-arrow{color:#B52E78}
+.experience-category-card:focus-visible{outline-color:#FF8AC7}
+.journey-panel{
+  border-color:#F0C9D8;
+  background:linear-gradient(120deg,#FCE8F0,#FFF7FA);
+  color:#3A1826;
+}
+.journey-panel h3{color:#3A1826}
+@media(max-width:680px){
+  .header{background:rgba(11,11,11,.98)}
+}
