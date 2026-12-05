@@ -1847,16 +1847,11 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       $("accountCity").value = address.city || "";
       $("accountState").value = address.state || "";
 
-      try {
-        const { data: clubState, error: clubError } = await supabase.rpc("get_club_membership_state");
-        if (clubError) throw clubError;
-        $("accountClubStatus").textContent = clubState?.is_member
-          ? "Sua participação no Clube está ativa."
-          : "Você ainda não participa do Clube. Marque a opção acima e salve para aderir.";
-      } catch (clubError) {
-        console.warn("Não foi possível consultar a participação no Clube:", clubError);
-        $("accountClubStatus").textContent = "Não foi possível consultar sua participação no Clube agora.";
-      }
+      $("accountClubStatus").textContent = aggregatedConsentCurrent
+        ? "Sua participação no Clube está ativa."
+        : aggregatedConsentNeedsReview
+          ? "Existe uma autorização anterior em versão antiga. Revise o aviso e atualize sua escolha para confirmar a participação."
+          : "Sua participação no Clube não está ativa. Marque a opção acima e salve caso queira participar.";
     }
 
     async function loadAdminAccess(user) {
