@@ -28,6 +28,30 @@ test("a conta exibe cadastro simplificado e acesso ao histórico", () => {
   assert.ok(!html.includes('id="username"'), "Usuário não é exigido no cadastro simplificado.");
   assert.ok(!html.includes('id="phone"'), "WhatsApp não é exigido no cadastro simplificado.");
   assert.ok(html.includes('class="account-tile-featured" href="/meus-pedidos/"'));
+  for (const destination of [
+    'href="#account-profile-section"',
+    'href="/meus-pedidos/"',
+    'href="/educacao/"',
+    'href="/experiencias/"',
+    'href="/portal/conquistas/"'
+  ]) {
+    assert.ok(html.includes(destination), "Atalho da área pessoal ausente: " + destination);
+  }
+  assert.ok(html.includes('data-open-account="account-profile-section"'));
+  assert.ok(html.includes('data-scroll-account="account-profile-section"'));
+});
+
+test("o Portal apresenta cinco áreas e mantém Conquistas identificada como em preparação", () => {
+  const portal = read("portal/index.html");
+  const css = read("css/portal-hub.css");
+  const achievements = read("portal/conquistas/index.html");
+  for (const id of ["ordersTitle", "profileTitle", "educationTitle", "experienceTitle", "achievementsTitle"]) {
+    assert.ok(portal.includes('id="' + id + '"'), "Cartão do Portal ausente: " + id);
+  }
+  assert.ok(portal.includes('href="/portal/conquistas/"'));
+  assert.ok(css.includes(".portal-grid--personal{grid-template-columns:1fr}"));
+  assert.ok(achievements.includes("em preparação"));
+  assert.ok(achievements.includes("permanecem desativados"));
 });
 
 test("o histórico de compras exige sessão e direciona visitantes ao cadastro real", () => {
@@ -51,8 +75,11 @@ test("o histórico explica como associar compras feitas antes da conta", () => {
 test("a loja e o catálogo oferecem acesso à conta sem obrigar cadastro na compra", () => {
   const home = read("index.html");
   const catalog = read("catalogo/index.html");
-  assert.ok(home.includes('href:"/minha-conta/?redirect=meus-pedidos/"') && home.includes(">Minha conta</span>"));
-  assert.ok(catalog.includes('href:"/minha-conta/?redirect=meus-pedidos/"') && catalog.includes(">Minha conta</span>"));
+  const hasAccountLink = html =>
+    html.includes('href="/minha-conta/"') ||
+    html.includes('href:"/minha-conta/?redirect=meus-pedidos/"');
+  assert.ok(hasAccountLink(home) && home.includes("<span>Minha conta</span>"));
+  assert.ok(hasAccountLink(catalog) && catalog.includes("<span>Minha conta</span>"));
 });
 
 test("o perfil existente continua com endereço opcional", () => {
