@@ -359,3 +359,46 @@
 @media(max-width:700px){
   .portal-grid--personal{grid-template-columns:1fr}
 }
+
+
+/* Conquistas e grade responsiva da área pessoal */
+.portal-card--achievements{border-top-color:var(--portal-gold)}
+.portal-card--achievements .portal-card-index{
+  border-color:#eadfc8;
+  background:#faf6ed;
+  color:#987643;
+}
+.portal-card--achievements .portal-card-main-link{
+  border-color:#eadfc8;
+  background:#faf6ed;
+  color:#826438;
+}
+.portal-card--achievements .portal-card-main-link:hover{
+  border-color:#c6a66b;
+  background:#f5efdf;
+}
+.portal-card-status{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  min-height:28px;
+  margin-top:auto;
+  padding:0 10px;
+  border:1px solid #eadfc8;
+  border-radius:999px;
+  background:#faf6ed;
+  color:#826438;
+  font-size:9px;
+  font-weight:750;
+  letter-spacing:.08em;
+}
+@media(min-width:981px){
+  .portal-grid--personal{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:980px) and (min-width:701px){
+  .portal-grid--personal{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .portal-grid--personal{grid-template-columns:1fr}
+  .portal-card-status{margin-top:2px}
+}
