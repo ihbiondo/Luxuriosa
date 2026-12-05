@@ -495,23 +495,23 @@ try {
     }
   }
 
-  // Verifica os quatro kits em destaque da home após forçar o carregamento lazy real.
+  // Verifica as quatro imagens dos produtos selecionados na home após forçar o carregamento lazy real.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
-  const homeKitImages = page.locator("#destaques-grid .home-kit-static-media img");
-  const homeKitCount = await homeKitImages.count();
-  if (homeKitCount !== 4) {
+  const homeFeaturedImages = page.locator("#destaques-grid .product-card-main-image");
+  const homeFeaturedImageCount = await homeFeaturedImages.count();
+  if (homeFeaturedImageCount !== 4) {
     result.homeFeaturedImageFailures.push({
       expected: 4,
-      actual: homeKitCount,
-      reason: "Quantidade inesperada de imagens nos kits em destaque."
+      actual: homeFeaturedImageCount,
+      reason: "Quantidade inesperada de imagens nos produtos selecionados da home."
     });
   }
-  for (let index = 0; index < homeKitCount; index++) {
-    const image = homeKitImages.nth(index);
+  for (let index = 0; index < homeFeaturedImageCount; index++) {
+    const image = homeFeaturedImages.nth(index);
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       currentIndex => {
-        const current = document.querySelectorAll("#destaques-grid .home-kit-static-media img")[currentIndex];
+        const current = document.querySelectorAll("#destaques-grid .product-card-main-image")[currentIndex];
         return Boolean(current && current.complete);
       },
       index,
@@ -523,7 +523,7 @@ try {
       }
     });
   }
-  result.homeFeaturedImages = await homeKitImages.evaluateAll(images =>
+  result.homeFeaturedImages = await homeFeaturedImages.evaluateAll(images =>
     images.map(image => ({
       alt: image.alt,
       src: image.getAttribute("src"),
@@ -535,7 +535,7 @@ try {
   result.homeFeaturedImageFailures.push(
     ...result.homeFeaturedImages.filter(image => !image.loaded)
   );
-  await capture(page, "home-kits-mobile-390");
+  await capture(page, "home-produtos-selecionados-mobile-390");
 
   // Cobertura detalhada nas páginas e jornadas centrais, do celular ao desktop.
   const coreRoutes = [...new Set(CORE_ROUTES)];
