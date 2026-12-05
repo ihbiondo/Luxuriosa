@@ -1167,6 +1167,99 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       .top .brand-logo{padding:6px 9px;border-radius:8px}
     }
 
+
+    /* Painel autenticado: tema claro aplicado até aos elementos internos */
+    body:has(#signedInArea:not(.hidden)){
+      background:linear-gradient(145deg,#fffafa 0%,#f4eef2 100%)!important;
+      color:#292126!important;
+    }
+    body:has(#signedInArea:not(.hidden)) .panel{
+      background:#fff!important;
+      border:1px solid #eadfe2!important;
+      box-shadow:0 16px 42px rgba(54,24,35,.07)!important;
+    }
+    #signedInArea .account-box{
+      background:#fff!important;
+      border:0!important;
+      color:#292126!important;
+      box-shadow:none!important;
+    }
+    #signedInArea .account-email{
+      background:#fff8f9!important;
+      border:1px solid #eadfe2!important;
+      color:#74666c!important;
+    }
+    #signedInArea .account-email strong,
+    #signedInArea .account-home-heading strong{
+      color:#292126!important;
+    }
+    #signedInArea .account-home-heading span{color:#74666c!important}
+    #signedInArea .account-section{
+      background:#fff!important;
+      border-color:#eadfe2!important;
+      color:#292126!important;
+      box-shadow:0 4px 14px rgba(54,24,35,.035)!important;
+    }
+    #signedInArea #account-profile-section>summary{
+      color:#292126!important;
+      border-color:#eadfe2!important;
+      background:#fff!important;
+    }
+    #signedInArea #account-profile-section .account-subsection{
+      background:#fff!important;
+      border-color:#eadfe2!important;
+      color:#292126!important;
+      box-shadow:0 4px 14px rgba(54,24,35,.035)!important;
+    }
+    #signedInArea #account-profile-section .account-subsection>summary{
+      background:#fff!important;
+      color:#292126!important;
+    }
+    #signedInArea #account-profile-section .account-subsection>summary:after{
+      background:#fff8f9!important;
+      border-color:#eadfe2!important;
+      color:#8B1E3F!important;
+    }
+    #signedInArea #account-profile-section .account-subsection>.account-section-content{
+      background:#fff!important;
+      border-top-color:#f0e6e9!important;
+      color:#39333e!important;
+    }
+    #signedInArea #account-profile-section label{color:#51454a!important}
+    #signedInArea #account-profile-section small,
+    #signedInArea #account-profile-section .email-change-help,
+    #signedInArea .account-box p{color:#74666c!important}
+    #signedInArea #account-profile-section .section-label{
+      color:#987442!important;
+      border-color:#eee2e5!important;
+    }
+    #signedInArea #account-profile-section input:not([type=checkbox]),
+    #signedInArea #account-profile-section select,
+    #signedInArea #account-profile-section textarea{
+      background:#fff!important;
+      border-color:#ddcbd0!important;
+      color:#292126!important;
+    }
+    #signedInArea #account-profile-section input::placeholder,
+    #signedInArea #account-profile-section textarea::placeholder{color:#9a8c91!important}
+    #signedInArea #account-profile-section .primary{
+      background:#8B1E3F!important;
+      border-color:#8B1E3F!important;
+      color:#fff!important;
+    }
+    #signedInArea #account-profile-section .secondary,
+    #signedInArea .account-signout .secondary{
+      background:#fff!important;
+      border-color:#dec4ca!important;
+      color:#8B1E3F!important;
+    }
+    #signedInArea .account-signout{border-color:#eadfe2!important}
+    #signedInArea .danger-help{color:#9b344d!important}
+    @media(max-width:820px){
+      #signedInArea .account-box{background:#fff!important}
+      #signedInArea #account-profile-section .account-subsection>.account-section-content{background:#fff!important}
+    }
+
 </style>
 </head>
 <body>

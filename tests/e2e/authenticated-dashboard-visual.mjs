@@ -119,6 +119,9 @@ async function reviewAccount(browser, viewport) {
       experienceClass: Boolean(document.querySelector(".account-tile-experience")),
       achievementsText: document.querySelector(".account-tile-achievements")?.innerText.replace(/\s+/g, " ").trim() || "",
       logoBackground: logo ? getComputedStyle(logo).backgroundColor : "",
+      accountBoxBackground: getComputedStyle(document.querySelector("#signedInArea .account-box")).backgroundColor,
+      profilePanelBackground: getComputedStyle(document.querySelector("#account-data-section")).backgroundColor,
+      profilePanelTextColor: getComputedStyle(document.querySelector("#account-data-section > summary")).color,
       logoLoaded: Boolean(image?.complete && image.naturalWidth > 0),
       backLink: document.querySelector(".top .back")?.getAttribute("href") || ""
     };
@@ -134,6 +137,9 @@ async function reviewAccount(browser, viewport) {
   assert.ok(result.educationClass && result.experienceClass, "Educação e Experiências precisam manter estilos próprios.");
   assert.match(result.achievementsText, /preparação/i, "Conquistas deve continuar identificada como em preparação.");
   assert.equal(result.logoBackground, "rgb(104, 21, 47)", "A logo deve ter fundo vinho no cabeçalho claro.");
+  assert.equal(result.accountBoxBackground, "rgb(255, 255, 255)", "O painel interno da conta deve permanecer claro.");
+  assert.equal(result.profilePanelBackground, "rgb(255, 255, 255)", "As seções do cadastro não podem herdar o tema escuro antigo.");
+  assert.equal(result.profilePanelTextColor, "rgb(41, 33, 38)", "O título do cadastro deve ter contraste sobre branco.");
   assert.equal(result.logoLoaded, true, "A imagem original da marca precisa carregar.");
   assert.equal(result.backLink, "/portal/", "O link autenticado deve retornar ao Portal.");
   assert.ok(result.documentWidth <= result.clientWidth + 1, "Minha Conta não pode apresentar rolagem horizontal.");
@@ -177,7 +183,15 @@ async function reviewPortal(browser, viewport) {
       experienceAccent: experience ? getComputedStyle(experience).borderTopColor : "",
       achievementsStatus: document.querySelector(".portal-card--achievements .portal-card-status")?.textContent.trim() || "",
       mobileMenuVisible: Boolean(mobileMenu && getComputedStyle(mobileMenu).display !== "none"),
-      desktopNavVisible: Boolean(desktopNav && getComputedStyle(desktopNav).display !== "none")
+      desktopNavVisible: Boolean(desktopNav && getComputedStyle(desktopNav).display !== "none"),
+      topbarDisplay: getComputedStyle(document.querySelector("#portalApp .topbar")).display,
+      topbarAlignItems: getComputedStyle(document.querySelector("#portalApp .topbar")).alignItems,
+      brandBackground: getComputedStyle(document.querySelector("#portalApp .brand")).backgroundColor,
+      desktopNavDisplay: getComputedStyle(desktopNav).display,
+      desktopNavDirection: getComputedStyle(desktopNav).flexDirection,
+      brandTop: Math.round(document.querySelector("#portalApp .brand").getBoundingClientRect().top),
+      mobileMenuTop: mobileMenu ? Math.round(mobileMenu.getBoundingClientRect().top) : null,
+      signOutTop: Math.round(document.querySelector("#portalSignOut").getBoundingClientRect().top)
     };
   });
 
@@ -187,6 +201,16 @@ async function reviewPortal(browser, viewport) {
   assert.equal(result.educationAccent, "rgb(141, 108, 163)", "Educação deve ficar em lilás.");
   assert.equal(result.experienceAccent, "rgb(227, 68, 157)", "Experiências deve ficar em rosa.");
   assert.match(result.achievementsStatus, /preparação/i);
+  assert.equal(result.topbarDisplay, "flex", "O cabeçalho do Portal deve usar alinhamento flexível.");
+  assert.equal(result.topbarAlignItems, "center", "Os itens do cabeçalho do Portal devem ficar alinhados verticalmente.");
+  assert.equal(result.brandBackground, "rgb(104, 21, 47)", "A logo branca deve ter fundo vinho no Portal.");
+  if (viewport.width <= 700) {
+    assert.ok(Math.abs(result.brandTop - result.mobileMenuTop) <= 12, "Logo e menu devem ficar na mesma linha no celular.");
+    assert.ok(Math.abs(result.brandTop - result.signOutTop) <= 12, "Logo e botão Sair devem ficar na mesma linha no celular.");
+  } else {
+    assert.equal(result.desktopNavDisplay, "flex", "A navegação desktop deve usar layout flex.");
+    assert.equal(result.desktopNavDirection, "row", "Os links do Portal devem permanecer em linha no desktop.");
+  }
   assert.ok(result.documentWidth <= result.clientWidth + 1, "Portal não pode apresentar rolagem horizontal.");
   if (viewport.width <= 700) {
     assert.equal(result.mobileMenuVisible, true, "O menu compacto deve aparecer no celular.");
