@@ -339,7 +339,9 @@ jobs:
           assert "luxuriosa-experiencias-v1-2026-11" in terms
           assert "Documento arquivado" in terms and "noindex,nofollow" in terms
           assert "conquistasTermsCheckbox" not in dashboard
-          assert "Esta área não está mais disponível" in dashboard
+          assert "Minhas conquistas." in dashboard
+          assert "em preparação" in dashboard
+          assert "Pontos, emblemas e novos registros de resultados permanecem desativados" in dashboard
           assert "portalAchievementsActivationCard" not in portal
           assert "portalAchievementsCard" not in portal
           assert "experience_terms_acceptances" not in portal_script
