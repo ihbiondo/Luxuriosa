@@ -214,6 +214,10 @@ jobs:
           DESKTOP_REPORT_PATH="$GITHUB_WORKSPACE/e2e-screenshots/desktop/report.json" \
           E2E_BASE_URL="http://127.0.0.1:4173" \
           node tests/e2e/desktop-layout-audit.mjs
+          AUTH_VISUAL_SCREENSHOT_DIR="$GITHUB_WORKSPACE/e2e-screenshots/autenticado-simulado" \
+          AUTH_VISUAL_REPORT_PATH="$GITHUB_WORKSPACE/e2e-screenshots/autenticado-simulado/report.json" \
+          E2E_BASE_URL="http://127.0.0.1:4173" \
+          node tests/e2e/authenticated-dashboard-visual.mjs
       - name: Publicar relatório e capturas responsivas
         if: always()
         uses: actions/upload-artifact@v4
@@ -339,7 +343,9 @@ jobs:
           assert "luxuriosa-experiencias-v1-2026-11" in terms
           assert "Documento arquivado" in terms and "noindex,nofollow" in terms
           assert "conquistasTermsCheckbox" not in dashboard
-          assert "Esta área não está mais disponível" in dashboard
+          assert "Minhas conquistas." in dashboard
+          assert "em preparação" in dashboard
+          assert "Pontos, emblemas e novos registros de resultados permanecem desativados" in dashboard
           assert "portalAchievementsActivationCard" not in portal
           assert "portalAchievementsCard" not in portal
           assert "experience_terms_acceptances" not in portal_script

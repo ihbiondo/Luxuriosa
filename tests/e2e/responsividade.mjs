@@ -495,23 +495,23 @@ try {
     }
   }
 
-  // Verifica os quatro kits em destaque da home após forçar o carregamento lazy real.
+  // Verifica as quatro imagens dos produtos selecionados na home após forçar o carregamento lazy real.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
-  const homeKitImages = page.locator("#destaques-grid .home-kit-static-media img");
-  const homeKitCount = await homeKitImages.count();
-  if (homeKitCount !== 4) {
+  const homeFeaturedImages = page.locator("#destaques-grid .product-card-main-image");
+  const homeFeaturedImageCount = await homeFeaturedImages.count();
+  if (homeFeaturedImageCount !== 4) {
     result.homeFeaturedImageFailures.push({
       expected: 4,
-      actual: homeKitCount,
-      reason: "Quantidade inesperada de imagens nos kits em destaque."
+      actual: homeFeaturedImageCount,
+      reason: "Quantidade inesperada de imagens nos produtos selecionados da home."
     });
   }
-  for (let index = 0; index < homeKitCount; index++) {
-    const image = homeKitImages.nth(index);
+  for (let index = 0; index < homeFeaturedImageCount; index++) {
+    const image = homeFeaturedImages.nth(index);
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       currentIndex => {
-        const current = document.querySelectorAll("#destaques-grid .home-kit-static-media img")[currentIndex];
+        const current = document.querySelectorAll("#destaques-grid .product-card-main-image")[currentIndex];
         return Boolean(current && current.complete);
       },
       index,
@@ -523,7 +523,7 @@ try {
       }
     });
   }
-  result.homeFeaturedImages = await homeKitImages.evaluateAll(images =>
+  result.homeFeaturedImages = await homeFeaturedImages.evaluateAll(images =>
     images.map(image => ({
       alt: image.alt,
       src: image.getAttribute("src"),
@@ -535,7 +535,7 @@ try {
   result.homeFeaturedImageFailures.push(
     ...result.homeFeaturedImages.filter(image => !image.loaded)
   );
-  await capture(page, "home-kits-mobile-390");
+  await capture(page, "home-produtos-selecionados-mobile-390");
 
   // Cobertura detalhada nas páginas e jornadas centrais, do celular ao desktop.
   const coreRoutes = [...new Set(CORE_ROUTES)];
@@ -610,7 +610,7 @@ try {
     })
   );
   result.catalogImageFailures = result.catalogCards.filter(item => !item.loaded);
-  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "cover");
+  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "contain");
   result.catalogCardFrameFailures = result.catalogCards.filter(item => item.frameWidth <= 0 || item.frameHeight <= 0);
   await capture(page, "catalogo-completo-mobile-390");
 
@@ -1029,6 +1029,8 @@ try {
       const visibleRatio = imageRatio && frameRatio
         ? Math.min(imageRatio / frameRatio, frameRatio / imageRatio, 1)
         : 0;
+      const imageStyle = getComputedStyle(image);
+      const objectFit = imageStyle.objectFit;
       return {
         product: image.alt,
         src: image.getAttribute("src"),
@@ -1037,10 +1039,13 @@ try {
         naturalHeight: image.naturalHeight,
         frameWidth,
         frameHeight,
+        frameRatio,
         portraitCard: frame?.classList.contains("product-img--portrait") ?? false,
-        objectFit: getComputedStyle(image).objectFit,
-        objectPosition: getComputedStyle(image).objectPosition,
-        estimatedCropPercent: visibleRatio ? Math.round((1 - visibleRatio) * 100) : null
+        objectFit,
+        objectPosition: imageStyle.objectPosition,
+        estimatedCropPercent: objectFit === "cover" && visibleRatio
+          ? Math.round((1 - visibleRatio) * 100)
+          : 0
       };
     })
   );
@@ -1048,8 +1053,10 @@ try {
   await capture(page, "lingerie-cards-mobile-390");
 
   const missingLingerieImages = result.lingerieCards.filter(item => !item.loaded);
-  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "cover");
-  const missingPortraitClass = result.lingerieCards.filter(item => !item.portraitCard);
+  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "contain");
+  const missingPortraitClass = result.lingerieCards.filter(item =>
+    !item.portraitCard || Math.abs(item.frameRatio - (2 / 3)) > 0.04
+  );
   result.lingerieCropWarnings = result.lingerieCards.filter(item =>
     item.estimatedCropPercent !== null && item.estimatedCropPercent > 20
   );
@@ -1383,11 +1390,11 @@ assert.equal(result.homeFeaturedImageFailures.length, 0,
   JSON.stringify(result.homeFeaturedImageFailures));
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
-assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral sem object-fit: cover.");
+assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral sem object-fit: contain.");
 assert.equal(result.catalogCardFrameFailures.length, 0, "Há cards sem quadro de imagem com dimensões válidas.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
-assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de cards que não usam object-fit: cover.");
-assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o formato vertical.");
+assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de lingerie que não usam object-fit: contain.");
+assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o enquadramento vertical 2:3.");
 assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));

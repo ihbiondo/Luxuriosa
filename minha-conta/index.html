@@ -830,6 +830,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     #signedInArea .account-email{border-color:#e6ddec!important;background:#faf8fc!important;color:#766e7c!important}
     #signedInArea .account-email strong{color:#493451!important}
     body:has(#signedInArea:not(.hidden)) .panel{color:#39333e}
+    body:has(#signedInArea:not(.hidden)) .top .back{color:#8B1E3F;font-weight:700}
     #signedInArea #account-profile-section>summary{color:#493451!important;border-color:#e6ddec!important;background:transparent!important}
     #signedInArea #account-profile-section .account-subsection{border-color:#e6ddec!important;background:#fff!important;box-shadow:0 5px 16px rgba(57,35,67,.035)!important}
     #signedInArea #account-profile-section .account-subsection>summary{color:#493451!important}
@@ -847,7 +848,419 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     #signedInArea .account-signout{border-color:#e6ddec}
     #signedInArea .account-signout .secondary{background:#fff!important;border-color:#efd8df!important;color:#9a4960!important}
     @media(max-width:560px){#signedInArea .account-home{grid-template-columns:1fr 1fr;gap:8px}#signedInArea .account-home a{padding:10px;min-height:78px}#signedInArea .account-home .account-tile-featured{grid-column:1/-1}}
-  </style>
+  
+    /* Experiência unificada da conta — identidade clara Luxuriosa */
+    :root{
+      color-scheme:light;
+      --wine:#8B1E3F;
+      --wine2:#68152f;
+      --black:#fff8f9;
+      --surface:#ffffff;
+      --surface2:#faf3f5;
+      --gold:#D4AF7C;
+      --blush:#F7D7D9;
+      --text:#292126;
+      --muted:#74666c;
+      --line:#eadfe2;
+    }
+    body{
+      color:var(--text)!important;
+      background:linear-gradient(145deg,#fffafa 0%,#f7f1f3 100%)!important;
+    }
+    main{color:var(--text)!important}
+    .shell{width:min(100% - 32px,1040px)}
+    .top{padding:18px 0}
+    .back{color:var(--wine)!important;font-weight:700}
+    .intro{max-width:620px}
+    .intro .eyebrow{color:var(--wine)!important}
+    .intro h1{color:#292126!important}
+    .intro h1 em{color:var(--wine)!important}
+    .intro .intro-copy{max-width:560px;margin:14px 0 0;color:#74666c!important;font-size:13px;line-height:1.8}
+    .panel{
+      border:1px solid var(--line)!important;
+      border-radius:18px!important;
+      background:#fff!important;
+      color:var(--text)!important;
+      box-shadow:0 16px 42px rgba(54,24,35,.07)!important;
+    }
+    .tabs{background:#f8f1f3!important;border-color:#eadfe2!important}
+    .tab{color:#74666c!important}
+    .tab[aria-selected="true"]{background:var(--wine)!important;color:#fff!important}
+    h2{color:#292126!important}
+    .lead{color:#74666c!important}
+    label{color:#51454a!important}
+    input,select,textarea{
+      background:#fff!important;
+      border-color:#ddcbd0!important;
+      color:#292126!important;
+    }
+    input::placeholder,textarea::placeholder{color:#9a8c91!important}
+    input:focus,select:focus,textarea:focus{
+      border-color:#a64a63!important;
+      box-shadow:0 0 0 3px rgba(139,30,63,.12)!important;
+    }
+    .primary{
+      min-height:48px;
+      border-color:var(--wine)!important;
+      background:var(--wine)!important;
+      color:#fff!important;
+      box-shadow:0 6px 16px rgba(139,30,63,.15)!important;
+    }
+    .primary:hover{border-color:var(--wine2)!important;background:var(--wine2)!important}
+    .text-action{color:var(--wine)!important}
+    .section-label{color:#8b6738!important;border-color:#eee2e5!important}
+    .message{border-radius:10px}
+    #signedInArea .account-box{
+      display:grid;
+      grid-template-columns:repeat(12,minmax(0,1fr));
+      gap:13px;
+      padding:18px;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:#fff;
+    }
+    #signedInArea .account-email{
+      grid-column:1/-1;
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:6px;
+      margin:0 0 2px;
+      padding:12px 14px;
+      border:1px solid #efe3e6!important;
+      border-radius:10px;
+      background:#fffafb!important;
+      color:#74666c!important;
+      font-size:12px;
+      overflow-wrap:anywhere;
+    }
+    #signedInArea .account-email strong{color:#292126!important}
+    #signedInArea .account-home-heading{
+      grid-column:1/-1;
+      display:grid;
+      gap:3px;
+      margin-top:3px;
+    }
+    #signedInArea .account-home-heading strong{
+      color:#292126;
+      font:500 23px/1.2 var(--serif);
+    }
+    #signedInArea .account-home-heading span{color:#74666c;font-size:12px}
+    #signedInArea .account-home{
+      grid-column:1/-1;
+      display:grid!important;
+      grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      gap:10px;
+      margin:0 0 7px;
+    }
+    #signedInArea .account-home a{
+      display:grid!important;
+      grid-template-columns:44px minmax(0,1fr) 16px!important;
+      grid-template-rows:auto auto;
+      align-items:center;
+      column-gap:12px;
+      row-gap:3px;
+      min-width:0;
+      min-height:84px;
+      padding:13px 15px;
+      border:1px solid var(--line)!important;
+      border-radius:12px;
+      background:#fff!important;
+      color:#292126!important;
+      text-decoration:none;
+      box-shadow:0 4px 14px rgba(54,24,35,.035);
+      transition:border-color .18s,background .18s,transform .18s;
+    }
+    #signedInArea .account-home a:hover{
+      border-color:#c993a0!important;
+      background:#fff8f9!important;
+      transform:translateY(-1px);
+    }
+    #signedInArea .account-home .account-tile-featured{
+      grid-column:1/-1;
+      min-height:76px;
+      border-color:#e6cbd2!important;
+      background:#fff8f9!important;
+    }
+    #signedInArea .account-home .tile-icon{
+      grid-column:1;
+      grid-row:1/span 2;
+      display:grid;
+      place-items:center;
+      width:42px;
+      height:42px;
+      border:1px solid #efd9de!important;
+      border-radius:11px;
+      background:#fff2f4!important;
+      color:var(--wine)!important;
+      font-size:20px;
+    }
+    #signedInArea .account-home strong{
+      grid-column:2;
+      grid-row:1;
+      color:#292126!important;
+      font-size:13px;
+      line-height:1.35;
+    }
+    #signedInArea .account-home span:not(.tile-icon){
+      grid-column:2;
+      grid-row:2;
+      color:#74666c!important;
+      font-size:10px;
+      line-height:1.45;
+    }
+    #signedInArea .account-home a:after{
+      grid-column:3;
+      grid-row:1/span 2;
+      align-self:center;
+      color:var(--wine);
+      font-size:18px;
+      content:"→";
+    }
+    #signedInArea .account-section{
+      border:1px solid var(--line)!important;
+      border-radius:12px;
+      background:#fff!important;
+      box-shadow:0 4px 14px rgba(54,24,35,.03);
+    }
+    #signedInArea .account-section>summary{
+      color:#292126!important;
+      border-color:var(--line)!important;
+      background:#fff!important;
+    }
+    #signedInArea .account-section>summary:after{color:var(--wine)!important}
+    #signedInArea .account-section>.account-section-content{background:#fff!important}
+    #signedInArea .account-subsection{
+      border-color:#eadfe2!important;
+      background:#fff!important;
+    }
+    #signedInArea .account-subsection>summary{color:#51454a!important}
+    #signedInArea #account-profile-section .account-subsection>.account-section-content{
+      border-top:1px solid #f0e6e9!important;
+      background:#fff!important;
+    }
+    #signedInArea #account-profile-section label{color:#51454a!important}
+    #signedInArea #account-profile-section input:not([type=checkbox]),
+    #signedInArea #account-profile-section select{
+      min-height:48px;
+      border-color:#ddcbd0!important;
+      background:#fff!important;
+      color:#292126!important;
+    }
+    #signedInArea #account-profile-section .email-change-help,
+    #signedInArea #account-profile-section small{color:#74666c!important}
+    #signedInArea #account-profile-section .primary{
+      border-color:var(--wine)!important;
+      background:var(--wine)!important;
+      color:#fff!important;
+    }
+    #signedInArea #account-profile-section .secondary{
+      border-color:#dec4ca!important;
+      background:#fff!important;
+      color:var(--wine)!important;
+    }
+    #signedInArea .account-signout{
+      border-color:#efe2e5!important;
+    }
+    #signedInArea .account-signout .secondary{
+      min-height:48px;
+      border-color:#dec4ca!important;
+      background:#fff!important;
+      color:var(--wine)!important;
+    }
+    #signedInArea .danger-help{color:#9b344d!important}
+    #notice{color:#51454a}
+    #signedInArea a:focus-visible,
+    #signedInArea button:focus-visible,
+    #signedInArea input:focus-visible,
+    #signedInArea select:focus-visible,
+    #authArea a:focus-visible,
+    #authArea button:focus-visible,
+    #authArea input:focus-visible{
+      outline:3px solid rgba(139,30,63,.24);
+      outline-offset:3px;
+    }
+    @media(max-width:820px){
+      .shell{width:min(100% - 26px,640px)}
+      body:has(#signedInArea:not(.hidden)) .panel{padding:16px 13px!important}
+      #signedInArea .account-box{padding:13px!important}
+      #signedInArea .account-home{grid-template-columns:1fr!important;gap:9px}
+      #signedInArea .account-home a{
+        grid-template-columns:42px minmax(0,1fr) 16px!important;
+        min-height:76px;
+        padding:12px 13px;
+      }
+      #signedInArea .account-home .account-tile-featured{grid-column:1/-1;min-height:76px}
+      #signedInArea .account-home .tile-icon{width:39px;height:39px}
+      #signedInArea .account-home strong{font-size:13px}
+      #signedInArea .account-home span:not(.tile-icon){font-size:10px}
+      #signedInArea #account-profile-section>summary{font-size:22px}
+      #signedInArea .account-section>summary{min-height:54px}
+    }
+    @media(max-width:380px){
+      .shell{width:calc(100% - 20px)}
+      .panel{padding:16px 12px!important}
+      #signedInArea .account-box{padding:10px!important}
+      #signedInArea .account-home a{min-height:74px;padding:11px}
+      #signedInArea .account-home strong{font-size:12px}
+      #signedInArea .account-home span:not(.tile-icon){font-size:9px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      #signedInArea *,#authArea *{scroll-behavior:auto!important;transition:none!important}
+    }
+  
+
+    /* Separação de paletas nos atalhos da conta */
+    #signedInArea .account-home .account-tile-featured{
+      border-color:#e6cbd2!important;
+      background:#fff8f9!important;
+    }
+    #signedInArea .account-home .account-tile-featured .tile-icon{
+      border-color:#efd9de!important;
+      background:#fff2f4!important;
+      color:#8B1E3F!important;
+    }
+    #signedInArea .account-home .account-tile-education{
+      border-color:#e6d9ee!important;
+      background:#f8f3fb!important;
+    }
+    #signedInArea .account-home .account-tile-education .tile-icon{
+      border-color:#e6d9ee!important;
+      background:#f1eaf6!important;
+      color:#77558A!important;
+    }
+    #signedInArea .account-home .account-tile-education:after{color:#77558A}
+    #signedInArea .account-home .account-tile-experience{
+      border-color:#f2c8db!important;
+      background:#fff1f6!important;
+    }
+    #signedInArea .account-home .account-tile-experience .tile-icon{
+      border-color:#f2c8db!important;
+      background:#ffe6ef!important;
+      color:#bd2f78!important;
+    }
+    #signedInArea .account-home .account-tile-experience:after{color:#bd2f78}
+    #signedInArea .account-home .account-tile-achievements{
+      border-color:#eadfc8!important;
+      background:#faf6ed!important;
+    }
+    #signedInArea .account-home .account-tile-achievements .tile-icon{
+      border-color:#eadfc8!important;
+      background:#f7f0df!important;
+      color:#987643!important;
+    }
+    #signedInArea .account-home .account-tile-achievements:after{color:#987643}
+
+
+    /* Preserva a logo original branca com contraste no cabeçalho claro */
+    .top .brand-logo{
+      display:inline-flex;
+      align-items:center;
+      padding:7px 10px;
+      border:1px solid rgba(139,30,63,.18);
+      border-radius:9px;
+      background:#68152f;
+      box-shadow:0 3px 12px rgba(104,21,47,.12);
+    }
+    .top .brand-logo img{display:block;object-fit:contain}
+    @media(max-width:480px){
+      .top .brand-logo{padding:6px 9px;border-radius:8px}
+    }
+
+
+    /* Painel autenticado: tema claro aplicado até aos elementos internos */
+    body:has(#signedInArea:not(.hidden)){
+      background:linear-gradient(145deg,#fffafa 0%,#f4eef2 100%)!important;
+      color:#292126!important;
+    }
+    body:has(#signedInArea:not(.hidden)) .panel{
+      background:#fff!important;
+      border:1px solid #eadfe2!important;
+      box-shadow:0 16px 42px rgba(54,24,35,.07)!important;
+    }
+    #signedInArea .account-box{
+      background:#fff!important;
+      border:0!important;
+      color:#292126!important;
+      box-shadow:none!important;
+    }
+    #signedInArea .account-email{
+      background:#fff8f9!important;
+      border:1px solid #eadfe2!important;
+      color:#74666c!important;
+    }
+    #signedInArea .account-email strong,
+    #signedInArea .account-home-heading strong{
+      color:#292126!important;
+    }
+    #signedInArea .account-home-heading span{color:#74666c!important}
+    #signedInArea .account-section{
+      background:#fff!important;
+      border-color:#eadfe2!important;
+      color:#292126!important;
+      box-shadow:0 4px 14px rgba(54,24,35,.035)!important;
+    }
+    #signedInArea #account-profile-section>summary{
+      color:#292126!important;
+      border-color:#eadfe2!important;
+      background:#fff!important;
+    }
+    #signedInArea #account-profile-section .account-subsection{
+      background:#fff!important;
+      border-color:#eadfe2!important;
+      color:#292126!important;
+      box-shadow:0 4px 14px rgba(54,24,35,.035)!important;
+    }
+    #signedInArea #account-profile-section .account-subsection>summary{
+      background:#fff!important;
+      color:#292126!important;
+    }
+    #signedInArea #account-profile-section .account-subsection>summary:after{
+      background:#fff8f9!important;
+      border-color:#eadfe2!important;
+      color:#8B1E3F!important;
+    }
+    #signedInArea #account-profile-section .account-subsection>.account-section-content{
+      background:#fff!important;
+      border-top-color:#f0e6e9!important;
+      color:#39333e!important;
+    }
+    #signedInArea #account-profile-section label{color:#51454a!important}
+    #signedInArea #account-profile-section small,
+    #signedInArea #account-profile-section .email-change-help,
+    #signedInArea .account-box p{color:#74666c!important}
+    #signedInArea #account-profile-section .section-label{
+      color:#987442!important;
+      border-color:#eee2e5!important;
+    }
+    #signedInArea #account-profile-section input:not([type=checkbox]),
+    #signedInArea #account-profile-section select,
+    #signedInArea #account-profile-section textarea{
+      background:#fff!important;
+      border-color:#ddcbd0!important;
+      color:#292126!important;
+    }
+    #signedInArea #account-profile-section input::placeholder,
+    #signedInArea #account-profile-section textarea::placeholder{color:#9a8c91!important}
+    #signedInArea #account-profile-section .primary{
+      background:#8B1E3F!important;
+      border-color:#8B1E3F!important;
+      color:#fff!important;
+    }
+    #signedInArea #account-profile-section .secondary,
+    #signedInArea .account-signout .secondary{
+      background:#fff!important;
+      border-color:#dec4ca!important;
+      color:#8B1E3F!important;
+    }
+    #signedInArea .account-signout{border-color:#eadfe2!important}
+    #signedInArea .danger-help{color:#9b344d!important}
+    @media(max-width:820px){
+      #signedInArea .account-box{background:#fff!important}
+      #signedInArea #account-profile-section .account-subsection>.account-section-content{background:#fff!important}
+    }
+
+</style>
 </head>
 <body>
   <div class="shell">
@@ -859,8 +1272,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     <main>
       <section class="intro">
         <span class="eyebrow">LUXURIOSA · ÁREA DO CLIENTE</span>
-        <h1>Sua conta.<br><em>Seus pedidos.</em></h1>
-        
+        <h1>Seu espaço.<br><em>Sua conta.</em></h1>
+        <p class="intro-copy">Entre ou crie sua conta para gerenciar seu cadastro e acompanhar suas compras. Comprar na Luxuriosa continua sendo simples: não é necessário criar uma conta.</p>
       </section>
 
       <section class="panel" aria-label="Meu cadastro">
@@ -878,7 +1291,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <div class="field full"><label for="loginEmail">E-mail ou usuário</label><input id="loginEmail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Seu e-mail ou usuário" required></div>
               <div class="field full"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required></div>
             </div>
-            <div class="actions"><button class="primary" type="submit">ENTRAR NA MINHA CONTA</button><button class="text-action" id="forgotButton" type="button">Esqueci minha senha</button></div>
+            <div class="actions"><button class="primary" type="submit">ENTRAR NA MINHA CONTA</button><button class="text-action" id="forgotButton" type="button">Esqueci minha senha</button><button class="text-action" id="resendConfirmationButton" type="button">Reenviar e-mail de confirmação</button></div>
           </form>
 
           <form id="signupForm" class="hidden">
@@ -893,7 +1306,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
               <div class="field full">
                 <label for="signupAggregatedConsent" style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
                   <input id="signupAggregatedConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
-                  <span><strong>Participar do Clube Luxuriosa.</strong> Autorizo o uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui meu nome, contato, endereço ou histórico individual de compras. A participação habilita condições especiais de frete para membros.</span>
+                  <span><strong>Participar do Clube Luxuriosa.</strong> Autorizo o uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui meu nome, contato, endereço ou histórico individual de compras.</span>
                 </label>
                 <small>Autorização opcional, que pode ser alterada depois em Opções da conta.</small>
               </div>
@@ -921,11 +1334,26 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         <div id="signedInArea" class="hidden">
           <div class="account-box">
             <p class="account-email">Conta vinculada a <strong id="accountEmail"></strong></p>
+            <div class="account-home-heading">
+              <strong>Seu espaço na Luxuriosa</strong>
+              <span>Escolha uma área para continuar.</span>
+            </div>
             <nav class="account-home" aria-label="Navegação da área pessoal">
-              <a class="account-tile-featured" href="/portal/"><span class="tile-icon" aria-hidden="true">⌂</span><strong>Meu Portal</strong><span>Visão geral da sua área pessoal</span></a>
-              <a href="/meus-pedidos/"><span class="tile-icon" aria-hidden="true">▤</span><strong>Minhas compras</strong><span>Histórico e acompanhamento</span></a>
-              <a href="/educacao/"><span class="tile-icon" aria-hidden="true">✧</span><strong>Educação</strong><span>Conteúdos e informação</span></a>
-              <a href="/experiencias/"><span class="tile-icon" aria-hidden="true">◇</span><strong>Experiências</strong><span>Atividades e descobertas</span></a>
+              <a class="account-tile-featured" href="#account-profile-section" data-open-account="account-profile-section" data-scroll-account="account-profile-section">
+                <span class="tile-icon" aria-hidden="true">◎</span><strong>Meu cadastro</strong><span>Seus dados, contato, endereço e preferências</span>
+              </a>
+              <a class="account-tile-featured" href="/meus-pedidos/">
+                <span class="tile-icon" aria-hidden="true">▤</span><strong>Minhas compras</strong><span>Histórico e acompanhamento dos pedidos</span>
+              </a>
+              <a class="account-tile-education" href="/educacao/">
+                <span class="tile-icon" aria-hidden="true">✧</span><strong>Educação</strong><span>Conteúdos e informação para aprender no seu ritmo</span>
+              </a>
+              <a class="account-tile-experience" href="/experiencias/">
+                <span class="tile-icon" aria-hidden="true">◇</span><strong>Experiências</strong><span>Atividades, descobertas e interação</span>
+              </a>
+              <a class="account-tile-achievements" href="/portal/conquistas/">
+                <span class="tile-icon" aria-hidden="true">◈</span><strong>Conquistas</strong><span>Área pessoal em preparação</span>
+              </a>
             </nav>
             <p><a id="adminDashboardLink" class="hidden" href="#" rel="nofollow">Acessar Gestão Luxuriosa →</a></p>
             <form id="emailChangeForm" class="account-form email-change-form">
@@ -950,11 +1378,11 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             </form>
             <form id="accountDataConsentForm" class="account-form">
               <div class="section-label">Privacidade e uso de dados opcionais</div>
-              <p class="email-change-help">As autorizações são opcionais e não afetam seu acesso à conta nem o atendimento. A adesão ao Clube habilita condições especiais de frete; a autorização de ofertas por WhatsApp é independente.</p>
+              <p class="email-change-help">As autorizações são opcionais e não afetam seu acesso à conta nem o atendimento. A participação no Clube e o recebimento de ofertas pelo WhatsApp são opções independentes.</p>
               <div class="field full" style="margin:12px 0">
                 <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
                   <input id="accountAggregatedConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
-                  <span>Permitir uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui nome, contato, endereço ou histórico individual de compras.</span>
+                  <span><strong>Participar do Clube Luxuriosa.</strong> Autorizo o uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui nome, contato, endereço ou histórico individual de compras.</span>
                 </label>
               </div>
               <p id="accountClubStatus" class="email-change-help" aria-live="polite">Consultando sua participação no Clube...</p>
@@ -975,7 +1403,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
                 <div class="field full"><label for="accountFullName">Nome completo</label><input id="accountFullName" autocomplete="name" maxlength="160" required><small>Usado para identificar seu cadastro e facilitar o atendimento.</small></div>
               </div>
               <details class="account-inline-details">
-                <summary>Dados adicionais <span>(opcionais)</span></summary>
+                <summary>Contato e endereço <span>(opcionais)</span></summary>
                 <p class="email-change-help">Preencha apenas o que desejar. Essas informações não são necessárias para manter sua conta ativa.</p>
                 <div class="section-label">Contato e informações pessoais</div>
                 <div class="grid">
@@ -1054,6 +1482,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       }
 
       const dataSection = createDisclosure("account-data-section", "Meus dados", $("accountForm"), "account-data-section");
+      dataSection.details.open = true;
       const privacySection = createDisclosure("account-consent-section", "Opções da conta", $("accountDataConsentForm"), "account-privacy-section");
       const settingsSection = createDisclosure("account-settings-section", "Configurações da conta", null, "account-settings-section");
 
@@ -1185,6 +1614,46 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     const authArea = $("authArea");
     const signedInArea = $("signedInArea");
     let activeUserId = null;
+    let passwordRecoveryInProgress = false;
+
+    const AUTH_ALLOWED_NEXT = new Set(["portal/"]);
+    const AUTH_ALLOWED_REDIRECTS = new Set(["acompanhar-pedido/", "minha-conta/", "meus-pedidos/"]);
+
+    function buildAuthReturnUrl(flow = "") {
+      const params = new URLSearchParams(window.location.search);
+      const returnUrl = new URL(window.location.pathname, window.location.origin);
+      const next = params.get("next") || "";
+      const requestedPage = params.get("redirect") || "";
+      if (AUTH_ALLOWED_NEXT.has(next)) returnUrl.searchParams.set("next", next);
+      if (AUTH_ALLOWED_REDIRECTS.has(requestedPage)) returnUrl.searchParams.set("redirect", requestedPage);
+      if (flow === "signup" || flow === "recovery") returnUrl.searchParams.set("auth_flow", flow);
+      return returnUrl.toString();
+    }
+
+    function clearRecoveryReturnState() {
+      const url = new URL(window.location.href);
+      ["auth_flow", "type", "error", "error_code", "error_description"].forEach((key) => {
+        url.searchParams.delete(key);
+      });
+      url.hash = "";
+      window.history.replaceState(window.history.state, "", url.pathname + url.search);
+    }
+
+    function getAuthLinkErrorMessage() {
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+      const queryParams = new URLSearchParams(window.location.search);
+      const errorCode = hashParams.get("error_code") || queryParams.get("error_code") ||
+        hashParams.get("error") || queryParams.get("error") || "";
+      const errorDescription = hashParams.get("error_description") || queryParams.get("error_description") || "";
+      if (!errorCode && !errorDescription) return "";
+
+      const isRecovery = hashParams.get("type") === "recovery" ||
+        queryParams.get("type") === "recovery" || queryParams.get("auth_flow") === "recovery";
+      if (isRecovery) {
+        return "Este link de recuperação expirou ou já foi utilizado. Solicite outro em “Esqueci minha senha”.";
+      }
+      return "Não foi possível confirmar seu e-mail com este link. Confira se ele ainda está válido ou solicite um novo e-mail de confirmação.";
+    }
 
     function message(text, error = false) {
       notice.textContent = text;
@@ -1194,7 +1663,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       notice.textContent = "";
       notice.className = "message";
     }
-    function showForm(name) {
+    function showForm(name, preserveMessage = false) {
       [loginForm, signupForm, resetForm, newPasswordForm].forEach((form) => form.classList.add("hidden"));
       if (name === "login") loginForm.classList.remove("hidden");
       if (name === "signup") signupForm.classList.remove("hidden");
@@ -1203,7 +1672,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       $("loginTab").setAttribute("aria-selected", String(name === "login"));
       $("signupTab").setAttribute("aria-selected", String(name === "signup"));
       $("loginTab").closest(".tabs").classList.toggle("hidden", name === "reset" || name === "newPassword");
-      clearMessage();
+      if (!preserveMessage) clearMessage();
     }
     function setBusy(form, busy, label) {
       const button = form.querySelector('button[type="submit"]');
@@ -1222,6 +1691,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       if (/invalid login credentials/i.test(text)) return "E-mail ou senha incorretos.";
       if (/email not confirmed/i.test(text)) return "Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada.";
       if (/user already registered/i.test(text)) return "Este e-mail já possui cadastro. Tente entrar ou recuperar sua senha.";
+      if (/already confirmed|email already confirmed|user is already confirmed/i.test(text)) return "Este e-mail já está confirmado. Entre usando seu e-mail e senha.";
+      if (/rate limit|too many requests|email rate limit exceeded/i.test(text)) return "Você solicitou mensagens recentemente. Aguarde alguns minutos antes de tentar novamente.";
       if (/password should be at least/i.test(text)) return "A senha precisa ter pelo menos 8 caracteres.";
       if (/profiles_username_key|duplicate key|username.*(unique|duplicate)/i.test(text)) return "Este usuário já está em uso. Escolha outro.";
       if (/username/i.test(text)) return "Não foi possível concluir o cadastro com os dados informados. Tente novamente.";
@@ -1376,16 +1847,11 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       $("accountCity").value = address.city || "";
       $("accountState").value = address.state || "";
 
-      try {
-        const { data: clubState, error: clubError } = await supabase.rpc("get_club_membership_state");
-        if (clubError) throw clubError;
-        $("accountClubStatus").textContent = clubState?.is_member
-          ? "Sua participação no Clube está ativa. As condições especiais de frete serão aplicadas conforme as regras vigentes."
-          : "Você ainda não participa do Clube. Marque a opção acima e salve para aderir.";
-      } catch (clubError) {
-        console.warn("Não foi possível consultar a participação no Clube:", clubError);
-        $("accountClubStatus").textContent = "Não foi possível consultar sua participação no Clube agora.";
-      }
+      $("accountClubStatus").textContent = aggregatedConsentCurrent
+        ? "Sua participação no Clube está ativa."
+        : aggregatedConsentNeedsReview
+          ? "Existe uma autorização anterior em versão antiga. Revise o aviso e atualize sua escolha para confirmar a participação."
+          : "Sua participação no Clube não está ativa. Marque a opção acima e salve caso queira participar.";
     }
 
     async function loadAdminAccess(user) {
@@ -1405,6 +1871,16 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
 
     let loadingUserId = null;
 
+    function setAccountNavigation(signedIn) {
+      const backLink = document.querySelector(".top .back");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+      if (backLink) {
+        backLink.href = signedIn ? "/portal/" : "/catalogo/";
+        backLink.textContent = signedIn ? "Meu Portal" : "← Voltar à loja";
+      }
+      if (themeColor) themeColor.content = "#fff8f9";
+    }
+
     async function showSignedIn(user) {
       organizeAccountSections();
       if (activeUserId === user.id) {
@@ -1415,6 +1891,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       loadingUserId = user.id;
       authArea.classList.add("hidden");
       signedInArea.classList.remove("hidden");
+      setAccountNavigation(true);
       try {
         await syncNewAccountData(user);
         await loadAccountData(user);
@@ -1726,22 +2203,15 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         return message("Confirme que você tem 18 anos ou mais para criar sua conta.", true);
       }
 
-      const params = new URLSearchParams(window.location.search);
-      const next = params.get("next") || "";
-      const requestedPage = params.get("redirect") || "";
-      const allowedNext = new Set(["portal/"]);
-      const allowedRedirects = new Set(["acompanhar-pedido/", "minha-conta/", "meus-pedidos/"]);
-      const emailRedirectUrl = new URL(window.location.pathname, window.location.origin);
-      if (allowedNext.has(next)) emailRedirectUrl.searchParams.set("next", next);
-      if (allowedRedirects.has(requestedPage)) emailRedirectUrl.searchParams.set("redirect", requestedPage);
-setBusy(signupForm, true, "CRIANDO SUA CONTA...");
+      const emailRedirectTo = buildAuthReturnUrl("signup");
+      setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       let signupResult;
       try {
         signupResult = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: emailRedirectUrl.toString(),
+            emailRedirectTo,
             data: {
               ...(displayName ? { display_name: displayName } : {}),
               account_aggregated_consent: $("signupAggregatedConsent").checked === true,
@@ -1764,8 +2234,34 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
         await showSignedIn(data.user);
       } else {
         signupForm.reset();
+        $("loginEmail").value = email;
         showForm("login");
-        message("Cadastro recebido! Enviamos um link de confirmação para seu e-mail. Abra a mensagem para ativar sua conta e acessar o Portal.");
+        message("Cadastro recebido! Enviamos um link de confirmação para seu e-mail. Abra a mensagem para ativar sua conta. Caso não encontre o e-mail, você pode solicitar outro por aqui.");
+      }
+    });
+
+    $("resendConfirmationButton").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim().toLowerCase();
+      if (!email || !email.includes("@")) {
+        return message("Informe seu e-mail no campo de acesso para solicitar uma nova confirmação.", true);
+      }
+      const button = $("resendConfirmationButton");
+      button.disabled = true;
+      button.textContent = "ENVIANDO...";
+      try {
+        const { error } = await supabase.auth.resend({
+          type: "signup",
+          email,
+          options: { emailRedirectTo: buildAuthReturnUrl("signup") }
+        });
+        if (error) throw error;
+        message("Se houver uma confirmação pendente para esse e-mail, enviaremos uma nova mensagem. Confira também o spam.");
+      } catch (error) {
+        console.error("Falha ao reenviar confirmação:", error);
+        message(friendlyError(error), true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Reenviar e-mail de confirmação";
       }
     });
 
@@ -1775,7 +2271,7 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       setBusy(resetForm, true, "ENVIANDO...");
       try {
         const { error } = await supabase.auth.resetPasswordForEmail($("resetEmail").value.trim(), {
-          redirectTo: window.location.origin + window.location.pathname
+          redirectTo: buildAuthReturnUrl("recovery")
         });
         if (error) throw error;
         message("Se houver uma conta associada a esse endereço, enviaremos um link para redefinir a senha. Confira sua caixa de entrada.");
@@ -1796,10 +2292,14 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
       try {
         const { error } = await supabase.auth.updateUser({ password: $("newPassword").value });
         if (error) throw error;
+        clearRecoveryReturnState();
         newPasswordForm.reset();
+        await supabase.auth.signOut();
+        authArea.classList.remove("hidden");
+        signedInArea.classList.add("hidden");
+        setAccountNavigation(false);
         showForm("login");
         message("Senha alterada com sucesso. Entre com sua nova senha.");
-        await supabase.auth.signOut();
       } catch (error) {
         console.error("Falha ao redefinir senha:", error);
         message(friendlyError(error), true);
@@ -1838,6 +2338,7 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
         $("deleteAccountForm").reset();
         signedInArea.classList.add("hidden");
         authArea.classList.remove("hidden");
+        setAccountNavigation(false);
         showForm("login");
         message("Sua conta foi excluída com segurança.");
       } catch (error) {
@@ -1870,24 +2371,46 @@ setBusy(signupForm, true, "CRIANDO SUA CONTA...");
 
     supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
+        passwordRecoveryInProgress = true;
         authArea.classList.remove("hidden");
         signedInArea.classList.add("hidden");
         showForm("newPassword");
-      } else if (session?.user) {
+      } else if (session?.user && !passwordRecoveryInProgress) {
         Promise.resolve().then(() => showSignedIn(session.user));
       } else if (event === "SIGNED_OUT") {
+        passwordRecoveryInProgress = false;
         activeUserId = null;
-        window.location.replace("/minha-conta/");
+        if (!signedInArea.classList.contains("hidden")) {
+          authArea.classList.remove("hidden");
+          signedInArea.classList.add("hidden");
+          setAccountNavigation(false);
+          showForm("login", true);
+          message("Você saiu da sua conta.");
+        }
       }
     });
 
     const { data: sessionData } = await supabase.auth.getSession();
-    const recovery = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("type") === "recovery";
-    if (recovery) {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const queryParams = new URLSearchParams(window.location.search);
+    const recovery = passwordRecoveryInProgress ||
+      (Boolean(sessionData.session?.user) && (
+        hashParams.get("type") === "recovery" ||
+        queryParams.get("type") === "recovery" ||
+        queryParams.get("auth_flow") === "recovery"
+      ));
+    const authLinkError = getAuthLinkErrorMessage();
+    if (authLinkError) {
+      showForm("login");
+      message(authLinkError, true);
+    } else if (recovery) {
       showForm("newPassword");
     } else if (sessionData.session?.user) {
       await showSignedIn(sessionData.session.user);
-    } else if (new URLSearchParams(window.location.search).get("cadastro") === "1") {
+      if (queryParams.get("auth_flow") === "signup") {
+        message("E-mail confirmado com sucesso. Sua conta está ativa.");
+      }
+    } else if (queryParams.get("cadastro") === "1") {
       showForm("signup");
     } else {
       showForm("login");
