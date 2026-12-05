@@ -4,44 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#f8f5fa">
-  <title>Recurso indisponível | Luxuriosa</title>
-  <meta name="description" content="Esta área não está mais disponível. Explore as Experiências e conteúdos educativos da Luxuriosa.">
+  <meta name="theme-color" content="#fff8f9">
+  <title>Conquistas | Luxuriosa</title>
+  <meta name="description" content="Conheça a área de Conquistas da Luxuriosa e acompanhe o estado atual do recurso.">
   <link rel="icon" href="/img/site/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/portal.css">
   <style>
-    .retired-wrap{width:min(100% - 28px,760px);margin:0 auto;padding:clamp(30px,7vw,72px) 0}
-    .retired-card{padding:clamp(24px,5vw,42px);border:1px solid #e5dbea;border-radius:20px;background:#fff}
-    .retired-card h1{margin:10px 0 12px;color:#493451;font:400 clamp(32px,5vw,44px)/1.15 'Playfair Display',serif}
-    .retired-card p{color:#6e6475;font-size:13px;line-height:1.8}
-    .retired-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-    .retired-actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:0 16px;border:1px solid #ded2e5;border-radius:10px;color:#60466e;font-size:11px;font-weight:700;text-decoration:none}
-    .retired-actions a.primary{background:#60466e;color:#fff}
+    :root{color-scheme:light;--wine:#8B1E3F;--gold:#B9955C;--ink:#292126;--muted:#74666c;--line:#eadfe2}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fffafa 0%,#f7f1f3 100%);color:var(--ink);font:14px/1.7 Montserrat,Arial,sans-serif}
+    .topbar{min-height:68px;padding:10px max(18px,calc((100vw - 1120px)/2));border-bottom:1px solid var(--line);background:#fff}
+    .brand img{display:block;width:132px;max-height:46px;object-fit:contain}
+    .retired-wrap{width:min(100% - 28px,760px);margin:0 auto;padding:clamp(24px,7vw,68px) 0}
+    .retired-card{padding:clamp(22px,5vw,42px);border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 14px 38px rgba(54,24,35,.06)}
+    .eyebrow{color:var(--wine);font-size:10px;font-weight:750;letter-spacing:.16em}
+    .retired-card h1{margin:10px 0 14px;color:var(--ink);font:400 clamp(32px,7vw,46px)/1.14 'Playfair Display',Georgia,serif}
+    .retired-card p{color:var(--muted);font-size:13px;line-height:1.85}
+    .status-note{margin:20px 0;padding:14px 16px;border:1px solid #eadfc8;border-radius:11px;background:#faf6ed;color:#715a33;font-size:12px;line-height:1.7}
+    .retired-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:23px}
+    .retired-actions a{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:0 17px;border:1px solid #dec4ca;border-radius:9px;background:#fff;color:var(--wine);font-size:11px;font-weight:750;text-decoration:none}
+    .retired-actions a.primary{border-color:var(--wine);background:var(--wine);color:#fff}
+    .retired-actions a:hover{border-color:var(--wine);background:#fff8f9}
+    .retired-actions a.primary:hover{background:#68152f;color:#fff}
+    @media(max-width:520px){.topbar{padding-inline:14px}.brand img{width:112px}.retired-wrap{padding-top:24px}.retired-actions{display:grid}.retired-actions a{width:100%}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body class="retired-page">
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Luxuriosa — página inicial">
+    <a class="brand" href="/portal/" aria-label="Voltar ao Meu Portal">
       <img src="/img/site/logo-usuario-luxuriosa.webp" alt="Luxuriosa">
     </a>
-    <nav class="desktop-nav" aria-label="Navegação principal">
-      <a href="/experiencias/">Experiências</a>
-      <a href="/educacao/">Educação</a>
-    </nav>
   </header>
   <main class="retired-wrap">
     <section class="retired-card" aria-labelledby="retiredTitle">
-      <span class="eyebrow">LUXURIOSA</span>
-      <h1 id="retiredTitle">Esta área não está mais disponível.</h1>
-      <p>O histórico pessoal de resultados, pontos e emblemas foi descontinuado. As Experiências públicas continuam disponíveis para explorar, sem cadastro e sem salvar respostas na conta.</p>
-      <p>Esta mudança retirou a funcionalidade da interface. Os registros históricos existentes não foram apagados por esta alteração.</p>
+      <span class="eyebrow">PORTAL LUXURIOSA · ÁREA PESSOAL</span>
+      <h1 id="retiredTitle">Minhas conquistas.</h1>
+      <p>Este espaço está em preparação para receber uma experiência mais clara e organizada, integrada às suas atividades na Luxuriosa.</p>
+      <div class="status-note">
+        <strong>Recursos temporariamente indisponíveis.</strong>
+        <br>
+        Pontos, emblemas e novos registros de resultados permanecem desativados nesta fase. Os dados históricos existentes não foram apagados por esta página.
+      </div>
+      <p>Enquanto isso, você pode continuar explorando Educação e Experiências. Quando a área for reativada, ela deverá informar com transparência o que é salvo e como esses dados são utilizados.</p>
       <div class="retired-actions">
-        <a class="primary" href="/experiencias/">Explorar Experiências</a>
-        <a href="/educacao/">Conhecer a Educação</a>
-        <a href="/">Página inicial</a>
+        <a class="primary" href="/portal/">Voltar ao Meu Portal</a>
+        <a href="/experiencias/">Explorar Experiências</a>
+        <a href="/educacao/">Conhecer Educação</a>
       </div>
     </section>
   </main>
