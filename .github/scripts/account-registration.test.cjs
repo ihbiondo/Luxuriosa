@@ -34,13 +34,13 @@ test("o histórico de compras exige sessão e direciona visitantes ao cadastro r
   const html = read("meus-pedidos/index.html");
   assert.ok(html.includes('.eq("customer_id",user.id)'));
   assert.ok(html.includes('/minha-conta/?redirect=meus-pedidos/'));
-  assert.ok(html.includes('href="/minha-conta/?redirect=meus-pedidos/"'));
+  assert.ok(html.includes('href:"/minha-conta/?redirect=meus-pedidos/"'));
 });
 
 
 test("o histórico explica como associar compras feitas antes da conta", () => {
   const html = read("meus-pedidos/index.html");
-  assert.ok(html.includes('href="/minha-conta/?redirect=meus-pedidos/"'));
+  assert.ok(html.includes('href:"/minha-conta/?redirect=meus-pedidos/"'));
   assert.ok(html.includes('href="/atendimento.html"'));
   assert.ok(html.includes("Associar compras anteriores"));
   assert.ok(html.includes("nome completo e o WhatsApp usados na compra"));
@@ -51,8 +51,8 @@ test("o histórico explica como associar compras feitas antes da conta", () => {
 test("a loja e o catálogo oferecem acesso à conta sem obrigar cadastro na compra", () => {
   const home = read("index.html");
   const catalog = read("catalogo/index.html");
-  assert.ok(home.includes('href="/minha-conta/?redirect=meus-pedidos/"') && home.includes(">Minha conta</span>"));
-  assert.ok(catalog.includes('href="/minha-conta/?redirect=meus-pedidos/"') && catalog.includes(">Minha conta</span>"));
+  assert.ok(home.includes('href:"/minha-conta/?redirect=meus-pedidos/"') && home.includes(">Minha conta</span>"));
+  assert.ok(catalog.includes('href:"/minha-conta/?redirect=meus-pedidos/"') && catalog.includes(">Minha conta</span>"));
 });
 
 test("o perfil existente continua com endereço opcional", () => {
