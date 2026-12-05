@@ -533,6 +533,7 @@
   }
   #portalApp .brand{padding:5px 8px}
   #portalApp .brand img{width:94px;max-height:36px}
+  #portalApp .desktop-nav{display:none}
   #portalApp .mobile-menu{flex:0 0 auto;margin-left:auto}
   #portalApp .mobile-menu>summary{white-space:nowrap}
   #portalApp .top-actions{flex:0 0 auto}
