@@ -661,3 +661,5 @@ body{
 @media(max-width:680px){
   .header{background:rgba(11,11,11,.98)}
 }
+
+.journey-panel p{color:#70515F}
