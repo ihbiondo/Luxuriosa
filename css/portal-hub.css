@@ -426,7 +426,7 @@
 }
 
 /* Educação: tom lilás exclusivo desta área */
-.portal-card--education{border-top-color:#8D6CA3}
+.portal-grid--personal .portal-card--education{border-top-color:#8D6CA3}
 .portal-card--education .portal-card-index{
   border-color:#e6d9ee;
   background:#f7f2fa;
@@ -446,7 +446,7 @@
 .portal-card--education .portal-card-links a span{color:#9b7eae}
 
 /* Experiências: rosa mais presente, sem roxo */
-.portal-card--experience{border-top-color:#E3449D}
+.portal-grid--personal .portal-card--experience{border-top-color:#E3449D}
 .portal-card--experience .portal-card-index{
   border-color:#f2c8db;
   background:#fff0f6;
