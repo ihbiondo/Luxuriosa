@@ -1151,6 +1151,22 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     }
     #signedInArea .account-home .account-tile-achievements:after{color:#987643}
 
+
+    /* Preserva a logo original branca com contraste no cabeçalho claro */
+    .top .brand-logo{
+      display:inline-flex;
+      align-items:center;
+      padding:7px 10px;
+      border:1px solid rgba(139,30,63,.18);
+      border-radius:9px;
+      background:#68152f;
+      box-shadow:0 3px 12px rgba(104,21,47,.12);
+    }
+    .top .brand-logo img{display:block;object-fit:contain}
+    @media(max-width:480px){
+      .top .brand-logo{padding:6px 9px;border-radius:8px}
+    }
+
 </style>
 </head>
 <body>
