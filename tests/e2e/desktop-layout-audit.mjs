@@ -458,6 +458,53 @@ try {
             "Os links do menu desktop estão sobrepostos: " + JSON.stringify(navigation.items)
           );
         }
+      } else if (viewport.width >= 1200 && route.path === "/minha-conta/") {
+        /*
+         * A auditoria abre a página sem sessão autenticada.
+         * Nesse estado, a navegação privada de tarefas fica corretamente oculta;
+         * a área deve oferecer login acessível, não os atalhos do usuário logado.
+         */
+        const accountAccess = await page.evaluate(() => {
+          const visible = element => {
+            if (!element) return false;
+            const style = getComputedStyle(element);
+            const box = element.getBoundingClientRect();
+            return style.display !== "none" &&
+              style.visibility !== "hidden" &&
+              Number(style.opacity) > 0 &&
+              box.width > 1 &&
+              box.height > 1;
+          };
+          const authArea = document.querySelector("#authArea");
+          const signedInArea = document.querySelector("#signedInArea");
+          return {
+            authAreaVisible: visible(authArea),
+            signedInAreaHidden: !visible(signedInArea),
+            loginFormVisible: visible(document.querySelector("#loginForm")),
+            emailVisible: visible(document.querySelector("#loginEmail")),
+            passwordVisible: visible(document.querySelector("#loginPassword")),
+            submitVisible: visible(document.querySelector("#loginForm button[type='submit']")),
+            signupTabVisible: visible(document.querySelector("#signupTab")),
+            backToShopVisible: visible(document.querySelector("header .back"))
+          };
+        });
+        assert.ok(accountAccess.authAreaVisible && accountAccess.signedInAreaHidden,
+          "A página Minha Conta deve exibir a área pública de acesso sem sessão: " +
+            JSON.stringify(accountAccess));
+        assert.ok(accountAccess.loginFormVisible && accountAccess.emailVisible &&
+          accountAccess.passwordVisible && accountAccess.submitVisible &&
+          accountAccess.signupTabVisible,
+          "O formulário de acesso/cadastro deve estar visível e utilizável: " +
+            JSON.stringify(accountAccess));
+        assert.ok(accountAccess.backToShopVisible,
+          "A página Minha Conta deve manter o atalho Voltar à loja.");
+        assert.ok(
+          measurements.document.scrollWidth <= measurements.document.clientWidth + 1,
+          "A página Minha Conta apresenta rolagem horizontal no desktop."
+        );
+        assert.equal(measurements.visibleViewportOverflows.length, 0,
+          "A página Minha Conta apresenta elementos fora da viewport desktop: " +
+            JSON.stringify(measurements.visibleViewportOverflows));
       } else if (viewport.width >= 1200) {
         const navigation = measurements.pageNavigation;
         assert.ok(navigation.bounds && navigation.bounds.width > 0,
