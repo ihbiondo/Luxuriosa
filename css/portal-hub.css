@@ -402,3 +402,67 @@
   .portal-grid--personal{grid-template-columns:1fr}
   .portal-card-status{margin-top:2px}
 }
+
+
+/* Direção de cores: marca principal, lilás em Educação e rosa em Experiências */
+:root{
+  --portal-gold:#D4AF7C;
+  --portal-ink:#0B0B0B;
+}
+.portal-grid--personal .portal-card--account{border-top-color:var(--portal-wine)}
+.portal-card--account .portal-card-index{
+  border-color:#efd9de;
+  background:#fff5f6;
+  color:var(--portal-wine);
+}
+.portal-card--account .portal-card-main-link{
+  border-color:#efd9de;
+  background:#fff5f6;
+  color:var(--portal-wine);
+}
+.portal-card--account .portal-card-main-link:hover{
+  border-color:var(--portal-wine);
+  background:#f7e5e9;
+}
+
+/* Educação: tom lilás exclusivo desta área */
+.portal-card--education{border-top-color:#8D6CA3}
+.portal-card--education .portal-card-index{
+  border-color:#e6d9ee;
+  background:#f7f2fa;
+  color:#77558A;
+}
+.portal-card--education .portal-card-kicker{color:#80628f}
+.portal-card--education .portal-card-main-link{
+  border-color:#e6d9ee;
+  background:#f7f2fa;
+  color:#77558A;
+}
+.portal-card--education .portal-card-main-link:hover{
+  border-color:#b99acb;
+  background:#eee5f4;
+}
+.portal-card--education .portal-card-links a:hover{color:#77558A}
+.portal-card--education .portal-card-links a span{color:#9b7eae}
+
+/* Experiências: rosa mais presente, sem roxo */
+.portal-card--experience{border-top-color:#E3449D}
+.portal-card--experience .portal-card-index{
+  border-color:#f2c8db;
+  background:#fff0f6;
+  color:#bd2f78;
+}
+.portal-card--experience .portal-card-kicker{color:#b34b7e}
+.portal-card--experience .portal-card-main-link{
+  border-color:#f2c8db;
+  background:#fff0f6;
+  color:#b52e78;
+}
+.portal-card--experience .portal-card-main-link:hover{
+  border-color:#e3449d;
+  background:#fce3ee;
+}
+.portal-card--experience .portal-card-links a:hover{color:#b52e78}
+.portal-card--experience .portal-card-links a span{color:#d36a9e}
+
+.portal-card--achievements{border-top-color:var(--portal-gold)}
