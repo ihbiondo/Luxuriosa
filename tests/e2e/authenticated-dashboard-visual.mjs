@@ -7,60 +7,64 @@ const BASE_URL = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
 const SCREENSHOT_DIR = process.env.AUTH_VISUAL_SCREENSHOT_DIR || "";
 const REPORT_PATH = process.env.AUTH_VISUAL_REPORT_PATH || "";
 
-const mockSupabaseModule = [
-  "const mockUser = {",
-  '  id: "visual-review-user",',
-  '  email: "cliente.visual@luxuriosa.test",',
-  "  user_metadata: {",
-  '    display_name: "Cliente",',
-  '    full_name: "Cliente Exemplo",',
-  '    username: "cliente-exemplo",',
-  "    account_setup_completed: true",
-  "  }",
-  "};",
-  "const tableRows = {",
-  '  profiles: { username: "cliente-exemplo", full_name: "Cliente Exemplo", display_name: "Cliente", phone: "", birth_date: null },',
-  "  addresses: null,",
-  "  preferences: { favorite_colors: [] },",
-  '  account_data_consents: [{ purpose: "aggregated_insights_sharing", granted: true, consent_text_version: "luxuriosa-account-data-v2-2026-11", created_at: "2026-12-05T12:00:00.000Z" }],',
-  "  contact_consents: null,",
-  "  user_permissions: null",
-  "};",
-  "const rpcCalls = [];",
-  "function queryBuilder(table) {",
-  "  const query = {",
-  "    select() { return query; },",
-  "    eq() { return query; },",
-  "    order() { return query; },",
-  "    limit() { return query; },",
-  "    update() { return query; },",
-  "    insert() { return query; },",
-  "    delete() { return query; },",
-  "    maybeSingle() { return Promise.resolve({ data: tableRows[table] ?? null, error: null }); },",
-  "    single() { return Promise.resolve({ data: tableRows[table] ?? null, error: null }); },",
-  "    then(resolve, reject) {",
-  "      const rows = Array.isArray(tableRows[table]) ? tableRows[table] : [];",
-  "      return Promise.resolve({ data: rows, error: null }).then(resolve, reject);",
-  "    }",
-  "  };",
-  "  return query;",
-  "}",
-  "export function createClient() {",
-  "  return {",
-  "    auth: {",
-  "  "      getSession: async () => ({ data: { session: localStorage.getItem(\"luxuriosa-visual-session\") === \"1\" ? { user: mockUser } : null }, error: null }),",
-  "      signInWithPassword: async () => { localStorage.setItem(\"luxuriosa-visual-session\", \"1\"); return { data: { user: mockUser }, error: null }; },",",
-  "      getUser: async () => ({ data: { user: mockUser }, error: null }),",
-  "      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),",
-  "      updateUser: async () => ({ data: { user: mockUser }, error: null }),",
-  "  "      signOut: async () => { localStorage.removeItem(\"luxuriosa-visual-session\"); return { error: null }; }"",
-  "    },",
-  "    from: table => queryBuilder(table),",
-  '    rpc: async name => { rpcCalls.push(name); window.__LUXURIOSA_VISUAL_RPC_CALLS__ = [...rpcCalls]; return { data: name === "get_club_membership_state" ? { is_member: false } : null, error: null }; },',
-  "    functions: { invoke: async () => ({ data: { success: true }, error: null }) }",
-  "  };",
-  "}"
-].join("\n");
+const mockSupabaseModule = String.raw\`
+const mockUser = {
+  id: "visual-review-user",
+  email: "cliente.visual@luxuriosa.test",
+  user_metadata: {
+    display_name: "Cliente",
+    full_name: "Cliente Exemplo",
+    username: "cliente-exemplo",
+    account_setup_completed: true
+  }
+};
+const tableRows = {
+  profiles: { username: "cliente-exemplo", full_name: "Cliente Exemplo", display_name: "Cliente", phone: "", birth_date: null },
+  addresses: null,
+  preferences: { favorite_colors: [] },
+  account_data_consents: [{ purpose: "aggregated_insights_sharing", granted: true, consent_text_version: "luxuriosa-account-data-v2-2026-11", created_at: "2026-12-05T12:00:00.000Z" }],
+  contact_consents: null,
+  user_permissions: null
+};
+const rpcCalls = [];
+function queryBuilder(table) {
+  const query = {
+    select() { return query; },
+    eq() { return query; },
+    order() { return query; },
+    limit() { return query; },
+    update() { return query; },
+    insert() { return query; },
+    delete() { return query; },
+    maybeSingle() { return Promise.resolve({ data: tableRows[table] ?? null, error: null }); },
+    single() { return Promise.resolve({ data: tableRows[table] ?? null, error: null }); },
+    then(resolve, reject) {
+      const rows = Array.isArray(tableRows[table]) ? tableRows[table] : [];
+      return Promise.resolve({ data: rows, error: null }).then(resolve, reject);
+    }
+  };
+  return query;
+}
+export function createClient() {
+  return {
+    auth: {
+      getSession: async () => ({ data: { session: localStorage.getItem("luxuriosa-visual-session") === "1" ? { user: mockUser } : null }, error: null }),
+      signInWithPassword: async () => { localStorage.setItem("luxuriosa-visual-session", "1"); return { data: { user: mockUser }, error: null }; },
+      getUser: async () => ({ data: { user: mockUser }, error: null }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+      updateUser: async () => ({ data: { user: mockUser }, error: null }),
+      signOut: async () => { localStorage.removeItem("luxuriosa-visual-session"); return { error: null }; }
+    },
+    from: table => queryBuilder(table),
+    rpc: async name => {
+      rpcCalls.push(name);
+      window.__LUXURIOSA_VISUAL_RPC_CALLS__ = [...rpcCalls];
+      return { data: name === "get_club_membership_state" ? { is_member: false } : null, error: null };
+    },
+    functions: { invoke: async () => ({ data: { success: true }, error: null }) }
+  };
+}
+\`;
 
 function installSupabaseMock(page) {
   return page.route("https://esm.sh/**", route => route.fulfill({
