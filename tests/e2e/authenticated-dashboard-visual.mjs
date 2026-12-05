@@ -7,7 +7,7 @@ const BASE_URL = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
 const SCREENSHOT_DIR = process.env.AUTH_VISUAL_SCREENSHOT_DIR || "";
 const REPORT_PATH = process.env.AUTH_VISUAL_REPORT_PATH || "";
 
-const mockSupabaseModule = String.raw\`
+const mockSupabaseModule = String.raw`
 const mockUser = {
   id: "visual-review-user",
   email: "cliente.visual@luxuriosa.test",
@@ -64,7 +64,7 @@ export function createClient() {
     functions: { invoke: async () => ({ data: { success: true }, error: null }) }
   };
 }
-\`;
+`;
 
 function installSupabaseMock(page) {
   return page.route("https://esm.sh/**", route => route.fulfill({
