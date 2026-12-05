@@ -71,6 +71,14 @@ async function preparePage(page, route, viewport) {
       .filter(link => link.href.startsWith(location.origin))
       .every(link => Boolean(link.sheet)), null, { timeout: 12000 });
 
+  if (route.path === "/portal/") {
+    await page.waitForFunction(() => {
+      const portalApp = document.querySelector("#portalApp");
+      return location.pathname === "/minha-conta/" ||
+        Boolean(portalApp && !portalApp.hidden);
+    }, null, { timeout: 15000 });
+  }
+
   if (route.path === "/loja.html") {
     await page.waitForFunction(
       () => document.querySelectorAll("#grid .product").length > 0,
@@ -458,7 +466,10 @@ try {
             "Os links do menu desktop estão sobrepostos: " + JSON.stringify(navigation.items)
           );
         }
-      } else if (viewport.width >= 1200 && route.path === "/minha-conta/") {
+      } else if (viewport.width >= 1200 && (
+        route.path === "/minha-conta/" ||
+        (route.path === "/portal/" && new URL(page.url()).pathname === "/minha-conta/")
+      )) {
         /*
          * A auditoria abre a página sem sessão autenticada.
          * Nesse estado, a navegação privada de tarefas fica corretamente oculta;
