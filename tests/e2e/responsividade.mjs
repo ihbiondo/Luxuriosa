@@ -610,7 +610,7 @@ try {
     })
   );
   result.catalogImageFailures = result.catalogCards.filter(item => !item.loaded);
-  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "cover");
+  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "contain");
   result.catalogCardFrameFailures = result.catalogCards.filter(item => item.frameWidth <= 0 || item.frameHeight <= 0);
   await capture(page, "catalogo-completo-mobile-390");
 
@@ -1029,6 +1029,8 @@ try {
       const visibleRatio = imageRatio && frameRatio
         ? Math.min(imageRatio / frameRatio, frameRatio / imageRatio, 1)
         : 0;
+      const imageStyle = getComputedStyle(image);
+      const objectFit = imageStyle.objectFit;
       return {
         product: image.alt,
         src: image.getAttribute("src"),
@@ -1037,10 +1039,13 @@ try {
         naturalHeight: image.naturalHeight,
         frameWidth,
         frameHeight,
+        frameRatio,
         portraitCard: frame?.classList.contains("product-img--portrait") ?? false,
-        objectFit: getComputedStyle(image).objectFit,
-        objectPosition: getComputedStyle(image).objectPosition,
-        estimatedCropPercent: visibleRatio ? Math.round((1 - visibleRatio) * 100) : null
+        objectFit,
+        objectPosition: imageStyle.objectPosition,
+        estimatedCropPercent: objectFit === "cover" && visibleRatio
+          ? Math.round((1 - visibleRatio) * 100)
+          : 0
       };
     })
   );
@@ -1048,8 +1053,10 @@ try {
   await capture(page, "lingerie-cards-mobile-390");
 
   const missingLingerieImages = result.lingerieCards.filter(item => !item.loaded);
-  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "cover");
-  const missingPortraitClass = result.lingerieCards.filter(item => !item.portraitCard);
+  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "contain");
+  const missingPortraitClass = result.lingerieCards.filter(item =>
+    !item.portraitCard || Math.abs(item.frameRatio - (2 / 3)) > 0.04
+  );
   result.lingerieCropWarnings = result.lingerieCards.filter(item =>
     item.estimatedCropPercent !== null && item.estimatedCropPercent > 20
   );
@@ -1383,11 +1390,11 @@ assert.equal(result.homeFeaturedImageFailures.length, 0,
   JSON.stringify(result.homeFeaturedImageFailures));
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
-assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral sem object-fit: cover.");
+assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral sem object-fit: contain.");
 assert.equal(result.catalogCardFrameFailures.length, 0, "Há cards sem quadro de imagem com dimensões válidas.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
-assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de cards que não usam object-fit: cover.");
-assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o formato vertical.");
+assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de lingerie que não usam object-fit: contain.");
+assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o enquadramento vertical 2:3.");
 assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
