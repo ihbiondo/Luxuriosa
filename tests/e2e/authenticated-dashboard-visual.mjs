@@ -22,10 +22,11 @@ const mockSupabaseModule = [
   '  profiles: { username: "cliente-exemplo", full_name: "Cliente Exemplo", display_name: "Cliente", phone: "", birth_date: null },',
   "  addresses: null,",
   "  preferences: { favorite_colors: [] },",
-  "  account_data_consents: [],",
+  '  account_data_consents: [{ purpose: "aggregated_insights_sharing", granted: true, consent_text_version: "luxuriosa-account-data-v2-2026-11", created_at: "2026-12-05T12:00:00.000Z" }],',
   "  contact_consents: null,",
   "  user_permissions: null",
   "};",
+  "const rpcCalls = [];",
   "function queryBuilder(table) {",
   "  const query = {",
   "    select() { return query; },",
@@ -54,7 +55,7 @@ const mockSupabaseModule = [
   "      signOut: async () => ({ error: null })",
   "    },",
   "    from: table => queryBuilder(table),",
-  '    rpc: async name => ({ data: name === "get_club_membership_state" ? { is_member: false } : null, error: null }),',
+  '    rpc: async name => { rpcCalls.push(name); window.__LUXURIOSA_VISUAL_RPC_CALLS__ = [...rpcCalls]; return { data: name === "get_club_membership_state" ? { is_member: false } : null, error: null }; },',
   "    functions: { invoke: async () => ({ data: { success: true }, error: null }) }",
   "  };",
   "}"
@@ -91,6 +92,7 @@ async function reviewAccount(browser, viewport) {
   assert.ok(!response || response.status() < 400, "Minha Conta deve carregar sem erro HTTP.");
   await page.locator("#signedInArea:not(.hidden)").waitFor({ state: "visible", timeout: 12000 });
   await page.locator("#account-profile-section").waitFor({ state: "attached" });
+  await page.waitForFunction(() => (document.querySelector("#accountClubStatus")?.textContent || "").includes("participação no Clube está ativa"), null, { timeout: 10000 });
   await page.waitForFunction(() => {
     const image = document.querySelector(".top .brand-logo img");
     return Boolean(image && image.complete && image.naturalWidth > 0);
@@ -122,6 +124,9 @@ async function reviewAccount(browser, viewport) {
       accountBoxBackground: getComputedStyle(document.querySelector("#signedInArea .account-box")).backgroundColor,
       profilePanelBackground: getComputedStyle(document.querySelector("#account-data-section")).backgroundColor,
       profilePanelTextColor: getComputedStyle(document.querySelector("#account-data-section > summary")).color,
+      clubStatus: document.querySelector("#accountClubStatus")?.textContent.trim() || "",
+      clubConsentChecked: Boolean(document.querySelector("#accountAggregatedConsent")?.checked),
+      privateClubRpcCalls: window.__LUXURIOSA_VISUAL_RPC_CALLS__ || [],
       logoLoaded: Boolean(image?.complete && image.naturalWidth > 0),
       backLink: document.querySelector(".top .back")?.getAttribute("href") || ""
     };
@@ -140,6 +145,9 @@ async function reviewAccount(browser, viewport) {
   assert.equal(result.accountBoxBackground, "rgb(255, 255, 255)", "O painel interno da conta deve permanecer claro.");
   assert.equal(result.profilePanelBackground, "rgb(255, 255, 255)", "As seções do cadastro não podem herdar o tema escuro antigo.");
   assert.equal(result.profilePanelTextColor, "rgb(41, 33, 38)", "O título do cadastro deve ter contraste sobre branco.");
+  assert.match(result.clubStatus, /participação no Clube está ativa/i, "O status do Clube deve refletir o consentimento vigente consultado.");
+  assert.equal(result.clubConsentChecked, true, "A autorização vigente do Clube deve aparecer marcada.");
+  assert.deepEqual(result.privateClubRpcCalls, [], "O navegador não deve chamar a RPC privada do Clube.");
   assert.equal(result.logoLoaded, true, "A imagem original da marca precisa carregar.");
   assert.equal(result.backLink, "/portal/", "O link autenticado deve retornar ao Portal.");
   assert.ok(result.documentWidth <= result.clientWidth + 1, "Minha Conta não pode apresentar rolagem horizontal.");
