@@ -125,8 +125,8 @@ async function installAccountApiMock(page, state) {
   });
 }
 
-async function preparePage(page, session, localItems = []) {
-  await page.addInitScript(({ authKey, sessionValue, items }) => {
+async function preparePage(page, session, localItems = [], localUpdatedAt = null, localDirty = false) {
+  await page.addInitScript(({ authKey, sessionValue, items, updatedAt, dirty }) => {
     localStorage.setItem("lux18", "1");
     localStorage.setItem("lux_cookie_consent_v1", JSON.stringify({
       version: 2,
@@ -136,8 +136,11 @@ async function preparePage(page, session, localItems = []) {
     }));
     localStorage.setItem(authKey, JSON.stringify(sessionValue));
     localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
-    localStorage.removeItem("luxuriosa_carrinho_updated_at");
-  }, { authKey: AUTH_KEY, sessionValue: session, items: localItems });
+    if (updatedAt) localStorage.setItem("luxuriosa_carrinho_updated_at", String(updatedAt));
+    else localStorage.removeItem("luxuriosa_carrinho_updated_at");
+    if (dirty) localStorage.setItem("luxuriosa_carrinho_account_dirty", "1");
+    else localStorage.removeItem("luxuriosa_carrinho_account_dirty");
+  }, { authKey: AUTH_KEY, sessionValue: session, items: localItems, updatedAt: localUpdatedAt, dirty: localDirty });
 }
 
 try {
@@ -210,6 +213,35 @@ try {
     "Um carrinho vazio salvo na conta deve continuar vazio após recarregar.");
   assert.deepEqual(pageErrors, [], "A navegação não deve produzir erros JavaScript.");
 
+  // Uma cópia local já sincronizada não pode ressuscitar um carrinho apagado
+  // por outro dispositivo, mesmo que o navegador ainda tenha itens em cache.
+  const stalePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  stalePage.setDefaultTimeout(15000);
+  const staleState = {
+    cart: [],
+    updatedAt: new Date().toISOString(),
+    readRequests: 0,
+    writeRequests: [],
+    refreshRequests: 0,
+    userRequests: [],
+    requireFreshToken: false
+  };
+  await installAccountApiMock(stalePage, staleState);
+  await preparePage(stalePage, {
+    access_token: "valid-test-access-token",
+    refresh_token: "valid-test-refresh-token",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) + 3600
+  }, [localCartItem], Date.now() - 60000, false);
+  await stalePage.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
+  await stalePage.waitForFunction(() =>
+    Boolean(window.LuxuriosaCarrinho) &&
+    window.LuxuriosaCarrinho.obterItens().length === 0
+  );
+  assert.equal(staleState.writeRequests.length, 0,
+    "Um carrinho vazio mais recente na nuvem deve prevalecer sobre o cache local antigo.");
+  await stalePage.close();
+
   // A sessão expirada deve ser renovada antes da leitura do carrinho remoto.
   const expiredPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
   expiredPage.setDefaultTimeout(15000);
@@ -246,6 +278,7 @@ try {
       "mesclagem entre carrinho local e carrinho da conta",
       "salvamento autenticado sem consentimento analítico",
       "persistência da limpeza sem ressuscitar itens",
+      "estado vazio da nuvem prevalece sobre cache local antigo",
       "renovação de sessão expirada"
     ]
   }, null, 2));
