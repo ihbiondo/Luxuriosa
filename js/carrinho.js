@@ -21,6 +21,7 @@
   var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LaMbeWQ1PNANEQ85SD_35Q_wDzswy8y";
   var CUSTOMER_CART_REST_URL = SUPABASE_URL + "/rest/v1/customer_carts";
   var CUSTOMER_AUTH_STORAGE_KEY = "sb-byiykxfugvxuowueuxca-auth-token";
+  var ACCOUNT_CART_SYNC_CONSENT_VERSION = "luxuriosa-account-cart-sync-v1-2026-12";
   var accountCartSaveTimer = null;
   var accountCartWriteChain = Promise.resolve();
   var cartMutationVersion = 0;
@@ -331,6 +332,28 @@
   }
 
 
+  function consultarConsentimentoCarrinho(userId) {
+    if (!userId) return Promise.resolve(false);
+    var query = "?select=granted,consent_text_version,created_at" +
+      "&user_id=eq." + encodeURIComponent(userId) +
+      "&purpose=eq.account_cart_sync&order=created_at.desc&limit=1";
+    return requisicaoConta(SUPABASE_URL + "/rest/v1/account_data_consents" + query, {
+      method: "GET",
+      cache: "no-store"
+    }).then(function (response) {
+      if (!response || !response.ok) return false;
+      return response.json();
+    }).then(function (rows) {
+      var latest = Array.isArray(rows) && rows.length ? rows[0] : null;
+      return Boolean(
+        latest &&
+        latest.granted === true &&
+        latest.consent_text_version === ACCOUNT_CART_SYNC_CONSENT_VERSION
+      );
+    });
+  }
+
+
   function itensMinimosDaConta(items) {
     return (Array.isArray(items) ? items : []).slice(0, 80).map(function (item) {
       var id = item && item.id != null ? String(item.id).trim() : "";
@@ -398,7 +421,10 @@
       accountCartSaveTimer = null;
       obterUsuarioConta().then(function (userId) {
         if (!userId) return;
-        return salvarCarrinhoNaConta(userId, carrinho.slice());
+        return consultarConsentimentoCarrinho(userId).then(function (granted) {
+          if (!granted) return { skipped: true, consentRequired: true };
+          return salvarCarrinhoNaConta(userId, carrinho.slice());
+        });
       }).catch(function (erro) {
         console.warn("Luxuriosa: sincronização do carrinho da conta indisponível.", erro);
       });
@@ -502,20 +528,26 @@
     return obterUsuarioConta().then(function (userId) {
       if (!userId) return { skipped: true };
 
-      var query = "?select=user_id,items,updated_at&user_id=eq." +
-        encodeURIComponent(userId) + "&limit=1";
-      return requisicaoConta(CUSTOMER_CART_REST_URL + query, {
-        method: "GET",
-        cache: "no-store"
-      }).then(function (response) {
-        if (!response || !response.ok) {
-          if (!response) return { skipped: true };
-          return response.text().then(function (detail) {
-            throw new Error("Não foi possível consultar o carrinho da conta (" + response.status + "). " + detail.slice(0, 180));
-          });
+      return consultarConsentimentoCarrinho(userId).then(function (granted) {
+        if (!granted) {
+          /* Sem autorização específica, nenhuma leitura ou gravação remota do carrinho. */
+          return { skipped: true, consentRequired: true };
         }
-        return response.json();
-      }).then(function (rows) {
+
+        var query = "?select=user_id,items,updated_at&user_id=eq." +
+          encodeURIComponent(userId) + "&limit=1";
+        return requisicaoConta(CUSTOMER_CART_REST_URL + query, {
+          method: "GET",
+          cache: "no-store"
+        }).then(function (response) {
+          if (!response || !response.ok) {
+            if (!response) return { skipped: true };
+            return response.text().then(function (detail) {
+              throw new Error("Não foi possível consultar o carrinho da conta (" + response.status + "). " + detail.slice(0, 180));
+            });
+          }
+          return response.json();
+        }).then(function (rows) {
         if (!Array.isArray(rows)) return { skipped: true };
         var remote = rows.length ? rows[0] : null;
         var localItems = carrinho.slice();
@@ -582,6 +614,7 @@
           renderizar();
           return { restored: accountItems.length > 0, itemCount: quantidadeTotal() };
         });
+      });
       });
     }).catch(function (erro) {
       console.warn("Luxuriosa: não foi possível recuperar o carrinho da conta.", erro);
