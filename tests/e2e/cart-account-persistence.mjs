@@ -139,8 +139,8 @@ async function installAccountApiMock(page, state) {
   });
 }
 
-async function preparePage(page, session, localItems = [], localUpdatedAt = null, localDirty = false) {
-  await page.addInitScript(({ authKey, sessionValue, items, updatedAt, dirty }) => {
+async function preparePage(page, session, localItems = [], localUpdatedAt = null, localDirty = false, localOwner = null) {
+  await page.addInitScript(({ authKey, sessionValue, items, updatedAt, dirty, owner }) => {
     localStorage.setItem("lux18", "1");
     localStorage.setItem("lux_cookie_consent_v1", JSON.stringify({
       version: 2,
@@ -154,7 +154,9 @@ async function preparePage(page, session, localItems = [], localUpdatedAt = null
     else localStorage.removeItem("luxuriosa_carrinho_updated_at");
     if (dirty) localStorage.setItem("luxuriosa_carrinho_account_dirty", "1");
     else localStorage.removeItem("luxuriosa_carrinho_account_dirty");
-  }, { authKey: AUTH_KEY, sessionValue: session, items: localItems, updatedAt: localUpdatedAt, dirty: localDirty });
+    if (owner) localStorage.setItem("luxuriosa_carrinho_account_owner", owner);
+    else localStorage.removeItem("luxuriosa_carrinho_account_owner");
+  }, { authKey: AUTH_KEY, sessionValue: session, items: localItems, updatedAt: localUpdatedAt, dirty: localDirty, owner: localOwner });
 }
 
 try {
@@ -296,6 +298,52 @@ try {
     "Sem autorização específica, não deve gravar o carrinho remoto.");
   await noConsentPage.close();
 
+  // Ao entrar em outra conta no mesmo navegador, o carrinho da conta anterior
+  // não pode ser mesclado nem enviado para o novo usuário.
+  const switchedPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  switchedPage.setDefaultTimeout(15000);
+  const switchedState = {
+    cart: [{ id: "11", quantidade: 2 }],
+    updatedAt: "2026-12-07T20:00:00.000Z",
+    readRequests: 0,
+    writeRequests: [],
+    refreshRequests: 0,
+    userRequests: [],
+    requireFreshToken: false,
+    cartSyncConsent: true,
+    consentReads: 0
+  };
+  await installAccountApiMock(switchedPage, switchedState);
+  await preparePage(switchedPage, {
+    access_token: "valid-test-access-token",
+    refresh_token: "valid-test-refresh-token",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) + 3600
+  }, [localCartItem], null, true, "22222222-2222-4222-8222-222222222222");
+  await switchedPage.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
+  await switchedPage.waitForFunction(() => {
+    const items = window.LuxuriosaCarrinho?.obterItens?.() || [];
+    return items.length === 1 && String(items[0].id) === "11";
+  });
+  assert.equal(switchedState.writeRequests.length, 0,
+    "O carrinho da conta anterior não pode ser enviado para a conta atual.");
+  await switchedPage.close();
+
+  // Sem sessão, o carrinho marcado como pertencente a uma conta não permanece
+  // visível para a próxima pessoa que usar o navegador.
+  const signedOutPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  signedOutPage.setDefaultTimeout(15000);
+  await signedOutPage.addInitScript(({ items, owner }) => {
+    localStorage.setItem("lux18", "1");
+    localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+    localStorage.setItem("luxuriosa_carrinho_account_owner", owner);
+  }, { items: [localCartItem], owner: USER_ID });
+  await signedOutPage.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
+  await signedOutPage.waitForFunction(() =>
+    Boolean(window.LuxuriosaCarrinho) && window.LuxuriosaCarrinho.obterItens().length === 0
+  );
+  await signedOutPage.close();
+
   // A sessão expirada deve ser renovada antes da leitura do carrinho remoto.
   const expiredPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
   expiredPage.setDefaultTimeout(15000);
@@ -336,6 +384,8 @@ try {
       "persistência da limpeza sem ressuscitar itens",
       "estado vazio da nuvem prevalece sobre cache local antigo",
       "sem consentimento a sincronização remota é bloqueada",
+      "troca de conta não mistura nem transfere carrinhos",
+      "sessão encerrada limpa a cópia local vinculada à conta",
       "renovação de sessão expirada"
     ]
   }, null, 2));
