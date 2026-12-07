@@ -427,32 +427,44 @@
     };
 
     accountCartWriteChain = accountCartWriteChain.catch(function () {}).then(function () {
+      /*
+       * A preparação do snapshot e o envio podem ficar separados por uma gravação
+       * anterior. Se o carrinho mudou nesse intervalo, descarta o snapshot antigo:
+       * uma gravação atrasada nunca pode sobrescrever uma limpeza mais recente.
+       */
+      if (
+        cartMutationVersion !== mutationVersionAtSave ||
+        JSON.stringify(itensMinimosDaConta(carrinho)) !== snapshotKey
+      ) {
+        return { ok: true, skipped: true, stale: true };
+      }
+
       return requisicaoConta(CUSTOMER_CART_REST_URL + "?on_conflict=user_id", {
         method: "POST",
         json: true,
         headers: { prefer: "resolution=merge-duplicates,return=representation" },
         body: JSON.stringify(payload),
         cache: "no-store"
-      });
-    }).then(function (response) {
-      if (!response || !response.ok) {
-        if (!response) return null;
-        return response.text().then(function (detail) {
-          throw new Error("Não foi possível sincronizar o carrinho da conta (" + response.status + "). " + detail.slice(0, 180));
+      }).then(function (response) {
+        if (!response || !response.ok) {
+          if (!response) return null;
+          return response.text().then(function (detail) {
+            throw new Error("Não foi possível sincronizar o carrinho da conta (" + response.status + "). " + detail.slice(0, 180));
+          });
+        }
+        return response.json().then(function (rows) {
+          var updatedAt = Array.isArray(rows) && rows[0] ? Date.parse(rows[0].updated_at || "") : 0;
+          if (updatedAt) {
+            try { localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(updatedAt)); } catch (_) {}
+          }
+          if (
+            cartMutationVersion === mutationVersionAtSave &&
+            JSON.stringify(itensMinimosDaConta(carrinho)) === snapshotKey
+          ) {
+            try { localStorage.removeItem(LOCAL_DIRTY_KEY); } catch (_) {}
+          }
+          return { ok: true, updatedAt: updatedAt || 0 };
         });
-      }
-      return response.json().then(function (rows) {
-        var updatedAt = Array.isArray(rows) && rows[0] ? Date.parse(rows[0].updated_at || "") : 0;
-        if (updatedAt) {
-          try { localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(updatedAt)); } catch (_) {}
-        }
-        if (
-          cartMutationVersion === mutationVersionAtSave &&
-          JSON.stringify(itensMinimosDaConta(carrinho)) === snapshotKey
-        ) {
-          try { localStorage.removeItem(LOCAL_DIRTY_KEY); } catch (_) {}
-        }
-        return { ok: true, updatedAt: updatedAt || 0 };
       });
     });
 
