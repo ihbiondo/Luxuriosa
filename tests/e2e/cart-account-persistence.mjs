@@ -238,6 +238,11 @@ try {
   // A limpeza é persistida. Um reload não pode ressuscitar itens antigos da nuvem.
   await page.evaluate(() => window.LuxuriosaCarrinho.limpar());
   await waitUntil(() => state.writeRequests.some(snapshot => snapshot.length === 0));
+  /* Espera o navegador receber a resposta do upsert e confirmar a sincronização
+     antes de recarregar; observar o mock receber o POST não basta. */
+  await page.waitForFunction(() =>
+    localStorage.getItem("luxuriosa_carrinho_account_dirty") !== "1"
+  );
   await page.reload({ waitUntil: "domcontentloaded" });
   try {
     await page.waitForFunction(() =>
