@@ -1574,7 +1574,9 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         if (failure) throw failure.error;
 
         if (!$("accountCartSyncConsent").checked) {
-          const { error: deleteCartError } = await supabase.rpc("delete_my_customer_cart");
+          const { error: deleteCartError } = await supabase.functions.invoke("delete-customer-cart", {
+            method: "POST"
+          });
           if (deleteCartError) throw deleteCartError;
         }
 
