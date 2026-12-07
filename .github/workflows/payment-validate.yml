@@ -41,6 +41,7 @@ on:
       - "tests/visitor-analytics.test.mjs"
       - "tests/ga4-event-tracking.test.mjs"
       - "js/carrinho.js"
+      - "tests/account-cart-consent.test.mjs"
       - "supabase/functions/create-payment-order/index.ts"
       - "supabase/functions/cart-orders/index.ts"
       - "supabase/functions/_shared/**"
