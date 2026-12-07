@@ -685,6 +685,12 @@
   function sincronizarCarrinhoDaConta() {
     accountCartSyncReady = false;
     return sincronizarCarrinhoDaContaInterna().then(function (result) {
+      if (result && result.error === true) {
+        /* Falha na leitura inicial: não grava por cima de um snapshot remoto
+           que ainda não foi possível reconciliar. A próxima tentativa reabre a fila. */
+        accountCartSyncReady = false;
+        return result;
+      }
       accountCartSyncReady = true;
       if (accountCartPendingSave) {
         accountCartPendingSave = false;
@@ -692,14 +698,17 @@
       }
       return result;
     }).catch(function (erro) {
-      accountCartSyncReady = true;
-      if (accountCartPendingSave) {
-        accountCartPendingSave = false;
-        agendarSalvamentoCarrinhoDaConta();
-      }
+      accountCartSyncReady = false;
       throw erro;
     });
   }
+
+
+  window.addEventListener("online", function () {
+    if (!accountCartSyncReady && obterTokenAcessoConta()) {
+      sincronizarCarrinhoDaConta();
+    }
+  });
 
 
   function normalizarItem(
