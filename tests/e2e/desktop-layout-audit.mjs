@@ -389,7 +389,7 @@ try {
         const navigation = measurements.desktopNavigation;
         const expectedItems = [
           "Minha conta",
-          "Loja",
+          "Catálogo",
           "Atendimento",
           "Entregas",
           "Dúvidas frequentes",
