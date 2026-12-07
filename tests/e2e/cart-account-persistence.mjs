@@ -180,7 +180,7 @@ try {
     writeRequests: [],
     refreshRequests: 0,
     userRequests: [],
-    requireFreshToken: false
+    requireFreshToken: false,
     cartSyncConsent: true,
     consentReads: 0,
   };
@@ -240,7 +240,7 @@ try {
     writeRequests: [],
     refreshRequests: 0,
     userRequests: [],
-    requireFreshToken: false
+    requireFreshToken: false,
     cartSyncConsent: true,
     consentReads: 0,
   };
@@ -306,7 +306,7 @@ try {
     writeRequests: [],
     refreshRequests: 0,
     userRequests: [],
-    requireFreshToken: true
+    requireFreshToken: true,
     cartSyncConsent: true,
     consentReads: 0,
   };
