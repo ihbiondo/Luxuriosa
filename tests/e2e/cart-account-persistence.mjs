@@ -157,6 +157,11 @@ async function installAccountApiMock(page, state) {
 
 async function preparePage(page, session, localItems = [], localUpdatedAt = null, localDirty = false, localOwner = null) {
   await page.addInitScript(({ authKey, sessionValue, items, updatedAt, dirty, owner }) => {
+    /* addInitScript roda em todo reload: semeia apenas a primeira navegação
+       para não restaurar artificialmente o carrinho inicial durante o teste. */
+    const seededKey = "__luxuriosa_e2e_cart_seeded";
+    if (localStorage.getItem(seededKey) === "1") return;
+    localStorage.setItem(seededKey, "1");
     localStorage.setItem("lux18", "1");
     localStorage.setItem("lux_cookie_consent_v1", JSON.stringify({
       version: 2,
