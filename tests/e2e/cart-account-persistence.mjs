@@ -239,10 +239,25 @@ try {
   await page.evaluate(() => window.LuxuriosaCarrinho.limpar());
   await waitUntil(() => state.writeRequests.some(snapshot => snapshot.length === 0));
   await page.reload({ waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() =>
-    Boolean(window.LuxuriosaCarrinho) &&
-    window.LuxuriosaCarrinho.obterItens().length === 0
-  );
+  try {
+    await page.waitForFunction(() =>
+      Boolean(window.LuxuriosaCarrinho) &&
+      window.LuxuriosaCarrinho.obterItens().length === 0
+    );
+  } catch (error) {
+    const diagnostic = await page.evaluate(() => ({
+      readyState: document.readyState,
+      href: location.href,
+      cartApiReady: Boolean(window.LuxuriosaCarrinho),
+      items: window.LuxuriosaCarrinho?.obterItens?.() || null,
+      cartStorage: localStorage.getItem("luxuriosa_carrinho"),
+      owner: localStorage.getItem("luxuriosa_carrinho_account_owner"),
+      dirty: localStorage.getItem("luxuriosa_carrinho_account_dirty"),
+      updatedAt: localStorage.getItem("luxuriosa_carrinho_updated_at")
+    }));
+    throw new Error("Carrinho vazio não foi restaurado após reload: " +
+      JSON.stringify(diagnostic) + " | " + error.message);
+  }
   assert.equal(await page.locator("#cartCount").textContent(), "0",
     "Um carrinho vazio salvo na conta deve continuar vazio após recarregar.");
   assert.deepEqual(pageErrors, [], "A navegação não deve produzir erros JavaScript.");
