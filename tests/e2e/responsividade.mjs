@@ -1030,6 +1030,7 @@ try {
         ? image.naturalWidth / image.naturalHeight
         : 0;
       const frameRatio = frameWidth && frameHeight ? frameWidth / frameHeight : 0;
+      const objectFit = getComputedStyle(image).objectFit;
       const visibleRatio = imageRatio && frameRatio
         ? Math.min(imageRatio / frameRatio, frameRatio / imageRatio, 1)
         : 0;
@@ -1042,9 +1043,11 @@ try {
         frameWidth,
         frameHeight,
         portraitCard: frame?.classList.contains("product-img--portrait") ?? false,
-        objectFit: getComputedStyle(image).objectFit,
+        objectFit,
         objectPosition: getComputedStyle(image).objectPosition,
-        estimatedCropPercent: visibleRatio ? Math.round((1 - visibleRatio) * 100) : null
+        estimatedCropPercent: objectFit === "cover" && visibleRatio
+          ? Math.round((1 - visibleRatio) * 100)
+          : 0
       };
     })
   );
@@ -1392,6 +1395,7 @@ assert.equal(result.catalogCardFrameFailures.length, 0, "Há cards sem quadro de
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
 assert.equal((result.imageFitFailures || []).length, 0, "Os cards de lingerie devem preservar a imagem inteira com object-fit: contain.");
 assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o formato vertical.");
+assert.equal((result.lingerieCropWarnings || []).length, 0, "As fotos das lingeries devem permanecer sem corte excessivo.");
 assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Catálogo deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
