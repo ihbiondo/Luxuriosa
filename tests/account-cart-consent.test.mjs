@@ -9,6 +9,7 @@ test("a sincronização de carrinho exige autorização específica e atual", ()
   const account = read("minha-conta/index.html");
   const migration = read("supabase/migrations/20261207214627_account_cart_sync_consent.sql");
   const rlsMigration = read("supabase/migrations/20261207215845_customer_cart_require_explicit_consent.sql");
+  const revocationMigration = read("supabase/migrations/20261207220100_customer_cart_revocation_delete.sql");
   const privacy = read("privacidade.html");
 
   assert.ok(cart.includes('var ACCOUNT_CART_SYNC_CONSENT_VERSION = "luxuriosa-account-cart-sync-v1-2026-12"'));
@@ -32,8 +33,8 @@ test("a sincronização de carrinho exige autorização específica e atual", ()
   assert.ok(account.includes('id="accountCartSyncConsent"'));
   assert.ok(account.includes('p_purpose: "account_cart_sync"'));
   assert.ok(account.includes("luxuriosa-account-cart-sync-v1-2026-12"));
-  assert.ok(account.includes('.from("customer_carts")'));
-  assert.ok(account.includes('.delete()'));
+  assert.ok(account.includes('supabase.rpc("delete_my_customer_cart")'));
+  assert.ok(!account.includes('.from("customer_carts")'));
 
   assert.ok(migration.includes("'account_cart_sync'::text"));
   assert.ok(migration.includes("luxuriosa-account-cart-sync-v1-2026-12"));
@@ -47,6 +48,12 @@ test("a sincronização de carrinho exige autorização específica e atual", ()
   assert.ok(rlsMigration.includes("consent.granted = true"));
   assert.ok(rlsMigration.includes("luxuriosa-account-cart-sync-v1-2026-12"));
   assert.ok(!rlsMigration.includes("drop policy if exists customer_carts_delete_own"));
+
+  assert.ok(revocationMigration.includes("function public.delete_my_customer_cart()"));
+  assert.ok(revocationMigration.includes("security definer"));
+  assert.ok(revocationMigration.includes("where user_id = v_user_id"));
+  assert.ok(revocationMigration.includes("revoke all on function public.delete_my_customer_cart() from public, anon"));
+  assert.ok(revocationMigration.includes("grant execute on function public.delete_my_customer_cart() to authenticated"));
 
   assert.ok(privacy.includes("consentimento específico e destacado"));
   assert.ok(privacy.includes("Você pode revogar essa autorização"));
