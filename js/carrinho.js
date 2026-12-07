@@ -17,6 +17,7 @@
   var RECEBIMENTO_STORAGE_KEY = "luxuriosa_recebimento";
   var LOCAL_UPDATED_AT_KEY = STORAGE_KEY + "_updated_at";
   var LOCAL_DIRTY_KEY = STORAGE_KEY + "_account_dirty";
+  var LOCAL_OWNER_KEY = STORAGE_KEY + "_account_owner";
   var SUPABASE_URL = "https://byiykxfugvxuowueuxca.supabase.co";
   var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LaMbeWQ1PNANEQ85SD_35Q_wDzswy8y";
   var CUSTOMER_CART_REST_URL = SUPABASE_URL + "/rest/v1/customer_carts";
@@ -244,6 +245,37 @@
     } catch (erro) {
       console.warn("Luxuriosa: não foi possível atualizar a sessão da conta.", erro);
     }
+  }
+
+
+  function obterProprietarioCarrinhoLocal() {
+    try {
+      return localStorage.getItem(LOCAL_OWNER_KEY) || "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+
+  function definirProprietarioCarrinhoLocal(userId) {
+    try {
+      if (userId) localStorage.setItem(LOCAL_OWNER_KEY, userId);
+      else localStorage.removeItem(LOCAL_OWNER_KEY);
+    } catch (erro) {
+      console.warn("Luxuriosa: não foi possível registrar a conta vinculada ao carrinho local.", erro);
+    }
+  }
+
+
+  function limparCarrinhoLocalVinculado() {
+    carrinho = [];
+    try {
+      localStorage.removeItem(LOCAL_UPDATED_AT_KEY);
+      localStorage.removeItem(LOCAL_DIRTY_KEY);
+    } catch (_) {}
+    definirProprietarioCarrinhoLocal("");
+    salvar(true);
+    renderizar();
   }
 
 
@@ -523,10 +555,20 @@
 
 
   function sincronizarCarrinhoDaConta() {
-    if (!obterTokenAcessoConta()) return Promise.resolve({ skipped: true });
+    if (!obterTokenAcessoConta()) {
+      /* Não deixa o carrinho pessoal exposto depois que a conta sai do navegador. */
+      if (obterProprietarioCarrinhoLocal()) limparCarrinhoLocalVinculado();
+      return Promise.resolve({ skipped: true });
+    }
 
     return obterUsuarioConta().then(function (userId) {
       if (!userId) return { skipped: true };
+
+      var previousOwner = obterProprietarioCarrinhoLocal();
+      if (previousOwner && previousOwner !== userId) {
+        /* Em computador compartilhado, nunca transfere itens de uma conta para outra. */
+        limparCarrinhoLocalVinculado();
+      }
 
       return consultarConsentimentoCarrinho(userId).then(function (granted) {
         if (!granted) {
@@ -566,9 +608,11 @@
         if (!remote) {
           if (localItems.length) {
             return salvarCarrinhoNaConta(userId, localItems).then(function () {
+              definirProprietarioCarrinhoLocal(userId);
               return { restored: false, saved: true };
             });
           }
+          definirProprietarioCarrinhoLocal(userId);
           return { restored: false, saved: false };
         }
 
@@ -594,6 +638,7 @@
               /* Uma limpeza local ainda não sincronizada também é uma alteração. */
               carrinho = [];
             }
+            definirProprietarioCarrinhoLocal(userId);
             salvar();
             renderizar();
             return {
@@ -606,6 +651,7 @@
           /* O estado da conta vence cópias locais já sincronizadas, inclusive
              snapshots vazios; assim, uma limpeza noutro dispositivo persiste. */
           carrinho = accountItems;
+          definirProprietarioCarrinhoLocal(userId);
           salvar(true);
           try {
             if (remoteUpdatedAt) localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(remoteUpdatedAt));
