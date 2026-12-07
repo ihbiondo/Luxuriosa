@@ -287,6 +287,7 @@ try {
     Boolean(window.LuxuriosaCarrinho) &&
     window.LuxuriosaCarrinho.obterItens().some(item => String(item.id) === "46")
   );
+  await waitUntil(() => noConsentState.consentReads > 0);
   assert.equal(noConsentState.consentReads > 0, true,
     "O sistema deve consultar a autorização de sincronização.");
   assert.equal(noConsentState.readRequests, 0,
