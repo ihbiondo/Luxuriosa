@@ -951,7 +951,14 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             </form>
             <form id="accountDataConsentForm" class="account-form">
               <div class="section-label">Privacidade e uso de dados opcionais</div>
-              <p class="email-change-help">As autorizações são opcionais e não afetam seu acesso à conta nem o atendimento. A adesão ao Clube habilita condições especiais de frete; a autorização de ofertas por WhatsApp é independente.</p>
+              <p class="email-change-help">As autorizações são opcionais e independentes entre si. O salvamento do carrinho na conta não ativa estatísticas nem mensagens promocionais; a adesão ao Clube e as condições de frete também são tratadas separadamente.</p>
+              <div class="field full" style="margin:12px 0">
+                <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
+                  <input id="accountCartSyncConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
+                  <span>Quero salvar na minha conta os identificadores dos produtos e as quantidades do carrinho para recuperá-lo em outros dispositivos. Como os itens podem revelar interesses íntimos, esta autorização é específica e opcional. Posso revogar aqui; ao revogar, a cópia salva na conta será apagada. O carrinho local deste navegador continua funcionando.</span>
+                </label>
+                <small id="accountCartSyncStatus" class="email-change-help" aria-live="polite">Consultando sua autorização para salvar o carrinho...</small>
+              </div>
               <div class="field full" style="margin:12px 0">
                 <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
                   <input id="accountAggregatedConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
@@ -1246,6 +1253,7 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
     }
 
     const ACCOUNT_CONSENT_VERSION = "luxuriosa-account-data-v2-2026-11";
+    const ACCOUNT_CART_SYNC_CONSENT_VERSION = "luxuriosa-account-cart-sync-v1-2026-12";
     const CONTACT_MARKETING_CONSENT_VERSION = "luxuriosa-contact-marketing-v1-2026-11";
 
     async function syncSignupConsents(user) {
@@ -1346,6 +1354,19 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
       const aggregatedConsentNeedsReview = aggregatedConsent?.granted === true &&
         aggregatedConsent?.consent_text_version !== ACCOUNT_CONSENT_VERSION;
       $("accountAggregatedConsent").checked = aggregatedConsentCurrent;
+      const cartSyncConsent = latestConsent.get("account_cart_sync");
+      const cartSyncConsentCurrent = cartSyncConsent?.granted === true &&
+        cartSyncConsent?.consent_text_version === ACCOUNT_CART_SYNC_CONSENT_VERSION;
+      const cartSyncConsentNeedsReview = cartSyncConsent?.granted === true &&
+        cartSyncConsent?.consent_text_version !== ACCOUNT_CART_SYNC_CONSENT_VERSION;
+      $("accountCartSyncConsent").checked = cartSyncConsentCurrent;
+      $("accountCartSyncStatus").textContent = !cartSyncConsent
+        ? "A recuperação entre dispositivos está desativada. Seu carrinho continua neste navegador."
+        : cartSyncConsentCurrent
+          ? "Autorização ativa desde " + new Date(cartSyncConsent.created_at).toLocaleString("pt-BR") + "."
+          : cartSyncConsentNeedsReview
+            ? "Sua autorização anterior está em uma versão antiga. Leia o texto atualizado e marque novamente para ativar."
+            : "Sem autorização ativa. A cópia da conta não será sincronizada.";
       const contactConsent = contactConsentResult.data;
       const whatsappMarketingActive = contactConsent?.granted === true &&
         contactConsent?.consent_text_version === CONTACT_MARKETING_CONSENT_VERSION;
@@ -1536,6 +1557,13 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
             p_event_key: crypto.randomUUID(),
             p_text_version: ACCOUNT_CONSENT_VERSION
           }),
+          supabase.rpc("record_account_data_consent", {
+            p_purpose: "account_cart_sync",
+            p_granted: $("accountCartSyncConsent").checked,
+            p_source: "account_settings",
+            p_event_key: crypto.randomUUID(),
+            p_text_version: ACCOUNT_CART_SYNC_CONSENT_VERSION
+          }),
           supabase.rpc("record_contact_consent", {
             p_granted: $("accountWhatsappMarketingConsent").checked,
             p_event_key: crypto.randomUUID(),
@@ -1544,7 +1572,19 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         ]);
         const failure = results.find(result => result.error);
         if (failure) throw failure.error;
-        message("Suas autorizações e a preferência de ofertas por WhatsApp foram atualizadas. Você pode alterar essas escolhas a qualquer momento.");
+
+        if (!$("accountCartSyncConsent").checked) {
+          const { data: currentUser } = await supabase.auth.getUser();
+          if (currentUser.user) {
+            const { error: deleteCartError } = await supabase
+              .from("customer_carts")
+              .delete()
+              .eq("user_id", currentUser.user.id);
+            if (deleteCartError) throw deleteCartError;
+          }
+        }
+
+        message("Suas autorizações foram atualizadas. Ao revogar o salvamento do carrinho, a cópia da conta é apagada; o carrinho local continua disponível neste navegador.");
         const { data } = await supabase.auth.getUser();
         if (data.user) await loadAccountData(data.user);
       } catch (error) {
