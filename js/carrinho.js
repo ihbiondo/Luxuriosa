@@ -583,7 +583,9 @@
 
       return consultarConsentimentoCarrinho(userId).then(function (granted) {
         if (!granted) {
-          /* Sem autorização específica, nenhuma leitura ou gravação remota do carrinho. */
+          /* O vínculo local evita misturar carrinhos entre contas neste navegador.
+             Sem autorização, nenhum conteúdo é lido ou gravado na nuvem. */
+          definirProprietarioCarrinhoLocal(userId);
           return { skipped: true, consentRequired: true };
         }
 
