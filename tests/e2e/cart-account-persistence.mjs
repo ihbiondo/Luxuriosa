@@ -84,6 +84,20 @@ async function installAccountApiMock(page, state) {
       });
     }
 
+    if (url.pathname === "/rest/v1/account_data_consents" && request.method() === "GET") {
+      state.consentReads += 1;
+      return route.fulfill({
+        status: 200,
+        headers,
+        contentType: "application/json",
+        body: JSON.stringify([{
+          granted: state.cartSyncConsent === true,
+          consent_text_version: "luxuriosa-account-cart-sync-v1-2026-12",
+          created_at: state.updatedAt
+        }])
+      });
+    }
+
     if (url.pathname === "/rest/v1/customer_carts" && request.method() === "GET") {
       state.readRequests += 1;
       return route.fulfill({
@@ -167,6 +181,8 @@ try {
     refreshRequests: 0,
     userRequests: [],
     requireFreshToken: false
+    cartSyncConsent: true,
+    consentReads: 0,
   };
   await installAccountApiMock(page, state);
   await preparePage(page, {
@@ -225,6 +241,8 @@ try {
     refreshRequests: 0,
     userRequests: [],
     requireFreshToken: false
+    cartSyncConsent: true,
+    consentReads: 0,
   };
   await installAccountApiMock(stalePage, staleState);
   await preparePage(stalePage, {
@@ -242,6 +260,41 @@ try {
     "Um carrinho vazio mais recente na nuvem deve prevalecer sobre o cache local antigo.");
   await stalePage.close();
 
+  // Sem autorização específica, manter a compra local e não consultar nem
+  // gravar o conteúdo do carrinho na conta, mesmo com sessão autenticada.
+  const noConsentPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  noConsentPage.setDefaultTimeout(15000);
+  const noConsentState = {
+    cart: [{ id: "11", quantidade: 3 }],
+    updatedAt: "2026-12-07T20:00:00.000Z",
+    readRequests: 0,
+    writeRequests: [],
+    refreshRequests: 0,
+    userRequests: [],
+    requireFreshToken: false,
+    cartSyncConsent: false,
+    consentReads: 0
+  };
+  await installAccountApiMock(noConsentPage, noConsentState);
+  await preparePage(noConsentPage, {
+    access_token: "valid-test-access-token",
+    refresh_token: "valid-test-refresh-token",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) + 3600
+  }, [localCartItem]);
+  await noConsentPage.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
+  await noConsentPage.waitForFunction(() =>
+    Boolean(window.LuxuriosaCarrinho) &&
+    window.LuxuriosaCarrinho.obterItens().some(item => String(item.id) === "46")
+  );
+  assert.equal(noConsentState.consentReads > 0, true,
+    "O sistema deve consultar a autorização de sincronização.");
+  assert.equal(noConsentState.readRequests, 0,
+    "Sem autorização específica, não deve ler o carrinho remoto.");
+  assert.equal(noConsentState.writeRequests.length, 0,
+    "Sem autorização específica, não deve gravar o carrinho remoto.");
+  await noConsentPage.close();
+
   // A sessão expirada deve ser renovada antes da leitura do carrinho remoto.
   const expiredPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
   expiredPage.setDefaultTimeout(15000);
@@ -253,6 +306,8 @@ try {
     refreshRequests: 0,
     userRequests: [],
     requireFreshToken: true
+    cartSyncConsent: true,
+    consentReads: 0,
   };
   await installAccountApiMock(expiredPage, expiredState);
   await preparePage(expiredPage, {
@@ -279,6 +334,7 @@ try {
       "salvamento autenticado sem consentimento analítico",
       "persistência da limpeza sem ressuscitar itens",
       "estado vazio da nuvem prevalece sobre cache local antigo",
+      "sem consentimento a sincronização remota é bloqueada",
       "renovação de sessão expirada"
     ]
   }, null, 2));
