@@ -8,6 +8,7 @@ test("a sincronização de carrinho exige autorização específica e atual", ()
   const cart = read("js/carrinho.js");
   const account = read("minha-conta/index.html");
   const migration = read("supabase/migrations/20261207214627_account_cart_sync_consent.sql");
+  const rlsMigration = read("supabase/migrations/20261207215845_customer_cart_require_explicit_consent.sql");
   const privacy = read("privacidade.html");
 
   assert.ok(cart.includes('var ACCOUNT_CART_SYNC_CONSENT_VERSION = "luxuriosa-account-cart-sync-v1-2026-12"'));
@@ -38,6 +39,14 @@ test("a sincronização de carrinho exige autorização específica e atual", ()
   assert.ok(migration.includes("luxuriosa-account-cart-sync-v1-2026-12"));
   assert.ok(migration.includes("customer_carts_delete_own"));
   assert.ok(migration.includes("grant delete on table public.customer_carts to authenticated"));
+
+  assert.ok(rlsMigration.includes("customer_carts_select_own"));
+  assert.ok(rlsMigration.includes("customer_carts_insert_own"));
+  assert.ok(rlsMigration.includes("customer_carts_update_own"));
+  assert.ok(rlsMigration.includes("consent.purpose = 'account_cart_sync'"));
+  assert.ok(rlsMigration.includes("consent.granted = true"));
+  assert.ok(rlsMigration.includes("luxuriosa-account-cart-sync-v1-2026-12"));
+  assert.ok(!rlsMigration.includes("drop policy if exists customer_carts_delete_own"));
 
   assert.ok(privacy.includes("consentimento específico e destacado"));
   assert.ok(privacy.includes("Você pode revogar essa autorização"));
