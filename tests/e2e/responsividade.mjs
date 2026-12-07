@@ -379,7 +379,7 @@ try {
               navigationCssVersion: [...document.querySelectorAll('link[rel="stylesheet"]')]
                 .find(link => (link.href || "").includes("navigation.css"))?.href || "",
               visibleLinks: links.map(link => link.textContent.trim()),
-              expectedLinks: ["Minha conta", "Loja", "Atendimento", "Entregas",
+              expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
                 "Dúvidas frequentes", "Educação", "Experiências"],
               accountIsFirst: Boolean(account && links[0] === account),
               hiddenSubmenus,
@@ -822,7 +822,7 @@ try {
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
       visibleLinks,
-      expectedLinks: ["Minha conta", "Loja", "Atendimento", "Entregas",
+      expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
         "Dúvidas frequentes", "Educação", "Experiências"],
       shop: rect(shop),
       accountFirst: Boolean(account && links[0] === account),
@@ -943,7 +943,7 @@ try {
         backgroundLocked: document.body.classList.contains("mobile-menu-open"),
         visibleLinks,
         approvedLinksOnly: visibleLinks.join("|") === [
-          "Minha conta", "Loja", "Atendimento", "Entregas",
+          "Minha conta", "Catálogo", "Atendimento", "Entregas",
           "Dúvidas frequentes", "Educação", "Experiências"
         ].join("|"),
         hiddenSubmenus,
