@@ -473,7 +473,7 @@ try {
            públicas de acesso; os links da área pessoal só aparecem autenticados. */
         assert.ok(measurements.accountAccessTabs.visible,
           "Minha Conta sem sessão deve exibir as abas de acesso.");
-        assert.deepEqual(measurements.accountAccessTabs.items, ["Entrar", "Criar conta"],
+        assert.deepEqual(measurements.accountAccessTabs.items, ["ENTRAR", "CRIAR CONTA"],
           "As abas públicas de Minha Conta devem permanecer disponíveis no desktop.");
         assert.ok(measurements.accountAccessTabs.bounds &&
           measurements.accountAccessTabs.bounds.width > 0,
