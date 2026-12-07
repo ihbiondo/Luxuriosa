@@ -50,7 +50,7 @@ on:
       - "supabase/migrations/20261207213656_customer_cart_server_timestamp.sql"
       - "supabase/migrations/20261207214627_account_cart_sync_consent.sql"
       - "supabase/migrations/20261207215845_customer_cart_require_explicit_consent.sql"
-      - "supabase/migrations/20261207220100_customer_cart_revocation_delete.sql"
+      - "supabase/migrations/20261207220235_customer_cart_revocation_delete.sql"
       - "supabase/functions/infinitepay-webhook/**"
       - "tests/infinitepay-webhook-notification.test.mjs"
       - "supabase/migrations/20261118162000_add_order_payer_identity.sql"
