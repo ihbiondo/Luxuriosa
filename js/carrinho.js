@@ -329,7 +329,9 @@
       (expiresAt > 0 && expiresAt < Date.now() + 60000);
     if (!shouldRefresh) return Promise.resolve(session.access_token);
     return renovarSessaoConta().then(function (token) {
-      return token || (forceRefresh ? "" : session.access_token);
+      if (token) return token;
+      var stillValid = expiresAt <= 0 || expiresAt > Date.now();
+      return forceRefresh || !stillValid ? "" : session.access_token;
     });
   }
 
@@ -358,7 +360,17 @@
       method: "GET",
       cache: "no-store"
     }).then(function (response) {
-      if (!response || !response.ok) return null;
+      if (!response) {
+        /* Sem token utilizável após renovação, remove a cópia local privada. */
+        if (obterProprietarioCarrinhoLocal()) limparCarrinhoLocalVinculado();
+        return null;
+      }
+      if (!response.ok) {
+        if ((response.status === 401 || response.status === 403) && obterProprietarioCarrinhoLocal()) {
+          limparCarrinhoLocalVinculado();
+        }
+        return null;
+      }
       return response.json();
     }).then(function (user) {
       return user && typeof user.id === "string" ? user.id : null;
