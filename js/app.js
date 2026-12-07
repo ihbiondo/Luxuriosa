@@ -66,7 +66,7 @@
     var menu = header && header.querySelector(".navlinks");
     if (!header || !menu) return Promise.resolve();
 
-    var cssHref = "/css/navigation.css?v=20261203-account-menu-v4";
+    var cssHref = "/css/navigation.css?v=20261207-account-color-v1";
     var cssLink = document.querySelector('link[rel="stylesheet"][href*="navigation.css"]');
     var cssTarget = new URL(cssHref, window.location.href).href;
     var cssReady = new Promise(function (resolve, reject) {
@@ -118,10 +118,10 @@
       '<a class="nav-primary-link nav-link-shop" href="/catalogo/"' + (loja ? ' aria-current="page"' : '') + '>',
         '<span class="nav-link-icon" aria-hidden="true">',
           '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>',
-        '</span><span>Loja</span>',
+        '</span><span>Catálogo</span>',
       '</a>',
       '<details class="nav-submenu nav-store-submenu" open>',
-        '<summary>Categorias da loja</summary>',
+        '<summary>Categorias do catálogo</summary>',
         '<div class="nav-store-grid">',
         '<a href="/catalogo/gels-e-estimulantes/">Géis e estimulantes</a>',
         '<a href="/catalogo/vibradores-e-masturbadores/">Vibradores e masturbadores</a>',

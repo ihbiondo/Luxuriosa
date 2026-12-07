@@ -379,7 +379,7 @@ try {
               navigationCssVersion: [...document.querySelectorAll('link[rel="stylesheet"]')]
                 .find(link => (link.href || "").includes("navigation.css"))?.href || "",
               visibleLinks: links.map(link => link.textContent.trim()),
-              expectedLinks: ["Minha conta", "Loja", "Atendimento", "Entregas",
+              expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
                 "Dúvidas frequentes", "Educação", "Experiências"],
               accountIsFirst: Boolean(account && links[0] === account),
               hiddenSubmenus,
@@ -495,23 +495,23 @@ try {
     }
   }
 
-  // Verifica os quatro kits em destaque da home após forçar o carregamento lazy real.
+  // Verifica as quatro imagens dos produtos selecionados na home atual.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
-  const homeKitImages = page.locator("#destaques-grid .home-kit-static-media img");
-  const homeKitCount = await homeKitImages.count();
-  if (homeKitCount !== 4) {
+  const homeImages = page.locator("#destaques-grid .product-card-main-image");
+  const homeImageCount = await homeImages.count();
+  if (homeImageCount !== 4) {
     result.homeFeaturedImageFailures.push({
       expected: 4,
-      actual: homeKitCount,
-      reason: "Quantidade inesperada de imagens nos kits em destaque."
+      actual: homeImageCount,
+      reason: "Quantidade inesperada de imagens nos produtos selecionados da home."
     });
   }
-  for (let index = 0; index < homeKitCount; index++) {
-    const image = homeKitImages.nth(index);
+  for (let index = 0; index < homeImageCount; index++) {
+    const image = homeImages.nth(index);
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       currentIndex => {
-        const current = document.querySelectorAll("#destaques-grid .home-kit-static-media img")[currentIndex];
+        const current = document.querySelectorAll("#destaques-grid .product-card-main-image")[currentIndex];
         return Boolean(current && current.complete);
       },
       index,
@@ -523,7 +523,7 @@ try {
       }
     });
   }
-  result.homeFeaturedImages = await homeKitImages.evaluateAll(images =>
+  result.homeFeaturedImages = await homeImages.evaluateAll(images =>
     images.map(image => ({
       alt: image.alt,
       src: image.getAttribute("src"),
@@ -535,7 +535,7 @@ try {
   result.homeFeaturedImageFailures.push(
     ...result.homeFeaturedImages.filter(image => !image.loaded)
   );
-  await capture(page, "home-kits-mobile-390");
+  await capture(page, "home-featured-mobile-390");
 
   // Cobertura detalhada nas páginas e jornadas centrais, do celular ao desktop.
   const coreRoutes = [...new Set(CORE_ROUTES)];
@@ -597,8 +597,12 @@ try {
   result.catalogCards = await catalogImages.evaluateAll(images =>
     images.map(image => {
       const frame = image.closest(".product-img") || image.parentElement;
+      const category = frame?.closest(".product")?.querySelector(".tag")?.textContent?.trim() || "";
+      const expectedObjectFit = category.toLowerCase() === "lingerie" ? "contain" : "cover";
       return {
         product: image.alt,
+        category,
+        expectedObjectFit,
         src: image.getAttribute("src"),
         loaded: image.complete && image.naturalWidth > 0,
         naturalWidth: image.naturalWidth,
@@ -610,7 +614,7 @@ try {
     })
   );
   result.catalogImageFailures = result.catalogCards.filter(item => !item.loaded);
-  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "cover");
+  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== item.expectedObjectFit);
   result.catalogCardFrameFailures = result.catalogCards.filter(item => item.frameWidth <= 0 || item.frameHeight <= 0);
   await capture(page, "catalogo-completo-mobile-390");
 
@@ -822,7 +826,7 @@ try {
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
       visibleLinks,
-      expectedLinks: ["Minha conta", "Loja", "Atendimento", "Entregas",
+      expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
         "Dúvidas frequentes", "Educação", "Experiências"],
       shop: rect(shop),
       accountFirst: Boolean(account && links[0] === account),
@@ -943,7 +947,7 @@ try {
         backgroundLocked: document.body.classList.contains("mobile-menu-open"),
         visibleLinks,
         approvedLinksOnly: visibleLinks.join("|") === [
-          "Minha conta", "Loja", "Atendimento", "Entregas",
+          "Minha conta", "Catálogo", "Atendimento", "Entregas",
           "Dúvidas frequentes", "Educação", "Experiências"
         ].join("|"),
         hiddenSubmenus,
@@ -1026,6 +1030,7 @@ try {
         ? image.naturalWidth / image.naturalHeight
         : 0;
       const frameRatio = frameWidth && frameHeight ? frameWidth / frameHeight : 0;
+      const objectFit = getComputedStyle(image).objectFit;
       const visibleRatio = imageRatio && frameRatio
         ? Math.min(imageRatio / frameRatio, frameRatio / imageRatio, 1)
         : 0;
@@ -1038,9 +1043,11 @@ try {
         frameWidth,
         frameHeight,
         portraitCard: frame?.classList.contains("product-img--portrait") ?? false,
-        objectFit: getComputedStyle(image).objectFit,
+        objectFit,
         objectPosition: getComputedStyle(image).objectPosition,
-        estimatedCropPercent: visibleRatio ? Math.round((1 - visibleRatio) * 100) : null
+        estimatedCropPercent: objectFit === "cover" && visibleRatio
+          ? Math.round((1 - visibleRatio) * 100)
+          : 0
       };
     })
   );
@@ -1048,7 +1055,7 @@ try {
   await capture(page, "lingerie-cards-mobile-390");
 
   const missingLingerieImages = result.lingerieCards.filter(item => !item.loaded);
-  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "cover");
+  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "contain");
   const missingPortraitClass = result.lingerieCards.filter(item => !item.portraitCard);
   result.lingerieCropWarnings = result.lingerieCards.filter(item =>
     item.estimatedCropPercent !== null && item.estimatedCropPercent > 20
@@ -1383,14 +1390,15 @@ assert.equal(result.homeFeaturedImageFailures.length, 0,
   JSON.stringify(result.homeFeaturedImageFailures));
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
-assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral sem object-fit: cover.");
+assert.equal(result.catalogImageFitFailures.length, 0, "O enquadramento dos cards do catálogo diverge da regra por categoria.");
 assert.equal(result.catalogCardFrameFailures.length, 0, "Há cards sem quadro de imagem com dimensões válidas.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
-assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de cards que não usam object-fit: cover.");
+assert.equal((result.imageFitFailures || []).length, 0, "Os cards de lingerie devem preservar a imagem inteira com object-fit: contain.");
 assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o formato vertical.");
+assert.equal((result.lingerieCropWarnings || []).length, 0, "As fotos das lingeries devem permanecer sem corte excessivo.");
 assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
-  "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
+  "O link Catálogo deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
 assert.ok(result.mobileMenu?.navigationHierarchyCorrect,
   "O menu mobile deve exibir somente os sete links aprovados, em lista plana e sem destaques ou submenus: " +
   JSON.stringify(result.mobileMenu));

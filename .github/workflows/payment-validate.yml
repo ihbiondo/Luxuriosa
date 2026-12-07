@@ -41,10 +41,18 @@ on:
       - "tests/visitor-analytics.test.mjs"
       - "tests/ga4-event-tracking.test.mjs"
       - "js/carrinho.js"
+      - "tests/account-cart-consent.test.mjs"
       - "supabase/functions/create-payment-order/index.ts"
       - "supabase/functions/cart-orders/index.ts"
+      - "supabase/functions/delete-customer-cart/index.ts"
       - "supabase/functions/_shared/**"
       - "supabase/migrations/20261203180000_consent_based_club_shipping.sql"
+      - "supabase/migrations/20261207212540_customer_cart_account_recovery.sql"
+      - "supabase/migrations/20261207213656_customer_cart_server_timestamp.sql"
+      - "supabase/migrations/20261207214627_account_cart_sync_consent.sql"
+      - "supabase/migrations/20261207215845_customer_cart_require_explicit_consent.sql"
+      - "supabase/migrations/20261207220401_customer_cart_revocation_via_edge_function.sql"
+      - "supabase/migrations/20261207220536_customer_cart_service_delete_access.sql"
       - "supabase/functions/infinitepay-webhook/**"
       - "tests/infinitepay-webhook-notification.test.mjs"
       - "supabase/migrations/20261118162000_add_order_payer_identity.sql"
@@ -129,6 +137,7 @@ on:
       - "js/carrinho.js"
       - "supabase/functions/create-payment-order/index.ts"
       - "supabase/functions/cart-orders/index.ts"
+      - "supabase/functions/delete-customer-cart/index.ts"
       - "supabase/functions/_shared/**"
       - "supabase/migrations/20261203180000_consent_based_club_shipping.sql"
       - "supabase/functions/infinitepay-webhook/**"
@@ -210,6 +219,7 @@ jobs:
           E2E_BASE_URL="http://127.0.0.1:4173" \
           node tests/e2e/responsividade.mjs
           E2E_BASE_URL="http://127.0.0.1:4173" node tests/e2e/checkout-whatsapp.mjs
+          E2E_BASE_URL="http://127.0.0.1:4173" node tests/e2e/cart-account-persistence.mjs
           DESKTOP_SCREENSHOT_DIR="$GITHUB_WORKSPACE/e2e-screenshots/desktop" \
           DESKTOP_REPORT_PATH="$GITHUB_WORKSPACE/e2e-screenshots/desktop/report.json" \
           E2E_BASE_URL="http://127.0.0.1:4173" \
@@ -245,6 +255,7 @@ jobs:
           node --test tests/visitor-analytics.test.mjs
           node --test tests/ga4-event-tracking.test.mjs
           node --check js/carrinho.js
+          node --test tests/account-cart-consent.test.mjs
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs
@@ -258,6 +269,7 @@ jobs:
           node --test .github/scripts/google-oauth.test.cjs
           npx --yes esbuild@0.25.0 supabase/functions/create-payment-order/index.ts --format=esm --platform=neutral --outfile=/tmp/create-payment-order.js
           npx --yes esbuild@0.25.0 supabase/functions/cart-orders/index.ts --format=esm --platform=neutral --outfile=/tmp/cart-orders.js
+          npx --yes esbuild@0.25.0 supabase/functions/delete-customer-cart/index.ts --format=esm --platform=neutral --outfile=/tmp/delete-customer-cart.js
           npx --yes esbuild@0.25.0 supabase/functions/infinitepay-webhook/index.ts --format=esm --platform=neutral --outfile=/tmp/infinitepay-webhook.js
           npx --yes esbuild@0.25.0 supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts --format=esm --platform=neutral --outfile=/tmp/infinitepay-payment.js
           npx --yes esbuild@0.25.0 supabase/functions/delete-account/index.ts --bundle --format=esm --platform=neutral --external:npm:* --outfile=/tmp/delete-account.js

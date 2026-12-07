@@ -58,7 +58,7 @@ test("atalhos da página inicial levam à página SEO de perfumes e higiene", ()
 
 
 test("a navegação de lingerie usa a página de categoria canônica", () => {
-  assert.match(home, /<span>Loja<\/span>/);
+  assert.match(home, /<span>Catálogo<\/span>/);
   assert.match(home, /href="\/catalogo\/lingerie\/">Lingerie/);
   assert.doesNotMatch(home, /href="\/catalogo\/\?categoria=Lingerie"/);
   for (const page of pages) {

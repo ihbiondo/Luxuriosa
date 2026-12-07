@@ -278,12 +278,13 @@
       var produtoEhLingerie = produto.categoria === "Lingerie" ||
         produto.tipoProduto === "Lingerie";
       /*
-       * Na vitrine, a imagem deve ocupar todo o quadro do card.
-       * O object-fit: cover elimina as faixas vazias; a foto original
-       * permanece intacta e pode receber foco personalizado pelo JSON.
+       * A vitrine de sex shop preenche o quadro quadrado, com corte controlado.
+       * Lingerie mantém a foto inteira e usa quadro vertical para não ampliar
+       * nem cortar as peças. A imagem original nunca é modificada.
        */
-      imagemPrincipal.style.objectFit = "contain";
+      imagemPrincipal.style.objectFit = produtoEhLingerie ? "contain" : "cover";
       imagemPrincipal.style.objectPosition = "center center";
+      if (produtoEhLingerie) container.classList.add("product-img--portrait");
       container.appendChild(imagemPrincipal);
       imagemPrincipal.onerror = function () {
         this.style.display = "none";
