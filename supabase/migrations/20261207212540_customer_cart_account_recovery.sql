@@ -30,6 +30,24 @@ create policy customer_carts_update_own
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
 
+create or replace function public.set_customer_carts_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  new.updated_at := pg_catalog.now();
+  return new;
+end;
+$$;
+
+revoke all on function public.set_customer_carts_updated_at() from public, anon, authenticated;
+
+create trigger customer_carts_set_updated_at
+before insert or update on public.customer_carts
+for each row
+execute function public.set_customer_carts_updated_at();
+
 comment on table public.customer_carts is
   'Carrinho persistente da conta do cliente. Dados funcionais para continuar compras entre dispositivos; separado de métricas e consentimento analítico.';
 comment on column public.customer_carts.items is
