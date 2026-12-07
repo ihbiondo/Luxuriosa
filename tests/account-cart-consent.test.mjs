@@ -9,7 +9,7 @@ test("a sincronização de carrinho exige autorização específica e atual", ()
   const account = read("minha-conta/index.html");
   const migration = read("supabase/migrations/20261207214627_account_cart_sync_consent.sql");
   const rlsMigration = read("supabase/migrations/20261207215845_customer_cart_require_explicit_consent.sql");
-  const revocationMigration = read("supabase/migrations/20261207220100_customer_cart_revocation_delete.sql");
+  const revocationMigration = read("supabase/migrations/20261207220235_customer_cart_revocation_delete.sql");
   const privacy = read("privacidade.html");
 
   assert.ok(cart.includes('var ACCOUNT_CART_SYNC_CONSENT_VERSION = "luxuriosa-account-cart-sync-v1-2026-12"'));
