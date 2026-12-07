@@ -50,6 +50,14 @@ async function installAccountApiMock(page, state) {
 
     if (url.pathname === "/auth/v1/token") {
       state.refreshRequests += 1;
+      if (state.refreshFails === true) {
+        return route.fulfill({
+          status: 400,
+          headers,
+          contentType: "application/json",
+          body: JSON.stringify({ message: "Refresh token inválido." })
+        });
+      }
       return route.fulfill({
         status: 200,
         headers,
@@ -425,6 +433,42 @@ try {
     "A leitura deve prosseguir com o token renovado.");
   await expiredPage.close();
 
+  // Se a sessão expirar e o refresh token for inválido, o carrinho vinculado
+  // à conta deve ser retirado do armazenamento visual do navegador.
+  const invalidSessionPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  invalidSessionPage.setDefaultTimeout(15000);
+  const invalidSessionState = {
+    cart: [{ id: "11", quantidade: 2 }],
+    updatedAt: "2026-12-07T20:00:00.000Z",
+    readRequests: 0,
+    writeRequests: [],
+    refreshRequests: 0,
+    userRequests: [],
+    requireFreshToken: true,
+    refreshFails: true,
+    cartSyncConsent: true,
+    consentReads: 0
+  };
+  await installAccountApiMock(invalidSessionPage, invalidSessionState);
+  await preparePage(invalidSessionPage, {
+    access_token: "expired-access-token",
+    refresh_token: "revoked-refresh-token",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) - 120
+  }, [localCartItem], null, false, USER_ID);
+  await invalidSessionPage.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
+  await invalidSessionPage.waitForFunction(() =>
+    Boolean(window.LuxuriosaCarrinho) &&
+    window.LuxuriosaCarrinho.obterItens().length === 0
+  );
+  assert.equal(invalidSessionState.refreshRequests, 1,
+    "A renovação inválida deve ser detectada.");
+  assert.equal(invalidSessionState.readRequests, 0,
+    "Sem sessão válida, o carrinho remoto não deve ser consultado.");
+  assert.equal(invalidSessionState.writeRequests.length, 0,
+    "Sem sessão válida, nada deve ser gravado na nuvem.");
+  await invalidSessionPage.close();
+
   console.log(JSON.stringify({
     ok: true,
     checks: [
@@ -436,7 +480,8 @@ try {
       "troca de conta não mistura nem transfere carrinhos",
       "sessão encerrada limpa a cópia local vinculada à conta",
       "falha de leitura remota não sobrescreve a cópia da conta",
-      "renovação de sessão expirada"
+      "renovação de sessão expirada",
+      "sessão sem refresh válido limpa carrinho local vinculado"
     ]
   }, null, 2));
 } finally {
