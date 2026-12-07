@@ -246,6 +246,7 @@ jobs:
           node --test tests/visitor-analytics.test.mjs
           node --test tests/ga4-event-tracking.test.mjs
           node --check js/carrinho.js
+          node --test tests/account-cart-consent.test.mjs
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs
