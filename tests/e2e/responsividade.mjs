@@ -597,8 +597,12 @@ try {
   result.catalogCards = await catalogImages.evaluateAll(images =>
     images.map(image => {
       const frame = image.closest(".product-img") || image.parentElement;
+      const category = frame?.closest(".product")?.querySelector(".tag")?.textContent?.trim() || "";
+      const expectedObjectFit = category.toLowerCase() === "lingerie" ? "contain" : "cover";
       return {
         product: image.alt,
+        category,
+        expectedObjectFit,
         src: image.getAttribute("src"),
         loaded: image.complete && image.naturalWidth > 0,
         naturalWidth: image.naturalWidth,
@@ -610,7 +614,7 @@ try {
     })
   );
   result.catalogImageFailures = result.catalogCards.filter(item => !item.loaded);
-  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "cover");
+  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== item.expectedObjectFit);
   result.catalogCardFrameFailures = result.catalogCards.filter(item => item.frameWidth <= 0 || item.frameHeight <= 0);
   await capture(page, "catalogo-completo-mobile-390");
 
@@ -1048,7 +1052,7 @@ try {
   await capture(page, "lingerie-cards-mobile-390");
 
   const missingLingerieImages = result.lingerieCards.filter(item => !item.loaded);
-  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "cover");
+  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "contain");
   const missingPortraitClass = result.lingerieCards.filter(item => !item.portraitCard);
   result.lingerieCropWarnings = result.lingerieCards.filter(item =>
     item.estimatedCropPercent !== null && item.estimatedCropPercent > 20
@@ -1383,14 +1387,14 @@ assert.equal(result.homeFeaturedImageFailures.length, 0,
   JSON.stringify(result.homeFeaturedImageFailures));
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
-assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral sem object-fit: cover.");
+assert.equal(result.catalogImageFitFailures.length, 0, "O enquadramento dos cards do catálogo diverge da regra por categoria.");
 assert.equal(result.catalogCardFrameFailures.length, 0, "Há cards sem quadro de imagem com dimensões válidas.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
-assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de cards que não usam object-fit: cover.");
+assert.equal((result.imageFitFailures || []).length, 0, "Os cards de lingerie devem preservar a imagem inteira com object-fit: contain.");
 assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o formato vertical.");
 assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
-  "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
+  "O link Catálogo deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
 assert.ok(result.mobileMenu?.navigationHierarchyCorrect,
   "O menu mobile deve exibir somente os sete links aprovados, em lista plana e sem destaques ou submenus: " +
   JSON.stringify(result.mobileMenu));
