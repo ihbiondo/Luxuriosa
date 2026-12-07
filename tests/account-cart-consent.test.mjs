@@ -15,7 +15,7 @@ test("a sincronização de carrinho exige autorização específica e atual", ()
   assert.ok(cart.includes("latest.granted === true"));
   assert.ok(cart.includes("latest.consent_text_version === ACCOUNT_CART_SYNC_CONSENT_VERSION"));
 
-  const syncStart = cart.indexOf("function sincronizarCarrinhoDaConta()");
+  const syncStart = cart.indexOf("function sincronizarCarrinhoDaContaInterna()");
   const syncEnd = cart.indexOf("function normalizarItem(", syncStart);
   const sync = cart.slice(syncStart, syncEnd);
   assert.ok(sync.includes("consultarConsentimentoCarrinho(userId)"));
