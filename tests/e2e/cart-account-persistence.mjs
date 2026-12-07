@@ -1,0 +1,254 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { chromium } from "playwright";
+
+const BASE_URL = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
+const SUPABASE_ORIGIN = "https://byiykxfugvxuowueuxca.supabase.co";
+const AUTH_KEY = "sb-byiykxfugvxuowueuxca-auth-token";
+const USER_ID = "11111111-1111-4111-8111-111111111111";
+const catalog = JSON.parse(fs.readFileSync("data/produtos.json", "utf8"));
+const localProduct = catalog.produtos.find(item => String(item.id) === "46");
+assert.ok(localProduct, "Produto local para o teste de mesclagem não encontrado.");
+
+const browser = await chromium.launch({
+  headless: true,
+  args: ["--no-sandbox", "--disable-dev-shm-usage"]
+});
+
+const corsHeaders = origin => ({
+  "access-control-allow-origin": origin,
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-headers": "apikey, authorization, content-type, prefer",
+  "access-control-max-age": "600",
+  vary: "Origin"
+});
+
+function waitUntil(predicate, timeout = 10000) {
+  const started = Date.now();
+  return new Promise((resolve, reject) => {
+    const check = () => {
+      if (predicate()) return resolve();
+      if (Date.now() - started > timeout) {
+        return reject(new Error("Tempo esgotado aguardando a sincronização do carrinho."));
+      }
+      setTimeout(check, 100);
+    };
+    check();
+  });
+}
+
+async function installAccountApiMock(page, state) {
+  await page.route(SUPABASE_ORIGIN + "/**", async route => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const origin = request.headers().origin || new URL(BASE_URL).origin;
+    const headers = corsHeaders(origin);
+
+    if (request.method() === "OPTIONS") {
+      return route.fulfill({ status: 204, headers });
+    }
+
+    if (url.pathname === "/auth/v1/token") {
+      state.refreshRequests += 1;
+      return route.fulfill({
+        status: 200,
+        headers,
+        contentType: "application/json",
+        body: JSON.stringify({
+          access_token: "fresh-access-token",
+          refresh_token: "fresh-refresh-token",
+          token_type: "bearer",
+          expires_in: 3600,
+          expires_at: Math.floor(Date.now() / 1000) + 3600,
+          user: { id: USER_ID }
+        })
+      });
+    }
+
+    if (url.pathname === "/auth/v1/user") {
+      state.userRequests.push(request.headers().authorization || "");
+      const authorization = request.headers().authorization || "";
+      if (state.requireFreshToken && authorization !== "Bearer fresh-access-token") {
+        return route.fulfill({
+          status: 401,
+          headers,
+          contentType: "application/json",
+          body: JSON.stringify({ message: "JWT expirado" })
+        });
+      }
+      return route.fulfill({
+        status: 200,
+        headers,
+        contentType: "application/json",
+        body: JSON.stringify({ id: USER_ID, email: "teste@luxuriosa.invalid" })
+      });
+    }
+
+    if (url.pathname === "/rest/v1/customer_carts" && request.method() === "GET") {
+      state.readRequests += 1;
+      return route.fulfill({
+        status: 200,
+        headers,
+        contentType: "application/json",
+        body: JSON.stringify(state.cart === null ? [] : [{
+          user_id: USER_ID,
+          items: state.cart,
+          updated_at: state.updatedAt
+        }])
+      });
+    }
+
+    if (url.pathname === "/rest/v1/customer_carts" && request.method() === "POST") {
+      const payload = request.postDataJSON();
+      assert.equal(payload.user_id, USER_ID, "O snapshot precisa estar associado ao usuário autenticado.");
+      assert.ok(Array.isArray(payload.items), "A gravação deve conter uma lista de itens.");
+      state.cart = payload.items;
+      state.updatedAt = new Date().toISOString();
+      state.writeRequests.push(payload.items);
+      return route.fulfill({
+        status: 201,
+        headers: { ...headers, "content-type": "application/json" },
+        body: JSON.stringify([{
+          user_id: USER_ID,
+          items: state.cart,
+          updated_at: state.updatedAt
+        }])
+      });
+    }
+
+    return route.fulfill({
+      status: 404,
+      headers,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "Rota não prevista no teste: " + url.pathname })
+    });
+  });
+}
+
+async function preparePage(page, session, localItems = []) {
+  await page.addInitScript(({ authKey, sessionValue, items }) => {
+    localStorage.setItem("lux18", "1");
+    localStorage.setItem("lux_cookie_consent_v1", JSON.stringify({
+      version: 2,
+      updatedAt: new Date().toISOString(),
+      necessary: true,
+      analytics: false
+    }));
+    localStorage.setItem(authKey, JSON.stringify(sessionValue));
+    localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+    localStorage.removeItem("luxuriosa_carrinho_updated_at");
+  }, { authKey: AUTH_KEY, sessionValue: session, items: localItems });
+}
+
+try {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(15000);
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+
+  const localCartItem = {
+    id: String(localProduct.id),
+    nome: localProduct.nome,
+    preco: localProduct.preco,
+    imagem: localProduct.imagem || "",
+    categoria: localProduct.categoria || "",
+    tamanhos: localProduct.tamanhos || "",
+    quantidade: 1
+  };
+
+  const state = {
+    cart: [{ id: "11", quantidade: 1 }],
+    updatedAt: "2026-12-07T20:00:00.000Z",
+    readRequests: 0,
+    writeRequests: [],
+    refreshRequests: 0,
+    userRequests: [],
+    requireFreshToken: false
+  };
+  await installAccountApiMock(page, state);
+  await preparePage(page, {
+    access_token: "valid-test-access-token",
+    refresh_token: "valid-test-refresh-token",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) + 3600
+  }, [localCartItem]);
+
+  // O carrinho local e o salvo na conta devem ser conciliados sem apagar itens.
+  await page.goto(BASE_URL + "/catalogo/?abrirCarrinho=1", { waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() => Boolean(window.LuxuriosaCarrinho));
+  await page.waitForFunction(() => {
+    const items = window.LuxuriosaCarrinho?.obterItens?.() || [];
+    return items.some(item => String(item.id) === "11") &&
+      items.some(item => String(item.id) === "46");
+  });
+  let items = await page.evaluate(() => window.LuxuriosaCarrinho.obterItens()
+    .map(item => ({ id: String(item.id), quantidade: item.quantidade }))
+    .sort((a, b) => a.id.localeCompare(b.id)));
+  assert.deepEqual(items, [
+    { id: "11", quantidade: 1 },
+    { id: "46", quantidade: 1 }
+  ], "A recuperação deve mesclar o carrinho da conta e o carrinho local.");
+
+  // Uma alteração posterior precisa ser persistida, mesmo sem consentimento analítico.
+  await page.evaluate(product => window.LuxuriosaCarrinho.adicionar(product, 1), localProduct);
+  await waitUntil(() => state.writeRequests.some(snapshot =>
+    snapshot.some(item => String(item.id) === "46" && Number(item.quantidade) === 2)
+  ));
+  assert.ok(state.readRequests >= 1, "A conta autenticada deve ser consultada.");
+  assert.ok(state.userRequests.some(value => value === "Bearer valid-test-access-token"),
+    "A consulta deve usar o token da conta.");
+
+  // A limpeza é persistida. Um reload não pode ressuscitar itens antigos da nuvem.
+  await page.evaluate(() => window.LuxuriosaCarrinho.limpar());
+  await waitUntil(() => state.writeRequests.some(snapshot => snapshot.length === 0));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForFunction(() =>
+    Boolean(window.LuxuriosaCarrinho) &&
+    window.LuxuriosaCarrinho.obterItens().length === 0
+  );
+  assert.equal(await page.locator("#cartCount").textContent(), "0",
+    "Um carrinho vazio salvo na conta deve continuar vazio após recarregar.");
+  assert.deepEqual(pageErrors, [], "A navegação não deve produzir erros JavaScript.");
+
+  // A sessão expirada deve ser renovada antes da leitura do carrinho remoto.
+  const expiredPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  expiredPage.setDefaultTimeout(15000);
+  const expiredState = {
+    cart: [{ id: "11", quantidade: 2 }],
+    updatedAt: "2026-12-07T20:00:00.000Z",
+    readRequests: 0,
+    writeRequests: [],
+    refreshRequests: 0,
+    userRequests: [],
+    requireFreshToken: true
+  };
+  await installAccountApiMock(expiredPage, expiredState);
+  await preparePage(expiredPage, {
+    access_token: "expired-access-token",
+    refresh_token: "expired-refresh-token",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) - 120
+  });
+  await expiredPage.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
+  await expiredPage.waitForFunction(() =>
+    (window.LuxuriosaCarrinho?.obterItens?.() || [])
+      .some(item => String(item.id) === "11" && Number(item.quantidade) === 2)
+  );
+  assert.equal(expiredState.refreshRequests, 1,
+    "A sessão expirada deve solicitar renovação.");
+  assert.ok(expiredState.userRequests.includes("Bearer fresh-access-token"),
+    "A leitura deve prosseguir com o token renovado.");
+  await expiredPage.close();
+
+  console.log(JSON.stringify({
+    ok: true,
+    checks: [
+      "mesclagem entre carrinho local e carrinho da conta",
+      "salvamento autenticado sem consentimento analítico",
+      "persistência da limpeza sem ressuscitar itens",
+      "renovação de sessão expirada"
+    ]
+  }, null, 2));
+} finally {
+  await browser.close();
+}
