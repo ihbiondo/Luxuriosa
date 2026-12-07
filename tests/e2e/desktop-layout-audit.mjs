@@ -277,6 +277,7 @@ async function inspect(page, route, viewport) {
     const pageNavigationElement = document.querySelector(
       "header nav, nav[aria-label*='Navegação']"
     ) || document.querySelector("header") || document.querySelector("main");
+    const accountAccessTabs = document.querySelector('[role="tablist"][aria-label="Acesso"]');
     const pageNavigation = {
       bounds: rect(pageNavigationElement),
       clientWidth: pageNavigationElement?.clientWidth ?? 0,
@@ -347,6 +348,15 @@ async function inspect(page, route, viewport) {
       utilityIcons,
       desktopNavigation,
       pageNavigation,
+      accountAccessTabs: {
+        visible: Boolean(accountAccessTabs && visible(accountAccessTabs)),
+        bounds: rect(accountAccessTabs),
+        items: accountAccessTabs
+          ? [...accountAccessTabs.querySelectorAll("[role='tab']")].filter(visible).map(element =>
+              (element.innerText || element.textContent || "").trim()
+            )
+          : []
+      },
       document: {
         clientWidth: document.documentElement.clientWidth,
         scrollWidth: document.documentElement.scrollWidth,
@@ -458,6 +468,22 @@ try {
             "Os links do menu desktop estão sobrepostos: " + JSON.stringify(navigation.items)
           );
         }
+      } else if (viewport.width >= 1200 && route.path === "/minha-conta/") {
+        /* A rota é aberta sem sessão neste teste: o estado correto exibe as abas
+           públicas de acesso; os links da área pessoal só aparecem autenticados. */
+        assert.ok(measurements.accountAccessTabs.visible,
+          "Minha Conta sem sessão deve exibir as abas de acesso.");
+        assert.deepEqual(measurements.accountAccessTabs.items, ["Entrar", "Criar conta"],
+          "As abas públicas de Minha Conta devem permanecer disponíveis no desktop.");
+        assert.ok(measurements.accountAccessTabs.bounds &&
+          measurements.accountAccessTabs.bounds.width > 0,
+          "As abas de acesso precisam ter dimensões válidas no desktop.");
+        assert.ok(
+          measurements.document.scrollWidth <= measurements.document.clientWidth + 1,
+          "Minha Conta apresenta rolagem horizontal no desktop."
+        );
+        assert.equal(measurements.visibleViewportOverflows.length, 0,
+          "Minha Conta tem elementos fora da viewport desktop.");
       } else if (viewport.width >= 1200) {
         const navigation = measurements.pageNavigation;
         assert.ok(navigation.bounds && navigation.bounds.width > 0,
