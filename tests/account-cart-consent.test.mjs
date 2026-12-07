@@ -53,6 +53,6 @@ test("a autorização para recuperar o carrinho não é confundida com analytics
   assert.ok(account.includes("CONTACT_MARKETING_CONSENT_VERSION"));
   assert.ok(account.includes("ACCOUNT_CONSENT_VERSION"));
   assert.ok(cart.includes("consultarConsentimentoCarrinho(userId)"));
-  assert.match(privacy, /separada do\\s+aceite de estatísticas/);
+  assert.match(privacy, /separada do\s+aceite de estatísticas/);
   assert.ok(privacy.includes("autorização para mensagens promocionais"));
 });
