@@ -16,6 +16,7 @@
     "luxuriosa_carrinho";
   var RECEBIMENTO_STORAGE_KEY = "luxuriosa_recebimento";
   var LOCAL_UPDATED_AT_KEY = STORAGE_KEY + "_updated_at";
+  var LOCAL_DIRTY_KEY = STORAGE_KEY + "_account_dirty";
   var SUPABASE_URL = "https://byiykxfugvxuowueuxca.supabase.co";
   var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LaMbeWQ1PNANEQ85SD_35Q_wDzswy8y";
   var CUSTOMER_CART_REST_URL = SUPABASE_URL + "/rest/v1/customer_carts";
@@ -206,7 +207,7 @@
 
       if (preservarTimestamp !== true) {
         cartMutationVersion += 1;
-        localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(Date.now()));
+        localStorage.setItem(LOCAL_DIRTY_KEY, "1");
         agendarSalvamentoCarrinhoDaConta();
       }
 
@@ -348,9 +349,12 @@
 
 
   function salvarCarrinhoNaConta(userId, items) {
+    var normalizedItems = itensMinimosDaConta(items);
+    var snapshotKey = JSON.stringify(normalizedItems);
+    var mutationVersionAtSave = cartMutationVersion;
     var payload = {
       user_id: userId,
-      items: itensMinimosDaConta(items)
+      items: normalizedItems
     };
 
     accountCartWriteChain = accountCartWriteChain.catch(function () {}).then(function () {
@@ -372,6 +376,12 @@
         var updatedAt = Array.isArray(rows) && rows[0] ? Date.parse(rows[0].updated_at || "") : 0;
         if (updatedAt) {
           try { localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(updatedAt)); } catch (_) {}
+        }
+        if (
+          cartMutationVersion === mutationVersionAtSave &&
+          JSON.stringify(itensMinimosDaConta(carrinho)) === snapshotKey
+        ) {
+          try { localStorage.removeItem(LOCAL_DIRTY_KEY); } catch (_) {}
         }
         return { ok: true, updatedAt: updatedAt || 0 };
       });
@@ -456,16 +466,6 @@
   }
 
 
-  function carrinhosEquivalentes(first, second) {
-    function key(items) {
-      return itensMinimosDaConta(items).map(function (item) {
-        return [item.id, item.quantidade, item.kit_variant_id || ""].join("|");
-      }).sort().join(";");
-    }
-    return key(first) === key(second);
-  }
-
-
   function mesclarCarrinhos(localItems, accountItems) {
     var merged = localItems.map(function (item) {
       return Object.assign({}, item);
@@ -482,9 +482,10 @@
 
       var sameVariant = String(existing.kit_variant_id || "") === String(remoteItem.kit_variant_id || "");
       if (!VARIABLE_DICE_KIT_IDS.has(String(existing.id)) || sameVariant) {
-        existing.quantidade = Math.min(
-          Number(existing.quantidade || 0) + Number(remoteItem.quantidade || 0),
-          MAX_QUANTIDADE
+        /* O mesmo item presente nas duas cópias não deve dobrar a quantidade. */
+        existing.quantidade = Math.max(
+          Number(existing.quantidade || 0),
+          Number(remoteItem.quantidade || 0)
         );
       }
       /* Variantes diferentes do mesmo kit não são somadas nem misturadas.
@@ -518,6 +519,17 @@
         if (!Array.isArray(rows)) return { skipped: true };
         var remote = rows.length ? rows[0] : null;
         var localItems = carrinho.slice();
+        var localUpdatedAt = 0;
+        try {
+          localUpdatedAt = Number(localStorage.getItem(LOCAL_UPDATED_AT_KEY)) || 0;
+        } catch (_) {}
+        var localDirty = false;
+        try {
+          localDirty = localStorage.getItem(LOCAL_DIRTY_KEY) === "1";
+        } catch (_) {}
+        /* Carrinhos criados antes da sincronização por conta são tratados como
+           carrinhos de visitante e mesclados na primeira autenticação. */
+        if (!localDirty && !localUpdatedAt && localItems.length) localDirty = true;
 
         if (!remote) {
           if (localItems.length) {
@@ -528,52 +540,47 @@
           return { restored: false, saved: false };
         }
 
-        var localUpdatedAt = 0;
-        try {
-          localUpdatedAt = Number(localStorage.getItem(LOCAL_UPDATED_AT_KEY)) || 0;
-        } catch (_) {}
-        var remoteUpdatedAt = Date.parse(remote.updated_at || "") || 0;
-
-        /* O snapshot remoto mais novo, inclusive vazio, representa uma limpeza
-           feita em outro dispositivo e não deve ressuscitar itens antigos. */
-        if (remoteUpdatedAt && localUpdatedAt && localUpdatedAt > remoteUpdatedAt) {
-          return salvarCarrinhoNaConta(userId, localItems).then(function () {
-            return { restored: false, keptLocal: true };
-          });
+        if (!Array.isArray(remote.items)) {
+          throw new Error("O carrinho salvo na conta possui um formato inválido.");
         }
 
+        var remoteUpdatedAt = Date.parse(remote.updated_at || "") || 0;
         var mutationVersionAtSnapshot = cartMutationVersion;
+
         return buscarCatalogoParaRestauracao().then(function (products) {
           var accountItems = montarCarrinhoDaConta(remote.items, products);
+
           if (cartMutationVersion !== mutationVersionAtSnapshot) {
             localItems = carrinho.slice();
-            try {
-              localUpdatedAt = Number(localStorage.getItem(LOCAL_UPDATED_AT_KEY)) || 0;
-            } catch (_) {}
-            if (localUpdatedAt && remoteUpdatedAt && localUpdatedAt > remoteUpdatedAt) {
-              return salvarCarrinhoNaConta(userId, localItems).then(function () {
-                return { restored: false, keptLocal: true };
-              });
+            localDirty = true;
+          }
+
+          if (localDirty) {
+            if (localItems.length) {
+              carrinho = mesclarCarrinhos(localItems, accountItems);
+            } else {
+              /* Uma limpeza local ainda não sincronizada também é uma alteração. */
+              carrinho = [];
             }
-          }
-          if (!accountItems.length && !localItems.length) {
-            carrinho = [];
-            salvar(true);
+            salvar();
             renderizar();
-            try { localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(remoteUpdatedAt || Date.now())); } catch (_) {}
-            return { restored: false, saved: false };
+            return {
+              restored: accountItems.length > 0,
+              merged: localItems.length > 0 && accountItems.length > 0,
+              itemCount: quantidadeTotal()
+            };
           }
 
-          if (localItems.length && !localUpdatedAt &&
-              !carrinhosEquivalentes(localItems, accountItems)) {
-            carrinho = mesclarCarrinhos(localItems, accountItems);
-          } else {
-            carrinho = accountItems;
-          }
-
-          salvar();
+          /* O estado da conta vence cópias locais já sincronizadas, inclusive
+             snapshots vazios; assim, uma limpeza noutro dispositivo persiste. */
+          carrinho = accountItems;
+          salvar(true);
+          try {
+            if (remoteUpdatedAt) localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(remoteUpdatedAt));
+            localStorage.removeItem(LOCAL_DIRTY_KEY);
+          } catch (_) {}
           renderizar();
-          return { restored: true, itemCount: quantidadeTotal() };
+          return { restored: accountItems.length > 0, itemCount: quantidadeTotal() };
         });
       });
     }).catch(function (erro) {
