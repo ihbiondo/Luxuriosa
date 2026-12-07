@@ -1574,14 +1574,8 @@ input:focus,select:focus{border-color:#d4af7c;box-shadow:0 0 0 3px rgba(212,175,
         if (failure) throw failure.error;
 
         if (!$("accountCartSyncConsent").checked) {
-          const { data: currentUser } = await supabase.auth.getUser();
-          if (currentUser.user) {
-            const { error: deleteCartError } = await supabase
-              .from("customer_carts")
-              .delete()
-              .eq("user_id", currentUser.user.id);
-            if (deleteCartError) throw deleteCartError;
-          }
+          const { error: deleteCartError } = await supabase.rpc("delete_my_customer_cart");
+          if (deleteCartError) throw deleteCartError;
         }
 
         message("Suas autorizações foram atualizadas. Ao revogar o salvamento do carrinho, a cópia da conta é apagada; o carrinho local continua disponível neste navegador.");
