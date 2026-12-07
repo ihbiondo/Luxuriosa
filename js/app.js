@@ -121,7 +121,7 @@
         '</span><span>Loja</span>',
       '</a>',
       '<details class="nav-submenu nav-store-submenu" open>',
-        '<summary>Categorias da loja</summary>',
+        '<summary>Categorias do catálogo</summary>',
         '<div class="nav-store-grid">',
         '<a href="/catalogo/gels-e-estimulantes/">Géis e estimulantes</a>',
         '<a href="/catalogo/vibradores-e-masturbadores/">Vibradores e masturbadores</a>',
