@@ -26,6 +26,8 @@
   var accountCartSaveTimer = null;
   var accountCartWriteChain = Promise.resolve();
   var cartMutationVersion = 0;
+  var accountCartSyncReady = false;
+  var accountCartPendingSave = false;
 
   var FALLBACK_WHATSAPP =
     "5514996355924";
@@ -448,14 +450,23 @@
 
   function agendarSalvamentoCarrinhoDaConta() {
     if (!obterTokenAcessoConta()) return;
+    if (!accountCartSyncReady) {
+      accountCartPendingSave = true;
+      return;
+    }
     if (accountCartSaveTimer !== null) window.clearTimeout(accountCartSaveTimer);
     accountCartSaveTimer = window.setTimeout(function () {
       accountCartSaveTimer = null;
       obterUsuarioConta().then(function (userId) {
         if (!userId) return;
+        var owner = obterProprietarioCarrinhoLocal();
+        if (owner && owner !== userId) return sincronizarCarrinhoDaConta();
         return consultarConsentimentoCarrinho(userId).then(function (granted) {
           if (!granted) return { skipped: true, consentRequired: true };
-          return salvarCarrinhoNaConta(userId, carrinho.slice());
+          return salvarCarrinhoNaConta(userId, carrinho.slice()).then(function (result) {
+            definirProprietarioCarrinhoLocal(userId);
+            return result;
+          });
         });
       }).catch(function (erro) {
         console.warn("Luxuriosa: sincronização do carrinho da conta indisponível.", erro);
@@ -554,7 +565,7 @@
   }
 
 
-  function sincronizarCarrinhoDaConta() {
+  function sincronizarCarrinhoDaContaInterna() {
     if (!obterTokenAcessoConta()) {
       /* Não deixa o carrinho pessoal exposto depois que a conta sai do navegador. */
       if (obterProprietarioCarrinhoLocal()) limparCarrinhoLocalVinculado();
@@ -665,6 +676,26 @@
     }).catch(function (erro) {
       console.warn("Luxuriosa: não foi possível recuperar o carrinho da conta.", erro);
       return { error: true };
+    });
+  }
+
+
+  function sincronizarCarrinhoDaConta() {
+    accountCartSyncReady = false;
+    return sincronizarCarrinhoDaContaInterna().then(function (result) {
+      accountCartSyncReady = true;
+      if (accountCartPendingSave) {
+        accountCartPendingSave = false;
+        agendarSalvamentoCarrinhoDaConta();
+      }
+      return result;
+    }).catch(function (erro) {
+      accountCartSyncReady = true;
+      if (accountCartPendingSave) {
+        accountCartPendingSave = false;
+        agendarSalvamentoCarrinhoDaConta();
+      }
+      throw erro;
     });
   }
 
