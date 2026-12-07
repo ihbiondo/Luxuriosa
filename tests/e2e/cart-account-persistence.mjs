@@ -100,6 +100,14 @@ async function installAccountApiMock(page, state) {
 
     if (url.pathname === "/rest/v1/customer_carts" && request.method() === "GET") {
       state.readRequests += 1;
+      if (state.failCartRead === true) {
+        return route.fulfill({
+          status: 503,
+          headers,
+          contentType: "application/json",
+          body: JSON.stringify({ message: "Serviço temporariamente indisponível." })
+        });
+      }
       return route.fulfill({
         status: 200,
         headers,
@@ -344,6 +352,47 @@ try {
   );
   await signedOutPage.close();
 
+  // Se a leitura remota falhar, uma alteração local não pode sobrescrever
+  // o snapshot existente sem reconciliação.
+  const failedReadPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  failedReadPage.setDefaultTimeout(15000);
+  const failedReadState = {
+    cart: [{ id: "11", quantidade: 2 }],
+    updatedAt: "2026-12-07T20:00:00.000Z",
+    readRequests: 0,
+    writeRequests: [],
+    refreshRequests: 0,
+    userRequests: [],
+    requireFreshToken: false,
+    cartSyncConsent: true,
+    consentReads: 0,
+    failCartRead: true
+  };
+  await installAccountApiMock(failedReadPage, failedReadState);
+  await preparePage(failedReadPage, {
+    access_token: "valid-test-access-token",
+    refresh_token: "valid-test-refresh-token",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) + 3600
+  }, [localCartItem]);
+  await failedReadPage.goto(BASE_URL + "/catalogo/", { waitUntil: "domcontentloaded" });
+  await failedReadPage.waitForFunction(() =>
+    Boolean(window.LuxuriosaCarrinho) &&
+    window.LuxuriosaCarrinho.obterItens().some(item => String(item.id) === "46")
+  );
+  await waitUntil(() => failedReadState.readRequests > 0);
+  await failedReadPage.waitForTimeout(500);
+  await failedReadPage.evaluate(product => window.LuxuriosaCarrinho.adicionar(product, 1), localProduct);
+  await failedReadPage.waitForTimeout(1000);
+  assert.equal(failedReadState.writeRequests.length, 0,
+    "Uma falha de leitura remota não pode causar sobrescrita do carrinho da conta.");
+  assert.ok(await failedReadPage.evaluate(() =>
+    window.LuxuriosaCarrinho.obterItens().some(item =>
+      String(item.id) === "46" && Number(item.quantidade) === 2
+    )
+  ), "O carrinho local deve continuar funcional quando a nuvem estiver indisponível.");
+  await failedReadPage.close();
+
   // A sessão expirada deve ser renovada antes da leitura do carrinho remoto.
   const expiredPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
   expiredPage.setDefaultTimeout(15000);
@@ -386,6 +435,7 @@ try {
       "sem consentimento a sincronização remota é bloqueada",
       "troca de conta não mistura nem transfere carrinhos",
       "sessão encerrada limpa a cópia local vinculada à conta",
+      "falha de leitura remota não sobrescreve a cópia da conta",
       "renovação de sessão expirada"
     ]
   }, null, 2));
