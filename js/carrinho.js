@@ -21,7 +21,6 @@
   var CUSTOMER_CART_REST_URL = SUPABASE_URL + "/rest/v1/customer_carts";
   var CUSTOMER_AUTH_STORAGE_KEY = "sb-byiykxfugvxuowueuxca-auth-token";
   var accountCartSaveTimer = null;
-  var accountCartUserId = "";
 
   var FALLBACK_WHATSAPP =
     "5514996355924";
@@ -256,7 +255,6 @@
       return response.json();
     }).then(function (user) {
       if (!user || typeof user.id !== "string") return null;
-      accountCartUserId = user.id;
       return user.id;
     });
   }
