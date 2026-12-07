@@ -243,6 +243,18 @@ try {
   await page.waitForFunction(() =>
     localStorage.getItem("luxuriosa_carrinho_account_dirty") !== "1"
   );
+  const clearedBeforeReload = await page.evaluate(() => ({
+    items: window.LuxuriosaCarrinho.obterItens(),
+    storage: localStorage.getItem("luxuriosa_carrinho"),
+    owner: localStorage.getItem("luxuriosa_carrinho_account_owner"),
+    dirty: localStorage.getItem("luxuriosa_carrinho_account_dirty")
+  }));
+  console.log("CART_CLEAR_BEFORE_RELOAD", JSON.stringify({
+    local: clearedBeforeReload,
+    remote: state.cart,
+    writes: state.writeRequests,
+    reads: state.readRequests
+  }));
   await page.reload({ waitUntil: "domcontentloaded" });
   try {
     await page.waitForFunction(() =>
@@ -260,6 +272,13 @@ try {
       dirty: localStorage.getItem("luxuriosa_carrinho_account_dirty"),
       updatedAt: localStorage.getItem("luxuriosa_carrinho_updated_at")
     }));
+    diagnostic.mockRemote = {
+      cart: state.cart,
+      writeRequests: state.writeRequests,
+      readRequests: state.readRequests,
+      userRequests: state.userRequests,
+      consentReads: state.consentReads
+    };
     throw new Error("Carrinho vazio não foi restaurado após reload: " +
       JSON.stringify(diagnostic) + " | " + error.message);
   }
