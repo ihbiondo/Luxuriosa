@@ -15,6 +15,13 @@
   var STORAGE_KEY =
     "luxuriosa_carrinho";
   var RECEBIMENTO_STORAGE_KEY = "luxuriosa_recebimento";
+  var LOCAL_UPDATED_AT_KEY = STORAGE_KEY + "_updated_at";
+  var SUPABASE_URL = "https://byiykxfugvxuowueuxca.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LaMbeWQ1PNANEQ85SD_35Q_wDzswy8y";
+  var CUSTOMER_CART_REST_URL = SUPABASE_URL + "/rest/v1/customer_carts";
+  var CUSTOMER_AUTH_STORAGE_KEY = "sb-byiykxfugvxuowueuxca-auth-token";
+  var accountCartSaveTimer = null;
+  var accountCartUserId = "";
 
   var FALLBACK_WHATSAPP =
     "5514996355924";
@@ -187,16 +194,20 @@
      STORAGE
      ======================================================= */
 
-  function salvar() {
+  function salvar(preservarTimestamp) {
 
     try {
 
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify(
-          carrinho
-        )
+        JSON.stringify(carrinho)
       );
+
+      if (preservarTimestamp !== true) {
+        localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(Date.now()));
+        agendarSalvamentoCarrinhoDaConta();
+      }
+
       if (window.LuxuriosaInteligencia && typeof window.LuxuriosaInteligencia.registrarCarrinho === "function") {
         window.LuxuriosaInteligencia.registrarCarrinho(carrinho);
       }
@@ -210,6 +221,270 @@
 
     }
 
+  }
+
+
+  function obterTokenAcessoConta() {
+    try {
+      var raw = localStorage.getItem(CUSTOMER_AUTH_STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      return parsed && parsed.access_token ? parsed.access_token : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+
+  function cabecalhosConta(token, json) {
+    var headers = {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      authorization: "Bearer " + token
+    };
+    if (json) headers["content-type"] = "application/json";
+    return headers;
+  }
+
+
+  function obterUsuarioConta(token) {
+    if (!token) return Promise.resolve(null);
+    return fetch(SUPABASE_URL + "/auth/v1/user", {
+      method: "GET",
+      headers: cabecalhosConta(token, false),
+      cache: "no-store"
+    }).then(function (response) {
+      if (!response.ok) return null;
+      return response.json();
+    }).then(function (user) {
+      if (!user || typeof user.id !== "string") return null;
+      accountCartUserId = user.id;
+      return user.id;
+    });
+  }
+
+
+  function itensMinimosDaConta(items) {
+    return (Array.isArray(items) ? items : []).slice(0, 80).map(function (item) {
+      var id = item && item.id != null ? String(item.id).trim() : "";
+      var quantity = Math.floor(Number(item && item.quantidade));
+      if (!id || !Number.isFinite(quantity) || quantity < 1) return null;
+      var result = {
+        id: id.slice(0, 100),
+        quantidade: Math.min(quantity, MAX_QUANTIDADE)
+      };
+      if (VARIABLE_DICE_KIT_IDS.has(result.id) && DICE_VARIANTS[String(item.kit_variant_id || "")]) {
+        result.kit_variant_id = String(item.kit_variant_id);
+      }
+      return result;
+    }).filter(Boolean);
+  }
+
+
+  function salvarCarrinhoNaConta(userId, token, items) {
+    var payload = {
+      user_id: userId,
+      items: itensMinimosDaConta(items),
+      updated_at: new Date().toISOString()
+    };
+    return fetch(CUSTOMER_CART_REST_URL + "?on_conflict=user_id", {
+      method: "POST",
+      headers: Object.assign(cabecalhosConta(token, true), {
+        prefer: "resolution=merge-duplicates,return=minimal"
+      }),
+      body: JSON.stringify(payload),
+      cache: "no-store"
+    }).then(function (response) {
+      if (!response.ok) {
+        return response.text().then(function (detail) {
+          throw new Error("Não foi possível sincronizar o carrinho da conta (" + response.status + "). " + detail.slice(0, 180));
+        });
+      }
+      return { ok: true };
+    });
+  }
+
+
+  function agendarSalvamentoCarrinhoDaConta() {
+    if (!obterTokenAcessoConta()) return;
+    if (accountCartSaveTimer !== null) window.clearTimeout(accountCartSaveTimer);
+    accountCartSaveTimer = window.setTimeout(function () {
+      accountCartSaveTimer = null;
+      var token = obterTokenAcessoConta();
+      if (!token) return;
+      var snapshot = carrinho.slice();
+      obterUsuarioConta(token).then(function (userId) {
+        if (!userId) return;
+        return salvarCarrinhoNaConta(userId, token, snapshot);
+      }).catch(function (erro) {
+        console.warn("Luxuriosa: sincronização do carrinho da conta indisponível.", erro);
+      });
+    }, 650);
+  }
+
+
+  function buscarCatalogoParaRestauracao() {
+    return fetch("/data/produtos.json", { cache: "no-cache" }).then(function (response) {
+      if (!response.ok) throw new Error("Catálogo indisponível para recuperar o carrinho.");
+      return response.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.produtos)) throw new Error("Formato do catálogo inválido.");
+      return data.produtos;
+    });
+  }
+
+
+  function montarCarrinhoDaConta(items, products) {
+    var acumulados = [];
+    (Array.isArray(items) ? items : []).slice(0, 80).forEach(function (raw) {
+      if (!raw || raw.id == null) return;
+      var id = String(raw.id).trim();
+      var quantidade = Math.floor(Number(raw.quantidade));
+      if (!id || !Number.isFinite(quantidade) || quantidade < 1) return;
+      quantidade = Math.min(quantidade, MAX_QUANTIDADE);
+
+      var existing = acumulados.find(function (item) {
+        return item.id === id;
+      });
+      if (existing) {
+        if (!VARIABLE_DICE_KIT_IDS.has(id) ||
+            String(existing.kit_variant_id || "") === String(raw.kit_variant_id || "")) {
+          existing.quantidade = Math.min(existing.quantidade + quantidade, MAX_QUANTIDADE);
+        }
+        return;
+      }
+
+      var product = products.find(function (candidate) {
+        return candidate && String(candidate.id) === id;
+      });
+      var variantId = String(raw.kit_variant_id || "");
+      var item = normalizarItem({
+        id: id,
+        nome: product ? product.nome : "Produto fora do catálogo",
+        preco: product ? product.preco : 0,
+        precoRegular: product ? product.precoAntigo : null,
+        imagem: product ? product.imagem : "",
+        categoria: product ? product.categoria : "",
+        tamanhos: product ? product.tamanhos : "",
+        quantidade: quantidade,
+        kit_variant_id: variantId,
+        indisponivel: !product || product.esgotado === true || product.sobConsulta === true,
+        motivoIndisponibilidade: !product
+          ? "Este produto não está mais no catálogo. Remova-o para continuar."
+          : product.esgotado
+            ? "Produto marcado como esgotado. Remova-o ou confirme a reposição no WhatsApp."
+            : product.sobConsulta
+              ? "Produto disponível somente sob consulta. Remova-o e consulte pelo botão do catálogo."
+              : ""
+      });
+      if (item) acumulados.push(item);
+    });
+    return acumulados;
+  }
+
+
+  function carrinhosEquivalentes(first, second) {
+    function key(items) {
+      return itensMinimosDaConta(items).map(function (item) {
+        return [item.id, item.quantidade, item.kit_variant_id || ""].join("|");
+      }).sort().join(";");
+    }
+    return key(first) === key(second);
+  }
+
+
+  function mesclarCarrinhos(localItems, accountItems) {
+    var merged = localItems.map(function (item) {
+      return Object.assign({}, item);
+    });
+
+    accountItems.forEach(function (remoteItem) {
+      var existing = merged.find(function (item) {
+        return String(item.id) === String(remoteItem.id);
+      });
+      if (!existing) {
+        merged.push(Object.assign({}, remoteItem));
+        return;
+      }
+
+      var sameVariant = String(existing.kit_variant_id || "") === String(remoteItem.kit_variant_id || "");
+      if (!VARIABLE_DICE_KIT_IDS.has(String(existing.id)) || sameVariant) {
+        existing.quantidade = Math.min(
+          Number(existing.quantidade || 0) + Number(remoteItem.quantidade || 0),
+          MAX_QUANTIDADE
+        );
+      }
+      /* Variantes diferentes do mesmo kit não são somadas nem misturadas.
+         Mantemos a escolha já presente no navegador atual. */
+    });
+
+    return merged;
+  }
+
+
+  function sincronizarCarrinhoDaConta() {
+    var token = obterTokenAcessoConta();
+    if (!token) return Promise.resolve({ skipped: true });
+
+    return obterUsuarioConta(token).then(function (userId) {
+      if (!userId) return { skipped: true };
+
+      var query = "?select=user_id,items,updated_at&user_id=eq." +
+        encodeURIComponent(userId) + "&limit=1";
+      return fetch(CUSTOMER_CART_REST_URL + query, {
+        method: "GET",
+        headers: cabecalhosConta(token, false),
+        cache: "no-store"
+      }).then(function (response) {
+        if (!response.ok) {
+          return response.text().then(function (detail) {
+            throw new Error("Não foi possível consultar o carrinho da conta (" + response.status + "). " + detail.slice(0, 180));
+          });
+        }
+        return response.json();
+      }).then(function (rows) {
+        var remote = Array.isArray(rows) && rows.length ? rows[0] : null;
+        var localItems = carrinho.slice();
+
+        if (!remote || !Array.isArray(remote.items) || !remote.items.length) {
+          if (localItems.length) {
+            return salvarCarrinhoNaConta(userId, token, localItems).then(function () {
+              return { restored: false, saved: true };
+            });
+          }
+          return { restored: false, saved: false };
+        }
+
+        return buscarCatalogoParaRestauracao().then(function (products) {
+          var accountItems = montarCarrinhoDaConta(remote.items, products);
+          if (!accountItems.length) return { restored: false, saved: false };
+
+          var localUpdatedAt = 0;
+          try {
+            localUpdatedAt = Number(localStorage.getItem(LOCAL_UPDATED_AT_KEY)) || 0;
+          } catch (_) {}
+          var remoteUpdatedAt = Date.parse(remote.updated_at || "") || 0;
+
+          if (localItems.length && localUpdatedAt && localUpdatedAt > remoteUpdatedAt) {
+            return salvarCarrinhoNaConta(userId, token, localItems).then(function () {
+              return { restored: false, keptLocal: true };
+            });
+          }
+
+          if (localItems.length && !localUpdatedAt && !carrinhosEquivalentes(localItems, accountItems)) {
+            carrinho = mesclarCarrinhos(localItems, accountItems);
+          } else {
+            carrinho = accountItems;
+          }
+
+          /* Marca a cópia local e reconcilia o resultado no registro da conta. */
+          salvar();
+          renderizar();
+          return { restored: true, itemCount: quantidadeTotal() };
+        });
+      });
+    }).catch(function (erro) {
+      console.warn("Luxuriosa: não foi possível recuperar o carrinho da conta.", erro);
+      return { error: true };
+    });
   }
 
 
@@ -396,7 +671,7 @@
         }
       });
 
-      salvar();
+      salvar(true);
 
     } catch (erro) {
 
@@ -1946,14 +2221,17 @@
       window.LuxuriosaInteligencia.registrarCarrinho(carrinho);
     }
 
-    /* Abre o carrinho quando o cliente chega de uma página de produto. */
-    try {
-      if (new URLSearchParams(window.location.search).get("abrirCarrinho") === "1") {
-        abrirCarrinho();
+    /* Primeiro recupera o carrinho da conta; só depois abre o painel por URL. */
+    sincronizarCarrinhoDaConta().then(function () {
+      renderizar();
+      try {
+        if (new URLSearchParams(window.location.search).get("abrirCarrinho") === "1") {
+          abrirCarrinho();
+        }
+      } catch (erro) {
+        console.warn("Luxuriosa: não foi possível interpretar a abertura automática do carrinho.", erro);
       }
-    } catch (erro) {
-      console.warn("Luxuriosa: não foi possível interpretar a abertura automática do carrinho.", erro);
-    }
+    });
 
   }
 
