@@ -22,6 +22,7 @@
   var CUSTOMER_AUTH_STORAGE_KEY = "sb-byiykxfugvxuowueuxca-auth-token";
   var accountCartSaveTimer = null;
   var accountCartWriteChain = Promise.resolve();
+  var cartMutationVersion = 0;
 
   var FALLBACK_WHATSAPP =
     "5514996355924";
@@ -204,6 +205,7 @@
       );
 
       if (preservarTimestamp !== true) {
+        cartMutationVersion += 1;
         localStorage.setItem(LOCAL_UPDATED_AT_KEY, String(Date.now()));
         agendarSalvamentoCarrinhoDaConta();
       }
@@ -540,8 +542,20 @@
           });
         }
 
+        var mutationVersionAtSnapshot = cartMutationVersion;
         return buscarCatalogoParaRestauracao().then(function (products) {
           var accountItems = montarCarrinhoDaConta(remote.items, products);
+          if (cartMutationVersion !== mutationVersionAtSnapshot) {
+            localItems = carrinho.slice();
+            try {
+              localUpdatedAt = Number(localStorage.getItem(LOCAL_UPDATED_AT_KEY)) || 0;
+            } catch (_) {}
+            if (localUpdatedAt && remoteUpdatedAt && localUpdatedAt > remoteUpdatedAt) {
+              return salvarCarrinhoNaConta(userId, localItems).then(function () {
+                return { restored: false, keptLocal: true };
+              });
+            }
+          }
           if (!accountItems.length && !localItems.length) {
             carrinho = [];
             salvar(true);
