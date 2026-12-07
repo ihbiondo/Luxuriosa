@@ -685,3 +685,23 @@
 
 
 /* Minha conta permanece como item normal da navegação desktop e mobile. */
+
+
+/* Minha conta — cor neutra da identidade principal, sem tonalidade lilás.
+   O lilás permanece reservado às telas do portal/login. */
+@media (max-width: 1199px) {
+  .navlinks .nav-drawer-account-area > .nav-account-primary,
+  .navlinks .nav-drawer-account-area > .nav-account-primary:visited {
+    color: #F5EEE9 !important;
+  }
+
+  .navlinks .nav-drawer-account-area > .nav-account-primary .nav-link-icon {
+    color: var(--gold) !important;
+  }
+
+  .navlinks .nav-drawer-account-area > .nav-account-primary:hover,
+  .navlinks .nav-drawer-account-area > .nav-account-primary:focus-visible {
+    color: var(--gold) !important;
+    background: rgba(139, 30, 63, .16) !important;
+  }
+}
