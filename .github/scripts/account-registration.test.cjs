@@ -27,7 +27,7 @@ test("a conta exibe cadastro simplificado e acesso ao histórico", () => {
   }
   assert.ok(!html.includes('id="username"'), "Usuário não é exigido no cadastro simplificado.");
   assert.ok(!html.includes('id="phone"'), "WhatsApp não é exigido no cadastro simplificado.");
-  assert.ok(html.includes('class="account-orders-link" href="/meus-pedidos/"'));
+  assert.ok(html.includes('<a href="/meus-pedidos/">') && html.includes('<strong>Minhas compras</strong>'));
 });
 
 test("o histórico de compras exige sessão e direciona visitantes ao cadastro real", () => {
