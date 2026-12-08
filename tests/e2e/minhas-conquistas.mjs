@@ -618,7 +618,8 @@ try {
   const accountTheme = await pageA.evaluate(() => ({
     colorScheme: getComputedStyle(document.documentElement).colorScheme,
     wine: getComputedStyle(document.querySelector("#signedInArea .account-home .tile-icon")).color,
-    primary: getComputedStyle(document.querySelector("#signedInArea .primary")).backgroundColor
+    primary: getComputedStyle(document.querySelector("#signedInArea .primary")).backgroundColor,
+    logoFilter: getComputedStyle(document.querySelector(".brand-logo img")).filter
   }));
   assert.equal(accountTheme.colorScheme, "light",
     "Minha Conta autenticada deve usar superfície clara.");
@@ -626,6 +627,8 @@ try {
     "Os ícones de navegação da conta devem usar o vinho Luxuriosa.");
   assert.equal(accountTheme.primary, "rgb(139, 30, 63)",
     "Os botões principais da conta devem usar o vinho Luxuriosa.");
+  assert.notEqual(accountTheme.logoFilter, "none",
+    "O logotipo claro precisa receber contraste adequado no fundo claro da conta.");
   await pageA.setViewportSize({ width: 390, height: 844 });
   await assertNoHorizontalOverflow(pageA, "Minha Conta autenticada em 390 px");
   await captureScreenshot(pageA, "minha-conta-autenticada-mobile-390");
