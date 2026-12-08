@@ -274,9 +274,14 @@ async function inspect(page, route, viewport) {
       : [];
     const accountUtility = document.querySelector("header .nav-right > .account-trigger");
     const burger = document.querySelector("header .nav-right > .burger");
-    const pageNavigationElement = document.querySelector(
+    // Prioriza apenas navegações visíveis. Na área de conta de visitantes,
+    // a navegação account-home existe no DOM, mas fica corretamente oculta até o login.
+    const visibleNavigationCandidate = [...document.querySelectorAll(
       "header nav, nav[aria-label*='Navegação']"
-    ) || document.querySelector("header") || document.querySelector("main");
+    )].find(element => visible(element) &&
+      [...element.querySelectorAll("a[href]")].some(visible));
+    const pageNavigationElement = visibleNavigationCandidate ||
+      document.querySelector("header") || document.querySelector("main");
     const pageNavigation = {
       bounds: rect(pageNavigationElement),
       clientWidth: pageNavigationElement?.clientWidth ?? 0,
