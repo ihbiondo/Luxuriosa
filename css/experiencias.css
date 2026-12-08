@@ -727,3 +727,31 @@ body{
 .journey-portal{color:#8B1E3F!important}
 .footer{border-top-color:rgba(240,120,152,.23)!important}
 .footer a:last-child{color:#F7D7D9!important}
+
+
+/* Busca e filtros em vinho/rosa — elimina o último roxo residual. */
+.search{
+  border-color:rgba(240,120,152,.42)!important;
+  background:linear-gradient(135deg,#2A111A,#1A0C11)!important;
+  color:#F07898!important;
+}
+.search input{
+  color:#FFF4F6!important;
+  background:transparent!important;
+}
+.search input::placeholder{color:#D4B8C1!important}
+.filters button{
+  border-color:rgba(240,120,152,.30)!important;
+  color:#F7D7D9!important;
+}
+.filters button:hover,.filters button.active{
+  border-color:#F07898!important;
+  background:rgba(139,30,63,.34)!important;
+  color:#FFFFFF!important;
+}
+.filters button span{color:#D4AF7C!important}
+.section-label{
+  border-color:rgba(240,120,152,.55)!important;
+  background:rgba(139,30,63,.18)!important;
+  color:#FFE0E8!important;
+}
