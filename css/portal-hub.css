@@ -22,7 +22,7 @@
   box-shadow:0 4px 22px rgba(44,22,30,.045);
   backdrop-filter:blur(12px);
 }
-#portalApp .brand img{width:132px;max-height:48px}
+#portalApp .brand img{width:132px;max-height:48px;filter:brightness(0) saturate(100%) invert(16%) sepia(48%) saturate(2600%) hue-rotate(310deg) brightness(91%) contrast(102%)}
 #portalApp .desktop-nav{gap:clamp(18px,2.5vw,34px)}
 #portalApp .desktop-nav a{
   position:relative;
