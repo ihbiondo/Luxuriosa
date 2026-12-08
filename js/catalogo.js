@@ -275,14 +275,11 @@
       imagemPrincipal.style.width = "100%";
       imagemPrincipal.style.maxWidth = "100%";
       imagemPrincipal.style.height = "100%";
-      var produtoEhLingerie = produto.categoria === "Lingerie" ||
-        produto.tipoProduto === "Lingerie";
       /*
-       * Na vitrine, a imagem deve ocupar todo o quadro do card.
-       * O object-fit: cover elimina as faixas vazias; a foto original
-       * permanece intacta e pode receber foco personalizado pelo JSON.
+       * Na vitrine, a imagem ocupa todo o quadro do card.
+       * O object-fit: cover evita faixas vazias sem alterar o arquivo original.
        */
-      imagemPrincipal.style.objectFit = "contain";
+      imagemPrincipal.style.objectFit = "cover";
       imagemPrincipal.style.objectPosition = "center center";
       container.appendChild(imagemPrincipal);
       imagemPrincipal.onerror = function () {
@@ -867,8 +864,13 @@
        IMAGEM
        ===================================================== */
 
-    /* Todos os produtos usam o mesmo quadro visual no catálogo. */
-    var imagem = criarElemento("div", "product-img");
+    /* Lingerie recebe quadro vertical; os demais produtos mantêm o quadro quadrado. */
+    var produtoEhLingerie = produto.categoria === "Lingerie" ||
+      produto.tipoProduto === "Lingerie";
+    var imagem = criarElemento(
+      "div",
+      "product-img" + (produtoEhLingerie ? " product-img--portrait" : "")
+    );
 
 
     preencherImagem(
