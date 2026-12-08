@@ -587,3 +587,143 @@ body{
 }
 .experience-category-arrow{color:#F4A0B5!important}
 :focus-visible{outline:3px solid #F4A0B5!important;outline-offset:3px}
+
+
+/* Revisão final dos componentes: Experiências não herda mais superfícies lilás.
+   Cards claros usam rosa suave e vinho; fundos editoriais usam vinho e dourado. */
+:root{
+  --lilac:#F4A0B5;
+  --lilac-light:#FFE0E8;
+}
+.experience-category-card{
+  border-color:#EBCBD4!important;
+  background:linear-gradient(120deg,#FFF4F6,#FBE8ED)!important;
+  color:#4A1728!important;
+}
+.experience-category-card:hover{
+  border-color:#F07898!important;
+  color:#4A1728!important;
+}
+.experience-category-icon{
+  border-color:#EBCBD4!important;
+  background:#FFFFFF!important;
+  color:#B84263!important;
+}
+.experience-category-index{color:#9A713B!important}
+.experience-category-copy strong{color:#8B1E3F!important}
+.experience-category-copy small{color:#705962!important}
+.experience-category-arrow{color:#C45B78!important}
+
+.card,.card.pink,.card.gold,.card.soft{
+  border-color:#EBCBD4!important;
+  background:linear-gradient(145deg,#FFF7F8,#FBE9EE)!important;
+  color:#4A1728!important;
+}
+.card:hover{
+  border-color:#F07898!important;
+}
+.card-top>small,.type{color:#9B4A61!important}
+.favorite{
+  border-color:#EBCBD4!important;
+  background:#FFFFFF!important;
+  color:#B84263!important;
+}
+.favorite:hover,.favorite[aria-pressed=true]{
+  border-color:#F07898!important;
+  background:#FFF0F4!important;
+  color:#8B1E3F!important;
+}
+.card h3,.card h2{color:#8B1E3F!important}
+.card p{color:#705962!important}
+.card-bottom{border-top-color:#EBCBD4!important}
+.card-bottom small{color:#8B6B75!important}
+.card-bottom button,.card-bottom a{color:#A63858!important}
+.card-bottom button:hover,.card-bottom a:hover{color:#781C38!important}
+.empty{
+  border-color:#EBCBD4!important;
+  background:#FFF4F6!important;
+  color:#705962!important;
+}
+
+.note{
+  border-color:rgba(240,120,152,.48)!important;
+  background:linear-gradient(110deg,rgba(139,30,63,.34),rgba(21,15,18,.97))!important;
+  color:#F8F0F2!important;
+}
+.note h2{color:#FFE0E8!important}
+.note p{color:#D8C8CE!important}
+.note>a{color:#F7D7D9!important}
+.age-dialog,.experience-dialog{
+  border-color:#D4AF7C!important;
+  background:linear-gradient(145deg,#FFF7F8,#FCEBF0)!important;
+  color:#4A1728!important;
+}
+.age-dialog h2,.experience-dialog h2,.experience-dialog h3{color:#8B1E3F!important}
+.age-dialog p,.experience-dialog p{color:#705962!important}
+.age-dialog>small,.dialog-head>div>small{color:#9B4A61!important}
+.dialog-head>div>span{color:#705962!important}
+.dialog-head>button{
+  border-color:#EBCBD4!important;
+  color:#8B1E3F!important;
+}
+.experience-progress{background:#F1DDE3!important}
+.experience-progress span{background:linear-gradient(90deg,#8B1E3F,#F07898)!important}
+.dialog-meta span{
+  border-color:#EBCBD4!important;
+  color:#705962!important;
+  background:#FFFFFF!important;
+}
+.step-label{color:#A63858!important}
+.experience-options button{
+  border-color:#EBCBD4!important;
+  background:#FFFFFF!important;
+  color:#4A1728!important;
+}
+.experience-options button:hover,
+.experience-options button[aria-pressed=true]{
+  border-color:#F07898!important;
+  background:#FFF0F4!important;
+  color:#8B1E3F!important;
+}
+.experience-feedback{
+  border-left-color:#F07898!important;
+  background:#FFF0F4!important;
+  color:#5D3040!important;
+}
+.result-advice{
+  border-left-color:#D4AF7C!important;
+  background:#FBF4E8!important;
+  color:#5B4431!important;
+}
+.source-links{
+  border-color:#EBCBD4!important;
+  background:#FFFFFF!important;
+}
+.source-links>small{color:#8B6B45!important}
+.source-links a{color:#A63858!important}
+.secondary-button{
+  border-color:#EBCBD4!important;
+  background:#FFFFFF!important;
+  color:#8B1E3F!important;
+}
+
+/* Painel de continuidade após cada atividade. */
+.journey-panel{
+  border-color:#EBCBD4!important;
+  background:linear-gradient(120deg,#FFF3F6,#FCE9EE)!important;
+  color:#4A1728!important;
+}
+.journey-panel h3{color:#8B1E3F!important}
+.journey-panel p{color:#705962!important}
+.journey-links a{
+  border-color:#EBCBD4!important;
+  background:#FFFFFF!important;
+  color:#A63858!important;
+}
+.journey-links a:hover{
+  border-color:#F07898!important;
+  background:#FFF0F4!important;
+}
+.journey-portal{color:#8B1E3F!important}
+.footer{border-top-color:rgba(240,120,152,.23)!important}
+.footer a:last-child{color:#F7D7D9!important}
