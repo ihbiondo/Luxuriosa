@@ -53,3 +53,6 @@ body:has(#signedInArea:not(.hidden)) .panel{background:#fff!important;border-col
 #signedInArea .profile-progress-head{color:var(--account-ink)!important}#signedInArea .profile-progress small{color:var(--account-muted)!important}#signedInArea .danger-help{color:#985064!important}
 :focus-visible{outline:3px solid rgba(139,30,63,.45);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+a:not(.primary):not(.secondary):not(.back){color:var(--account-wine)!important}
+a:not(.primary):not(.secondary):not(.back):hover{color:var(--account-wine-deep)!important}
