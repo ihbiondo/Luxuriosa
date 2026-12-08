@@ -504,3 +504,41 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
 
 /* Atalho de acesso à conta em desktop e mobile. */
 .header nav a.global-nav-link--account{border:1px solid rgba(212,175,124,.5);background:rgba(139,30,63,.24);color:#f7d7d9;font-weight:750}.header nav a.global-nav-link--account:hover{border-color:#d4af7c;background:rgba(139,30,63,.42);color:#fff}
+
+
+/* Paleta unificada Educação + Experiências: ameixa, lilás suave e rosa de destaque */
+:root{
+ --bg:#191020;--panel:#2A1B33;--wine:#493451;--pink:#F04FA8;--gold:#D3B477;
+ --text:#F8F2FA;--muted:#D2C4DA;--line:rgba(224,205,235,.23);
+ --ed-lilac:#CBB6D8;--ed-lilac-light:#EEE5F4;--ed-plum:#493451;--ed-plum-deep:#191020;
+ --lilac:#CBB6D8;--lilac-light:#EEE5F4;
+ --shared-lilac:#CBB6D8;--shared-lilac-light:#EEE5F4;--shared-plum:#493451;
+}
+body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.38),transparent 38%),radial-gradient(ellipse at 94% 82%,rgba(240,79,168,.08),transparent 34%),linear-gradient(145deg,#130B17,#24132C 55%,#170E1C);color:var(--text)}
+.header{border-bottom-color:var(--line);background:rgba(27,15,33,.97)}
+.header nav a{color:#E3D5EB}
+.header nav a:hover{background:rgba(203,182,216,.13);color:var(--shared-lilac-light)}
+.header nav a.global-nav-link--store{color:var(--gold)}
+.header nav a.global-nav-link--portal{color:#E3D5EB}
+.header nav a.global-nav-link--experiences,.header nav a.global-nav-link--education{color:var(--shared-lilac-light)}
+.header nav a.global-nav-link[aria-current="page"],.header nav a.global-nav-link[aria-current="location"]{color:var(--shared-lilac-light);background:rgba(203,182,216,.14)}
+:focus-visible{outline-color:var(--shared-lilac-light)!important}
+
+/* Experiências: a mesma escala de lilás da Educação, sem perder o rosa de destaque */
+.hero{background:radial-gradient(ellipse at 85% 0%,rgba(203,182,216,.22),transparent 45%),linear-gradient(120deg,rgba(37,22,46,.6),transparent 72%)}
+.hero h1 em{color:var(--shared-lilac-light)!important}
+.section-label{border-color:rgba(203,182,216,.55)!important;background:rgba(203,182,216,.10)!important;color:var(--shared-lilac-light)!important}
+.search{color:var(--shared-lilac)!important}
+.filters button:hover,.filters button.active{border-color:var(--shared-lilac)!important;background:rgba(203,182,216,.16)!important;color:#fff!important}
+.card:hover{border-color:var(--shared-lilac)!important}
+.favorite:hover,.favorite[aria-pressed=true]{border-color:var(--shared-lilac)!important;background:rgba(203,182,216,.17)!important;color:#493451!important}
+.card-bottom button,.card-bottom a{color:#80658F}
+.note{border-color:rgba(203,182,216,.45)!important;background:linear-gradient(110deg,rgba(203,182,216,.15),rgba(21,15,27,.96))!important}
+.note>a,.source-links a{color:var(--shared-lilac-light)!important}
+.experience-progress span{background:linear-gradient(90deg,#9A76AE,var(--shared-lilac))!important}
+.step-label{color:#80658F!important}
+.experience-options button:hover,.experience-options button[aria-pressed=true]{border-color:var(--shared-lilac)!important;background:rgba(203,182,216,.16)!important}
+.experience-feedback{border-left-color:var(--shared-lilac)!important;background:rgba(203,182,216,.13)!important}
+.experience-category-card:hover{border-color:var(--shared-lilac)!important}
+.experience-category-icon{border-color:#E0D4E8!important;color:#80658F!important}
+.experience-category-arrow{color:#80658F!important}

@@ -1068,3 +1068,37 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.38),transpare
 @media(max-width:380px){
   .ed-resource-grid .ed-card-photo{min-height:130px;max-height:180px;padding:6px}
 }
+
+
+/* Paleta unificada Educação + Experiências: ameixa, lilás suave e rosa de destaque */
+:root{
+ --bg:#191020;--panel:#2A1B33;--wine:#493451;--pink:#F04FA8;--gold:#D3B477;
+ --text:#F8F2FA;--muted:#D2C4DA;--line:rgba(224,205,235,.23);
+ --ed-lilac:#CBB6D8;--ed-lilac-light:#EEE5F4;--ed-plum:#493451;--ed-plum-deep:#191020;
+ --lilac:#CBB6D8;--lilac-light:#EEE5F4;
+ --shared-lilac:#CBB6D8;--shared-lilac-light:#EEE5F4;--shared-plum:#493451;
+}
+body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.38),transparent 38%),radial-gradient(ellipse at 94% 82%,rgba(240,79,168,.08),transparent 34%),linear-gradient(145deg,#130B17,#24132C 55%,#170E1C);color:var(--text)}
+.header{border-bottom-color:var(--line);background:rgba(27,15,33,.97)}
+.header nav a{color:#E3D5EB}
+.header nav a:hover{background:rgba(203,182,216,.13);color:var(--shared-lilac-light)}
+.header nav a.global-nav-link--store{color:var(--gold)}
+.header nav a.global-nav-link--portal{color:#E3D5EB}
+.header nav a.global-nav-link--experiences,.header nav a.global-nav-link--education{color:var(--shared-lilac-light)}
+.header nav a.global-nav-link[aria-current="page"],.header nav a.global-nav-link[aria-current="location"]{color:var(--shared-lilac-light);background:rgba(203,182,216,.14)}
+:focus-visible{outline-color:var(--shared-lilac-light)!important}
+
+/* Educação: lilás comum aplicado à hierarquia e aos componentes interativos */
+.ed-hero{background:radial-gradient(ellipse at 86% 10%,rgba(203,182,216,.24),transparent 43%),radial-gradient(ellipse at 10% 90%,rgba(240,79,168,.08),transparent 50%),linear-gradient(120deg,#2B1935,#130D18 72%)}
+.ed-kicker{color:var(--shared-lilac)!important}
+.ed-hero h1 em,.ed-article h1 em{color:var(--shared-lilac-light)!important}
+.ed-button--ghost{border-color:var(--shared-lilac)!important;color:var(--shared-lilac-light)!important}
+.ed-button--ghost:hover{background:rgba(203,182,216,.14)!important}
+.ed-card:hover,.ed-category-card:hover{border-color:var(--shared-lilac)!important}
+.ed-arrow,.ed-related a,.ed-search span{color:var(--shared-lilac)!important}
+.ed-search:focus-within{border-color:var(--shared-lilac)!important;box-shadow:0 0 0 3px rgba(203,182,216,.16)!important}
+.ed-check input{accent-color:var(--shared-lilac)!important}
+.ed-progress span{background:linear-gradient(90deg,#9A76AE,var(--shared-lilac))!important}
+.ed-feedback{border-left-color:var(--shared-lilac)!important}
+.ed-footer{border-top-color:rgba(203,182,216,.25)!important}
+.ed-skip-link{background:var(--shared-lilac)!important;color:#24152D!important}

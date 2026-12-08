@@ -8,3 +8,20 @@
 @media(max-width:760px){.portal-featured{grid-template-columns:1fr;padding:27px}.portal-featured-stamp{display:none}.experience-launchpad{grid-template-columns:1fr 1fr}.launch-tile:first-child{grid-column:1/-1;min-height:160px}.ed-pathways-grid{grid-template-columns:1fr}.ed-pathways-grid a{min-height:130px}}
 @media(max-width:480px){.portal-featured{margin:17px 0 22px;padding:23px 19px}.portal-featured-copy h2{font-size:32px}.portal-featured-links{display:grid}.portal-featured-links a{justify-content:space-between}.experience-launchpad{grid-template-columns:1fr}.launch-tile:first-child{grid-column:auto}.launch-tile{min-height:150px}.ed-pathways{padding-top:28px}.ed-pathways-grid a{min-height:120px}}
 @media(prefers-reduced-motion:reduce){.launch-tile,.ed-pathways-grid a{transition:none}}
+
+/* Camada compartilhada: componentes especiais seguem a mesma paleta lilás */
+:root{--lx-wine:#493451;--lx-gold:#D3B477;--lx-pink:#CBB6D8;--lx-ink:#191020;--lx-plum:#191020;--lx-lilac:#CBB6D8;--lx-lilac-light:#EEE5F4}
+.portal-featured{border-color:rgba(203,182,216,.38);background:radial-gradient(ellipse at 88% 12%,rgba(203,182,216,.20),transparent 42%),linear-gradient(120deg,#2A1B33,#17101C 68%,#24132C)}
+.portal-featured:after{border-color:rgba(203,182,216,.16)}
+.portal-featured-copy h2 em{color:var(--lx-lilac-light)!important}
+.portal-featured-copy p{color:#D2C4DA}
+.portal-featured-links a{border-color:var(--lx-lilac);color:#EEE5F4}
+.portal-featured-links a:first-child{background:var(--lx-lilac);color:#24152D}
+.portal-featured-stamp{border-color:rgba(203,182,216,.55);color:var(--lx-lilac)}
+.section-intro{color:#D2C4DA}
+.experience-launchpad .launch-tile{border-color:rgba(203,182,216,.34);background:linear-gradient(145deg,#352542,#191020 72%)}
+.experience-launchpad .launch-tile:hover{border-color:var(--lx-lilac)}
+.launch-tile--together{background:radial-gradient(circle at 100% 0%,rgba(203,182,216,.22),transparent 55%),linear-gradient(145deg,#2B1B32,#17101D)}
+.ed-pathways{background:radial-gradient(ellipse at 80% 0%,rgba(203,182,216,.16),transparent 45%)}
+.ed-pathways-grid a{border-color:rgba(203,182,216,.28);background:linear-gradient(145deg,#2A1B33,#17101C)}
+.ed-pathways-grid a:hover{border-color:var(--lx-lilac)}
