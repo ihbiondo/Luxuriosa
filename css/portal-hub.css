@@ -354,8 +354,8 @@
 .portal-grid--personal{grid-template-columns:repeat(2,minmax(0,1fr))}
 .portal-grid--personal .portal-card{min-height:100%;border-top-color:#bd7182}
 .portal-grid--personal .portal-card--account{grid-column:auto}
-.portal-grid--personal .portal-card--education{border-top-color:var(--portal-wine)}
-.portal-grid--personal .portal-card--experience{border-top-color:var(--portal-gold)}
+.portal-grid--personal .portal-card--education{border-top-color:#9A76AE}
+.portal-grid--personal .portal-card--experience{border-top-color:#C45B78}
 .portal-grid--personal .portal-card--milestones{border-top-color:#c9b99c}
 .portal-grid--personal .portal-card--milestones .portal-card-index{border-color:#eee7da;background:#faf8f2;color:#8e7956}
 .portal-card-status{
@@ -365,4 +365,24 @@
 }
 @media(max-width:700px){
   .portal-grid--personal{grid-template-columns:1fr}
+}
+
+/* Identidade das trilhas no Portal, sem alterar a base vinho e dourado da marca. */
+.portal-grid--personal .portal-card--education .portal-card-index{
+  border-color:#E4D6ED;background:#F6F0F9;color:#765D86;
+}
+.portal-grid--personal .portal-card--education .portal-card-main-link{
+  border-color:#E4D6ED;background:#F7F2FA;color:#6C527C;
+}
+.portal-grid--personal .portal-card--education .portal-card-main-link:hover{
+  border-color:#A88DB8;background:#F0E7F5;
+}
+.portal-grid--personal .portal-card--experience .portal-card-index{
+  border-color:#EBCFD7;background:#FFF2F5;color:#AE526B;
+}
+.portal-grid--personal .portal-card--experience .portal-card-main-link{
+  border-color:#EBCFD7;background:#FFF4F6;color:#A74460;
+}
+.portal-grid--personal .portal-card--experience .portal-card-main-link:hover{
+  border-color:#C96F87;background:#FCE8ED;
 }
