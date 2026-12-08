@@ -865,11 +865,11 @@
        ===================================================== */
 
     /* Lingerie recebe quadro vertical; os demais produtos mantêm o quadro quadrado. */
-    var produtoEhLingerie = produto.categoria === "Lingerie" ||
+    var isLingerieProduct = produto.categoria === "Lingerie" ||
       produto.tipoProduto === "Lingerie";
     var imagem = criarElemento(
       "div",
-      "product-img" + (produtoEhLingerie ? " product-img--portrait" : "")
+      "product-img" + (isLingerieProduct ? " product-img--portrait" : "")
     );
 
 
