@@ -2,7 +2,7 @@
 :root{color-scheme:light;--account-wine:#8B1E3F;--account-wine-deep:#68152F;--account-gold:#B9955C;--account-paper:#FCF9FA;--account-ink:#21191D;--account-muted:#72666A;--account-line:#EADFE2}
 html{color-scheme:light}
 body{color:var(--account-ink)!important;background:radial-gradient(ellipse at 82% 5%,rgba(139,30,63,.08),transparent 34%),linear-gradient(135deg,#FCF9FA 0%,#F4EFF1 100%)!important}
-.top{color:var(--account-ink)}.brand-logo{color:var(--account-wine)}.brand-logo img{object-fit:contain}
+.top{color:var(--account-ink)}.brand-logo{color:var(--account-wine)}.brand-logo img{object-fit:contain;filter:brightness(0) saturate(100%) invert(16%) sepia(48%) saturate(2600%) hue-rotate(310deg) brightness(91%) contrast(102%)}
 .back{color:var(--account-muted)}.back:hover,.text-action{color:var(--account-wine)}
 .intro .eyebrow{color:var(--account-gold)}.intro h1{color:var(--account-ink)}.intro h1 em{color:var(--account-wine)}.intro p,.lead{color:var(--account-muted)}
 .panel{border:1px solid var(--account-line)!important;border-radius:18px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 18px 52px rgba(57,35,42,.08)!important}
