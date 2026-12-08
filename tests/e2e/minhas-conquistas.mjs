@@ -594,6 +594,78 @@ try {
   await login(pageA, userA.email, "/portal/conquistas/");
   await pageA.locator("#conquistasTermsGate").waitFor({ state: "visible", timeout: 15000 });
 
+  // Valida a área do cliente e o Portal com uma sessão autenticada real do Supabase local.
+  // O navegador é descartável e usa apenas o usuário criado para este teste.
+  await pageA.goto(`${BASE_URL}/minha-conta/`, { waitUntil: "domcontentloaded" });
+  await pageA.locator("#signedInArea:not(.hidden)").waitFor({ state: "visible", timeout: 20000 });
+  await pageA.locator("#authArea").waitFor({ state: "hidden", timeout: 10000 });
+  const accountNavigation = await pageA.locator("#signedInArea .account-home a").evaluateAll(links =>
+    links.filter(link => {
+      const box = link.getBoundingClientRect();
+      const style = getComputedStyle(link);
+      return style.display !== "none" && style.visibility !== "hidden" &&
+        box.width > 0 && box.height > 0;
+    }).map(link => ({
+      label: link.querySelector("strong")?.textContent?.trim() || link.textContent.trim(),
+      href: link.getAttribute("href")
+    }))
+  );
+  assert.deepEqual(
+    accountNavigation.map(link => link.href),
+    ["/portal/", "/meus-pedidos/", "/educacao/", "/experiencias/"],
+    "A conta autenticada deve exibir atalhos para Portal, compras, Educação e Experiências."
+  );
+  const accountTheme = await pageA.evaluate(() => ({
+    colorScheme: getComputedStyle(document.documentElement).colorScheme,
+    wine: getComputedStyle(document.querySelector("#signedInArea .account-home .tile-icon")).color,
+    primary: getComputedStyle(document.querySelector("#signedInArea .primary")).backgroundColor
+  }));
+  assert.equal(accountTheme.colorScheme, "light",
+    "Minha Conta autenticada deve usar superfície clara.");
+  assert.equal(accountTheme.wine, "rgb(139, 30, 63)",
+    "Os ícones de navegação da conta devem usar o vinho Luxuriosa.");
+  assert.equal(accountTheme.primary, "rgb(139, 30, 63)",
+    "Os botões principais da conta devem usar o vinho Luxuriosa.");
+  await pageA.setViewportSize({ width: 390, height: 844 });
+  await assertNoHorizontalOverflow(pageA, "Minha Conta autenticada em 390 px");
+  await captureScreenshot(pageA, "minha-conta-autenticada-mobile-390");
+  await pageA.setViewportSize({ width: 1440, height: 1000 });
+  await assertNoHorizontalOverflow(pageA, "Minha Conta autenticada em 1440 px");
+  await captureScreenshot(pageA, "minha-conta-autenticada-desktop-1440");
+
+  await pageA.goto(`${BASE_URL}/portal/`, { waitUntil: "domcontentloaded" });
+  await pageA.locator("#portalApp:not([hidden])").waitFor({ state: "visible", timeout: 20000 });
+  await pageA.locator("#portalLoading").waitFor({ state: "hidden", timeout: 10000 });
+  const portalTheme = await pageA.evaluate(() => {
+    const education = document.querySelector(".portal-card--education");
+    const experiences = document.querySelector(".portal-card--experience");
+    return {
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      educationBorder: getComputedStyle(education).borderTopColor,
+      experiencesBorder: getComputedStyle(experiences).borderTopColor,
+      educationTitle: education.querySelector("h3")?.textContent?.trim(),
+      experiencesTitle: experiences.querySelector("h3")?.textContent?.trim(),
+      desktopLinks: [...document.querySelectorAll(".desktop-nav a")].map(link => link.textContent.trim())
+    };
+  });
+  assert.equal(portalTheme.colorScheme, "light", "O Portal autenticado deve manter a base clara.");
+  assert.equal(portalTheme.educationBorder, "rgb(154, 118, 174)",
+    "A trilha Educação no Portal deve manter o detalhe lilás.");
+  assert.equal(portalTheme.experiencesBorder, "rgb(196, 91, 120)",
+    "A trilha Experiências no Portal deve usar o detalhe rosa/vinho.");
+  assert.deepEqual(portalTheme.desktopLinks,
+    ["Minhas compras", "Meu cadastro", "Educação", "Experiências"],
+    "O Portal deve manter os quatro destinos principais na navegação desktop.");
+  await pageA.setViewportSize({ width: 390, height: 844 });
+  await assertNoHorizontalOverflow(pageA, "Portal autenticado em 390 px");
+  await captureScreenshot(pageA, "portal-autenticado-mobile-390");
+  await pageA.setViewportSize({ width: 1440, height: 1000 });
+  await assertNoHorizontalOverflow(pageA, "Portal autenticado em 1440 px");
+  await captureScreenshot(pageA, "portal-autenticado-desktop-1440");
+
+  await pageA.goto(`${BASE_URL}/portal/conquistas/`, { waitUntil: "domcontentloaded" });
+  await pageA.locator("#conquistasTermsGate").waitFor({ state: "visible", timeout: 15000 });
+
   // 3. Autenticado sem aceite: experiências públicas continuam disponíveis, sem salvar.
   await pageA.goto(`${BASE_URL}/experiencias/`, { waitUntil: "domcontentloaded" });
   await confirmAgeGate(pageA);
