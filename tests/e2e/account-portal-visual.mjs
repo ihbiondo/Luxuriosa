@@ -1,0 +1,183 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import { chromium } from "playwright";
+
+const BASE_URL = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
+const SUPABASE_URL = process.env.E2E_SUPABASE_URL;
+const SERVICE_ROLE_KEY = process.env.E2E_SERVICE_ROLE_KEY;
+const SCREENSHOT_DIR = process.env.E2E_SCREENSHOT_DIR || "";
+const PASSWORD = "E2E-Only-2026!";
+
+assert.ok(SUPABASE_URL, "E2E_SUPABASE_URL ausente.");
+assert.ok(SERVICE_ROLE_KEY, "E2E_SERVICE_ROLE_KEY ausente.");
+
+async function createTestUser() {
+  const email = "area-visual-" + Date.now() + "-" +
+    Math.floor(Math.random() * 1000000) + "@example.com";
+  const response = await fetch(SUPABASE_URL + "/auth/v1/admin/users", {
+    method: "POST",
+    headers: {
+      apikey: SERVICE_ROLE_KEY,
+      Authorization: "Bearer " + SERVICE_ROLE_KEY,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      email,
+      password: PASSWORD,
+      email_confirm: true,
+      user_metadata: {
+        display_name: "Cliente Visual E2E",
+        full_name: "Cliente Visual E2E",
+        account_setup_completed: true
+      }
+    })
+  });
+  const payload = await response.json();
+  assert.ok(response.ok, "Falha ao criar usuario local E2E: " + JSON.stringify(payload));
+  assert.ok(payload.id, "Supabase local nao retornou o ID do usuario.");
+  return { id: payload.id, email };
+}
+
+async function deleteTestUser(userId) {
+  if (!userId) return;
+  const response = await fetch(SUPABASE_URL + "/auth/v1/admin/users/" + userId, {
+    method: "DELETE",
+    headers: {
+      apikey: SERVICE_ROLE_KEY,
+      Authorization: "Bearer " + SERVICE_ROLE_KEY
+    }
+  });
+  assert.ok(response.ok, "Falha ao remover usuario temporario: HTTP " + response.status);
+}
+
+async function capture(page, filename) {
+  if (!SCREENSHOT_DIR) return;
+  await fs.mkdir(SCREENSHOT_DIR, { recursive: true });
+  await page.evaluate(() => {
+    const active = document.activeElement;
+    if (active && typeof active.blur === "function") active.blur();
+    document.documentElement.style.setProperty("scroll-behavior", "auto", "important");
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(60);
+  await page.screenshot({
+    path: SCREENSHOT_DIR + "/" + filename + ".png",
+    fullPage: true,
+    animations: "disabled"
+  });
+  await page.evaluate(() => document.documentElement.style.removeProperty("scroll-behavior"));
+}
+
+async function assertNoHorizontalOverflow(page, label) {
+  const sizes = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth
+  }));
+  assert.ok(
+    sizes.document <= sizes.viewport + 1 && sizes.body <= sizes.viewport + 1,
+    label + ": largura excedida " + JSON.stringify(sizes)
+  );
+}
+
+const browser = await chromium.launch({
+  headless: true,
+  args: ["--no-sandbox", "--disable-dev-shm-usage"]
+});
+let context;
+let user;
+
+try {
+  user = await createTestUser();
+  context = await browser.newContext();
+  const page = await context.newPage();
+  page.setDefaultTimeout(20000);
+
+  await page.goto(BASE_URL + "/minha-conta/", { waitUntil: "domcontentloaded" });
+  await page.locator("#loginForm").waitFor({ state: "visible" });
+  await page.locator("#loginEmail").fill(user.email);
+  await page.locator("#loginPassword").fill(PASSWORD);
+  await Promise.all([
+    page.locator("#signedInArea:not(.hidden)").waitFor({ state: "visible", timeout: 30000 }),
+    page.locator('#loginForm button[type="submit"]').click()
+  ]);
+  await page.locator("#authArea").waitFor({ state: "hidden", timeout: 10000 });
+
+  const accountView = await page.evaluate(() => {
+    const visible = element => {
+      const box = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return style.display !== "none" && style.visibility !== "hidden" &&
+        Number(style.opacity) > 0 && box.width > 0 && box.height > 0;
+    };
+    const logo = document.querySelector(".brand-logo img");
+    const primary = document.querySelector("#signedInArea .primary");
+    const icon = document.querySelector("#signedInArea .account-home .tile-icon");
+    return {
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      links: [...document.querySelectorAll("#signedInArea .account-home a")]
+        .filter(visible).map(link => link.getAttribute("href")),
+      wineIcon: icon ? getComputedStyle(icon).color : null,
+      primaryBackground: primary ? getComputedStyle(primary).backgroundColor : null,
+      logoFilter: logo ? getComputedStyle(logo).filter : "missing"
+    };
+  });
+  assert.deepEqual(accountView.links,
+    ["/portal/", "/meus-pedidos/", "/educacao/", "/experiencias/"],
+    "Minha Conta autenticada deve oferecer Portal, Minhas compras, Educação e Experiências.");
+  assert.equal(accountView.colorScheme, "light", "Minha Conta deve manter a superficie clara.");
+  assert.equal(accountView.wineIcon, "rgb(139, 30, 63)", "Atalhos devem usar o vinho da marca.");
+  assert.equal(accountView.primaryBackground, "rgb(139, 30, 63)", "Botao principal deve usar o vinho.");
+  assert.notEqual(accountView.logoFilter, "none", "Logotipo precisa de contraste no fundo claro.");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await assertNoHorizontalOverflow(page, "Minha Conta autenticada 390 px");
+  await capture(page, "minha-conta-autenticada-mobile-390");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await assertNoHorizontalOverflow(page, "Minha Conta autenticada 1440 px");
+  await capture(page, "minha-conta-autenticada-desktop-1440");
+
+  await page.goto(BASE_URL + "/portal/", { waitUntil: "domcontentloaded" });
+  await page.locator("#portalApp:not([hidden])").waitFor({ state: "visible", timeout: 30000 });
+  await page.locator("#portalLoading").waitFor({ state: "hidden", timeout: 10000 });
+
+  const portalView = await page.evaluate(() => {
+    const education = document.querySelector(".portal-card--education");
+    const experiences = document.querySelector(".portal-card--experience");
+    const logo = document.querySelector("#portalApp .brand img");
+    return {
+      colorScheme: getComputedStyle(document.documentElement).colorScheme,
+      educationBorder: education ? getComputedStyle(education).borderTopColor : null,
+      experiencesBorder: experiences ? getComputedStyle(experiences).borderTopColor : null,
+      logoFilter: logo ? getComputedStyle(logo).filter : "missing",
+      desktopLinks: [...document.querySelectorAll(".desktop-nav a")]
+        .map(link => link.textContent.trim())
+    };
+  });
+  assert.equal(portalView.colorScheme, "light", "Portal deve manter a superficie clara.");
+  assert.equal(portalView.educationBorder, "rgb(154, 118, 174)", "Educacao deve conservar o detalhe lilas.");
+  assert.equal(portalView.experiencesBorder, "rgb(196, 91, 120)", "Experiencias deve usar detalhe rosa/vinho.");
+  assert.notEqual(portalView.logoFilter, "none", "Logotipo do Portal precisa de contraste.");
+  assert.deepEqual(portalView.desktopLinks,
+    ["Minhas compras", "Meu cadastro", "Educação", "Experiências"],
+    "Portal deve exibir os quatro destinos de navegacao.");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await assertNoHorizontalOverflow(page, "Portal autenticado 390 px");
+  const mobileMenu = page.locator("#portalApp .mobile-menu");
+  await mobileMenu.locator("summary").click();
+  await mobileMenu.locator(".mobile-menu-panel a").first().waitFor({ state: "visible" });
+  assert.equal(await mobileMenu.locator(".mobile-menu-panel a").count(), 4,
+    "Menu do Portal deve expor quatro destinos em celular.");
+  await mobileMenu.locator("summary").click();
+  await capture(page, "portal-autenticado-mobile-390");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await assertNoHorizontalOverflow(page, "Portal autenticado 1440 px");
+  await capture(page, "portal-autenticado-desktop-1440");
+
+  console.log("E2E Conta e Portal: PASS — login local, navegacao, identidade visual e responsividade.");
+} finally {
+  await context?.close();
+  await browser.close();
+  await deleteTestUser(user?.id);
+}

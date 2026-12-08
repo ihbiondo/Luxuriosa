@@ -521,6 +521,7 @@ jobs:
               "sb_publishable_LaMBeWQ1PNANEQ85SD_35Q_wDzswy8y",
           ]
           files = [
+              "minha-conta/index.html",
               "js/portal.js",
               "js/conquistas.js",
               "js/experiencias-salvar.js",
@@ -560,6 +561,13 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/e2e-screenshots"
           E2E_BASE_URL="http://127.0.0.1:4173" \
           node "$site/tests/e2e/checkout-whatsapp.mjs"
+
+          # Login visual com usuario descartavel no Supabase local; nao usa contas reais.
+          E2E_BASE_URL="http://127.0.0.1:4173" \
+          E2E_SUPABASE_URL="$API_URL" \
+          E2E_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
+          E2E_SCREENSHOT_DIR="$GITHUB_WORKSPACE/e2e-screenshots/area-autenticada" \
+          node "$site/tests/e2e/account-portal-visual.mjs"
 
       - name: Publicar evidências visuais do E2E
         if: always()
