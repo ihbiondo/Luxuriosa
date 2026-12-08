@@ -166,3 +166,22 @@
     white-space: normal;
   }
 }
+
+/* Experiências — continuação editorial dos signos em vinho e rosa, sem lilás. */
+.sign-journey{
+  border-color:#EBCBD4;
+  background:linear-gradient(115deg,#FFF1F4,#FFFAFB);
+  color:#4A1B2A;
+}
+.sign-journey h2{color:#4A1B2A}
+.sign-journey>p{color:#705962}
+.sign-journey-actions a{
+  border-color:#E8CBD3;
+  background:#fff;
+  color:#9E3453;
+}
+.sign-journey-actions a:hover{
+  border-color:#C96A84;
+  background:#FFF5F7;
+}
+.sign-journey-portal{color:#8B1E3F}
