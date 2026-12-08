@@ -495,23 +495,29 @@ try {
     }
   }
 
-  // Verifica os quatro kits em destaque da home após forçar o carregamento lazy real.
+  // Verifica a seleção atual de produtos da home após forçar o carregamento lazy real.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
-  const homeKitImages = page.locator("#destaques-grid .home-kit-static-media img");
-  const homeKitCount = await homeKitImages.count();
-  if (homeKitCount !== 4) {
+  const homeProductCards = page.locator("#destaques-grid article.product");
+  const homeProductCount = await homeProductCards.count();
+  const homeProductImages = page.locator(
+    "#destaques-grid article.product .product-img img.product-card-main-image"
+  );
+  const homeProductImageCount = await homeProductImages.count();
+  if (homeProductCount === 0 || homeProductImageCount !== homeProductCount) {
     result.homeFeaturedImageFailures.push({
-      expected: 4,
-      actual: homeKitCount,
-      reason: "Quantidade inesperada de imagens nos kits em destaque."
+      expected: homeProductCount,
+      actual: homeProductImageCount,
+      reason: "A seleção de produtos da home deve ter uma imagem principal por card."
     });
   }
-  for (let index = 0; index < homeKitCount; index++) {
-    const image = homeKitImages.nth(index);
+  for (let index = 0; index < homeProductImageCount; index++) {
+    const image = homeProductImages.nth(index);
     await image.scrollIntoViewIfNeeded();
     await page.waitForFunction(
       currentIndex => {
-        const current = document.querySelectorAll("#destaques-grid .home-kit-static-media img")[currentIndex];
+        const current = document.querySelectorAll(
+          "#destaques-grid article.product .product-img img.product-card-main-image"
+        )[currentIndex];
         return Boolean(current && current.complete);
       },
       index,
@@ -523,7 +529,7 @@ try {
       }
     });
   }
-  result.homeFeaturedImages = await homeKitImages.evaluateAll(images =>
+  result.homeFeaturedImages = await homeProductImages.evaluateAll(images =>
     images.map(image => ({
       alt: image.alt,
       src: image.getAttribute("src"),
@@ -535,7 +541,7 @@ try {
   result.homeFeaturedImageFailures.push(
     ...result.homeFeaturedImages.filter(image => !image.loaded)
   );
-  await capture(page, "home-kits-mobile-390");
+  await capture(page, "home-selecao-produtos-mobile-390");
 
   // Cobertura detalhada nas páginas e jornadas centrais, do celular ao desktop.
   const coreRoutes = [...new Set(CORE_ROUTES)];
@@ -1379,7 +1385,7 @@ assert.equal(checkedProductNavigationPages, expectedProductNavigationPages,
 assert.equal(result.unifiedNavigationInteractions.length, 5,
   "Nem todas as páginas representativas tiveram a abertura do menu testada.");
 assert.equal(result.homeFeaturedImageFailures.length, 0,
-  "Uma ou mais imagens dos kits em destaque da home não carregaram: " +
+  "Uma ou mais imagens da seleção de produtos da home não carregaram: " +
   JSON.stringify(result.homeFeaturedImageFailures));
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
