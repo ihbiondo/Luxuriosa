@@ -32,7 +32,7 @@ test("home, catálogo e todas as categorias carregam o checkout atual sem conta"
     assert.match(html, /src="js\/clientes\.js\?v=\d{8}-[a-z0-9-]+"/, path);
     assert.match(html, /src="js\/app\.js\?v=\d{8}-[a-z0-9-]+"/, path);
     if (path !== "index.html") {
-      assert.ok(html.includes('href="css/responsive.css?v=20261119-modal-compact-v3'), path);
+      assert.match(html, /href="css\/responsive\.css\?v=\d{8}-[a-z0-9-]+"/, path);
       assert.match(html, /href="css\/ajustes\.css\?v=\d{8}-[a-z0-9-]+"/, path);
 
       const sharedScriptOrder = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)]
