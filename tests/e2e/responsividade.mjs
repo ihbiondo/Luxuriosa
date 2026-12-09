@@ -616,6 +616,9 @@ try {
       panelCount: document.querySelectorAll(".catalog-filter-panel").length,
       legacyDirectory: Boolean(document.querySelector(".catalog-category-directory")),
       legacyToggle: Boolean(document.querySelector("#toggleCatalogFilters")),
+      filterExpandedByDefault: document.querySelector("#catalogFilterToggle")?.getAttribute("aria-expanded") === "false",
+      filterToggleVisible: visible(document.querySelector("#catalogFilterToggle")),
+      filterToggleTop: document.querySelector("#catalogFilterToggle")?.getBoundingClientRect().top || 0,
       searchInsidePanel: Boolean(panel && panel.contains(search)),
       sortInsidePanel: Boolean(panel && panel.contains(sortSelect)),
       categoriesInsidePanel: Boolean(panel && panel.contains(chips)),
@@ -638,6 +641,25 @@ try {
     };
   });
 
+  await page.locator("#catalogFilterToggle").click();
+  await page.waitForFunction(() => {
+    const chips = document.querySelector("#chips");
+    return chips && getComputedStyle(chips).display === "grid" &&
+      document.querySelector("#catalogFilterToggle")?.getAttribute("aria-expanded") === "true";
+  });
+  const expandedFilterLayout = await page.evaluate(() => {
+    const chips = document.querySelector("#chips");
+    return {
+      visible: Boolean(chips && getComputedStyle(chips).display === "grid"),
+      layout: chips ? getComputedStyle(chips).display : null,
+      columns: chips ? getComputedStyle(chips).gridTemplateColumns.split(" ").filter(Boolean).length : 0
+    };
+  });
+  Object.assign(result.catalogFilterExperience, {
+    expandedCategoriesVisible: expandedFilterLayout.visible,
+    expandedCategoryLayout: expandedFilterLayout.layout,
+    expandedGridColumns: expandedFilterLayout.columns
+  });
   await page.locator('#chips button[data-categoria="Lingerie"]').click();
   await page.waitForFunction(
     () => document.querySelectorAll("#grid .product").length === 14 &&
@@ -1344,54 +1366,60 @@ try {
       const initialSrc = await mainImage.getAttribute("src");
 
       const imageLayout = await page.evaluate(() => {
+        const layout = document.querySelector(".product-detail-layout");
         const frame = document.querySelector(".product-detail-image");
         const image = frame?.querySelector(":scope > img");
         const galleryElement = frame?.querySelector(".product-detail-gallery");
+        const title = document.querySelector(".product-detail-copy h1");
+        const price = document.querySelector(".product-detail-copy .product-detail-price");
+        const actions = document.querySelector(".product-detail-copy .product-detail-actions");
+        const buyButton = document.querySelector(".product-detail-actions .product-detail-add-to-cart");
+        const description = document.querySelector(".product-detail-copy .product-detail-description");
         const frameRect = frame?.getBoundingClientRect();
         const imageRect = image?.getBoundingClientRect();
-        const priceRect = document.querySelector(".product-detail-copy .product-detail-price")?.getBoundingClientRect();
-        const buyButtonRect = document.querySelector(".product-detail-actions .product-detail-add-to-cart")?.getBoundingClientRect();
+        const titleRect = title?.getBoundingClientRect();
+        const priceRect = price?.getBoundingClientRect();
+        const actionsRect = actions?.getBoundingClientRect();
+        const buyButtonRect = buyButton?.getBoundingClientRect();
+        const descriptionRect = description?.getBoundingClientRect();
+        const galleryStyle = galleryElement ? getComputedStyle(galleryElement) : null;
         const thumbRects = [...(galleryElement?.querySelectorAll(".product-detail-gallery-thumb") || [])]
           .map(thumb => thumb.getBoundingClientRect());
         const galleryRect = galleryElement?.getBoundingClientRect();
-        const galleryStyle = galleryElement ? getComputedStyle(galleryElement) : null;
         const groupLeft = thumbRects.length ? Math.min(...thumbRects.map(rect => rect.left)) : 0;
         const groupRight = thumbRects.length ? Math.max(...thumbRects.map(rect => rect.right)) : 0;
         const groupCenterDelta = galleryRect && thumbRects.length
           ? Math.abs((groupLeft + groupRight) / 2 - (galleryRect.left + galleryRect.right) / 2)
           : null;
+        const purchaseOrderCorrect = Boolean(
+          titleRect && frameRect && priceRect && actionsRect && descriptionRect &&
+          titleRect.bottom <= frameRect.top + 2 &&
+          frameRect.bottom <= Math.min(priceRect.top, actionsRect.top) + 2 &&
+          descriptionRect.top >= actionsRect.bottom - 2
+        );
         return {
           frameWidth: frame?.clientWidth || 0,
           frameHeight: Math.round(frameRect?.height || 0),
           imageHeight: Math.round(imageRect?.height || 0),
           naturalWidth: image?.naturalWidth || 0,
           naturalHeight: image?.naturalHeight || 0,
+          viewportHeight: window.innerHeight,
           imageObjectFit: image ? getComputedStyle(image).objectFit : "",
           imageObjectPosition: image ? getComputedStyle(image).objectPosition : "",
           imageZoom: image ? (getComputedStyle(image).transform === "none" ? 1 : Number(new DOMMatrixReadOnly(getComputedStyle(image).transform).a.toFixed(2))) : 1,
-          purchasePricePosition: priceRect ? getComputedStyle(document.querySelector(".product-detail-copy .product-detail-price")).position : "",
-          purchaseButtonPosition: buyButtonRect ? getComputedStyle(document.querySelector(".product-detail-actions .product-detail-add-to-cart")).position : "",
-          purchaseBarHeight: Math.round(parseFloat(getComputedStyle(document.body, "::after").height) || 0),
-
-          viewportHeight: window.innerHeight,
-          priceTop: (() => {
-            const price = document.querySelector(".product-detail-copy .product-detail-price");
-            return price ? Math.round(price.getBoundingClientRect().top) : null;
-          })(),
-          priceVisible: (() => {
-            const price = document.querySelector(".product-detail-copy .product-detail-price");
-            const rect = price?.getBoundingClientRect();
-            return Boolean(rect && rect.top < window.innerHeight && rect.bottom > 0);
-          })(),
-          frameHeight: Math.round(frameRect?.height || 0),
-          imageHeight: Math.round(imageRect?.height || 0),
-          viewportHeight: window.innerHeight,
+          titleTop: titleRect ? Math.round(titleRect.top) : null,
+          frameTop: frameRect ? Math.round(frameRect.top) : null,
           priceTop: priceRect ? Math.round(priceRect.top) : null,
+          actionsTop: actionsRect ? Math.round(actionsRect.top) : null,
+          descriptionTop: descriptionRect ? Math.round(descriptionRect.top) : null,
           priceVisible: Boolean(priceRect && priceRect.top < window.innerHeight && priceRect.bottom > 0),
-          purchaseButtonTop: buyButtonRect ? Math.round(buyButtonRect.top) : null,
-          purchaseButtonBottom: buyButtonRect ? Math.round(buyButtonRect.bottom) : null,
           purchaseButtonVisible: Boolean(buyButtonRect && buyButtonRect.top < window.innerHeight && buyButtonRect.bottom > 0),
           purchaseButtonFullyVisible: Boolean(buyButtonRect && buyButtonRect.top >= 0 && buyButtonRect.bottom <= window.innerHeight),
+          purchasePricePosition: price ? getComputedStyle(price).position : "",
+          purchaseButtonPosition: buyButton ? getComputedStyle(buyButton).position : "",
+          purchaseOrderCorrect,
+          layoutDisplay: layout ? getComputedStyle(layout).display : "",
+          copyDisplay: getComputedStyle(document.querySelector(".product-detail-copy")).display,
           imageWidth: imageRect?.width || 0,
           imageFillRatio: frame?.clientWidth && imageRect
             ? Number((imageRect.width / frame.clientWidth).toFixed(3))
@@ -1401,9 +1429,7 @@ try {
             : null,
           groupCenterDelta: groupCenterDelta === null ? null : Number(groupCenterDelta.toFixed(2)),
           galleryFlexWrap: galleryStyle?.flexWrap || null,
-          galleryOverflowX: galleryStyle?.overflowX || null,
-          galleryNoHorizontalOverflow: !galleryElement ||
-            galleryElement.scrollWidth <= galleryElement.clientWidth + 2
+          galleryOverflowX: galleryStyle?.overflowX || null
         };
       });
 
@@ -1526,27 +1552,25 @@ try {
         id: product.id,
         route,
         viewportHeight: item.viewportHeight,
-        priceVisible: item.priceVisible,
-        purchaseButtonVisible: item.purchaseButtonVisible,
-        purchaseButtonFullyVisible: item.purchaseButtonFullyVisible,
-        purchaseButtonTop: item.purchaseButtonTop,
-        purchaseButtonBottom: item.purchaseButtonBottom
+        purchaseOrderCorrect: item.purchaseOrderCorrect,
+        titleTop: item.titleTop,
+        frameTop: item.frameTop,
+        priceTop: item.priceTop,
+        actionsTop: item.actionsTop,
+        descriptionTop: item.descriptionTop
       });
       if (thumbCount !== expectedThumbCount || !changedAfterClick ||
           item.imageFillRatio < 0.98 || item.imageCenterDelta > 2 ||
           item.imageObjectFit !== "cover" ||
           item.imageObjectPosition !== "50% 50%" ||
           item.imageZoom !== 1 ||
-          item.imageHeight < item.viewportHeight * 0.60 ||
-          item.imageHeight > item.viewportHeight * 0.76 ||
-          item.purchasePricePosition !== "fixed" ||
-          item.purchaseButtonPosition !== "fixed" ||
-          item.purchaseBarHeight < item.viewportHeight * 0.13 ||
-          item.purchaseBarHeight > item.viewportHeight * 0.17 ||
-          !item.priceVisible ||
-          !item.purchaseButtonVisible ||
-          item.priceTop === null ||
-          item.priceTop > item.viewportHeight * 0.92 ||
+          item.imageHeight < item.viewportHeight * 0.64 ||
+          item.imageHeight > item.viewportHeight * 0.72 ||
+          item.purchasePricePosition !== "static" ||
+          item.purchaseButtonPosition !== "static" ||
+          item.copyDisplay !== "contents" ||
+          item.layoutDisplay !== "grid" ||
+          !item.purchaseOrderCorrect ||
           (expectedThumbCount > 1 &&
             (item.galleryFlexWrap !== "nowrap" || item.galleryOverflowX !== "auto"))) {
         result.productGalleryFailures.push(item);
@@ -1683,7 +1707,7 @@ const failed = result.routeFailures.length > 0 ||
   ) ||
   result.productGalleryFailures.length > 0 ||
   result.productPurchaseVisibility.length !== result.productGalleries.length ||
-  result.productPurchaseVisibility.some(item => !item.priceVisible || !item.purchaseButtonVisible) ||
+  result.productPurchaseVisibility.some(item => !item.purchaseOrderCorrect) ||
   !result.productImageViewerChecks.portrait ||
   !result.productImageViewerChecks.landscape ||
   result.mobileTouchTargetFailures.length > 0 ||
@@ -1827,15 +1851,22 @@ assert.ok(result.catalogFilterExperience?.searchInsidePanel &&
   result.catalogFilterExperience?.sortInsidePanel &&
   result.catalogFilterExperience?.categoriesInsidePanel,
   "Busca, ordenação e categorias devem estar no mesmo painel.");
-assert.ok(result.catalogFilterExperience?.filterHeaderColumns === 1 &&
+assert.ok(result.catalogFilterExperience?.filterHeaderColumns === 2 &&
   result.catalogFilterExperience?.sortDisplay === "grid" &&
   result.catalogFilterExperience?.sortInsidePanel &&
-  result.catalogFilterExperience?.sortTop >= result.catalogFilterExperience?.headingBottom,
-  "O título precisa ficar acima da ordenação, dentro do mesmo painel.");
-assert.ok(result.catalogFilterExperience?.categoriesVisible &&
-  result.catalogFilterExperience?.categoryLayout === "grid" &&
-  result.catalogFilterExperience?.gridColumns === 2,
-  "As categorias devem aparecer em duas colunas no celular.");
+  result.catalogFilterExperience?.filterToggleTop > 0,
+  "Botão de categorias e ordenação devem ocupar duas colunas alinhadas.");
+assert.ok(result.catalogFilterExperience?.filterExpandedByDefault &&
+  result.catalogFilterExperience?.filterToggleVisible,
+  "As categorias devem iniciar recolhidas e mostrar um controle compacto.");
+assert.ok(result.catalogFilterExperience?.categoriesVisible === false,
+  "As categorias devem permanecer ocultas antes da interação.");
+assert.ok(result.catalogFilterExperience?.expandedCategoriesVisible &&
+  result.catalogFilterExperience?.expandedCategoryLayout === "grid" &&
+  result.catalogFilterExperience?.expandedGridColumns === 2,
+  "Ao expandir, as categorias devem aparecer em duas colunas.");
+assert.ok(result.catalogFilterExperience?.categoryLabels.includes("Lingerie"),
+  "A opção Lingerie deve continuar presente no painel.");
 assert.ok([
   "Todos",
   "Lingerie",
@@ -1894,7 +1925,7 @@ assert.ok(result.productImageViewerChecks.portrait,
   "A auditoria deve abrir uma foto vertical em tela cheia.");
 assert.ok(result.productImageViewerChecks.landscape,
   "A auditoria deve abrir uma foto horizontal e testar o zoom.");
-assert.equal(result.productGalleryFailures.length, 0, "Uma ou mais páginas individuais apresentam galeria incompleta, foto alta demais no celular ou preço fora da primeira dobra: " + JSON.stringify(result.productGalleryFailures));
+assert.equal(result.productGalleryFailures.length, 0, "Uma ou mais páginas individuais apresentam galeria incompleta ou não seguem a ordem título, foto, compra e informações: " + JSON.stringify(result.productGalleryFailures));
 assert.equal(result.catalogGridNavigation?.rendered, expectedCatalogCards,
   "A auditoria deve validar a navegação de todos os cards.");
 assert.equal(result.catalogGridNavigation?.failures.length, 0,
