@@ -3463,3 +3463,24 @@ body.customer-open { overflow: hidden; }
     min-height: 42px;
   }
 }
+
+
+/* PRODUTO — RESUMO E COMPRA ANTES DO TEXTO LONGO NO MOBILE */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-copy {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .product-detail-page .product-detail-copy > * { order: 50; }
+  .product-detail-page .product-detail-copy > .kicker { order: 0; }
+  .product-detail-page .product-detail-copy > .tag { order: 1; }
+  .product-detail-page .product-detail-copy > h1 { order: 2; }
+  .product-detail-page .product-detail-copy > p.product-detail-note:first-of-type { order: 3; }
+  .product-detail-page .product-detail-copy > .product-detail-price { order: 4; }
+  .product-detail-page .product-detail-copy > .product-detail-actions { order: 5; }
+  .product-detail-page .product-detail-copy > p:not(.product-detail-note) { order: 6; }
+  .product-detail-page .product-detail-copy > .product-progressive-promo { order: 7; }
+  .product-detail-page .product-detail-copy > #productCartStatus { order: 8; }
+  .product-detail-page .product-detail-copy > p.product-detail-note:last-of-type { order: 9; }
+  .product-detail-page .product-detail-copy > .product-detail-description { order: 10; }
+}

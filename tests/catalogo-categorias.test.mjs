@@ -122,7 +122,7 @@ test("o catálogo reúne busca, ordenação e filtros em um único painel sempre
   assert.match(css, /grid-row: 2 !important/);
   assert.match(css, /min-height: 42px/);
   for (const page of pages) {
-    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-card-mobile-v3/);
+    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-filter-one-column-v1/);
   }
   assert.match(css, /\.shop-page #catalogo \.catalog-filter-options\s*\{[^}]*display: flex/);
   assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.shop-page #catalogo \.catalog-filter-options\s*\{[\s\S]*?display: grid !important;/);
@@ -161,4 +161,12 @@ test("páginas individuais oferecem imagem fullscreen com zoom para fotos horizo
   assert.match(detailScript, /dblclick/);
   assert.match(detailScript, /height: min\(36dvh, 280px\)/);
   assert.match(detailScript, /min-height: 44px !important; padding: 8px 0 !important/);
+});
+
+test("páginas de produto colocam a compra logo após o preço no mobile", () => {
+  const css = read("css/ajustes.css");
+  assert.match(css, /PRODUTO — RESUMO E COMPRA ANTES DO TEXTO LONGO NO MOBILE/);
+  assert.ok(css.includes(".product-detail-copy > .product-detail-price { order: 4; }"));
+  assert.ok(css.includes(".product-detail-copy > .product-detail-actions { order: 5; }"));
+  assert.ok(css.includes(".product-detail-copy > .product-detail-description { order: 10; }"));
 });
