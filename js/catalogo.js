@@ -872,12 +872,16 @@
        IMAGEM
        ===================================================== */
 
-    /* Lingerie recebe quadro vertical; os demais produtos mantêm o quadro quadrado. */
+    /* As quatro calcinhas usam foto fechada; as demais lingeries exibem a modelo inteira. */
     var isLingerieProduct = produto.categoria === "Lingerie" ||
       produto.tipoProduto === "Lingerie";
+    var isLingerieCloseup = isLingerieProduct &&
+      [41, 42, 43, 44].indexOf(Number(produto.id)) !== -1;
     var imagem = criarElemento(
       "div",
-      "product-img" + (isLingerieProduct ? " product-img--portrait" : "")
+      "product-img" +
+        (isLingerieProduct && !isLingerieCloseup ? " product-img--portrait" : "") +
+        (isLingerieCloseup ? " product-img--closeup" : "")
     );
 
 
@@ -898,7 +902,12 @@
      */
     var imagemParaExibir = imagem;
     if (produto.pagina) {
-      var linkImagem = criarElemento("a", "product-image-link");
+      var linkImagem = criarElemento(
+        "a",
+        "product-image-link" +
+          (isLingerieProduct && !isLingerieCloseup ? " product-image-link--portrait" : "") +
+          (isLingerieCloseup ? " product-image-link--closeup" : "")
+      );
       linkImagem.href = urlDetalhesProduto;
       linkImagem.setAttribute("aria-label", "Ver detalhes de " + (produto.nome || "produto"));
       linkImagem.addEventListener("click", function (evento) {
