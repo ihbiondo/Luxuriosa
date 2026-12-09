@@ -186,11 +186,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Instalar Playwright e Chromium
+      - name: Instalar Playwright
+        id: playwright
         run: |
           npm init -y >/dev/null
           npm install --no-save playwright@1
-          npx playwright install --with-deps chromium
+          version="$(node -p "require('./node_modules/playwright/package.json').version")"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Reutilizar Chromium em cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ steps.playwright.outputs.version }}
+      - name: Instalar Chromium e dependências
+        run: npx playwright install --with-deps chromium
       - name: Servir o site e executar auditoria responsiva
         run: |
           set -euo pipefail

@@ -207,6 +207,7 @@ const result = {
   missingViewportMeta: [],
   coreViewportResults: [],
   catalogCards: [],
+  catalogFilterExperience: null,
   catalogImageFailures: [],
   catalogImageFitFailures: [],
   catalogCardFrameFailures: [],
@@ -596,6 +597,96 @@ try {
     expectedCatalogCards,
     { timeout: 15000 }
   );
+  result.catalogFilterExperience = await page.evaluate(() => {
+    const panel = document.querySelector(".catalog-filter-panel");
+    const search = document.querySelector("#catalogSearchForm");
+    const sort = document.querySelector("#catalogSort");
+    const chips = document.querySelector("#chips");
+    const visible = element => Boolean(
+      element &&
+      element.getClientRects().length &&
+      getComputedStyle(element).display !== "none" &&
+      getComputedStyle(element).visibility !== "hidden"
+    );
+    return {
+      panelCount: document.querySelectorAll(".catalog-filter-panel").length,
+      legacyDirectory: Boolean(document.querySelector(".catalog-category-directory")),
+      legacyToggle: Boolean(document.querySelector("#toggleCatalogFilters")),
+      searchInsidePanel: Boolean(panel && panel.contains(search)),
+      sortInsidePanel: Boolean(panel && panel.contains(sort)),
+      categoriesInsidePanel: Boolean(panel && panel.contains(chips)),
+      categoriesVisible: visible(chips),
+      categoryLayout: chips ? getComputedStyle(chips).display : null,
+      gridColumns: chips
+        ? getComputedStyle(chips).gridTemplateColumns.split(/\\s+/).filter(Boolean).length
+        : 0,
+      categoryLabels: chips
+        ? [...chips.querySelectorAll("button[data-categoria]")].map(button => button.textContent.trim())
+        : [],
+      sortOptions: sort ? [...sort.options].map(option => option.value) : []
+    };
+  });
+
+  await page.locator('#chips button[data-categoria="Lingerie"]').click();
+  await page.waitForFunction(
+    () => document.querySelectorAll("#grid .product").length === 14 &&
+      document.querySelector("#catalogSizeFilterWrap") &&
+      !document.querySelector("#catalogSizeFilterWrap").hidden,
+    null,
+    { timeout: 10000 }
+  );
+
+  const sizeOptions = await page.locator("#catalogSizeFilter option").evaluateAll(options =>
+    options.map(option => option.value)
+  );
+  const firstAvailableSize = sizeOptions.find(value => value !== "Todos");
+  if (!firstAvailableSize) {
+    throw new Error("O filtro de lingerie não disponibilizou tamanhos para seleção.");
+  }
+
+  await page.locator("#catalogSizeFilter").selectOption(firstAvailableSize);
+  const lingerieCountAfterSizeFilter = await page.locator("#grid .product").count();
+  await page.locator("#catalogSizeFilter").selectOption("Todos");
+  await page.waitForFunction(
+    () => document.querySelectorAll("#grid .product").length === 14,
+    null,
+    { timeout: 10000 }
+  );
+
+  await page.locator('#chips button[data-categoria="Todos"]').click();
+  await page.waitForFunction(
+    expected => document.querySelectorAll("#grid .product").length === expected,
+    expectedCatalogCards,
+    { timeout: 10000 }
+  );
+
+  await page.locator("#catalogSearch").fill("gel");
+  await page.waitForFunction(
+    expected => {
+      const count = document.querySelectorAll("#grid .product").length;
+      return count > 0 && count < expected;
+    },
+    expectedCatalogCards,
+    { timeout: 10000 }
+  );
+  const searchMatchCount = await page.locator("#grid .product").count();
+  await page.locator("#catalogSearch").fill("");
+  await page.waitForFunction(
+    expected => document.querySelectorAll("#grid .product").length === expected,
+    expectedCatalogCards,
+    { timeout: 10000 }
+  );
+
+  result.catalogFilterExperience = {
+    ...result.catalogFilterExperience,
+    lingerieCount: 14,
+    sizeOptions,
+    firstAvailableSize,
+    lingerieCountAfterSizeFilter,
+    searchMatchCount
+  };
+  await capture(page, "catalogo-filtros-unificados-mobile-390");
+
   const catalogImages = page.locator("#grid .product-card-main-image");
   for (let index = 0; index < expectedCatalogCards; index++) {
     const image = catalogImages.nth(index);
@@ -1283,6 +1374,19 @@ const failed = result.routeFailures.length > 0 ||
   (result.lingerieFrameFailures || []).length > 0 ||
   result.catalogImageFailures.length > 0 ||
   result.catalogImageFitFailures.length > 0 ||
+  result.catalogFilterExperience?.panelCount !== 1 ||
+  result.catalogFilterExperience?.legacyDirectory ||
+  result.catalogFilterExperience?.legacyToggle ||
+  !result.catalogFilterExperience?.searchInsidePanel ||
+  !result.catalogFilterExperience?.sortInsidePanel ||
+  !result.catalogFilterExperience?.categoriesInsidePanel ||
+  !result.catalogFilterExperience?.categoriesVisible ||
+  result.catalogFilterExperience?.categoryLayout !== "grid" ||
+  result.catalogFilterExperience?.gridColumns !== 2 ||
+  result.catalogFilterExperience?.lingerieCount !== 14 ||
+  result.catalogFilterExperience?.lingerieCountAfterSizeFilter < 1 ||
+  result.catalogFilterExperience?.lingerieCountAfterSizeFilter > 14 ||
+  result.catalogFilterExperience?.searchMatchCount < 1 ||
   result.catalogCardFrameFailures.length > 0 ||
   result.productGalleryFailures.length > 0 ||
   result.mobileTouchTargetFailures.length > 0 ||
@@ -1329,6 +1433,7 @@ console.log(JSON.stringify({
     missingViewportMeta: result.missingViewportMeta.length,
     catalogCards: result.catalogCards.length,
     missingCatalogImages: result.catalogImageFailures.length,
+    catalogFilterExperience: result.catalogFilterExperience,
     catalogImageFitFailures: result.catalogImageFitFailures.length,
     catalogCardFrameFailures: result.catalogCardFrameFailures.length,
     lingerieCards: result.lingerieCards.length,
@@ -1412,6 +1517,45 @@ assert.equal(result.homeFeaturedImageFailures.length, 0,
   JSON.stringify(result.homeFeaturedImageFailures));
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
+assert.equal(result.catalogFilterExperience?.panelCount, 1,
+  "O catálogo mobile deve ter somente um painel de filtros.");
+assert.equal(result.catalogFilterExperience?.legacyDirectory, false,
+  "O segundo menu de categorias deve permanecer removido do catálogo principal.");
+assert.equal(result.catalogFilterExperience?.legacyToggle, false,
+  "As categorias devem ficar abertas sem botão de recolher.");
+assert.ok(result.catalogFilterExperience?.searchInsidePanel &&
+  result.catalogFilterExperience?.sortInsidePanel &&
+  result.catalogFilterExperience?.categoriesInsidePanel,
+  "Busca, ordenação e categorias devem estar no mesmo painel.");
+assert.ok(result.catalogFilterExperience?.categoriesVisible &&
+  result.catalogFilterExperience?.categoryLayout === "grid" &&
+  result.catalogFilterExperience?.gridColumns === 2,
+  "As categorias devem aparecer em duas colunas no celular.");
+assert.ok([
+  "Todos",
+  "Lingerie",
+  "Kits",
+  "Vibradores e masturbadores",
+  "Géis e estimulantes",
+  "Jogos e acessórios",
+  "Perfumes e higiene",
+  "Óleos para massagem"
+].every(category => result.catalogFilterExperience.categoryLabels.includes(category)),
+  "Uma ou mais categorias do filtro unificado estão ausentes.");
+assert.deepEqual(result.catalogFilterExperience?.sortOptions,
+  ["relevancia", "alfabetica", "categoria", "menor-preco", "maior-preco"],
+  "As opções de ordenação devem continuar disponíveis.");
+assert.equal(result.catalogFilterExperience?.lingerieCount, 14,
+  "O filtro Lingerie deve exibir as 14 peças disponíveis.");
+assert.ok(result.catalogFilterExperience?.sizeOptions.includes("P") &&
+  result.catalogFilterExperience?.sizeOptions.includes("M"),
+  "O filtro de tamanhos da lingerie deve disponibilizar tamanhos reais.");
+assert.ok(result.catalogFilterExperience?.lingerieCountAfterSizeFilter >= 1 &&
+  result.catalogFilterExperience?.lingerieCountAfterSizeFilter <= 14,
+  "A seleção de tamanho deve filtrar as peças sem quebrar a vitrine.");
+assert.ok(result.catalogFilterExperience?.searchMatchCount >= 1 &&
+  result.catalogFilterExperience?.searchMatchCount < expectedCatalogCards,
+  "A busca deve restringir os produtos e restaurar a vitrine ao limpar.");
 assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral fora do enquadramento esperado para sua categoria.");
 assert.equal(result.catalogCardFrameFailures.length, 0, "Os cards do catálogo devem usar quadros de imagem quadrados e válidos.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
