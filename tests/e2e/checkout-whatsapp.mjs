@@ -157,19 +157,25 @@ try {
   assert.equal(await page.locator("#cartCheckout").isDisabled(), false,
     "O checkout precisa estar habilitado quando há um produto no carrinho.");
 
-  // A forma de recebimento é obrigatória: sem escolha, o cliente recebe uma orientação clara.
-  await page.locator("#cartCheckout").click();
-  await page.waitForFunction(() =>
-    document.getElementById("cartFulfillmentNote")?.textContent.includes(
-      "escolha Entrega ou Retirada agendada"
-    )
-  );
-  assert.equal(await page.locator("#customerOverlay").isVisible(), false,
-    "O formulário não deve abrir sem uma forma de recebimento.");
+  // A escolha de recebimento só aparece na finalização; o carrinho mantém uma nota compacta.
+  assert.equal(await page.locator("#cartFulfillmentMethod").count(), 0,
+    "O carrinho não deve antecipar a escolha entre entrega e retirada.");
+  const fulfillmentPreview = await page.locator(".cart-fulfillment-preview").textContent();
+  assert.ok(fulfillmentPreview.includes("Entrega") && fulfillmentPreview.includes("Retirada agendada"),
+    "O carrinho deve informar as duas formas de recebimento de maneira discreta.");
 
-  await page.locator("#cartFulfillmentMethod").selectOption("delivery");
   await page.locator("#cartCheckout").click();
   await page.locator("#customerOverlay:not([hidden])").waitFor({ state: "visible" });
+  assert.equal(await page.locator("#customerFulfillmentMode").isVisible(), true,
+    "A escolha entre entrega e retirada deve aparecer na finalização.");
+  await page.locator("#customerFulfillmentMode").selectOption("pickup");
+  assert.equal(await page.locator("#customerPickupFields").isVisible(), true,
+    "A opção de retirada deve abrir os detalhes de agendamento.");
+  assert.equal(await page.locator("#customerForm .customer-address-fields").isVisible(), false,
+    "A retirada não deve solicitar endereço de entrega.");
+  await page.locator("#customerFulfillmentMode").selectOption("delivery");
+  assert.equal(await page.locator("#customerForm .customer-address-fields").isVisible(), true,
+    "A entrega deve solicitar endereço apenas na finalização.");
   assert.equal(await page.locator("#customerEmail").count(), 0,
     "O checkout não deve solicitar e-mail.");
   assert.equal(await page.locator("#customerMarketingWhatsAppOptIn").isChecked(), false,
