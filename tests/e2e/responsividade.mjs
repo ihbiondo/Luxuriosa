@@ -618,7 +618,7 @@ try {
       categoriesVisible: visible(chips),
       categoryLayout: chips ? getComputedStyle(chips).display : null,
       gridColumns: chips
-        ? getComputedStyle(chips).gridTemplateColumns.split(/\\s+/).filter(Boolean).length
+        ? getComputedStyle(chips).gridTemplateColumns.split(" ").filter(Boolean).length
         : 0,
       categoryLabels: chips
         ? [...chips.querySelectorAll("button[data-categoria]")].map(button => button.textContent.trim())
