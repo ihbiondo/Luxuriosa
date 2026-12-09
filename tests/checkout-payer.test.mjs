@@ -58,14 +58,16 @@ test("carrinho abre a coleta de dados sem exigir login ou cadastro", () => {
   assert.match(cart, /function enviarPedidoWhatsApp\(\)/);
   assert.match(cart, /checkout\.iniciarFinalizacao\(\)/);
   assert.match(cart, /function finalizarPedido\(\)/);
-  assert.match(cart, /RECEBIMENTO_STORAGE_KEY/);
-  assert.match(cart, /salvarPreferenciaRecebimento\(\)/);
-  assert.match(cart, /restaurarPreferenciaRecebimento\(\)/);
+  assert.doesNotMatch(cart, /RECEBIMENTO_STORAGE_KEY|salvarPreferenciaRecebimento|restaurarPreferenciaRecebimento|cartFulfillmentMethod/);
+  assert.doesNotMatch(cart, /function obterResumoRecebimento|function atualizarResumoRecebimento/);
   assert.doesNotMatch(cart, /iniciarFinalizacaoWhatsApp|Entre ou crie sua conta|validar sua conta/);
 
   for (const { path, html } of checkoutPages) {
-    assert.match(html, /id="cartFulfillmentMethod"/, path);
-    assert.match(html, /id="cartDeliveryInfo"/, path);
+    assert.doesNotMatch(html, /id="cartFulfillmentMethod"|id="cartDeliveryInfo"|id="cartFreightValue"|id="cartGrandTotal"/, path);
+    assert.match(html, /class="cart-fulfillment-preview"/, path);
+    assert.match(html, /Receba do seu jeito/, path);
+    assert.match(html, /Retirada agendada/, path);
+    assert.match(html, /id="customerFulfillmentMode"/, path);
     assert.match(html, /id="customerCep"/, path);
     assert.doesNotMatch(html, /id="cartDeliveryCity"/, path);
     assert.doesNotMatch(html, /cartClubInfo|cartClubJoinLink/, path);
