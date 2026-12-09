@@ -276,10 +276,18 @@
       imagemPrincipal.style.maxWidth = "100%";
       imagemPrincipal.style.height = "100%";
       /*
-       * Na vitrine, a imagem ocupa todo o quadro do card.
-       * O object-fit: cover evita faixas vazias sem alterar o arquivo original.
+       * Lingeries 41–44 usam fotos fechadas no quadril/traseiro:
+       * mantêm o enquadramento em zoom. Nas demais lingeries,
+       * a imagem inteira deve aparecer, sem cortes ou distorção.
+       * As outras categorias preservam o preenchimento original.
        */
-      imagemPrincipal.style.objectFit = "cover";
+      var produtoEhLingerie = produto.categoria === "Lingerie" ||
+        produto.tipoProduto === "Lingerie";
+      var lingerieComFotoFechada = produtoEhLingerie &&
+        [41, 42, 43, 44].indexOf(Number(produto.id)) !== -1;
+
+      imagemPrincipal.style.objectFit =
+        produtoEhLingerie && !lingerieComFotoFechada ? "contain" : "cover";
       imagemPrincipal.style.objectPosition = "center center";
       container.appendChild(imagemPrincipal);
       imagemPrincipal.onerror = function () {
