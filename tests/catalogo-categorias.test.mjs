@@ -39,7 +39,10 @@ test("páginas comerciais do catálogo não exibem convites antigos do Clube", (
     assert.doesNotMatch(page, /href=["'][^"']*clube(?:\.html|\/)/i);
     assert.doesNotMatch(page, /js\/clube-precos\.js/);
   }
-  assert.match(pages[0], /id="cartDeliveryInfo"/);
+  assert.match(pages[0], /class="cart-fulfillment-preview"/);
+  assert.match(pages[0], /Retirada agendada/);
+  assert.doesNotMatch(pages[0], /id="cartFulfillmentMethod"/);
+  assert.match(pages[0], /id="customerFulfillmentMode"/);
 });
 
 test("a categoria de óleos continua acessível pelo filtro, sem criar página isolada de produto único", () => {
