@@ -1244,15 +1244,8 @@
 }
 
 
-/* =========================================================
-   VITRINE DE LINGERIE — ENQUADRAMENTO VERTICAL
-   Fotos originais em formato retrato: reduz o corte no card
-   sem deixar áreas vazias na imagem.
-========================================================= */
-.product-img.product-img--portrait {
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-}
+/* CATÁLOGO — TODAS AS CATEGORIAS USAM A MESMA MOLDURA QUADRADA.
+   O enquadramento específico da lingerie é aplicado somente à imagem. */
 
 
 /* Modal de produto — proporção vertical e escala compacta em celulares. */
