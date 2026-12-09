@@ -2575,73 +2575,6 @@ body.customer-open { overflow: hidden; }
 }
 
 
-/* Diretório de categorias: links rastreáveis no conteúdo do catálogo */
-.shop-page .catalog-category-directory {
-  margin: 0 0 22px;
-  padding: 14px 16px;
-  border: 1px solid rgba(212, 175, 124, .2);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .018);
-}
-.shop-page .catalog-category-directory > strong {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.shop-page .catalog-category-directory ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.shop-page .catalog-category-directory a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 8px 13px;
-  border: 1px solid rgba(212, 175, 124, .2);
-  border-radius: 999px;
-  color: var(--text);
-  background: rgba(255, 255, 255, .025);
-  font-size: 11px;
-  line-height: 1.35;
-  text-decoration: none;
-  transition: border-color .2s ease, color .2s ease, background .2s ease;
-}
-.shop-page .catalog-category-directory a:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: rgba(212, 175, 124, .06);
-}
-.shop-page .catalog-category-directory a:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 3px;
-}
-@media (max-width: 560px) {
-  .shop-page .catalog-category-directory {
-    padding: 12px;
-  }
-  .shop-page .catalog-category-directory ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .shop-page .catalog-category-directory a {
-    width: 100%;
-    min-height: 42px;
-    box-sizing: border-box;
-    justify-content: center;
-    padding-inline: 8px;
-    text-align: center;
-  }
-}
-
-
 /* =========================================================
    CARRINHO E CHECKOUT — LEGIBILIDADE E CONVERSÃO
    Refinamento visual sem alterar regras comerciais ou fluxo.
@@ -3265,5 +3198,132 @@ body.customer-open { overflow: hidden; }
     padding: 8px 0 0;
     border-top: 1px solid rgba(212, 175, 124, .16);
     border-left: 0;
+  }
+}
+
+
+/* =========================================================
+   CATÁLOGO — BUSCA E FILTROS EM UM ÚNICO PAINEL
+   ========================================================= */
+.shop-page #catalogo .catalog-filter-panel {
+  margin: 0 0 22px;
+  padding: 16px;
+  border: 1px solid rgba(212, 175, 124, .22);
+  border-radius: 14px;
+  background: linear-gradient(112deg, rgba(139, 30, 63, .13), rgba(212, 175, 124, .035) 58%, rgba(255, 255, 255, .012));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .12);
+}
+
+.shop-page #catalogo .catalog-search {
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.shop-page #catalogo .catalog-search input {
+  width: 100%;
+  min-width: 0;
+}
+
+.shop-page #catalogo .catalog-filter-panel-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.shop-page #catalogo .catalog-filter-heading {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin: 0 auto 0 0;
+}
+
+.shop-page #catalogo .catalog-filter-eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
+.shop-page #catalogo .catalog-filter-heading strong {
+  color: var(--text);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.shop-page #catalogo .catalog-filter-panel .catalog-sort-control {
+  min-width: 210px;
+}
+
+.shop-page #catalogo .catalog-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.shop-page #catalogo .catalog-filter-options .chip {
+  min-height: 38px;
+  padding: 9px 14px;
+  white-space: normal;
+  line-height: 1.3;
+}
+
+@media (max-width: 600px) {
+  .shop-page #catalogo .catalog-filter-panel {
+    margin-bottom: 19px;
+    padding: 12px;
+  }
+
+  .shop-page #catalogo .catalog-search {
+    margin-bottom: 14px;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  .shop-page #catalogo .catalog-filter-heading {
+    margin: 0;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+  }
+
+  .shop-page #catalogo .catalog-filter-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 13px;
+    overflow: visible;
+  }
+
+  .shop-page #catalogo .catalog-filter-options .chip {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 9px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
