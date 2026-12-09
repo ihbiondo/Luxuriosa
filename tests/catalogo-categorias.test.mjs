@@ -128,13 +128,16 @@ test("o catálogo reúne busca e ordenação com categorias recolhidas por padr�
 });
 
 
-test("páginas individuais compactam a foto mobile e mantêm a compra próxima", () => {
+test("páginas individuais preenchem o quadro mobile sem zoom e reservam barra de compra", () => {
   const detailScript = read("js/produto-detalhe.js");
-  assert.match(detailScript, /height: min\(36dvh, 280px\) !important/);
-  assert.match(detailScript, /max-height: min\(36dvh, 280px\) !important/);
+  assert.match(detailScript, /height: calc\(100dvh - 66px - var\(--lux-product-mobile-buybar-height\) - 42px\) !important/);
   assert.match(detailScript, /object-fit: cover !important/);
-  assert.match(detailScript, /object-position: center 66% !important/);
-  assert.match(detailScript, /transform: scale\(1\.06\) !important/);
+  assert.match(detailScript, /object-position: center center !important/);
+  assert.match(detailScript, /transform: none !important/);
+  assert.doesNotMatch(detailScript, /scale\(1\.06\)/);
+  assert.match(detailScript, /height: clamp\(104px, 15dvh, 138px\)/);
+  assert.match(detailScript, /position: fixed !important/);
+  assert.match(detailScript, /product-detail-gallery[\s\S]*flex-wrap: nowrap !important/);
   assert.match(detailScript, /min-height: 44px !important; padding: 8px 0 !important/);
 });
 
@@ -149,7 +152,6 @@ test("páginas individuais oferecem imagem fullscreen com zoom para fotos horizo
   assert.match(detailScript, /data-zoom-in/);
   assert.match(detailScript, /pointermove/);
   assert.match(detailScript, /dblclick/);
-  assert.match(detailScript, /height: min\(36dvh, 280px\)/);
   assert.match(detailScript, /min-height: 44px !important; padding: 8px 0 !important/);
 });
 

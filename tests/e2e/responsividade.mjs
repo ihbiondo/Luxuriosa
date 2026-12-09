@@ -1368,7 +1368,11 @@ try {
           naturalHeight: image?.naturalHeight || 0,
           imageObjectFit: image ? getComputedStyle(image).objectFit : "",
           imageObjectPosition: image ? getComputedStyle(image).objectPosition : "",
-          imageZoom: image ? Number(new DOMMatrixReadOnly(getComputedStyle(image).transform).a.toFixed(2)) : 1,
+          imageZoom: image ? (getComputedStyle(image).transform === "none" ? 1 : Number(new DOMMatrixReadOnly(getComputedStyle(image).transform).a.toFixed(2))) : 1,
+          purchasePricePosition: priceRect ? getComputedStyle(document.querySelector(".product-detail-copy .product-detail-price")).position : "",
+          purchaseButtonPosition: buyButtonRect ? getComputedStyle(document.querySelector(".product-detail-actions .product-detail-add-to-cart")).position : "",
+          purchaseBarHeight: Math.round(parseFloat(getComputedStyle(document.body, "::after").height) || 0),
+
           viewportHeight: window.innerHeight,
           priceTop: (() => {
             const price = document.querySelector(".product-detail-copy .product-detail-price");
@@ -1397,6 +1401,7 @@ try {
             : null,
           groupCenterDelta: groupCenterDelta === null ? null : Number(groupCenterDelta.toFixed(2)),
           galleryFlexWrap: galleryStyle?.flexWrap || null,
+          galleryOverflowX: galleryStyle?.overflowX || null,
           galleryNoHorizontalOverflow: !galleryElement ||
             galleryElement.scrollWidth <= galleryElement.clientWidth + 2
         };
@@ -1529,15 +1534,21 @@ try {
       });
       if (thumbCount !== expectedThumbCount || !changedAfterClick ||
           item.imageFillRatio < 0.98 || item.imageCenterDelta > 2 ||
-          item.imageObjectFit !== "cover" || !/66%/.test(item.imageObjectPosition) ||
-          item.imageZoom < 1.04 || item.imageZoom > 1.10 ||
-          item.imageHeight > 290 ||
+          item.imageObjectFit !== "cover" ||
+          item.imageObjectPosition !== "50% 50%" ||
+          item.imageZoom !== 1 ||
+          item.imageHeight < item.viewportHeight * 0.60 ||
+          item.imageHeight > item.viewportHeight * 0.76 ||
+          item.purchasePricePosition !== "fixed" ||
+          item.purchaseButtonPosition !== "fixed" ||
+          item.purchaseBarHeight < item.viewportHeight * 0.13 ||
+          item.purchaseBarHeight > item.viewportHeight * 0.17 ||
           !item.priceVisible ||
           !item.purchaseButtonVisible ||
           item.priceTop === null ||
           item.priceTop > item.viewportHeight * 0.92 ||
           (expectedThumbCount > 1 &&
-            (item.galleryFlexWrap !== "wrap" || !item.galleryNoHorizontalOverflow))) {
+            (item.galleryFlexWrap !== "nowrap" || item.galleryOverflowX !== "auto"))) {
         result.productGalleryFailures.push(item);
       }
       if (expectedThumbCount > 1) await capture(page, "produto-galeria-" + product.id + "-mobile");
