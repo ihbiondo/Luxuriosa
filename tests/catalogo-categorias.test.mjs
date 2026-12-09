@@ -136,3 +136,12 @@ test("o catálogo reúne busca, ordenação e filtros em um único painel sempre
     assert.ok(catalogScript.includes(category), "Filtro ausente: " + category);
   }
 });
+
+
+test("páginas individuais limitam a foto no celular para manter o preço à vista", () => {
+  const css = read("css/ajustes.css");
+  assert.match(css, /PRODUTO — FOTO MOBILE COMPACTA E PREÇO NA PRIMEIRA DOBRA/);
+  assert.match(css, /height: min\(32dvh, 240px\) !important/);
+  assert.match(css, /max-height: min\(32dvh, 240px\) !important/);
+  assert.match(css, /object-fit: contain !important/);
+});

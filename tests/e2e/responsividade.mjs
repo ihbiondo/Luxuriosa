@@ -625,6 +625,9 @@ try {
         ? [...chips.querySelectorAll("button[data-categoria]")].map(button => button.textContent.trim())
         : [],
       sortOptions: sort ? [...sort.options].map(option => option.value) : [],
+      filterHeaderColumns: panel?.querySelector(".catalog-filter-panel-head")
+        ? getComputedStyle(panel.querySelector(".catalog-filter-panel-head")).gridTemplateColumns.split(" ").filter(Boolean).length
+        : 0,
       headingHeight: panel?.querySelector(".catalog-filter-heading")?.getBoundingClientRect().height || 0,
       headingBottom: panel?.querySelector(".catalog-filter-heading")?.getBoundingClientRect().bottom || 0,
       sortTop: sort?.getBoundingClientRect().top || 0,
@@ -1342,6 +1345,7 @@ try {
         const galleryElement = frame?.querySelector(".product-detail-gallery");
         const frameRect = frame?.getBoundingClientRect();
         const imageRect = image?.getBoundingClientRect();
+        const priceRect = document.querySelector(".product-detail-copy .product-detail-price")?.getBoundingClientRect();
         const thumbRects = [...(galleryElement?.querySelectorAll(".product-detail-gallery-thumb") || [])]
           .map(thumb => thumb.getBoundingClientRect());
         const galleryRect = galleryElement?.getBoundingClientRect();
@@ -1353,6 +1357,11 @@ try {
           : null;
         return {
           frameWidth: frame?.clientWidth || 0,
+          frameHeight: Math.round(frameRect?.height || 0),
+          imageHeight: Math.round(imageRect?.height || 0),
+          viewportHeight: window.innerHeight,
+          priceTop: priceRect ? Math.round(priceRect.top) : null,
+          priceVisible: Boolean(priceRect && priceRect.top < window.innerHeight && priceRect.bottom > 0),
           imageWidth: imageRect?.width || 0,
           imageFillRatio: frame?.clientWidth && imageRect
             ? Number((imageRect.width / frame.clientWidth).toFixed(3))
@@ -1382,6 +1391,10 @@ try {
       result.productGalleries.push(item);
       if (thumbCount !== expectedThumbCount || !changedAfterClick ||
           item.imageFillRatio < 0.90 || item.imageCenterDelta > 2 ||
+          item.imageHeight > 250 ||
+          !item.priceVisible ||
+          item.priceTop === null ||
+          item.priceTop > item.viewportHeight * 0.92 ||
           (expectedThumbCount > 1 &&
             (item.galleryFlexWrap !== "wrap" || !item.galleryNoHorizontalOverflow))) {
         result.productGalleryFailures.push(item);
@@ -1567,10 +1580,10 @@ assert.ok(result.catalogFilterExperience?.searchInsidePanel &&
   result.catalogFilterExperience?.sortInsidePanel &&
   result.catalogFilterExperience?.categoriesInsidePanel,
   "Busca, ordenação e categorias devem estar no mesmo painel.");
-assert.ok(result.catalogFilterExperience?.headingHeight > 0 &&
-  result.catalogFilterExperience?.sortTop >= result.catalogFilterExperience?.headingBottom &&
-  result.catalogFilterExperience?.sortDisplay === "grid",
-  "O título da categoria deve ocupar sua própria linha e a ordenação deve ficar logo abaixo.");
+assert.ok(result.catalogFilterExperience?.filterHeaderColumns === 1 &&
+  result.catalogFilterExperience?.sortDisplay === "grid" &&
+  result.catalogFilterExperience?.sortInsidePanel,
+  "O título e a ordenação devem manter uma hierarquia de uma coluna dentro do painel unificado.");
 assert.ok(result.catalogFilterExperience?.categoriesVisible &&
   result.catalogFilterExperience?.categoryLayout === "grid" &&
   result.catalogFilterExperience?.gridColumns === 2,
@@ -1629,7 +1642,7 @@ assert.deepEqual(result.experiencesPresentationOrder?.featured,
 assert.deepEqual(result.experiencesPresentationOrder?.filters,
   ["all", "couple", "astrology", "quiz", "challenge", "favorites"],
   "Os filtros devem seguir a nova prioridade de categorias.");
-assert.equal(result.productGalleryFailures.length, 0, "Uma ou mais páginas individuais apresentam foto principal pequena/descentralizada ou galeria incompleta: " + JSON.stringify(result.productGalleryFailures));
+assert.equal(result.productGalleryFailures.length, 0, "Uma ou mais páginas individuais apresentam galeria incompleta, foto alta demais no celular ou preço fora da primeira dobra: " + JSON.stringify(result.productGalleryFailures));
 assert.equal(result.catalogGridNavigation?.rendered, expectedCatalogCards,
   "A auditoria deve validar a navegação de todos os cards.");
 assert.equal(result.catalogGridNavigation?.failures.length, 0,

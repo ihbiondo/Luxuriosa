@@ -3397,3 +3397,36 @@ body.customer-open { overflow: hidden; }
     min-height: 42px;
   }
 }
+
+
+/* =========================================================
+   PRODUTO — FOTO MOBILE COMPACTA E PREÇO NA PRIMEIRA DOBRA
+   ========================================================= */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-image {
+    gap: 8px !important;
+    padding: 8px !important;
+  }
+
+  .product-detail-page .product-detail-image > img {
+    width: 100% !important;
+    height: min(32vh, 240px) !important;
+    height: min(32dvh, 240px) !important;
+    max-height: min(32vh, 240px) !important;
+    max-height: min(32dvh, 240px) !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+  .product-detail-page .product-detail-gallery {
+    gap: 7px;
+    padding: 0 1px 4px;
+  }
+
+  .product-detail-page .product-detail-gallery-thumb {
+    flex-basis: 54px;
+    width: 54px;
+    height: 54px;
+  }
+}
+
