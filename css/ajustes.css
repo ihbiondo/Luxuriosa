@@ -3566,3 +3566,83 @@ body.customer-open { overflow: hidden; }
   .catalog-filter-toggle { grid-column: 1; grid-row: 2; justify-self: start; }
   .catalog-sort-control { grid-column: 2; grid-row: 1 / span 2; }
 }
+
+
+/* =========================================================
+   CATÁLOGO — CORREÇÃO DEFINITIVA DO FILTRO MOBILE
+   Desktop permanece inalterado. No celular, busca, botão de
+   categorias e ordenação ficam em duas colunas compactas.
+   ========================================================= */
+@media (max-width: 600px) {
+  .shop-page #catalogo .catalog-filter-panel .catalog-filter-panel-head {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    align-items: end !important;
+    gap: 9px !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-filter-heading {
+    display: none !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-filter-toggle {
+    display: inline-flex !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: end !important;
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 8px 10px !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control {
+    display: grid !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 5px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    font-size: 9px !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-filter-options {
+    display: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin-top: 10px !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-filter-options.is-open {
+    display: grid !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-filter-options .chip {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    padding: 8px 7px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
+  }
+
+  .shop-page #catalogo .catalog-filter-panel .catalog-size-filter-row:not([hidden]) {
+    margin-top: 10px;
+  }
+}

@@ -122,7 +122,9 @@ test("o catálogo reúne busca e ordenação com categorias recolhidas por padr�
   assert.match(css, /hyphens: none/);
   assert.match(css, /grid-template-columns:/);
   assert.match(css, /\.catalog-filter-options\s*\{[^}]*display:\s*none/s);
-  assert.match(css, /\.catalog-filter-options\.is-open\s*\{[^}]*display:\s*flex/s);
+  assert.match(css, /\.shop-page #catalogo \.catalog-filter-panel \.catalog-filter-options\s*\{[^}]*display:\s*none !important/s);
+  assert.match(css, /\.shop-page #catalogo \.catalog-filter-panel \.catalog-filter-options\.is-open\s*\{[^}]*display:\s*grid !important/s);
+  assert.match(css, /CATÁLOGO — CORREÇÃO DEFINITIVA DO FILTRO MOBILE/);
 });
 
 
