@@ -1543,6 +1543,95 @@ try {
     }
   }
 
+  // Fixtures temporárias: verificam estados comerciais sem alterar data/produtos.json.
+  const availabilityPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await availabilityPage.route("**/data/produtos.json", async route => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    const template = payload.produtos.find(item =>
+      !item.esgotado && !item.preVenda && !item.sobConsulta
+    ) || payload.produtos[0];
+
+    const fixture = (id, nome, state) => ({
+      ...template,
+      id,
+      nome,
+      pagina: null,
+      novo: false,
+      destaque: false,
+      maisVendido: false,
+      esgotado: false,
+      preVenda: false,
+      sobConsulta: false,
+      ...state
+    });
+
+    payload.config = { ...(payload.config || {}), preVendaVisivel: true };
+    payload.produtos.push(
+      fixture(99101, "Fixture — Disponível", {}),
+      fixture(99102, "Fixture — Esgotado", { esgotado: true }),
+      fixture(99103, "Fixture — Pré-venda", { preVenda: true }),
+      fixture(99104, "Fixture — Sob consulta", { sobConsulta: true })
+    );
+    await route.fulfill({ response, body: JSON.stringify(payload) });
+  });
+
+  await openPage(availabilityPage, "/catalogo/", { name: "mobile-390", width: 390, height: 844 });
+  await availabilityPage.waitForFunction(expected =>
+    document.querySelectorAll("#grid .product[data-availability-state]").length >= expected + 4,
+    expectedCatalogCards,
+    { timeout: 12000 }
+  );
+
+  const renderedStates = await availabilityPage.locator("#grid .product").evaluateAll(cards =>
+    cards.filter(card => card.querySelector(".product-body h3")?.textContent.trim().startsWith("Fixture —"))
+      .map(card => ({
+        name: card.querySelector(".product-body h3")?.textContent.trim(),
+        state: card.dataset.availabilityState,
+        badge: card.querySelector(".badges .badge")?.textContent.trim() || "",
+        action: card.querySelector(".product-purchase-row .btn")?.textContent.trim() || "",
+        isCartAction: Boolean(card.querySelector(".product-purchase-row .product-cart-button")),
+        actionClass: [...(card.querySelector(".product-purchase-row .btn")?.classList || [])]
+          .find(name => name.startsWith("product-state-button--")) || ""
+      }))
+  );
+  const states = Object.fromEntries(renderedStates.map(item => [item.name, item]));
+
+  assert.deepEqual(states["Fixture — Disponível"], {
+    name: "Fixture — Disponível",
+    state: "disponivel",
+    badge: "",
+    action: "Adicionar",
+    isCartAction: true,
+    actionClass: ""
+  }, "Produtos disponíveis devem oferecer Adicionar ao carrinho.");
+  assert.deepEqual(states["Fixture — Esgotado"], {
+    name: "Fixture — Esgotado",
+    state: "esgotado",
+    badge: "Esgotado",
+    action: "Avise-me quando voltar",
+    isCartAction: false,
+    actionClass: "product-state-button--esgotado"
+  }, "Produtos esgotados não podem aparentar disponibilidade.");
+  assert.deepEqual(states["Fixture — Pré-venda"], {
+    name: "Fixture — Pré-venda",
+    state: "pre-venda",
+    badge: "Pré-venda",
+    action: "Consultar disponibilidade",
+    isCartAction: false,
+    actionClass: "product-state-button--pre-venda"
+  }, "Pré-venda deve consultar, sem receber classe de adicionar ao carrinho.");
+  assert.deepEqual(states["Fixture — Sob consulta"], {
+    name: "Fixture — Sob consulta",
+    state: "sob-consulta",
+    badge: "Sob consulta",
+    action: "Consultar no WhatsApp",
+    isCartAction: false,
+    actionClass: "product-state-button--sob-consulta"
+  }, "Itens sob consulta devem mostrar seu estado e ação próprios.");
+
+  await availabilityPage.close();
+
 } finally {
   await browser.close();
 }

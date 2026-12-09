@@ -122,7 +122,7 @@ test("o catálogo reúne busca, ordenação e filtros em um único painel sempre
   assert.match(css, /grid-row: 2 !important/);
   assert.match(css, /min-height: 42px/);
   for (const page of pages) {
-    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-filter-one-column-v1/);
+    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-availability-states-v1/);
   }
   assert.match(css, /\.shop-page #catalogo \.catalog-filter-options\s*\{[^}]*display: flex/);
   assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.shop-page #catalogo \.catalog-filter-options\s*\{[\s\S]*?display: grid !important;/);
@@ -169,4 +169,19 @@ test("páginas de produto colocam a compra logo após o preço no mobile", () =>
   assert.ok(css.includes(".product-detail-copy > .product-detail-price { order: 4; }"));
   assert.ok(css.includes(".product-detail-copy > .product-detail-actions { order: 5; }"));
   assert.ok(css.includes(".product-detail-copy > .product-detail-description { order: 10; }"));
+});
+
+test("cards identificam corretamente os estados de disponibilidade", () => {
+  assert.match(catalogScript, /function obterEstadoDisponibilidade\(produto\)/);
+  assert.match(catalogScript, /card\.dataset\.availabilityState = estadoDisponibilidade/);
+  assert.match(catalogScript, /badge pre-sale/);
+  assert.match(catalogScript, /badge inquiry/);
+  assert.match(catalogScript, /podeAdicionarAoCarrinho = estadoDisponibilidade === "disponivel"/);
+  assert.match(catalogScript, /product-state-button--/);
+  assert.match(catalogScript, /obterEstadoDisponibilidade\(produto\) !== "disponivel"/);
+  assert.ok(catalogScript.includes('if (estadoDisponibilidade === "sob-consulta" || estadoDisponibilidade === "pre-venda")'));
+  assert.match(css, /CATÁLOGO — ESTADOS CLAROS DE DISPONIBILIDADE/);
+  assert.match(css, /product-state-button--esgotado/);
+  assert.match(css, /product-state-button--pre-venda/);
+  assert.match(css, /product-state-button--sob-consulta/);
 });

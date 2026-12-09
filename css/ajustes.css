@@ -3484,3 +3484,55 @@ body.customer-open { overflow: hidden; }
   .product-detail-page .product-detail-copy > p.product-detail-note:last-of-type { order: 9; }
   .product-detail-page .product-detail-copy > .product-detail-description { order: 10; }
 }
+
+
+/* CATÁLOGO — ESTADOS CLAROS DE DISPONIBILIDADE */
+.badge.pre-sale {
+  border-color: rgba(212, 175, 124, .9);
+  color: var(--gold);
+}
+.badge.inquiry {
+  border-color: rgba(247, 215, 217, .68);
+  color: var(--blush);
+}
+.product .product-purchase-row .product-state-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 72%;
+  min-height: 44px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 9px;
+  line-height: 1.25;
+  letter-spacing: .025em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.product .product-purchase-row .product-state-button--esgotado {
+  border-color: rgba(138, 106, 110, .75);
+  color: #d9c4c8;
+  background: rgba(138, 106, 110, .10);
+}
+.product .product-purchase-row .product-state-button--pre-venda {
+  border-color: rgba(212, 175, 124, .8);
+  color: var(--gold);
+  background: rgba(139, 30, 63, .16);
+}
+.product .product-purchase-row .product-state-button--sob-consulta {
+  border-color: rgba(247, 215, 217, .65);
+  color: var(--blush);
+  background: rgba(247, 215, 217, .06);
+}
+@media (max-width: 600px) {
+  .product .product-purchase-row .product-state-button {
+    max-width: 70%;
+    min-height: 44px;
+    padding: 7px 8px;
+    font-size: 8px;
+  }
+}

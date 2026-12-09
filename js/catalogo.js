@@ -133,6 +133,15 @@
     );
   }
 
+  // Prioridade: esgotado > pré-venda > sob consulta > disponível.
+  function obterEstadoDisponibilidade(produto) {
+    if (!produto) return "disponivel";
+    if (produto.esgotado === true) return "esgotado";
+    if (produto.preVenda === true) return "pre-venda";
+    if (produto.sobConsulta === true) return "sob-consulta";
+    return "disponivel";
+  }
+
 
   function numeroWhatsApp() {
     return String(
@@ -204,7 +213,7 @@
 
   function adicionarAoCarrinho(produto) {
 
-    if (!produto || produto.esgotado) {
+    if (!produto || obterEstadoDisponibilidade(produto) !== "disponivel") {
       return;
     }
 
@@ -734,78 +743,26 @@
      BADGES
      ======================================================= */
 
-  function criarBadges(
-    produto,
-    imagemContainer
-  ) {
+  function criarBadges(produto, imagemContainer) {
+    var badges = criarElemento("div", "badges");
+    var estadoDisponibilidade = obterEstadoDisponibilidade(produto);
 
-    var badges =
-      criarElemento(
-        "div",
-        "badges"
-      );
-
-
-    if (
-      produto.esgotado
-    ) {
-
-      badges.appendChild(
-        criarElemento(
-          "span",
-          "badge sold",
-          "Esgotado"
-        )
-      );
-
-    } else {
-
-      if (produto.preVenda) {
-        badges.appendChild(
-          criarElemento(
-            "span",
-            "badge",
-            "Pré-venda"
-          )
-        );
-      } else if (produto.novo) {
-        badges.appendChild(
-          criarElemento(
-            "span",
-            "badge",
-            "Novo"
-          )
-        );
-      }
-
-
-      if (
-        produtoEmOferta(
-          produto
-        )
-      ) {
-
-        badges.appendChild(
-          criarElemento(
-            "span",
-            "badge",
-            "Oferta"
-          )
-        );
-      }
+    if (estadoDisponibilidade === "esgotado") {
+      badges.appendChild(criarElemento("span", "badge sold", "Esgotado"));
+    } else if (estadoDisponibilidade === "pre-venda") {
+      badges.appendChild(criarElemento("span", "badge pre-sale", "Pré-venda"));
+    } else if (estadoDisponibilidade === "sob-consulta") {
+      badges.appendChild(criarElemento("span", "badge inquiry", "Sob consulta"));
+    } else if (produto.novo) {
+      badges.appendChild(criarElemento("span", "badge", "Novo"));
     }
 
-
-    if (
-      badges.children.length
-    ) {
-
-      imagemContainer.appendChild(
-        badges
-      );
+    if (estadoDisponibilidade === "disponivel" && produtoEmOferta(produto)) {
+      badges.appendChild(criarElemento("span", "badge", "Oferta"));
     }
+
+    if (badges.children.length) imagemContainer.appendChild(badges);
   }
-
 
   /* =======================================================
      CARD DO PRODUTO
@@ -824,17 +781,17 @@
       }
     }
 
-    var card =
-      criarElemento(
-        "article",
-        "product" +
-          (
-            produto.esgotado
-              ? " out"
-              : ""
-          ) +
-          (produto.preVenda ? " product-pre-venda" : "")
-      );
+    var estadoDisponibilidade = obterEstadoDisponibilidade(produto);
+    var classeEstadoDisponibilidade = estadoDisponibilidade === "esgotado"
+      ? " out"
+      : estadoDisponibilidade === "pre-venda"
+        ? " product-pre-venda"
+        : estadoDisponibilidade === "sob-consulta"
+          ? " product-sob-consulta"
+          : "";
+
+    var card = criarElemento("article", "product" + classeEstadoDisponibilidade);
+    card.dataset.availabilityState = estadoDisponibilidade;
 
 
     card.tabIndex =
@@ -986,26 +943,30 @@
        BOTÃO
        ===================================================== */
 
-    var textoBotao =
-      produto.esgotado
-        ? "Avise-me quando voltar"
-        : produto.preVenda
-          ? "Consultar disponibilidade"
-          : produto.sobConsulta
-            ? "Consultar no WhatsApp"
-            : "Adicionar ao carrinho";
+    var podeAdicionarAoCarrinho = estadoDisponibilidade === "disponivel";
+    var textoBotao = estadoDisponibilidade === "esgotado"
+      ? "Avise-me quando voltar"
+      : estadoDisponibilidade === "pre-venda"
+        ? "Consultar disponibilidade"
+        : estadoDisponibilidade === "sob-consulta"
+          ? "Consultar no WhatsApp"
+          : "Adicionar ao carrinho";
 
+    var classeBotao = "btn ghost small";
+    if (podeAdicionarAoCarrinho) {
+      classeBotao += " product-cart-button";
+    } else {
+      classeBotao += " product-state-button product-state-button--" + estadoDisponibilidade;
+    }
 
     var botao = criarElemento(
       "button",
-      "btn ghost small" + (!produto.esgotado && !produto.sobConsulta ? " product-cart-button" : ""),
-      !produto.esgotado && !produto.sobConsulta ? "" : textoBotao
+      classeBotao,
+      podeAdicionarAoCarrinho ? "" : textoBotao
     );
-
     botao.type = "button";
 
-    /* Ícone e rótulo explícito para adicionar ao carrinho; outros estados mantêm seus avisos. */
-    if (!produto.esgotado && !produto.sobConsulta) {
+    if (podeAdicionarAoCarrinho) {
       var iconeCarrinho = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       iconeCarrinho.setAttribute("viewBox", "0 0 24 24");
       iconeCarrinho.setAttribute("width", "22");
@@ -1034,19 +995,15 @@
       botao.appendChild(criarElemento("span", "product-cart-label", "Adicionar"));
     }
 
-
-    botao.setAttribute(
-      "aria-label",
-      produto.esgotado
-        ? "Avise-me quando voltar: " + produto.nome
-        : produto.preVenda
-          ? "Consultar disponibilidade de " + produto.nome
-          : produto.sobConsulta
-            ? "Consultar no WhatsApp sobre " + produto.nome
-            : "Adicionar " + produto.nome + " ao carrinho"
-    );
-    botao.title = botao.getAttribute("aria-label");
-
+    var rotuloAcessivelBotao = estadoDisponibilidade === "esgotado"
+      ? "Avise-me quando voltar: " + produto.nome
+      : estadoDisponibilidade === "pre-venda"
+        ? "Consultar disponibilidade de " + produto.nome
+        : estadoDisponibilidade === "sob-consulta"
+          ? "Consultar no WhatsApp sobre " + produto.nome
+          : "Adicionar " + produto.nome + " ao carrinho";
+    botao.setAttribute("aria-label", rotuloAcessivelBotao);
+    botao.title = rotuloAcessivelBotao;
 
     botao.addEventListener(
       "click",
@@ -1061,9 +1018,7 @@
          * para aviso de reposição.
          */
 
-        if (
-          produto.esgotado
-        ) {
+        if (estadoDisponibilidade === "esgotado") {
 
           abrirWhatsApp(
             "Olá! Quero ser avisada quando voltar: " +
@@ -1074,7 +1029,7 @@
         }
 
 
-        if (produto.sobConsulta || produto.preVenda) {
+        if (estadoDisponibilidade === "sob-consulta" || estadoDisponibilidade === "pre-venda") {
           abrirWhatsApp(mensagemConsulta(produto));
           return;
         }
