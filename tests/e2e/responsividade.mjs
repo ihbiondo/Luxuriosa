@@ -686,6 +686,12 @@ try {
     { timeout: 10000 }
   );
 
+  await page.locator("#catalogFilterToggle").click();
+  await page.waitForFunction(() => {
+    const chips = document.querySelector("#chips");
+    return chips && getComputedStyle(chips).display === "grid" &&
+      document.querySelector("#catalogFilterToggle")?.getAttribute("aria-expanded") === "true";
+  });
   await page.locator('#chips button[data-categoria="Todos"]').click();
   await page.waitForFunction(
     expected => document.querySelectorAll("#grid .product").length === expected,
