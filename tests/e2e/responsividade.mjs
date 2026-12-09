@@ -21,14 +21,6 @@ function expectedCatalogImageFit(product) {
     : "cover";
 }
 
-function expectedPortraitCard(product) {
-  const isLingerie = product && (
-    product.categoria === "Lingerie" ||
-    product.tipoProduto === "Lingerie"
-  );
-  return Boolean(isLingerie && !LINGERIE_CLOSEUP_PRODUCT_IDS.has(Number(product.id)));
-}
-
 const REPORT_PATH = process.env.RESPONSIVE_REPORT_PATH || "";
 const VIEWPORTS = [
   { name: "mobile-320", width: 320, height: 740 },
@@ -219,6 +211,7 @@ const result = {
   catalogImageFitFailures: [],
   catalogCardFrameFailures: [],
   lingerieCards: [],
+  lingerieFrameFailures: [],
   catalogViewport320: null,
   catalogImageNavigation: null,
   catalogGridNavigation: null,
@@ -632,6 +625,8 @@ try {
         naturalHeight: image.naturalHeight,
         frameWidth: frame?.clientWidth || 0,
         frameHeight: frame?.clientHeight || 0,
+        squareFrame: Boolean(frame && frame.clientWidth > 0 && frame.clientHeight > 0 &&
+          Math.abs(frame.clientWidth - frame.clientHeight) <= 2),
         objectFit: getComputedStyle(image).objectFit
       };
     })
@@ -641,7 +636,7 @@ try {
     const product = productsByName.get(item.product);
     return !product || item.objectFit !== expectedCatalogImageFit(product);
   });
-  result.catalogCardFrameFailures = result.catalogCards.filter(item => item.frameWidth <= 0 || item.frameHeight <= 0);
+  result.catalogCardFrameFailures = result.catalogCards.filter(item => !item.squareFrame);
   await capture(page, "catalogo-completo-mobile-390");
 
   // Captura a gaveta real do carrinho após adicionar um produto pelo catálogo.
@@ -1067,7 +1062,8 @@ try {
         naturalHeight: image.naturalHeight,
         frameWidth,
         frameHeight,
-        portraitCard: frame?.classList.contains("product-img--portrait") ?? false,
+        squareFrame: Boolean(frameWidth > 0 && frameHeight > 0 &&
+          Math.abs(frameWidth - frameHeight) <= 2),
         objectFit: getComputedStyle(image).objectFit,
         objectPosition: getComputedStyle(image).objectPosition,
         estimatedCropPercent: visibleRatio ? Math.round((1 - visibleRatio) * 100) : null
@@ -1082,10 +1078,7 @@ try {
     const product = productsByName.get(item.product);
     return !product || item.objectFit !== expectedCatalogImageFit(product);
   });
-  const missingPortraitClass = result.lingerieCards.filter(item => {
-    const product = productsByName.get(item.product);
-    return !product || item.portraitCard !== expectedPortraitCard(product);
-  });
+  const nonSquareLingerieFrames = result.lingerieCards.filter(item => !item.squareFrame);
   result.lingerieCropWarnings = result.lingerieCards.filter(item =>
     item.estimatedCropPercent !== null && item.estimatedCropPercent > 20
   );
@@ -1095,8 +1088,8 @@ try {
   if (wrongFit.length) {
     result.imageFitFailures = wrongFit;
   }
-  if (missingPortraitClass.length) {
-    result.portraitCardFailures = missingPortraitClass;
+  if (nonSquareLingerieFrames.length) {
+    result.lingerieFrameFailures = nonSquareLingerieFrames;
   }
 
   // Registra a geometria da tabela de entregas na menor largura testada.
@@ -1287,7 +1280,7 @@ const failed = result.routeFailures.length > 0 ||
   result.simpleSignup.failures.length > 0 ||
   (result.imageFailures || []).length > 0 ||
   (result.imageFitFailures || []).length > 0 ||
-  (result.portraitCardFailures || []).length > 0 ||
+  (result.lingerieFrameFailures || []).length > 0 ||
   result.catalogImageFailures.length > 0 ||
   result.catalogImageFitFailures.length > 0 ||
   result.catalogCardFrameFailures.length > 0 ||
@@ -1341,7 +1334,7 @@ console.log(JSON.stringify({
     lingerieCards: result.lingerieCards.length,
     missingLingerieImages: (result.imageFailures || []).length,
     wrongImageFit: (result.imageFitFailures || []).length,
-    portraitCardFailures: (result.portraitCardFailures || []).length,
+    lingerieFrameFailures: (result.lingerieFrameFailures || []).length,
     lingerieCropWarnings: (result.lingerieCropWarnings || []).length,
     mobileMenuShopAligned: result.mobileMenu?.shopRowAligned ?? false,
     mobileMenuNavigationHierarchyCorrect: result.mobileMenu?.navigationHierarchyCorrect ?? false,
@@ -1420,10 +1413,10 @@ assert.equal(result.homeFeaturedImageFailures.length, 0,
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
 assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral fora do enquadramento esperado para sua categoria.");
-assert.equal(result.catalogCardFrameFailures.length, 0, "Há cards sem quadro de imagem com dimensões válidas.");
+assert.equal(result.catalogCardFrameFailures.length, 0, "Os cards do catálogo devem usar quadros de imagem quadrados e válidos.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
 assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de lingerie fora do enquadramento esperado para cada peça.");
-assert.equal((result.portraitCardFailures || []).length, 0, "Os cards de lingerie não receberam a moldura correspondente ao tipo de fotografia.");
+assert.equal((result.lingerieFrameFailures || []).length, 0, "Os cards de lingerie devem manter a mesma moldura quadrada dos demais produtos.");
 assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
