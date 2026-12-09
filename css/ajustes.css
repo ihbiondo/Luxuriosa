@@ -3350,7 +3350,7 @@ body.customer-open { overflow: hidden; }
   }
   .shop-page #grid.products > .product .product-body > .product-detail-link {
     display: inline-flex; align-self: flex-start; width: fit-content; max-width: 100%;
-    min-height: 35px; margin: 6px 0 2px; padding: 7px 12px;
+    min-height: 42px; margin: 6px 0 2px; padding: 7px 12px;
     font-size: 9px; line-height: 1.2; letter-spacing: .09em; white-space: nowrap;
   }
   .shop-page #grid.products .product-purchase-row { gap: 8px; padding-top: 12px; }
@@ -3365,7 +3365,7 @@ body.customer-open { overflow: hidden; }
   .shop-page #grid.products > .product .product-body { padding: 9px 9px 11px; }
   .shop-page #grid.products > .product .product-body > h3 { font-size: 13px; }
   .shop-page #grid.products > .product .product-body > .product-detail-link {
-    min-height: 34px; padding-inline: 10px; font-size: 8px;
+    min-height: 42px; padding-inline: 10px; font-size: 8px;
   }
   .shop-page #grid.products .product-purchase-row { gap: 6px; padding-top: 10px; }
   .shop-page #grid.products .product-purchase-row .product-cart-button { padding-inline: 8px; }

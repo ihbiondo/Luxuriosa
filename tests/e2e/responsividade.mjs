@@ -749,6 +749,7 @@ try {
         titleLines: title && lineHeight ? Math.round(title.clientHeight / lineHeight) : 0,
         titleClamp: titleStyle?.webkitLineClamp || null,
         detailWidthRatio: bodyRect && bodyRect.width && detailRect ? detailRect.width / bodyRect.width : 0,
+        detailHeight: detailRect?.height || 0,
         detailsVisible: Boolean(details && details.getClientRects().length),
         purchaseAction: rect(purchaseAction)
       };
@@ -1417,6 +1418,7 @@ const failed = result.routeFailures.length > 0 ||
   result.catalogCardPresentation.length !== expectedCatalogCards ||
   result.catalogCardPresentation.some(item =>
     !item.detailsVisible || item.detailWidthRatio <= 0 || item.detailWidthRatio > 0.86 ||
+    item.detailHeight < 40 ||
     item.titleClamp !== "3" || item.titleLines < 2 || item.titleLines > 3 ||
     !item.purchaseAction || item.purchaseAction.width < 40 || item.purchaseAction.height < 40
   ) ||
@@ -1595,6 +1597,7 @@ assert.equal(result.catalogCardPresentation.length, expectedCatalogCards,
   "A auditoria deve inspecionar a apresentação de todos os cards do catálogo.");
 assert.equal(result.catalogCardPresentation.filter(item =>
   item.detailsVisible && item.detailWidthRatio > 0 && item.detailWidthRatio <= 0.86 &&
+  item.detailHeight >= 40 &&
   item.titleClamp === "3" && item.titleLines >= 2 && item.titleLines <= 3 &&
   item.purchaseAction && item.purchaseAction.width >= 40 && item.purchaseAction.height >= 40
 ).length, expectedCatalogCards,

@@ -116,8 +116,9 @@ test("o catálogo reúne busca, ordenação e filtros em um único painel sempre
   assert.match(css, /\.shop-page #grid\.products > \.product \.product-body > \.product-detail-link/);
   assert.match(css, /width: fit-content/);
   assert.match(css, /-webkit-line-clamp: 3/);
+  assert.match(css, /min-height: 42px/);
   for (const page of pages) {
-    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-card-mobile-v1/);
+    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-card-mobile-v2/);
   }
   assert.match(css, /\.shop-page #catalogo \.catalog-filter-options\s*\{[^}]*display: flex/);
   assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.shop-page #catalogo \.catalog-filter-options\s*\{[\s\S]*?display: grid !important;/);
