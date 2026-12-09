@@ -3141,3 +3141,22 @@ body.customer-open { overflow: hidden; }
   }
 }
 
+
+
+/* LINGERIE — O CARTÃO E A MOLDURA EXTERNA PRECISAM TER A MESMA PROPORÇÃO. */
+.shop-page #grid.products > .product > .product-image-link.product-image-link--portrait,
+.shop-page #grid.products > .product > .product-img.product-img--portrait {
+  aspect-ratio: 2 / 3;
+}
+
+.shop-page #grid.products > .product > .product-image-link.product-image-link--portrait > .product-img.product-img--portrait {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* As calcinhas 41–44 continuam com o quadro quadrado e foto em zoom. */
+.shop-page #grid.products > .product > .product-image-link.product-image-link--closeup,
+.shop-page #grid.products > .product > .product-img.product-img--closeup {
+  aspect-ratio: 1 / 1;
+}
