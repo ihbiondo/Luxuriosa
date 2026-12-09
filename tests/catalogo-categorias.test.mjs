@@ -30,7 +30,6 @@ test("Perfumes e higiene tem rota própria, indexável e ligada ao filtro corret
   assert.match(pages.at(-1), /name="robots" content="index,follow"/);
   assert.match(pages.at(-1), /"@type":"CollectionPage"/);
   assert.match(sitemap, /https:\/\/luxuriosa\.com\.br\/catalogo\/perfumes-e-higiene\//);
-  assert.match(pages[0], /href="\/catalogo\/perfumes-e-higiene\/">Perfumes e higiene/);
 });
 
 test("páginas comerciais do catálogo não exibem convites antigos do Clube", () => {
@@ -47,7 +46,7 @@ test("páginas comerciais do catálogo não exibem convites antigos do Clube", (
 
 test("a categoria de óleos continua acessível pelo filtro, sem criar página isolada de produto único", () => {
   assert.match(catalogScript, /"Óleos para massagem": \["Óleos para massagem"\]/);
-  assert.match(pages[0], /categoria=%C3%93leos%20para%20massagem/);
+  assert.match(catalogScript, /parametrosLoja\.get\("categoria"\)/);
   assert.equal(catalog.produtos.filter(product =>
     product.categoria === "Óleos para massagem" || product.tipoProduto === "Óleos para massagem"
   ).length, 1);
@@ -91,23 +90,38 @@ test("a antiga URL de lingerie encaminha para a categoria atual", () => {
 });
 
 
-test("o hub do catálogo oferece links HTML rastreáveis para as seis páginas de categoria", () => {
+test("o catálogo reúne busca, ordenação e filtros em um único painel sempre expandido", () => {
   const catalogHome = pages[0];
-  const start = catalogHome.indexOf('<nav class="catalog-category-directory"');
-  const end = catalogHome.indexOf("</nav>", start);
-  const directory = start >= 0 && end >= 0 ? catalogHome.slice(start, end + 6) : "";
-  assert.ok(directory, "O diretório de categorias deve existir no HTML inicial, sem depender do JavaScript.");
-  const routes = [
-    ["/catalogo/lingerie/", "Lingerie"],
-    ["/catalogo/kits/", "Kits"],
-    ["/catalogo/vibradores-e-masturbadores/", "Vibradores e masturbadores"],
-    ["/catalogo/gels-e-estimulantes/", "Géis e estimulantes"],
-    ["/catalogo/jogos-e-acessorios/", "Jogos e acessórios"],
-    ["/catalogo/perfumes-e-higiene/", "Perfumes e higiene"]
-  ];
-  for (const [route, label] of routes) {
-    assert.ok(directory.includes('href="' + route + '">' + label + '</a>'),
-      "Link de categoria ausente no diretório: " + label);
+  const panel = catalogHome.indexOf('<div class="catalog-filter-panel"');
+  const search = catalogHome.indexOf('id="catalogSearchForm"');
+  const sort = catalogHome.indexOf('id="catalogSort"');
+  const chips = catalogHome.indexOf('id="chips"');
+
+  assert.ok(panel >= 0, "O painel unificado de filtros deve existir.");
+  assert.ok(search > panel, "A busca deve fazer parte do painel unificado.");
+  assert.ok(sort > search, "A ordenação deve permanecer disponível no painel.");
+  assert.ok(chips > sort, "As categorias filtráveis devem aparecer após a ordenação.");
+
+  assert.doesNotMatch(catalogHome, /catalog-category-directory|toggleCatalogFilters|catalog-filter-toggle/,
+    "Não deve existir um segundo menu de categorias nem um botão para recolher os filtros.");
+  assert.match(catalogHome, /FILTRAR POR CATEGORIA/);
+  assert.match(catalogHome, /aria-label="Categorias disponíveis"/);
+  assert.match(catalogScript, /function renderizarFiltros\(\)/);
+  assert.match(catalogScript, /obterCategoriasDisponiveis\(\)/);
+  assert.doesNotMatch(catalogScript, /configurarToggleFiltros|toggleCatalogFilters/);
+
+  const css = read("css/ajustes.css");
+  assert.match(css, /\.shop-page #catalogo \.catalog-filter-options\s*\{[^}]*display: flex/);
+  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.shop-page #catalogo \.catalog-filter-options\s*\{[\s\S]*?display: grid !important;/);
+  for (const category of [
+    "Lingerie",
+    "Kits",
+    "Vibradores e masturbadores",
+    "Géis e estimulantes",
+    "Jogos e acessórios",
+    "Perfumes e higiene",
+    "Óleos para massagem"
+  ]) {
+    assert.ok(catalogScript.includes(category), "Filtro ausente: " + category);
   }
-  assert.ok(read("css/ajustes.css").includes(".shop-page .catalog-category-directory"));
 });
