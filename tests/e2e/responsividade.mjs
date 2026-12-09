@@ -225,6 +225,7 @@ const result = {
   pageErrors: [],
   productGalleries: [],
   productGalleryFailures: [],
+  productPurchaseVisibility: [],
   retiredBrandChecks: [],
   simpleSignup: {
     checks: [],
@@ -1349,6 +1350,7 @@ try {
         const frameRect = frame?.getBoundingClientRect();
         const imageRect = image?.getBoundingClientRect();
         const priceRect = document.querySelector(".product-detail-copy .product-detail-price")?.getBoundingClientRect();
+        const buyButtonRect = document.querySelector(".product-detail-actions .product-detail-add-to-cart")?.getBoundingClientRect();
         const thumbRects = [...(galleryElement?.querySelectorAll(".product-detail-gallery-thumb") || [])]
           .map(thumb => thumb.getBoundingClientRect());
         const galleryRect = galleryElement?.getBoundingClientRect();
@@ -1379,6 +1381,10 @@ try {
           viewportHeight: window.innerHeight,
           priceTop: priceRect ? Math.round(priceRect.top) : null,
           priceVisible: Boolean(priceRect && priceRect.top < window.innerHeight && priceRect.bottom > 0),
+          purchaseButtonTop: buyButtonRect ? Math.round(buyButtonRect.top) : null,
+          purchaseButtonBottom: buyButtonRect ? Math.round(buyButtonRect.bottom) : null,
+          purchaseButtonVisible: Boolean(buyButtonRect && buyButtonRect.top < window.innerHeight && buyButtonRect.bottom > 0),
+          purchaseButtonFullyVisible: Boolean(buyButtonRect && buyButtonRect.top >= 0 && buyButtonRect.bottom <= window.innerHeight),
           imageWidth: imageRect?.width || 0,
           imageFillRatio: frame?.clientWidth && imageRect
             ? Number((imageRect.width / frame.clientWidth).toFixed(3))
@@ -1456,6 +1462,30 @@ try {
             const zoom = await viewer.locator("img").getAttribute("data-zoom");
             assert.ok(Number(zoom) > 1,
               "O controle de zoom deve ampliar a foto horizontal.");
+
+            await viewer.locator("[data-reset]").click();
+            await page.evaluate(() => {
+              const stage = document.querySelector("#luxProductImageViewer .lux-product-image-viewer-stage");
+              if (!stage) throw new Error("Palco do visualizador não encontrado.");
+              stage.setPointerCapture = function () {};
+              const emitir = (type, pointerId, clientX) => stage.dispatchEvent(new PointerEvent(type, {
+                bubbles: true, pointerId, pointerType: "touch",
+                isPrimary: pointerId === 1, clientX, clientY: 180,
+                button: 0, buttons: type === "pointerup" ? 0 : 1
+              }));
+              emitir("pointerdown", 1, 100);
+              emitir("pointerdown", 2, 200);
+              emitir("pointermove", 1, 50);
+              emitir("pointermove", 2, 250);
+            });
+            const pinchZoom = await viewer.locator("img").getAttribute("data-zoom");
+            assert.ok(Number(pinchZoom) > 1,
+              "O gesto de pinça deve ampliar a foto horizontal.");
+            await page.evaluate(() => {
+              const stage = document.querySelector("#luxProductImageViewer .lux-product-image-viewer-stage");
+              stage?.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1, pointerType: "touch" }));
+              stage?.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 2, pointerType: "touch" }));
+            });
           }
 
           result.productImageViewerChecks[fixture.orientation] = metrics;
@@ -1484,10 +1514,21 @@ try {
         changedAfterClick, initialSrc, ...imageLayout
       };
       result.productGalleries.push(item);
+      result.productPurchaseVisibility.push({
+        id: product.id,
+        route,
+        viewportHeight: item.viewportHeight,
+        priceVisible: item.priceVisible,
+        purchaseButtonVisible: item.purchaseButtonVisible,
+        purchaseButtonFullyVisible: item.purchaseButtonFullyVisible,
+        purchaseButtonTop: item.purchaseButtonTop,
+        purchaseButtonBottom: item.purchaseButtonBottom
+      });
       if (thumbCount !== expectedThumbCount || !changedAfterClick ||
           item.imageFillRatio < 0.90 || item.imageCenterDelta > 2 ||
           item.imageHeight > 290 ||
           !item.priceVisible ||
+          !item.purchaseButtonVisible ||
           item.priceTop === null ||
           item.priceTop > item.viewportHeight * 0.92 ||
           (expectedThumbCount > 1 &&
@@ -1536,6 +1577,8 @@ const failed = result.routeFailures.length > 0 ||
     !item.purchaseAction || item.purchaseAction.width < 40 || item.purchaseAction.height < 40
   ) ||
   result.productGalleryFailures.length > 0 ||
+  result.productPurchaseVisibility.length !== result.productGalleries.length ||
+  result.productPurchaseVisibility.some(item => !item.priceVisible || !item.purchaseButtonVisible) ||
   !result.productImageViewerChecks.portrait ||
   !result.productImageViewerChecks.landscape ||
   result.mobileTouchTargetFailures.length > 0 ||
@@ -1604,6 +1647,8 @@ console.log(JSON.stringify({
     lingerieBodyNavigation: result.lingerieBodyNavigation,
     lingerieBodyNavigation320: result.lingerieBodyNavigation320,
     productGalleryLayout: result.productGalleryLayout,
+    productImageViewerChecks: result.productImageViewerChecks,
+    productPurchaseVisibility: result.productPurchaseVisibility,
     failed
   },
   catalogCards: result.catalogCards,
@@ -1679,8 +1724,9 @@ assert.ok(result.catalogFilterExperience?.searchInsidePanel &&
   "Busca, ordenação e categorias devem estar no mesmo painel.");
 assert.ok(result.catalogFilterExperience?.filterHeaderColumns === 1 &&
   result.catalogFilterExperience?.sortDisplay === "grid" &&
-  result.catalogFilterExperience?.sortInsidePanel,
-  "O título e a ordenação devem manter uma hierarquia de uma coluna dentro do painel unificado.");
+  result.catalogFilterExperience?.sortInsidePanel &&
+  result.catalogFilterExperience?.sortTop >= result.catalogFilterExperience?.headingBottom,
+  "O título precisa ficar acima da ordenação, dentro do mesmo painel.");
 assert.ok(result.catalogFilterExperience?.categoriesVisible &&
   result.catalogFilterExperience?.categoryLayout === "grid" &&
   result.catalogFilterExperience?.gridColumns === 2,

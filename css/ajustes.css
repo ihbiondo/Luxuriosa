@@ -3430,3 +3430,36 @@ body.customer-open { overflow: hidden; }
   }
 }
 
+
+
+/* CATÁLOGO — CABEÇALHO DO FILTRO EM UMA SÓ COLUNA NO MOBILE */
+@media (max-width: 600px) {
+  .shop-page #catalogo .catalog-filter-panel-head {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .shop-page #catalogo .catalog-filter-heading {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+  }
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+  }
+}
