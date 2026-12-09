@@ -386,11 +386,48 @@ jobs:
           print("Política oficial de frete e exceção de Tibiriçá verificadas.")
           PY
 
+      - name: Detectar se a alteração exige Supabase local
+        id: supabase_scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            base_sha="$PR_BASE_SHA"
+          else
+            base_sha="$BEFORE_SHA"
+          fi
+
+          # Sem um commit-base confiável, executa a suíte completa por segurança.
+          if [[ -z "$base_sha" || "$base_sha" =~ ^0+$ ]]; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            echo "Base indisponível; mantendo a validação completa."
+            exit 0
+          fi
+
+          git fetch --no-tags --depth=1 origin "$base_sha"
+          changed_files="$(git diff --name-only "$base_sha" "$HEAD_SHA")"
+          printf '%s\\n' "$changed_files"
+
+          # Banco local só é necessário para mudanças que alteram autenticação,
+          # conta, checkout, experiências persistidas ou código/fixtures Supabase.
+          if printf '%s\\n' "$changed_files" | grep -Eq '^(supabase/|tests/e2e/|tests/fixtures/|tests/checkout-payer(-persistence)?\\.test\\.mjs$|tests/conquistas\\.test\\.js$|js/(clientes|carrinho|portal|inteligencia|conquistas[^/]*|experiencias[^/]*|consentimento-area)\\.js$|login\\.html$|minha-conta/|portal/|experiencias/|acompanhar-pedido/|meus-pedidos/)'; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+            echo "Mudança ligada a dados/conta/checkout: Supabase local será testado."
+          else
+            echo "required=false" >> "$GITHUB_OUTPUT"
+            echo "Mudança de interface/conteúdo: suíte estática e auditoria visual serão mantidas; Supabase local será dispensado."
+          fi
       - name: Setup Supabase CLI
+        if: steps.supabase_scope.outputs.required == 'true'
         uses: supabase/setup-cli@v1
         with:
           version: 3.0.0
       - name: Testar banco e jornada E2E em ambiente local descartável
+        if: steps.supabase_scope.outputs.required == 'true'
         env:
           SUPABASE_TELEMETRY_DISABLED: "1"
         run: |
