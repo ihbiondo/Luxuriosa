@@ -14,7 +14,6 @@
 
   var STORAGE_KEY =
     "luxuriosa_carrinho";
-  var RECEBIMENTO_STORAGE_KEY = "luxuriosa_recebimento";
 
   var FALLBACK_WHATSAPP =
     "5514996355924";
@@ -59,27 +58,6 @@
   function precoDoCliente(produto) {
     // O preço cadastrado no catálogo é o mesmo para todos os clientes.
     return Number(produto && produto.preco);
-  }
-
-  function salvarPreferenciaRecebimento() {
-    var metodo = $("cartFulfillmentMethod");
-    try {
-      localStorage.setItem(RECEBIMENTO_STORAGE_KEY, JSON.stringify({
-        method: metodo ? metodo.value : ""
-      }));
-    } catch (_) {}
-  }
-
-  function restaurarPreferenciaRecebimento() {
-    try {
-      var raw = localStorage.getItem(RECEBIMENTO_STORAGE_KEY);
-      if (!raw) return;
-      var preference = JSON.parse(raw);
-      var metodo = $("cartFulfillmentMethod");
-      if (metodo && ["delivery", "pickup"].indexOf(preference.method) !== -1) {
-        metodo.value = preference.method;
-      }
-    } catch (_) {}
   }
 
 
@@ -1308,17 +1286,13 @@
     }
 
     var finalizar = $("cartCheckout");
-    var resumoRecebimento = atualizarResumoRecebimento();
 
     if (finalizar) {
-      /* Mantém o botão acessível; a validação orienta o próximo campo necessário. */
       finalizar.disabled = carrinho.length === 0;
       finalizar.setAttribute("aria-disabled", finalizar.disabled ? "true" : "false");
       finalizar.title = finalizar.disabled
         ? "Adicione produtos para continuar."
-        : !resumoRecebimento.valid
-          ? "Escolha a forma de recebimento para continuar."
-          : "Enviar o resumo do carrinho, frete e total estimado pelo WhatsApp.";
+        : "Informar os dados do pedido e escolher entrega ou retirada.";
     }
 
     if (contador) {
@@ -1497,76 +1471,6 @@
      WHATSAPP / PEDIDO
      ======================================================= */
 
-  function obterResumoRecebimento() {
-    var metodo = $("cartFulfillmentMethod") ? $("cartFulfillmentMethod").value : "";
-    var subtotal = valorTotal();
-
-    if (metodo === "pickup") {
-      return {
-        valid: true, method: "pickup",
-        freight: 0, total: subtotal,
-        minimum: 0, minimumMet: true
-      };
-    }
-
-    if (metodo === "delivery") {
-      /* A cidade e a tarifa são determinadas pelo CEP na próxima etapa. */
-      return {
-        valid: true, method: "delivery",
-        freight: null, total: null,
-        minimum: null, minimumMet: null
-      };
-    }
-
-    return { valid: false, method: "", freight: null, total: null };
-  }
-
-  function atualizarResumoRecebimento() {
-    var metodo = $("cartFulfillmentMethod") ? $("cartFulfillmentMethod").value : "";
-    var camposEntrega = $("cartDeliveryFields");
-    var valorFrete = $("cartFreightValue");
-    var valorTotalGeral = $("cartGrandTotal");
-    var nota = $("cartFulfillmentNote");
-    var resumo = obterResumoRecebimento();
-
-    if (camposEntrega) camposEntrega.hidden = metodo !== "delivery";
-    if (valorFrete) valorFrete.textContent = "—";
-    if (valorTotalGeral) valorTotalGeral.textContent = "—";
-    if (!nota) return resumo;
-
-    if (metodo === "pickup") {
-      if (valorFrete) valorFrete.textContent = formatarPreco(0);
-      if (valorTotalGeral) valorTotalGeral.textContent = formatarPreco(valorTotal());
-      nota.textContent = "📍 Retirada gratuita em Bauru, mediante agendamento. Local e horário combinados pelo WhatsApp.";
-      return resumo;
-    }
-
-    if (metodo !== "delivery") {
-      nota.textContent = "Escolha entrega ou retirada para calcular o valor final estimado.";
-      return resumo;
-    }
-
-    if (resumo.freight === null) {
-      if (valorFrete) valorFrete.textContent = "Calculado pelo CEP";
-      if (valorTotalGeral) valorTotalGeral.textContent = "Calculado pelo CEP";
-      nota.textContent = "📍 Na próxima etapa, informe seu CEP e endereço. O frete e o total estimado serão calculados antes de enviar o pedido pelo WhatsApp.";
-      return resumo;
-    }
-
-    if (valorFrete) valorFrete.textContent = formatarPreco(resumo.freight);
-    if (valorTotalGeral) valorTotalGeral.textContent = formatarPreco(resumo.total);
-
-    var notas = [];
-    if (resumo.minimumMet === false) {
-      notas.push("⚠️ Pedido mínimo nesta localidade: " + formatarPreco(resumo.minimum) + " em produtos.");
-    } else {
-      notas.push("Pedido mínimo: " + formatarPreco(resumo.minimum) + " em produtos.");
-    }
-    if (resumo.tollIncluded) notas.push("🛣️ Pedágio já incluído no valor do frete.");
-    nota.textContent = notas.join(" ");
-    return resumo;
-  }
-
   function enviarPedidoWhatsApp() {
     var checkout = window.LuxuriosaClientes;
     if (!checkout || typeof checkout.iniciarFinalizacao !== "function") {
@@ -1579,18 +1483,6 @@
 
   function finalizarPedido() {
     if (!carrinho.length) return;
-    var resumoRecebimento = obterResumoRecebimento();
-    if (!resumoRecebimento.valid) {
-      var metodo = $("cartFulfillmentMethod");
-      var nota = $("cartFulfillmentNote");
-      if (!metodo || !metodo.value) {
-        if (nota) nota.textContent = "Para continuar, escolha Entrega ou Retirada agendada.";
-        if (metodo) metodo.focus();
-        return;
-      }
-      if (nota) nota.textContent = "Confira a forma de recebimento antes de continuar.";
-      return;
-    }
     if (window.LuxuriosaMedicao && typeof window.LuxuriosaMedicao.registrar === "function") {
       window.LuxuriosaMedicao.registrar("checkout_started");
     }
@@ -1689,14 +1581,6 @@
 
     }
 
-
-    var metodoRecebimento = $("cartFulfillmentMethod");
-    [metodoRecebimento].forEach(function (controle) {
-      if (controle) controle.addEventListener("change", function () {
-        salvarPreferenciaRecebimento();
-        renderizar();
-      });
-    });
 
     if (finalizar) {
 
@@ -1938,7 +1822,6 @@
   function iniciar() {
 
     carregar();
-    restaurarPreferenciaRecebimento();
 
     configurarEventos();
     renderizar();
