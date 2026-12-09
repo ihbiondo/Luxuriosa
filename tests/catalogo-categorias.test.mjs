@@ -172,6 +172,7 @@ test("páginas de produto colocam a compra logo após o preço no mobile", () =>
 });
 
 test("cards identificam corretamente os estados de disponibilidade", () => {
+  const css = read("css/ajustes.css");
   assert.match(catalogScript, /function obterEstadoDisponibilidade\(produto\)/);
   assert.match(catalogScript, /card\.dataset\.availabilityState = estadoDisponibilidade/);
   assert.match(catalogScript, /badge pre-sale/);
