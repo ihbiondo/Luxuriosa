@@ -8,6 +8,27 @@ const ROOT = process.cwd();
 const SCREENSHOT_DIR = process.env.RESPONSIVE_SCREENSHOT_DIR || "";
 const catalogData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/produtos.json"), "utf8"));
 const expectedCatalogCards = Array.isArray(catalogData.produtos) ? catalogData.produtos.length : 0;
+const productsByName = new Map(catalogData.produtos.map(product => [product.nome, product]));
+const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44]);
+
+function expectedCatalogImageFit(product) {
+  const isLingerie = product && (
+    product.categoria === "Lingerie" ||
+    product.tipoProduto === "Lingerie"
+  );
+  return isLingerie && !LINGERIE_CLOSEUP_PRODUCT_IDS.has(Number(product.id))
+    ? "contain"
+    : "cover";
+}
+
+function expectedPortraitCard(product) {
+  const isLingerie = product && (
+    product.categoria === "Lingerie" ||
+    product.tipoProduto === "Lingerie"
+  );
+  return Boolean(isLingerie && !LINGERIE_CLOSEUP_PRODUCT_IDS.has(Number(product.id)));
+}
+
 const REPORT_PATH = process.env.RESPONSIVE_REPORT_PATH || "";
 const VIEWPORTS = [
   { name: "mobile-320", width: 320, height: 740 },
@@ -616,7 +637,10 @@ try {
     })
   );
   result.catalogImageFailures = result.catalogCards.filter(item => !item.loaded);
-  result.catalogImageFitFailures = result.catalogCards.filter(item => item.objectFit !== "cover");
+  result.catalogImageFitFailures = result.catalogCards.filter(item => {
+    const product = productsByName.get(item.product);
+    return !product || item.objectFit !== expectedCatalogImageFit(product);
+  });
   result.catalogCardFrameFailures = result.catalogCards.filter(item => item.frameWidth <= 0 || item.frameHeight <= 0);
   await capture(page, "catalogo-completo-mobile-390");
 
@@ -1054,8 +1078,14 @@ try {
   await capture(page, "lingerie-cards-mobile-390");
 
   const missingLingerieImages = result.lingerieCards.filter(item => !item.loaded);
-  const wrongFit = result.lingerieCards.filter(item => item.objectFit !== "cover");
-  const missingPortraitClass = result.lingerieCards.filter(item => !item.portraitCard);
+  const wrongFit = result.lingerieCards.filter(item => {
+    const product = productsByName.get(item.product);
+    return !product || item.objectFit !== expectedCatalogImageFit(product);
+  });
+  const missingPortraitClass = result.lingerieCards.filter(item => {
+    const product = productsByName.get(item.product);
+    return !product || item.portraitCard !== expectedPortraitCard(product);
+  });
   result.lingerieCropWarnings = result.lingerieCards.filter(item =>
     item.estimatedCropPercent !== null && item.estimatedCropPercent > 20
   );
@@ -1389,11 +1419,11 @@ assert.equal(result.homeFeaturedImageFailures.length, 0,
   JSON.stringify(result.homeFeaturedImageFailures));
 assert.equal(result.catalogCards.length, expectedCatalogCards, "A auditoria deve conferir todos os cards do catálogo.");
 assert.equal(result.catalogImageFailures.length, 0, "Uma ou mais imagens do catálogo geral não carregaram.");
-assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral sem object-fit: cover.");
+assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral fora do enquadramento esperado para sua categoria.");
 assert.equal(result.catalogCardFrameFailures.length, 0, "Há cards sem quadro de imagem com dimensões válidas.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
-assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de cards que não usam object-fit: cover.");
-assert.equal((result.portraitCardFailures || []).length, 0, "Cards de lingerie não receberam o formato vertical.");
+assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de lingerie fora do enquadramento esperado para cada peça.");
+assert.equal((result.portraitCardFailures || []).length, 0, "Os cards de lingerie não receberam a moldura correspondente ao tipo de fotografia.");
 assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
