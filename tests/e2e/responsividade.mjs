@@ -221,6 +221,7 @@ const result = {
   lingerieBodyNavigation: null,
   lingerieBodyNavigation320: null,
   productGalleryLayout: null,
+  productImageViewerChecks: { portrait: null, landscape: null },
   pageErrors: [],
   productGalleries: [],
   productGalleryFailures: [],
@@ -1359,6 +1360,20 @@ try {
           frameWidth: frame?.clientWidth || 0,
           frameHeight: Math.round(frameRect?.height || 0),
           imageHeight: Math.round(imageRect?.height || 0),
+          naturalWidth: image?.naturalWidth || 0,
+          naturalHeight: image?.naturalHeight || 0,
+          viewportHeight: window.innerHeight,
+          priceTop: (() => {
+            const price = document.querySelector(".product-detail-copy .product-detail-price");
+            return price ? Math.round(price.getBoundingClientRect().top) : null;
+          })(),
+          priceVisible: (() => {
+            const price = document.querySelector(".product-detail-copy .product-detail-price");
+            const rect = price?.getBoundingClientRect();
+            return Boolean(rect && rect.top < window.innerHeight && rect.bottom > 0);
+          })(),
+          frameHeight: Math.round(frameRect?.height || 0),
+          imageHeight: Math.round(imageRect?.height || 0),
           viewportHeight: window.innerHeight,
           priceTop: priceRect ? Math.round(priceRect.top) : null,
           priceVisible: Boolean(priceRect && priceRect.top < window.innerHeight && priceRect.bottom > 0),
@@ -1377,6 +1392,48 @@ try {
       });
 
       if (Number(product.id) === 31) result.productGalleryLayout = imageLayout;
+
+      const viewerOrientation = imageLayout.naturalWidth > imageLayout.naturalHeight ? "landscape" : "portrait";
+      if (!result.productImageViewerChecks[viewerOrientation]) {
+        await mainImage.click();
+        const viewer = page.locator("#luxProductImageViewer");
+        await viewer.waitFor({ state: "visible", timeout: 5000 });
+        await page.waitForFunction(() => {
+          const image = document.querySelector("#luxProductImageViewer img");
+          return Boolean(image && image.complete && image.naturalWidth > 0);
+        }, null, { timeout: 5000 });
+
+        const metrics = await page.evaluate(() => {
+          const root = document.querySelector("#luxProductImageViewer");
+          const image = root?.querySelector("img");
+          const rect = image?.getBoundingClientRect();
+          const toolbar = root?.querySelector(".lux-product-image-viewer-toolbar");
+          return {
+            orientation: root?.dataset.orientation || "",
+            imageHeight: Math.round(rect?.height || 0),
+            viewportHeight: innerHeight,
+            toolbarVisible: Boolean(toolbar && !toolbar.hidden && getComputedStyle(toolbar).display !== "none"),
+            zoom: Number(image?.dataset.zoom || "1")
+          };
+        });
+        assert.equal(metrics.orientation, viewerOrientation, "O visualizador deve detectar a orientação da foto.");
+        if (viewerOrientation === "portrait") {
+          assert.ok(metrics.imageHeight <= metrics.viewportHeight * 0.82,
+            "A foto vertical deve caber na área de aproximadamente 80% da tela.");
+          assert.equal(metrics.toolbarVisible, false,
+            "A foto vertical deve manter a visualização limpa, sem controles de zoom.");
+        } else {
+          assert.equal(metrics.toolbarVisible, true,
+            "A foto horizontal deve oferecer controles de zoom.");
+          await viewer.locator("[data-zoom-in]").click();
+          const zoom = await viewer.locator("img").getAttribute("data-zoom");
+          assert.ok(Number(zoom) > 1, "O controle de zoom deve ampliar a foto horizontal.");
+        }
+        result.productImageViewerChecks[viewerOrientation] = metrics;
+        await viewer.locator(".lux-product-image-viewer-close").click();
+        await viewer.waitFor({ state: "hidden" });
+      }
+
       let changedAfterClick = expectedThumbCount === 0;
       if (expectedThumbCount > 1 && thumbCount > 1) {
         const secondThumb = gallery.locator("button").nth(1);
@@ -1441,6 +1498,8 @@ const failed = result.routeFailures.length > 0 ||
     !item.purchaseAction || item.purchaseAction.width < 40 || item.purchaseAction.height < 40
   ) ||
   result.productGalleryFailures.length > 0 ||
+  !result.productImageViewerChecks.portrait ||
+  !result.productImageViewerChecks.landscape ||
   result.mobileTouchTargetFailures.length > 0 ||
   result.mobileTouchTargetComfortFailures.length > 0 ||
   result.unifiedNavigationFailures.length > 0 ||
@@ -1642,6 +1701,10 @@ assert.deepEqual(result.experiencesPresentationOrder?.featured,
 assert.deepEqual(result.experiencesPresentationOrder?.filters,
   ["all", "couple", "astrology", "quiz", "challenge", "favorites"],
   "Os filtros devem seguir a nova prioridade de categorias.");
+assert.ok(result.productImageViewerChecks.portrait,
+  "A auditoria deve abrir uma foto vertical em tela cheia.");
+assert.ok(result.productImageViewerChecks.landscape,
+  "A auditoria deve abrir uma foto horizontal e testar o zoom.");
 assert.equal(result.productGalleryFailures.length, 0, "Uma ou mais páginas individuais apresentam galeria incompleta, foto alta demais no celular ou preço fora da primeira dobra: " + JSON.stringify(result.productGalleryFailures));
 assert.equal(result.catalogGridNavigation?.rendered, expectedCatalogCards,
   "A auditoria deve validar a navegação de todos os cards.");

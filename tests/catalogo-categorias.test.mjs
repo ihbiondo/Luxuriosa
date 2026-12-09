@@ -145,3 +145,17 @@ test("páginas individuais limitam a foto no celular para manter o preço à vis
   assert.match(css, /max-height: min\(32dvh, 240px\) !important/);
   assert.match(css, /object-fit: contain !important/);
 });
+
+
+test("páginas individuais oferecem imagem fullscreen com zoom para fotos horizontais", () => {
+  const detailScript = read("js/produto-detalhe.js");
+  assert.match(detailScript, /function criarVisualizadorImagem/);
+  assert.match(detailScript, /aria-modal/);
+  assert.match(detailScript, /naturalWidth > imagem\.naturalHeight/);
+  assert.match(detailScript, /height: 80dvh/);
+  assert.match(detailScript, /touch-action: none/);
+  assert.match(detailScript, /data-zoom-in/);
+  assert.match(detailScript, /pointermove/);
+  assert.match(detailScript, /dblclick/);
+  assert.match(detailScript, /height: min\(34dvh, 260px\)/);
+});

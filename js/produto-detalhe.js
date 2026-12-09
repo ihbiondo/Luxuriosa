@@ -20,6 +20,350 @@
   }
   carregarMenuPublico();
 
+
+  function injetarEstilosProduto() {
+    if (document.getElementById("luxuriosa-product-mobile-styles")) return;
+    var estilo = document.createElement("style");
+    estilo.id = "luxuriosa-product-mobile-styles";
+    estilo.textContent = `
+      @media (max-width: 760px) {
+        .product-detail-page { padding-top: 12px !important; padding-bottom: 34px !important; }
+        .product-detail-page .product-breadcrumb { margin-bottom: 10px !important; font-size: 10px; }
+        .product-detail-page .product-detail-layout { gap: 12px !important; }
+        .product-detail-page .product-detail-image {
+          display: flex !important; flex-direction: column !important; align-items: center !important;
+          gap: 7px !important; height: auto !important; min-height: 0 !important;
+          max-height: none !important; padding: 7px !important; border-radius: 14px !important;
+        }
+        .product-detail-page .product-detail-image > img {
+          display: block !important; width: 100% !important;
+          height: min(34dvh, 260px) !important; max-height: min(34dvh, 260px) !important;
+          object-fit: contain !important; object-position: center !important; cursor: zoom-in;
+        }
+        .product-detail-page .product-detail-gallery { gap: 6px !important; padding: 0 0 3px !important; }
+        .product-detail-page .product-detail-gallery-thumb {
+          flex: 0 0 48px !important; width: 48px !important; height: 48px !important; padding: 3px !important;
+        }
+        .product-detail-page .product-detail-copy { padding-top: 0 !important; }
+        .product-detail-page .product-detail-copy > .kicker { display: none !important; }
+        .product-detail-page .product-detail-copy .tag { font-size: 9px; padding: 5px 9px; }
+        .product-detail-page .product-detail-copy h1 {
+          margin: 7px 0 5px !important; font-size: clamp(26px, 7vw, 32px) !important; line-height: 1.12 !important;
+        }
+        .product-detail-page .product-detail-note { font-size: 11px !important; line-height: 1.45 !important; margin: 5px 0 !important; }
+        .product-detail-page .product-detail-price {
+          margin: 9px 0 12px !important; gap: 6px 9px !important;
+          font-size: clamp(27px, 7.2vw, 32px) !important; line-height: 1.08 !important;
+        }
+        .product-detail-page .product-detail-actions {
+          display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
+          gap: 7px !important; margin: 12px 0 8px !important;
+        }
+        .product-detail-page .product-detail-actions .product-detail-add-to-cart {
+          width: 100% !important; min-height: 52px !important;
+          font-size: 13px !important; font-weight: 700 !important; letter-spacing: .035em;
+        }
+        .product-detail-page .product-detail-actions > a[href*="wa.me"] { width: 100% !important; min-height: 44px !important; }
+        .product-detail-page .product-detail-actions a[href*="catalogo"] {
+          justify-self: start; min-height: 38px !important; padding: 6px 0 !important;
+        }
+        .product-detail-page .product-detail-copy > p:not(.product-detail-note) {
+          font-size: 13px !important; line-height: 1.55 !important;
+        }
+      }
+
+      .lux-product-image-viewer[hidden] { display: none !important; }
+      .lux-product-image-viewer {
+        position: fixed; inset: 0; z-index: 2147483000;
+        display: grid; grid-template-rows: minmax(0, 1fr) auto;
+        background: rgba(8, 6, 7, .98); color: #f7d7d9;
+        padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+        overscroll-behavior: contain;
+      }
+      .lux-product-image-viewer-stage {
+        position: relative; display: grid; place-items: center;
+        min-width: 0; min-height: 0; overflow: hidden;
+      }
+      .lux-product-image-viewer-image {
+        display: block; max-width: 94vw; max-height: 82dvh;
+        width: auto; height: auto; object-fit: contain; object-position: center;
+        user-select: none; -webkit-user-drag: none; touch-action: none;
+        transform: translate3d(0,0,0) scale(1); transform-origin: center; will-change: transform;
+      }
+      .lux-product-image-viewer[data-orientation="portrait"] .lux-product-image-viewer-image {
+        max-height: 80dvh; max-width: 92vw; width: auto; height: auto;
+        object-fit: contain; touch-action: pan-y;
+      }
+      .lux-product-image-viewer[data-orientation="landscape"] .lux-product-image-viewer-image {
+        width: 94vw; max-width: 94vw; max-height: 78dvh; height: auto;
+      }
+      .lux-product-image-viewer-close {
+        position: absolute; z-index: 3; top: calc(env(safe-area-inset-top) + 12px); right: 14px;
+        display: grid; place-items: center; width: 44px; height: 44px;
+        border: 1px solid rgba(212,175,124,.55); border-radius: 50%;
+        background: rgba(20,14,17,.86); color: #f7d7d9; font-size: 25px; cursor: pointer;
+      }
+      .lux-product-image-viewer-toolbar {
+        display: flex; justify-content: center; align-items: center; gap: 10px;
+        padding: 12px 0 calc(10px + env(safe-area-inset-bottom));
+      }
+      .lux-product-image-viewer-toolbar[hidden] { display: none !important; }
+      .lux-product-image-viewer-tool {
+        min-width: 44px; min-height: 44px; padding: 7px 13px;
+        border: 1px solid rgba(212,175,124,.55); border-radius: 999px;
+        background: rgba(26,16,20,.92); color: #f7d7d9; font: inherit; font-size: 14px; cursor: pointer;
+      }
+      .lux-product-image-viewer-tool[data-reset] { min-width: 70px; font-size: 11px; }
+      .lux-product-image-viewer-hint {
+        margin: 0; padding: 0 0 5px; color: rgba(247,215,217,.72);
+        text-align: center; font: 11px/1.4 Arial, sans-serif;
+      }
+      @media (prefers-reduced-motion: reduce) { .lux-product-image-viewer-image { will-change: auto; } }
+    `;
+    (document.head || document.documentElement).appendChild(estilo);
+  }
+
+  injetarEstilosProduto();
+
+  function criarVisualizadorImagem(imagemPrincipal, nomeProduto) {
+    if (document.getElementById("luxProductImageViewer")) {
+      return document.getElementById("luxProductImageViewer");
+    }
+
+    var visualizador = document.createElement("div");
+    visualizador.id = "luxProductImageViewer";
+    visualizador.className = "lux-product-image-viewer";
+    visualizador.hidden = true;
+    visualizador.setAttribute("role", "dialog");
+    visualizador.setAttribute("aria-modal", "true");
+    visualizador.setAttribute("aria-label", "Imagem ampliada do produto");
+
+    var fechar = document.createElement("button");
+    fechar.type = "button";
+    fechar.className = "lux-product-image-viewer-close";
+    fechar.setAttribute("aria-label", "Fechar imagem ampliada");
+    fechar.textContent = "×";
+
+    var palco = document.createElement("div");
+    palco.className = "lux-product-image-viewer-stage";
+
+    var imagem = document.createElement("img");
+    imagem.className = "lux-product-image-viewer-image";
+    imagem.alt = nomeProduto || "Imagem ampliada do produto";
+    imagem.draggable = false;
+    palco.appendChild(imagem);
+
+    var ferramentas = document.createElement("div");
+    ferramentas.className = "lux-product-image-viewer-toolbar";
+    ferramentas.hidden = true;
+
+    function criarFerramenta(rotulo, aria, atributo) {
+      var controle = document.createElement("button");
+      controle.type = "button";
+      controle.className = "lux-product-image-viewer-tool";
+      controle.textContent = rotulo;
+      controle.setAttribute("aria-label", aria);
+      if (atributo) controle.setAttribute(atributo, "");
+      ferramentas.appendChild(controle);
+      return controle;
+    }
+
+    var reduzir = criarFerramenta("−", "Reduzir zoom", "data-zoom-out");
+    var redefinir = criarFerramenta("1×", "Reajustar imagem", "data-reset");
+    var ampliar = criarFerramenta("+", "Ampliar imagem", "data-zoom-in");
+
+    var dica = document.createElement("p");
+    dica.className = "lux-product-image-viewer-hint";
+    dica.textContent = "Use dois dedos para ampliar e arraste para explorar.";
+
+    var rodape = document.createElement("div");
+    rodape.appendChild(ferramentas);
+    rodape.appendChild(dica);
+    visualizador.appendChild(fechar);
+    visualizador.appendChild(palco);
+    visualizador.appendChild(rodape);
+    document.body.appendChild(visualizador);
+
+    var escala = 1;
+    var deslocamentoX = 0;
+    var deslocamentoY = 0;
+    var ponteiros = new Map();
+    var inicioPinch = 0;
+    var escalaPinch = 1;
+    var pontoArraste = null;
+    var scrollAnterior = 0;
+    var estilosBody = null;
+    var elementoFocoAnterior = null;
+    var horizontal = false;
+
+    function limitar(valor, minimo, maximo) {
+      return Math.max(minimo, Math.min(maximo, valor));
+    }
+
+    function aplicarTransformacao() {
+      imagem.style.transform =
+        "translate3d(" + deslocamentoX + "px," + deslocamentoY + "px,0) scale(" + escala + ")";
+      imagem.dataset.zoom = escala.toFixed(2);
+      redefinir.textContent = escala.toFixed(1) + "×";
+      reduzir.disabled = escala <= 1;
+      ampliar.disabled = escala >= 4;
+    }
+
+    function definirEscala(valor) {
+      if (!horizontal) return;
+      escala = limitar(valor, 1, 4);
+      if (escala === 1) {
+        deslocamentoX = 0;
+        deslocamentoY = 0;
+      }
+      aplicarTransformacao();
+    }
+
+    function atualizarOrientacao() {
+      horizontal = imagem.naturalWidth > imagem.naturalHeight;
+      visualizador.dataset.orientation = horizontal ? "landscape" : "portrait";
+      ferramentas.hidden = !horizontal;
+      dica.hidden = !horizontal;
+      definirEscala(1);
+    }
+
+    function fecharVisualizador() {
+      if (visualizador.hidden) return;
+      visualizador.hidden = true;
+      visualizador.setAttribute("aria-hidden", "true");
+      document.removeEventListener("keydown", tratarTecla);
+      document.body.style.position = estilosBody.position;
+      document.body.style.top = estilosBody.top;
+      document.body.style.left = estilosBody.left;
+      document.body.style.right = estilosBody.right;
+      document.body.style.width = estilosBody.width;
+      window.scrollTo(0, scrollAnterior);
+      ponteiros.clear();
+      escala = 1;
+      deslocamentoX = 0;
+      deslocamentoY = 0;
+      imagem.style.transform = "translate3d(0,0,0) scale(1)";
+      if (elementoFocoAnterior && typeof elementoFocoAnterior.focus === "function") {
+        elementoFocoAnterior.focus({ preventScroll: true });
+      }
+    }
+
+    function tratarTecla(evento) {
+      if (evento.key === "Escape") {
+        evento.preventDefault();
+        fecharVisualizador();
+      } else if (horizontal && evento.key === "+") {
+        definirEscala(escala + .5);
+      } else if (horizontal && evento.key === "-") {
+        definirEscala(escala - .5);
+      }
+    }
+
+    function abrirVisualizador() {
+      if (!imagemPrincipal || (!imagemPrincipal.currentSrc && !imagemPrincipal.src)) return;
+      elementoFocoAnterior = document.activeElement;
+      scrollAnterior = window.scrollY || window.pageYOffset || 0;
+      estilosBody = {
+        position: document.body.style.position,
+        top: document.body.style.top,
+        left: document.body.style.left,
+        right: document.body.style.right,
+        width: document.body.style.width
+      };
+      imagem.src = imagemPrincipal.currentSrc || imagemPrincipal.src;
+      imagem.alt = imagemPrincipal.alt || nomeProduto || "Produto Luxuriosa";
+      imagem.onload = atualizarOrientacao;
+      visualizador.hidden = false;
+      visualizador.setAttribute("aria-hidden", "false");
+      document.body.style.position = "fixed";
+      document.body.style.top = "-" + scrollAnterior + "px";
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      document.addEventListener("keydown", tratarTecla);
+      if (imagem.complete && imagem.naturalWidth > 0) atualizarOrientacao();
+      fechar.focus({ preventScroll: true });
+    }
+
+    fechar.addEventListener("click", fecharVisualizador);
+    visualizador.addEventListener("click", function (evento) {
+      if (evento.target === visualizador) fecharVisualizador();
+    });
+    ampliar.addEventListener("click", function () { definirEscala(escala + .5); });
+    reduzir.addEventListener("click", function () { definirEscala(escala - .5); });
+    redefinir.addEventListener("click", function () {
+      deslocamentoX = 0;
+      deslocamentoY = 0;
+      definirEscala(1);
+    });
+    imagem.addEventListener("dblclick", function (evento) {
+      if (!horizontal) return;
+      evento.preventDefault();
+      definirEscala(escala > 1 ? 1 : 2);
+    });
+    palco.addEventListener("wheel", function (evento) {
+      if (!horizontal) return;
+      evento.preventDefault();
+      definirEscala(escala + (evento.deltaY < 0 ? .25 : -.25));
+    }, { passive: false });
+    palco.addEventListener("pointerdown", function (evento) {
+      if (!horizontal) return;
+      palco.setPointerCapture(evento.pointerId);
+      ponteiros.set(evento.pointerId, { x: evento.clientX, y: evento.clientY });
+      if (ponteiros.size === 2) {
+        var pontos = Array.from(ponteiros.values());
+        inicioPinch = Math.hypot(pontos[0].x - pontos[1].x, pontos[0].y - pontos[1].y);
+        escalaPinch = escala;
+        pontoArraste = null;
+      } else if (ponteiros.size === 1 && escala > 1) {
+        pontoArraste = { x: evento.clientX, y: evento.clientY, tx: deslocamentoX, ty: deslocamentoY };
+      }
+    });
+    palco.addEventListener("pointermove", function (evento) {
+      if (!horizontal || !ponteiros.has(evento.pointerId)) return;
+      ponteiros.set(evento.pointerId, { x: evento.clientX, y: evento.clientY });
+      if (ponteiros.size >= 2 && inicioPinch > 0) {
+        var pontos = Array.from(ponteiros.values());
+        var distancia = Math.hypot(pontos[0].x - pontos[1].x, pontos[0].y - pontos[1].y);
+        definirEscala(escalaPinch * distancia / inicioPinch);
+      } else if (ponteiros.size === 1 && escala > 1 && pontoArraste) {
+        deslocamentoX = pontoArraste.tx + (evento.clientX - pontoArraste.x);
+        deslocamentoY = pontoArraste.ty + (evento.clientY - pontoArraste.y);
+        aplicarTransformacao();
+      }
+    });
+
+    function encerrarPonteiro(evento) {
+      ponteiros.delete(evento.pointerId);
+      if (ponteiros.size < 2) inicioPinch = 0;
+      if (ponteiros.size === 1 && escala > 1) {
+        var restante = Array.from(ponteiros.values())[0];
+        pontoArraste = { x: restante.x, y: restante.y, tx: deslocamentoX, ty: deslocamentoY };
+      } else if (!ponteiros.size) {
+        pontoArraste = null;
+      }
+    }
+    palco.addEventListener("pointerup", encerrarPonteiro);
+    palco.addEventListener("pointercancel", encerrarPonteiro);
+    palco.addEventListener("lostpointercapture", encerrarPonteiro);
+
+    imagemPrincipal.addEventListener("click", abrirVisualizador);
+    imagemPrincipal.addEventListener("keydown", function (evento) {
+      if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        abrirVisualizador();
+      }
+    });
+    imagemPrincipal.setAttribute("role", "button");
+    imagemPrincipal.setAttribute("tabindex", "0");
+    imagemPrincipal.setAttribute("aria-haspopup", "dialog");
+    imagemPrincipal.setAttribute("aria-controls", "luxProductImageViewer");
+    imagemPrincipal.setAttribute("aria-label", "Ampliar foto de " + (nomeProduto || "produto"));
+    imagemPrincipal.style.cursor = "zoom-in";
+
+    return visualizador;
+  }
+
   var botao = document.querySelector("[data-add-to-cart]");
   if (!botao) return;
 
@@ -157,6 +501,10 @@
         }
       }
 
+
+      if (quadroProduto && imagemPrincipal) {
+        criarVisualizadorImagem(imagemPrincipal, produto.nome || "Produto Luxuriosa");
+      }
 
       window.LuxuriosaCarrinho.sincronizarCatalogo(dados.produtos);
 
