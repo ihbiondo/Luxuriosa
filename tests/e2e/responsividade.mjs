@@ -1366,6 +1366,9 @@ try {
           imageHeight: Math.round(imageRect?.height || 0),
           naturalWidth: image?.naturalWidth || 0,
           naturalHeight: image?.naturalHeight || 0,
+          imageObjectFit: image ? getComputedStyle(image).objectFit : "",
+          imageObjectPosition: image ? getComputedStyle(image).objectPosition : "",
+          imageZoom: image ? Number(new DOMMatrixReadOnly(getComputedStyle(image).transform).a.toFixed(2)) : 1,
           viewportHeight: window.innerHeight,
           priceTop: (() => {
             const price = document.querySelector(".product-detail-copy .product-detail-price");
@@ -1525,7 +1528,9 @@ try {
         purchaseButtonBottom: item.purchaseButtonBottom
       });
       if (thumbCount !== expectedThumbCount || !changedAfterClick ||
-          item.imageFillRatio < 0.90 || item.imageCenterDelta > 2 ||
+          item.imageFillRatio < 0.98 || item.imageCenterDelta > 2 ||
+          item.imageObjectFit !== "cover" || !/66%/.test(item.imageObjectPosition) ||
+          item.imageZoom < 1.04 || item.imageZoom > 1.10 ||
           item.imageHeight > 290 ||
           !item.priceVisible ||
           !item.purchaseButtonVisible ||

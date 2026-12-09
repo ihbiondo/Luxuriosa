@@ -26,19 +26,41 @@
     var estilo = document.createElement("style");
     estilo.id = "luxuriosa-product-mobile-styles";
     estilo.textContent = `
+      /* Foto principal: ocupa o quadro inteiro, com zoom discreto e foco inferior. */
+      .product-detail-page .product-detail-image {
+        display: flex !important; flex-direction: column !important; align-items: stretch !important;
+        justify-content: flex-start !important; gap: 10px !important; height: auto !important;
+        min-height: 0 !important; max-height: none !important; padding: 0 !important;
+        overflow: hidden !important;
+      }
+      .product-detail-page .product-detail-image > img {
+        display: block !important; flex: 0 0 auto !important; width: 100% !important;
+        max-width: none !important; height: clamp(360px, 42vw, 500px) !important;
+        max-height: 500px !important; object-fit: cover !important;
+        object-position: center 66% !important; transform: scale(1.06) !important;
+        transform-origin: center 66% !important; cursor: zoom-in;
+      }
+      .product-detail-page .product-detail-gallery {
+        flex: 0 0 auto !important; align-self: stretch !important;
+        margin: 0 !important; padding: 0 12px 12px !important;
+      }
       @media (max-width: 760px) {
         .product-detail-page { padding-top: 12px !important; padding-bottom: 34px !important; }
         .product-detail-page .product-breadcrumb { margin-bottom: 10px !important; font-size: 10px; }
         .product-detail-page .product-detail-layout { gap: 12px !important; }
         .product-detail-page .product-detail-image {
-          display: flex !important; flex-direction: column !important; align-items: center !important;
+          display: flex !important; flex-direction: column !important; align-items: stretch !important;
           gap: 7px !important; height: auto !important; min-height: 0 !important;
-          max-height: none !important; padding: 7px !important; border-radius: 14px !important;
+          max-height: none !important; padding: 0 !important; border-radius: 14px !important;
+          overflow: hidden !important;
         }
         .product-detail-page .product-detail-image > img {
-          display: block !important; width: 100% !important;
-          height: min(36dvh, 280px) !important; max-height: min(36dvh, 280px) !important;
-          object-fit: contain !important; object-position: center !important; cursor: zoom-in;
+          display: block !important; flex: 0 0 auto !important; width: 100% !important;
+          max-width: none !important; height: min(36dvh, 280px) !important;
+          max-height: min(36dvh, 280px) !important;
+          object-fit: cover !important; object-position: center 66% !important;
+          transform: scale(1.06) !important; transform-origin: center 66% !important;
+          cursor: zoom-in;
         }
         .product-detail-page .product-detail-gallery { gap: 6px !important; padding: 0 0 3px !important; }
         .product-detail-page .product-detail-gallery-thumb {
