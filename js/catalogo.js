@@ -83,6 +83,7 @@
   var termoPesquisa = "";
   var ordenarAtual = "relevancia";
   var tamanhoAtual = "Todos";
+  var filtrosCategoriaAbertos = false;
   var ORDEM_TAMANHOS = ["P", "M", "G", "GG", "G1", "U"];
   var elementoQueAbriuModal = null;
 
@@ -665,6 +666,27 @@
     });
   }
 
+  function atualizarControleFiltrosCategoria() {
+    var botao = $("catalogFilterToggle");
+    var rotulo = $("catalogFilterToggleLabel");
+    var container = $("chips");
+    if (!botao || !container) return;
+    container.classList.toggle("is-open", filtrosCategoriaAbertos);
+    botao.setAttribute("aria-expanded", filtrosCategoriaAbertos ? "true" : "false");
+    var marca = botao.querySelector(".catalog-filter-toggle-mark");
+    if (marca) marca.textContent = filtrosCategoriaAbertos ? "−" : "＋";
+    if (rotulo) rotulo.textContent = "Categorias: " + (filtroAtual === "Todos" ? "Todas" : filtroAtual);
+  }
+
+  function configurarControleFiltrosCategoria() {
+    var botao = $("catalogFilterToggle");
+    if (!botao) return;
+    botao.addEventListener("click", function () {
+      filtrosCategoriaAbertos = !filtrosCategoriaAbertos;
+      atualizarControleFiltrosCategoria();
+    });
+  }
+
   function renderizarFiltros() {
 
     var container =
@@ -678,6 +700,8 @@
 
     container.textContent =
       "";
+
+    atualizarControleFiltrosCategoria();
 
 
     obterCategoriasDisponiveis().forEach(
@@ -710,7 +734,7 @@
 
             filtroAtual =
               categoria;
-
+            filtrosCategoriaAbertos = false;
 
             renderizarFiltros();
 
@@ -718,7 +742,7 @@
 
             /* Recriar os filtros não deve perder o foco do teclado. */
             var filtrosAtualizados = $("chips");
-            if (!recolheuFiltrosMobile && filtrosAtualizados) {
+            if (filtrosCategoriaAbertos && filtrosAtualizados) {
               var botoes = filtrosAtualizados.querySelectorAll("button[data-categoria]");
               for (var i = 0; i < botoes.length; i++) {
                 if (botoes[i].getAttribute("data-categoria") === categoria) {
@@ -2024,6 +2048,7 @@
 
   function iniciar() {
 
+    configurarControleFiltrosCategoria();
     configurarPesquisaCatalogo();
     configurarOrdenacaoCatalogo();
     configurarFiltroTamanho();

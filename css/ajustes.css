@@ -3536,3 +3536,33 @@ body.customer-open { overflow: hidden; }
     font-size: 8px;
   }
 }
+
+
+/* CATÁLOGO — CATEGORIAS RECOLHIDAS POR PADRÃO */
+.catalog-filter-toggle {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid rgba(212, 175, 124, .3);
+  border-radius: 9px;
+  color: var(--text);
+  background: rgba(139, 30, 63, .16);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.catalog-filter-toggle > span:first-child,
+.catalog-filter-toggle-mark { color: var(--gold); }
+.catalog-filter-options { display: none; }
+.catalog-filter-options.is-open { display: flex; }
+.catalog-filter-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .catalog-filter-panel-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .catalog-filter-heading { grid-column: 1; }
+  .catalog-filter-toggle { grid-column: 1; grid-row: 2; justify-self: start; }
+  .catalog-sort-control { grid-column: 2; grid-row: 1 / span 2; }
+}
