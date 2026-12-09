@@ -37,7 +37,7 @@
         }
         .product-detail-page .product-detail-image > img {
           display: block !important; width: 100% !important;
-          height: min(34dvh, 260px) !important; max-height: min(34dvh, 260px) !important;
+          height: min(36dvh, 280px) !important; max-height: min(36dvh, 280px) !important;
           object-fit: contain !important; object-position: center !important; cursor: zoom-in;
         }
         .product-detail-page .product-detail-gallery { gap: 6px !important; padding: 0 0 3px !important; }
@@ -65,7 +65,7 @@
         }
         .product-detail-page .product-detail-actions > a[href*="wa.me"] { width: 100% !important; min-height: 44px !important; }
         .product-detail-page .product-detail-actions a[href*="catalogo"] {
-          justify-self: start; min-height: 38px !important; padding: 6px 0 !important;
+          justify-self: start; min-height: 44px !important; padding: 8px 0 !important;
         }
         .product-detail-page .product-detail-copy > p:not(.product-detail-note) {
           font-size: 13px !important; line-height: 1.55 !important;
