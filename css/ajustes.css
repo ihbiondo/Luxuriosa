@@ -3343,7 +3343,7 @@ body.customer-open { overflow: hidden; }
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
     min-height: calc(1.25em * 2); max-height: calc(1.25em * 3);
     margin: 6px 0 5px; overflow: hidden; font-size: 14px; line-height: 1.25;
-    overflow-wrap: break-word; hyphens: auto;
+    overflow-wrap: break-word; hyphens: none; word-break: normal;
   }
   .shop-page #grid.products > .product .product-body > .product-size-info {
     margin: 2px 0 7px; padding: 5px 7px; font-size: 9px; line-height: 1.35;
@@ -3369,4 +3369,31 @@ body.customer-open { overflow: hidden; }
   }
   .shop-page #grid.products .product-purchase-row { gap: 6px; padding-top: 10px; }
   .shop-page #grid.products .product-purchase-row .product-cart-button { padding-inline: 8px; }
+}
+
+
+/* CATÁLOGO — HIERARQUIA DO FILTRO EM TELAS PEQUENAS */
+@media (max-width: 600px) {
+  .shop-page #catalogo .catalog-filter-panel-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 10px;
+  }
+  .shop-page #catalogo .catalog-filter-heading { grid-column: 1; margin: 0; }
+  .shop-page #catalogo .catalog-filter-heading strong { font-size: 16px; line-height: 1.25; }
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    font-size: 9px;
+  }
+  .shop-page #catalogo .catalog-filter-panel .catalog-sort-control select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+  }
 }

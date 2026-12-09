@@ -624,7 +624,11 @@ try {
       categoryLabels: chips
         ? [...chips.querySelectorAll("button[data-categoria]")].map(button => button.textContent.trim())
         : [],
-      sortOptions: sort ? [...sort.options].map(option => option.value) : []
+      sortOptions: sort ? [...sort.options].map(option => option.value) : [],
+      headingHeight: panel?.querySelector(".catalog-filter-heading")?.getBoundingClientRect().height || 0,
+      headingBottom: panel?.querySelector(".catalog-filter-heading")?.getBoundingClientRect().bottom || 0,
+      sortTop: sort?.getBoundingClientRect().top || 0,
+      sortDisplay: sort ? getComputedStyle(sort).display : null
     };
   });
 
@@ -748,6 +752,7 @@ try {
         product: title?.textContent.trim() || "",
         titleLines: title && lineHeight ? Math.round(title.clientHeight / lineHeight) : 0,
         titleClamp: titleStyle?.webkitLineClamp || null,
+        titleHyphens: titleStyle?.hyphens || null,
         detailWidthRatio: bodyRect && bodyRect.width && detailRect ? detailRect.width / bodyRect.width : 0,
         detailHeight: detailRect?.height || 0,
         detailsVisible: Boolean(details && details.getClientRects().length),
@@ -1419,7 +1424,7 @@ const failed = result.routeFailures.length > 0 ||
   result.catalogCardPresentation.some(item =>
     !item.detailsVisible || item.detailWidthRatio <= 0 || item.detailWidthRatio > 0.86 ||
     item.detailHeight < 40 ||
-    item.titleClamp !== "3" || item.titleLines < 2 || item.titleLines > 3 ||
+    item.titleClamp !== "3" || item.titleHyphens !== "none" || item.titleLines < 2 || item.titleLines > 3 ||
     !item.purchaseAction || item.purchaseAction.width < 40 || item.purchaseAction.height < 40
   ) ||
   result.productGalleryFailures.length > 0 ||
@@ -1562,6 +1567,10 @@ assert.ok(result.catalogFilterExperience?.searchInsidePanel &&
   result.catalogFilterExperience?.sortInsidePanel &&
   result.catalogFilterExperience?.categoriesInsidePanel,
   "Busca, ordenação e categorias devem estar no mesmo painel.");
+assert.ok(result.catalogFilterExperience?.headingHeight > 0 &&
+  result.catalogFilterExperience?.sortTop >= result.catalogFilterExperience?.headingBottom &&
+  result.catalogFilterExperience?.sortDisplay === "grid",
+  "O título da categoria deve ocupar sua própria linha e a ordenação deve ficar logo abaixo.");
 assert.ok(result.catalogFilterExperience?.categoriesVisible &&
   result.catalogFilterExperience?.categoryLayout === "grid" &&
   result.catalogFilterExperience?.gridColumns === 2,
@@ -1598,7 +1607,7 @@ assert.equal(result.catalogCardPresentation.length, expectedCatalogCards,
 assert.equal(result.catalogCardPresentation.filter(item =>
   item.detailsVisible && item.detailWidthRatio > 0 && item.detailWidthRatio <= 0.86 &&
   item.detailHeight >= 40 &&
-  item.titleClamp === "3" && item.titleLines >= 2 && item.titleLines <= 3 &&
+  item.titleClamp === "3" && item.titleHyphens === "none" && item.titleLines >= 2 && item.titleLines <= 3 &&
   item.purchaseAction && item.purchaseAction.width >= 40 && item.purchaseAction.height >= 40
 ).length, expectedCatalogCards,
   "Os cards mobile devem ter botão de detalhes compacto, títulos limitados a três linhas e ação de compra confortável.");
