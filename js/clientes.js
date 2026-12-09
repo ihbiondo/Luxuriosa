@@ -671,8 +671,7 @@
       paymentMinimumInfo.textContent = "";
     }
     preencherFormulario(null);
-    var modoCarrinho = texto("cartFulfillmentMethod");
-    definirValor("customerFulfillmentMode", modoCarrinho === "pickup" ? "pickup" : "delivery");
+    definirValor("customerFulfillmentMode", "delivery");
     atualizarModalidade();
     var marketingOptIn = $("customerMarketingWhatsAppOptIn");
     if (marketingOptIn) marketingOptIn.checked = false;
