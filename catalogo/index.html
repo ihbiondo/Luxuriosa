@@ -55,7 +55,7 @@
   <!-- CSS -->
   <link rel="stylesheet" href="css/style.css?v=20261114-pre-venda-v1">
   <link rel="stylesheet" href="css/responsive.css?v=20261119-modal-compact-v3">
-  <link rel="stylesheet" href="css/ajustes.css?v=20261209-lingerie-frame-v4">
+  <link rel="stylesheet" href="css/ajustes.css?v=20261209-cart-fulfillment-compact-v1">
 <link rel="stylesheet" href="css/navigation.css?v=20261203-account-menu-v4">
   <link rel="stylesheet" href="css/catalog-product-actions.css?v=20261203-cart-label-v1">
   <style>
@@ -578,28 +578,27 @@
       </div>
 
 
-      <section class="cart-fulfillment" aria-labelledby="cartFulfillmentTitle">
-        <h3 id="cartFulfillmentTitle">📦 Como deseja receber?</h3>
-        <label for="cartFulfillmentMethod">Forma de recebimento</label>
-        <select id="cartFulfillmentMethod">
-          <option value="">Selecione uma opção</option>
-          <option value="delivery">🚚 Entrega</option>
-          <option value="pickup">📍 Retirada agendada</option>
-        </select>
-
-        <div class="cart-delivery-fields" id="cartDeliveryFields" hidden>
-          <p class="cart-fulfillment-hint" id="cartDeliveryInfo" role="status" aria-live="polite">O frete será calculado pelo CEP na próxima etapa. Informe seu endereço para conferir o valor antes de enviar o pedido.</p>
+      <section class="cart-fulfillment-preview" aria-label="Opções de recebimento">
+        <div class="cart-fulfillment-preview-heading">
+          <strong>Receba do seu jeito</strong>
+          <span>Escolha na finalização</span>
+        </div>
+        <div class="cart-fulfillment-preview-options">
+          <div class="cart-fulfillment-preview-option">
+            <span class="cart-fulfillment-preview-icon" aria-hidden="true">🚚</span>
+            <span class="cart-fulfillment-preview-copy">
+              <strong>Entrega</strong>
+              <small>Frete consultado pelo CEP.</small>
+            </span>
           </div>
-
-        <div class="cart-total-row cart-fee-row">
-          <span>Frete / retirada</span>
-          <strong id="cartFreightValue" aria-live="polite">—</strong>
+          <div class="cart-fulfillment-preview-option">
+            <span class="cart-fulfillment-preview-icon" aria-hidden="true">📍</span>
+            <span class="cart-fulfillment-preview-copy">
+              <strong>Retirada agendada</strong>
+              <small>Gratuita em Bauru.</small>
+            </span>
+          </div>
         </div>
-        <div class="cart-total-row cart-grand-total-row">
-          <span>Total estimado</span>
-          <strong id="cartGrandTotal" aria-live="polite">—</strong>
-        </div>
-        <p class="cart-fulfillment-note" id="cartFulfillmentNote" aria-live="polite">Escolha entrega ou retirada para calcular o valor final estimado.</p>
       </section>
 
       <button
@@ -818,7 +817,7 @@
   ========================================================== -->
 
   <script src="js/inteligencia.js?v=20261201-category-pages-v2"></script>
-  <script src="js/carrinho.js?v=20261202-hotball-progressive-v1"></script>
+  <script src="js/carrinho.js?v=20261209-cart-fulfillment-choice-v1"></script>
   <script src="js/clientes.js?v=20261203-consent-freight-v1"></script>
   <script src="js/catalogo.js?v=20261209-lingerie-frame-v4"></script>
   <script src="js/app.js?v=20261208-catalog-label-v1"></script>
