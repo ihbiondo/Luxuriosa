@@ -146,6 +146,13 @@ test("páginas individuais seguem a sequência universal no mobile", () => {
 });
 
 
+test("miniaturas da página individual ficam centralizadas e permitem rolagem horizontal", () => {
+  const detailScript = read("js/produto-detalhe.js");
+  assert.match(detailScript, /\.product-detail-gallery[\s\S]*justify-content: center !important/);
+  assert.match(detailScript, /overflow-x: auto !important/);
+  assert.match(detailScript, /flex-wrap: nowrap !important/);
+});
+
 test("páginas individuais oferecem imagem fullscreen com zoom para fotos horizontais", () => {
   const detailScript = read("js/produto-detalhe.js");
   assert.match(detailScript, /function criarVisualizadorImagem/);

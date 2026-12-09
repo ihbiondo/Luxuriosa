@@ -1435,7 +1435,8 @@ try {
             : null,
           groupCenterDelta: groupCenterDelta === null ? null : Number(groupCenterDelta.toFixed(2)),
           galleryFlexWrap: galleryStyle?.flexWrap || null,
-          galleryOverflowX: galleryStyle?.overflowX || null
+          galleryOverflowX: galleryStyle?.overflowX || null,
+          galleryJustifyContent: galleryStyle?.justifyContent || null
         };
       });
 
@@ -1578,7 +1579,7 @@ try {
           item.layoutDisplay !== "grid" ||
           !item.purchaseOrderCorrect ||
           (expectedThumbCount > 1 &&
-            (item.galleryFlexWrap !== "nowrap" || item.galleryOverflowX !== "auto"))) {
+            (item.galleryFlexWrap !== "nowrap" || item.galleryOverflowX !== "auto" || item.galleryJustifyContent !== "center"))) {
         result.productGalleryFailures.push(item);
       }
       if (expectedThumbCount > 1) await capture(page, "produto-galeria-" + product.id + "-mobile");
