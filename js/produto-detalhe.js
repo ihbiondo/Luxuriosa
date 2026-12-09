@@ -244,13 +244,13 @@
         }
         .product-detail-page .product-detail-actions > a[href*="wa.me"] {
           width: 100% !important;
-          min-height: 36px !important;
+          min-height: 44px !important;
           padding: 7px 6px !important;
           font-size: 10px !important;
         }
         .product-detail-page .product-detail-actions a[href*="loja.html"] {
           width: fit-content !important;
-          min-height: 36px !important;
+          min-height: 44px !important;
           margin: 0 !important;
           padding: 6px 2px !important;
           font-size: 10px !important;

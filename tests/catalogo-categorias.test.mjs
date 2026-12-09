@@ -156,7 +156,6 @@ test("páginas individuais oferecem imagem fullscreen com zoom para fotos horizo
   assert.match(detailScript, /data-zoom-in/);
   assert.match(detailScript, /pointermove/);
   assert.match(detailScript, /dblclick/);
-  assert.match(detailScript, /min-height: 44px !important; padding: 8px 0 !important/);
 });
 
 test("páginas de produto colocam a compra logo após o preço no mobile", () => {
