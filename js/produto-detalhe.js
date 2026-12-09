@@ -167,7 +167,7 @@
           flex: 0 0 auto !important;
           flex-wrap: nowrap !important;
           align-items: center !important;
-          justify-content: flex-start !important;
+          justify-content: center !important;
           width: 100% !important;
           height: 54px !important;
           min-height: 54px !important;
