@@ -157,5 +157,6 @@ test("páginas individuais oferecem imagem fullscreen com zoom para fotos horizo
   assert.match(detailScript, /data-zoom-in/);
   assert.match(detailScript, /pointermove/);
   assert.match(detailScript, /dblclick/);
-  assert.match(detailScript, /height: min\(34dvh, 260px\)/);
+  assert.match(detailScript, /height: min\(36dvh, 280px\)/);
+  assert.match(detailScript, /min-height: 44px !important; padding: 8px 0 !important/);
 });
