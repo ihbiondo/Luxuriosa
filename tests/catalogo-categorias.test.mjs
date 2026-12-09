@@ -100,9 +100,9 @@ test("o catálogo reúne busca e ordenação com categorias recolhidas por padr�
 
   assert.ok(panel >= 0, "O painel unificado de filtros deve existir.");
   assert.ok(search > panel, "A busca deve fazer parte do painel unificado.");
-  assert.ok(sort > search, "A ordenação deve permanecer disponível no painel.");
-  assert.ok(toggle > sort, "O controle compacto de categorias deve ficar junto à ordenação.");
-  assert.ok(chips > toggle, "As categorias filtráveis devem aparecer após o controle.");
+  assert.ok(toggle > search, "O controle compacto de categorias deve ficar junto à busca.");
+  assert.ok(sort > toggle, "A ordenação deve permanecer disponível no painel.");
+  assert.ok(chips > sort, "As categorias filtráveis devem aparecer após a ordenação.");
   assert.match(catalogHome, /aria-expanded="false" aria-controls="chips"/);
   assert.match(catalogHome, /Categorias: Todas/);
   assert.match(catalogHome, /FILTRAR POR CATEGORIA/);
@@ -130,7 +130,9 @@ test("páginas individuais compactam a foto mobile e mantêm a compra próxima",
   const detailScript = read("js/produto-detalhe.js");
   assert.match(detailScript, /height: min\(36dvh, 280px\) !important/);
   assert.match(detailScript, /max-height: min\(36dvh, 280px\) !important/);
-  assert.match(detailScript, /object-fit: contain !important/);
+  assert.match(detailScript, /object-fit: cover !important/);
+  assert.match(detailScript, /object-position: center 66% !important/);
+  assert.match(detailScript, /transform: scale\(1\.06\) !important/);
   assert.match(detailScript, /min-height: 44px !important; padding: 8px 0 !important/);
 });
 
