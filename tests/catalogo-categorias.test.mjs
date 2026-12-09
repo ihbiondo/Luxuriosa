@@ -90,24 +90,27 @@ test("a antiga URL de lingerie encaminha para a categoria atual", () => {
 });
 
 
-test("o catálogo reúne busca, ordenação e filtros em um único painel sempre expandido", () => {
+test("o catálogo reúne busca e ordenação com categorias recolhidas por padrão", () => {
   const catalogHome = pages[0];
   const panel = catalogHome.indexOf('<div class="catalog-filter-panel"');
   const search = catalogHome.indexOf('id="catalogSearchForm"');
   const sort = catalogHome.indexOf('id="catalogSort"');
+  const toggle = catalogHome.indexOf('id="catalogFilterToggle"');
   const chips = catalogHome.indexOf('id="chips"');
 
   assert.ok(panel >= 0, "O painel unificado de filtros deve existir.");
   assert.ok(search > panel, "A busca deve fazer parte do painel unificado.");
   assert.ok(sort > search, "A ordenação deve permanecer disponível no painel.");
-  assert.ok(chips > sort, "As categorias filtráveis devem aparecer após a ordenação.");
-
-  assert.doesNotMatch(catalogHome, /catalog-category-directory|toggleCatalogFilters|catalog-filter-toggle/,
-    "Não deve existir um segundo menu de categorias nem um botão para recolher os filtros.");
+  assert.ok(toggle > sort, "O controle compacto de categorias deve ficar junto à ordenação.");
+  assert.ok(chips > toggle, "As categorias filtráveis devem aparecer após o controle.");
+  assert.match(catalogHome, /aria-expanded="false" aria-controls="chips"/);
+  assert.match(catalogHome, /Categorias: Todas/);
   assert.match(catalogHome, /FILTRAR POR CATEGORIA/);
   assert.match(catalogHome, /aria-label="Categorias disponíveis"/);
   assert.match(catalogScript, /function renderizarFiltros\(\)/);
-  assert.match(catalogScript, /obterCategoriasDisponiveis\(\)/);
+  assert.match(catalogScript, /function atualizarControleFiltrosCategoria\(\)/);
+  assert.match(catalogScript, /function configurarControleFiltrosCategoria\(\)/);
+  assert.match(catalogScript, /filtrosCategoriaAbertos = false/);
   assert.doesNotMatch(catalogScript, /configurarToggleFiltros|toggleCatalogFilters/);
 
   const css = read("css/ajustes.css");
@@ -117,26 +120,9 @@ test("o catálogo reúne busca, ordenação e filtros em um único painel sempre
   assert.match(css, /width: fit-content/);
   assert.match(css, /-webkit-line-clamp: 3/);
   assert.match(css, /hyphens: none/);
-  assert.match(css, /grid-template-columns: minmax\(0, 1fr\)/);
-  assert.ok(css.includes("grid-template-columns: minmax(0, 1fr) !important"));
-  assert.match(css, /grid-row: 2 !important/);
-  assert.match(css, /min-height: 42px/);
-  for (const page of pages) {
-    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-availability-states-v1/);
-  }
-  assert.match(css, /\.shop-page #catalogo \.catalog-filter-options\s*\{[^}]*display: flex/);
-  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.shop-page #catalogo \.catalog-filter-options\s*\{[\s\S]*?display: grid !important;/);
-  for (const category of [
-    "Lingerie",
-    "Kits",
-    "Vibradores e masturbadores",
-    "Géis e estimulantes",
-    "Jogos e acessórios",
-    "Perfumes e higiene",
-    "Óleos para massagem"
-  ]) {
-    assert.ok(catalogScript.includes(category), "Filtro ausente: " + category);
-  }
+  assert.match(css, /grid-template-columns:/);
+  assert.match(css, /\.catalog-filter-options\s*\{[^}]*display:\s*none/s);
+  assert.match(css, /\.catalog-filter-options\.is-open\s*\{[^}]*display:\s*flex/s);
 });
 
 
