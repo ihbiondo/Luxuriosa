@@ -3327,3 +3327,46 @@ body.customer-open { overflow: hidden; }
     overflow-wrap: anywhere;
   }
 }
+
+
+/* =========================================================
+   CATÁLOGO — CARDS MOBILE MAIS COMPACTOS E LEGÍVEIS
+   Mantém moldura e preenchimento de imagem por categoria.
+   ========================================================= */
+@media (max-width: 600px) {
+  .shop-page #grid.products > .product .product-body { padding: 10px 11px 12px; }
+  .shop-page #grid.products > .product .product-body > .tag {
+    display: block; max-width: 100%; font-size: 8px; line-height: 1.35;
+    letter-spacing: .13em; overflow-wrap: break-word;
+  }
+  .shop-page #grid.products > .product .product-body > h3 {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+    min-height: calc(1.25em * 2); max-height: calc(1.25em * 3);
+    margin: 6px 0 5px; overflow: hidden; font-size: 14px; line-height: 1.25;
+    overflow-wrap: break-word; hyphens: auto;
+  }
+  .shop-page #grid.products > .product .product-body > .product-size-info {
+    margin: 2px 0 7px; padding: 5px 7px; font-size: 9px; line-height: 1.35;
+  }
+  .shop-page #grid.products > .product .product-body > .product-detail-link {
+    display: inline-flex; align-self: flex-start; width: fit-content; max-width: 100%;
+    min-height: 35px; margin: 6px 0 2px; padding: 7px 12px;
+    font-size: 9px; line-height: 1.2; letter-spacing: .09em; white-space: nowrap;
+  }
+  .shop-page #grid.products .product-purchase-row { gap: 8px; padding-top: 12px; }
+  .shop-page #grid.products .product-purchase-row .price { font-size: 14px; line-height: 1.3; }
+  .shop-page #grid.products .product-purchase-row .product-cart-button {
+    min-height: 44px; padding-inline: 10px; gap: 6px;
+  }
+  .shop-page #grid.products .product-purchase-row .product-cart-button svg { width: 18px; height: 18px; }
+  .shop-page #grid.products .product-purchase-row .product-cart-label { font-size: 8px; }
+}
+@media (max-width: 380px) {
+  .shop-page #grid.products > .product .product-body { padding: 9px 9px 11px; }
+  .shop-page #grid.products > .product .product-body > h3 { font-size: 13px; }
+  .shop-page #grid.products > .product .product-body > .product-detail-link {
+    min-height: 34px; padding-inline: 10px; font-size: 8px;
+  }
+  .shop-page #grid.products .product-purchase-row { gap: 6px; padding-top: 10px; }
+  .shop-page #grid.products .product-purchase-row .product-cart-button { padding-inline: 8px; }
+}

@@ -111,6 +111,14 @@ test("o catálogo reúne busca, ordenação e filtros em um único painel sempre
   assert.doesNotMatch(catalogScript, /configurarToggleFiltros|toggleCatalogFilters/);
 
   const css = read("css/ajustes.css");
+
+  assert.match(css, /CATÁLOGO — CARDS MOBILE MAIS COMPACTOS/);
+  assert.match(css, /\.shop-page #grid\.products > \.product \.product-body > \.product-detail-link/);
+  assert.match(css, /width: fit-content/);
+  assert.match(css, /-webkit-line-clamp: 3/);
+  for (const page of pages) {
+    assert.match(page, /css\/ajustes\.css\?v=20261209-catalog-card-mobile-v1/);
+  }
   assert.match(css, /\.shop-page #catalogo \.catalog-filter-options\s*\{[^}]*display: flex/);
   assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.shop-page #catalogo \.catalog-filter-options\s*\{[\s\S]*?display: grid !important;/);
   for (const category of [

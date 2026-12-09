@@ -423,7 +423,7 @@ jobs:
 
           # Banco local só é necessário para mudanças que alteram autenticação,
           # conta, checkout, experiências persistidas ou código/fixtures Supabase.
-          if printf '%s\n' "$changed_files" | grep -Eq '^(supabase/|tests/e2e/|tests/fixtures/|tests/checkout-payer(-persistence)?\.test\.mjs$|tests/conquistas\.test\.js$|js/(clientes|carrinho|portal|inteligencia|conquistas[^/]*|experiencias[^/]*|consentimento-area)\.js$|login\.html$|minha-conta/|portal/|experiencias/|acompanhar-pedido/|meus-pedidos/)'; then
+          if printf '%s\n' "$changed_files" | grep -Eq '^(supabase/|tests/e2e/(account-portal-visual|checkout-payer-persistence|minhas-conquistas)\.mjs$|tests/e2e/login-fixtures\.sql$|tests/fixtures/|tests/checkout-payer(-persistence)?\.test\.mjs$|tests/conquistas\.test\.js$|js/(clientes|carrinho|portal|inteligencia|conquistas[^/]*|experiencias[^/]*|consentimento-area)\.js$|login\.html$|minha-conta/|portal/|experiencias/|acompanhar-pedido/|meus-pedidos/)'; then
             echo "required=true" >> "$GITHUB_OUTPUT"
             echo "Mudança ligada a dados/conta/checkout: Supabase local será testado."
           else

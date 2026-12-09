@@ -208,6 +208,7 @@ const result = {
   coreViewportResults: [],
   catalogCards: [],
   catalogFilterExperience: null,
+  catalogCardPresentation: [],
   catalogImageFailures: [],
   catalogImageFitFailures: [],
   catalogCardFrameFailures: [],
@@ -728,6 +729,31 @@ try {
     return !product || item.objectFit !== expectedCatalogImageFit(product);
   });
   result.catalogCardFrameFailures = result.catalogCards.filter(item => !item.squareFrame);
+  result.catalogCardPresentation = await page.locator("#grid .product").evaluateAll(cards =>
+    cards.map(card => {
+      const body = card.querySelector(".product-body");
+      const title = card.querySelector(".product-body h3");
+      const details = card.querySelector(".product-detail-link");
+      const purchaseAction = card.querySelector(".product-purchase-row .btn");
+      const rect = element => {
+        if (!element) return null;
+        const box = element.getBoundingClientRect();
+        return { width: Math.round(box.width), height: Math.round(box.height) };
+      };
+      const bodyRect = rect(body);
+      const detailRect = rect(details);
+      const titleStyle = title ? getComputedStyle(title) : null;
+      const lineHeight = titleStyle ? parseFloat(titleStyle.lineHeight) : 0;
+      return {
+        product: title?.textContent.trim() || "",
+        titleLines: title && lineHeight ? Math.round(title.clientHeight / lineHeight) : 0,
+        titleClamp: titleStyle?.webkitLineClamp || null,
+        detailWidthRatio: bodyRect && bodyRect.width && detailRect ? detailRect.width / bodyRect.width : 0,
+        detailsVisible: Boolean(details && details.getClientRects().length),
+        purchaseAction: rect(purchaseAction)
+      };
+    })
+  );
   await capture(page, "catalogo-completo-mobile-390");
 
   // Captura a gaveta real do carrinho após adicionar um produto pelo catálogo.
@@ -1388,6 +1414,12 @@ const failed = result.routeFailures.length > 0 ||
   result.catalogFilterExperience?.lingerieCountAfterSizeFilter > 14 ||
   result.catalogFilterExperience?.searchMatchCount < 1 ||
   result.catalogCardFrameFailures.length > 0 ||
+  result.catalogCardPresentation.length !== expectedCatalogCards ||
+  result.catalogCardPresentation.some(item =>
+    !item.detailsVisible || item.detailWidthRatio <= 0 || item.detailWidthRatio > 0.86 ||
+    item.titleClamp !== "3" || item.titleLines < 2 || item.titleLines > 3 ||
+    !item.purchaseAction || item.purchaseAction.width < 40 || item.purchaseAction.height < 40
+  ) ||
   result.productGalleryFailures.length > 0 ||
   result.mobileTouchTargetFailures.length > 0 ||
   result.mobileTouchTargetComfortFailures.length > 0 ||
@@ -1434,6 +1466,7 @@ console.log(JSON.stringify({
     catalogCards: result.catalogCards.length,
     missingCatalogImages: result.catalogImageFailures.length,
     catalogFilterExperience: result.catalogFilterExperience,
+    catalogCardPresentation: result.catalogCardPresentation,
     catalogImageFitFailures: result.catalogImageFitFailures.length,
     catalogCardFrameFailures: result.catalogCardFrameFailures.length,
     lingerieCards: result.lingerieCards.length,
@@ -1558,6 +1591,14 @@ assert.ok(result.catalogFilterExperience?.searchMatchCount >= 1 &&
   "A busca deve restringir os produtos e restaurar a vitrine ao limpar.");
 assert.equal(result.catalogImageFitFailures.length, 0, "Há imagens do catálogo geral fora do enquadramento esperado para sua categoria.");
 assert.equal(result.catalogCardFrameFailures.length, 0, "Os cards do catálogo devem usar quadros de imagem quadrados e válidos.");
+assert.equal(result.catalogCardPresentation.length, expectedCatalogCards,
+  "A auditoria deve inspecionar a apresentação de todos os cards do catálogo.");
+assert.equal(result.catalogCardPresentation.filter(item =>
+  item.detailsVisible && item.detailWidthRatio > 0 && item.detailWidthRatio <= 0.86 &&
+  item.titleClamp === "3" && item.titleLines >= 2 && item.titleLines <= 3 &&
+  item.purchaseAction && item.purchaseAction.width >= 40 && item.purchaseAction.height >= 40
+).length, expectedCatalogCards,
+  "Os cards mobile devem ter botão de detalhes compacto, títulos limitados a três linhas e ação de compra confortável.");
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
 assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de lingerie fora do enquadramento esperado para cada peça.");
 assert.equal((result.lingerieFrameFailures || []).length, 0, "Os cards de lingerie devem manter a mesma moldura quadrada dos demais produtos.");
