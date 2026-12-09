@@ -83,7 +83,7 @@
   var termoPesquisa = "";
   var ordenarAtual = "relevancia";
   var tamanhoAtual = "Todos";
-  var ORDEM_TAMANHOS = ["P", "M", "G", "GG", "G1", "U"];
+  var ORDEM_TAMANHOS = ["P", "M", "U", "G", "GG", "G1"];
   var elementoQueAbriuModal = null;
 
 
