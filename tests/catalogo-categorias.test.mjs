@@ -118,7 +118,7 @@ test("o catálogo reúne busca, ordenação e filtros em um único painel sempre
   assert.match(css, /-webkit-line-clamp: 3/);
   assert.match(css, /hyphens: none/);
   assert.match(css, /grid-template-columns: minmax\(0, 1fr\)/);
-  assert.match(css, /grid-template-columns: minmax\\(0, 1fr\\) !important/);
+  assert.ok(css.includes("grid-template-columns: minmax(0, 1fr) !important"));
   assert.match(css, /grid-row: 2 !important/);
   assert.match(css, /min-height: 42px/);
   for (const page of pages) {
