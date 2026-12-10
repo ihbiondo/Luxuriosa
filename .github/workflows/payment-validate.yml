@@ -569,6 +569,7 @@ jobs:
           ]
           files = [
               "minha-conta/index.html",
+              "meus-pedidos/index.html",
               "js/portal.js",
               "js/conquistas.js",
               "js/experiencias-salvar.js",

@@ -103,6 +103,12 @@ try {
   ]);
   await page.locator("#authArea").waitFor({ state: "hidden", timeout: 10000 });
 
+  const persistedAuthKeys = await page.evaluate(() =>
+    Object.keys(localStorage).filter(key => key.endsWith("-auth-token"))
+  );
+  assert.ok(persistedAuthKeys.length > 0,
+    "A sessão autenticada deve persistir ao navegar de Minha Conta para Minhas compras.");
+
   const accountView = await page.evaluate(() => {
     const visible = element => {
       const box = element.getBoundingClientRect();
