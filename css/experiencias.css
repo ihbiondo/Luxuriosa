@@ -755,3 +755,108 @@ body{
   background:rgba(139,30,63,.18)!important;
   color:#FFE0E8!important;
 }
+
+
+/* Tema definitivo de Experiências: vinho/vermelho provocante, blush e dourado.
+   Superfícies profundas preservam a identidade principal da Luxuriosa. */
+:root{
+  --pink:#F07898;
+  --lilac:#F7D7D9;
+  --lilac-light:#FFE0E8;
+  --wine:#8B1E3F;
+  --gold:#D4AF7C;
+  --text:#F8F0F2;
+  --muted:#D2C2C8;
+}
+body{
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(139,30,63,.34),transparent 38%),
+    radial-gradient(ellipse at 94% 82%,rgba(240,120,152,.10),transparent 34%),
+    linear-gradient(145deg,#13090D,#241018 55%,#170B10)!important;
+  color:#F8F0F2!important;
+}
+.header{border-bottom-color:rgba(212,175,124,.24)!important;background:rgba(20,9,14,.97)!important}
+.header nav a{color:#E8DCE0!important}
+.header nav a:hover,.header nav a.global-nav-link--experiences,
+.header nav a[aria-current=page],.header nav a[aria-current=location]{color:#FFE0E8!important}
+.hero{
+  background:radial-gradient(ellipse at 85% 0%,rgba(240,120,152,.18),transparent 45%),linear-gradient(120deg,rgba(90,18,41,.55),transparent 72%)!important;
+}
+.hero h1,.section-head h2,.experience-category-heading h2{color:#F8F0F2!important}
+.hero h1 em{color:#F7D7D9!important}
+.hero>p,.experience-category-heading p{color:#D2C2C8!important}
+.section-label{border-color:rgba(240,120,152,.48)!important;background:rgba(139,30,63,.25)!important;color:#FFE0E8!important}
+.search{
+  border-color:rgba(240,120,152,.42)!important;background:#1A0C11!important;color:#F07898!important;
+}
+.search input{background:transparent!important;color:#FFF4F6!important}
+.search input::placeholder{color:#D4B8C1!important}
+.filters button{border-color:rgba(240,120,152,.30)!important;background:#170B10!important;color:#F7D7D9!important}
+.filters button:hover,.filters button.active{border-color:#F07898!important;background:rgba(139,30,63,.38)!important;color:#fff!important}
+.filters button span{color:#D4AF7C!important}
+.experience-category-card{
+  border-color:rgba(240,120,152,.34)!important;
+  background:linear-gradient(145deg,#35131F,#1A0D12 78%)!important;
+  color:#F8F0F2!important;
+  box-shadow:0 10px 25px rgba(0,0,0,.22)!important;
+}
+.experience-category-card:hover{border-color:#F07898!important;color:#fff!important}
+.experience-category-icon{border-color:rgba(212,175,124,.34)!important;background:#1D1015!important;color:#F07898!important}
+.experience-category-index{color:#D4AF7C!important}
+.experience-category-copy strong{color:#F7D7D9!important}
+.experience-category-copy small{color:#D2C2C8!important}
+.experience-category-arrow{color:#F07898!important}
+.card,.card.pink,.card.gold,.card.soft{
+  border-color:rgba(240,120,152,.30)!important;
+  background:linear-gradient(145deg,#2A111A,#170B10 82%)!important;
+  color:#F8F0F2!important;
+}
+.card:hover{border-color:#F07898!important;box-shadow:0 15px 34px rgba(0,0,0,.34)!important}
+.card-top>small,.type{color:#F0A4B3!important}
+.favorite{border-color:rgba(212,175,124,.28)!important;background:#110B0D!important;color:#F7D7D9!important}
+.favorite:hover,.favorite[aria-pressed=true]{border-color:#F07898!important;background:rgba(139,30,63,.36)!important;color:#FFE0E8!important}
+.card h3,.card h2{color:#F7D7D9!important}
+.card p{color:#D2C2C8!important}
+.card-bottom{border-top-color:rgba(212,175,124,.18)!important}
+.card-bottom small{color:#BFA9B0!important}
+.card-bottom button,.card-bottom a{color:#F4A0B5!important}
+.card-bottom button:hover,.card-bottom a:hover{color:#FFE0E8!important}
+.empty{border-color:rgba(240,120,152,.30)!important;background:#1D1015!important;color:#D2C2C8!important}
+.note,.journey-panel{
+  border-color:rgba(240,120,152,.36)!important;
+  background:linear-gradient(110deg,rgba(139,30,63,.30),rgba(21,15,18,.97))!important;
+  color:#F8F0F2!important;
+}
+.note h2,.journey-panel h3{color:#FFE0E8!important}
+.note p,.journey-panel p{color:#D8C8CE!important}
+.note>a,.source-links a{color:#F7D7D9!important}
+.age-dialog,.experience-dialog{
+  border-color:rgba(212,175,124,.5)!important;
+  background:linear-gradient(145deg,#27121B,#130C10)!important;
+  color:#F8F0F2!important;
+}
+.age-dialog h2,.experience-dialog h2,.experience-dialog h3{color:#F7D7D9!important}
+.age-dialog p,.experience-dialog p{color:#D2C2C8!important}
+.age-dialog>small,.dialog-head>div>small,.step-label{color:#F07898!important}
+.dialog-head>button{border-color:rgba(212,175,124,.3)!important;color:#F7D7D9!important;background:#1D1015!important}
+.experience-progress{background:#39252D!important}
+.experience-progress span{background:linear-gradient(90deg,#8B1E3F,#F07898)!important}
+.dialog-meta span{border-color:rgba(212,175,124,.25)!important;color:#D2C2C8!important;background:#1D1015!important}
+.experience-options button{
+  border-color:rgba(240,120,152,.30)!important;background:#1D1015!important;color:#F8F0F2!important;
+}
+.experience-options button:hover,.experience-options button[aria-pressed=true]{
+  border-color:#F07898!important;background:rgba(139,30,63,.35)!important;color:#FFE0E8!important;
+}
+.experience-feedback{border-left-color:#F07898!important;background:rgba(139,30,63,.20)!important;color:#F8F0F2!important}
+.result-advice{border-left-color:#D4AF7C!important;background:rgba(212,175,124,.10)!important;color:#F2DEC2!important}
+.source-links{border-color:rgba(212,175,124,.25)!important;background:#1D1015!important}
+.source-links>small{color:#D4AF7C!important}
+.secondary-button{border-color:rgba(212,175,124,.34)!important;background:#1D1015!important;color:#F7D7D9!important}
+.journey-panel{border-color:rgba(240,120,152,.35)!important}
+.journey-links a{border-color:rgba(212,175,124,.3)!important;background:#1D1015!important;color:#F7D7D9!important}
+.journey-links a:hover{border-color:#F07898!important;background:rgba(139,30,63,.28)!important}
+.journey-portal{color:#D4AF7C!important}
+.footer{border-top-color:rgba(212,175,124,.20)!important;color:#C9B3B6!important}
+.footer a:last-child{color:#F7D7D9!important}
+:focus-visible{outline:3px solid #F07898!important;outline-offset:3px}
