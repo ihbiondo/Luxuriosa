@@ -208,6 +208,7 @@ try {
   assert.ok(preview.includes("Rua Madre Clélia"));
   assert.ok(preview.includes("Bauru/SP"));
   assert.ok(preview.includes("15,00"), "Frete de Bauru precisa constar no resumo.");
+  assert.ok(preview.includes("🛵 Entrega (Bauru): R$"), "O frete deve aparecer em uma única linha com modalidade, região e valor.");
   assert.ok(
     preview.includes((Number(product.preco) + 15).toFixed(2).replace(".", ",")),
     "Total estimado precisa somar produto e frete."
