@@ -112,12 +112,15 @@ try {
     };
     const logo = document.querySelector(".brand-logo img");
     const primary = document.querySelector("#signedInArea .primary");
-    const icon = document.querySelector("#signedInArea .account-home .tile-icon");
+    const links = [...document.querySelectorAll("#signedInArea .account-home a")].filter(visible);
+    const iconColors = Object.fromEntries(links.map(link => [
+      link.getAttribute("href"),
+      getComputedStyle(link.querySelector(".tile-icon")).color
+    ]));
     return {
       colorScheme: getComputedStyle(document.documentElement).colorScheme,
-      links: [...document.querySelectorAll("#signedInArea .account-home a")]
-        .filter(visible).map(link => link.getAttribute("href")),
-      wineIcon: icon ? getComputedStyle(icon).color : null,
+      links: links.map(link => link.getAttribute("href")),
+      iconColors,
       primaryBackground: primary ? getComputedStyle(primary).backgroundColor : null,
       logoFilter: logo ? getComputedStyle(logo).filter : "missing"
     };
@@ -126,7 +129,12 @@ try {
     ["/portal/", "/meus-pedidos/", "/educacao/", "/experiencias/"],
     "Minha Conta autenticada deve oferecer Portal, Minhas compras, Educação e Experiências.");
   assert.equal(accountView.colorScheme, "dark", "Minha Conta deve seguir a identidade principal Luxuriosa.");
-  assert.equal(accountView.wineIcon, "rgb(139, 30, 63)", "Atalhos devem usar o vinho da marca.");
+  assert.deepEqual(accountView.iconColors, {
+    "/portal/": "rgb(212, 175, 124)",
+    "/meus-pedidos/": "rgb(212, 175, 124)",
+    "/educacao/": "rgb(220, 203, 231)",
+    "/experiencias/": "rgb(240, 120, 152)"
+  }, "Atalhos devem preservar dourado, lilas e rosa da identidade de cada area.");
   assert.equal(accountView.primaryBackground, "rgb(139, 30, 63)", "Botao principal deve usar o vinho.");
   assert.notEqual(accountView.logoFilter, "none", "Logotipo precisa de contraste no fundo claro.");
 
