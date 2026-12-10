@@ -145,6 +145,31 @@ try {
   await assertNoHorizontalOverflow(page, "Minha Conta autenticada 1440 px");
   await capture(page, "minha-conta-autenticada-desktop-1440");
 
+  await page.goto(BASE_URL + "/meus-pedidos/", { waitUntil: "domcontentloaded" });
+  await page.locator("#historyRecoveryNote:not([hidden])").waitFor({ state: "visible", timeout: 20000 });
+  await page.getByText("Você ainda não tem pedidos vinculados.", { exact: true })
+    .waitFor({ state: "visible", timeout: 20000 });
+  const historyRecovery = await page.locator("#historyRecoveryNote").innerText();
+  assert.ok(historyRecovery.includes("mesmo número de WhatsApp"),
+    "A recuperação de compras antigas deve exigir conferência pelo mesmo WhatsApp.");
+  assert.ok(!historyRecovery.includes("nome e telefone"),
+    "A interface não deve sugerir associação automática por dados pessoais.");
+  assert.ok(!(await page.locator("#orders").innerText()).includes("Associar compras anteriores"),
+    "A tela não deve mencionar o antigo formulário de associação.");
+  const recoveryLink = await page.locator("#historyRecoveryNote a").getAttribute("href");
+  assert.ok(recoveryLink?.includes("api.whatsapp.com/send?phone="),
+    "A recuperação deve direcionar ao atendimento oficial pelo WhatsApp.");
+  const refreshBox = await page.locator("#refresh").boundingBox();
+  assert.ok(refreshBox && refreshBox.height >= 44,
+    "O botão Atualizar deve ter área de toque mínima de 44 px.");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await assertNoHorizontalOverflow(page, "Minhas compras autenticada 390 px");
+  await capture(page, "minhas-compras-autenticada-mobile-390");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await assertNoHorizontalOverflow(page, "Minhas compras autenticada 1440 px");
+  await capture(page, "minhas-compras-autenticada-desktop-1440");
+
   await page.goto(BASE_URL + "/portal/", { waitUntil: "domcontentloaded" });
   await page.locator("#portalApp:not([hidden])").waitFor({ state: "visible", timeout: 30000 });
   await page.locator("#portalLoading").waitFor({ state: "hidden", timeout: 10000 });
@@ -183,7 +208,7 @@ try {
   await assertNoHorizontalOverflow(page, "Portal autenticado 1440 px");
   await capture(page, "portal-autenticado-desktop-1440");
 
-  console.log("E2E Conta e Portal: PASS — login local, navegacao, identidade visual e responsividade.");
+  console.log("E2E Conta, Minhas compras e Portal: PASS — login local, recuperação segura, navegação, identidade visual e responsividade.");
 } finally {
   await context?.close();
   await browser.close();
