@@ -1,58 +1,161 @@
-/* Luxuriosa | identidade única da área do cliente — alinhada ao Portal */
-:root{color-scheme:light;--account-wine:#8B1E3F;--account-wine-deep:#68152F;--account-gold:#B9955C;--account-paper:#FCF9FA;--account-ink:#21191D;--account-muted:#72666A;--account-line:#EADFE2}
-html{color-scheme:light}
-body{color:var(--account-ink)!important;background:radial-gradient(ellipse at 82% 5%,rgba(139,30,63,.08),transparent 34%),linear-gradient(135deg,#FCF9FA 0%,#F4EFF1 100%)!important}
-.top{color:var(--account-ink)}.brand-logo{color:var(--account-wine)}.brand-logo img{object-fit:contain;filter:brightness(0) saturate(100%) invert(16%) sepia(48%) saturate(2600%) hue-rotate(310deg) brightness(91%) contrast(102%)}
-.back{color:var(--account-muted)}.back:hover,.text-action{color:var(--account-wine)}
-.intro .eyebrow{color:var(--account-gold)}.intro h1{color:var(--account-ink)}.intro h1 em{color:var(--account-wine)}.intro p,.lead{color:var(--account-muted)}
-.panel{border:1px solid var(--account-line)!important;border-radius:18px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 18px 52px rgba(57,35,42,.08)!important}
-.tabs{border-color:var(--account-line);background:#F7F1F2}.tab{color:var(--account-muted)}
-.tab[aria-selected=true]{background:var(--account-wine)!important;color:#fff!important;box-shadow:0 5px 14px rgba(139,30,63,.16)}
-h2{color:var(--account-ink)}label{color:#51464A}
-input,select{border-color:#DED3D6!important;background:#FFFEFE!important;color:var(--account-ink)!important}
-input::placeholder{color:#A49A9D}input:focus,select:focus{border-color:var(--account-wine)!important;box-shadow:0 0 0 3px rgba(139,30,63,.10)!important}
-.section-label{border-color:var(--account-line);color:var(--account-gold)}
-.color-option{border-color:var(--account-line);background:#FCF9FA;color:#62575A}.color-option input{accent-color:var(--account-wine)}
-.primary{border-color:var(--account-wine)!important;background:var(--account-wine)!important;color:#fff!important;box-shadow:0 7px 18px rgba(139,30,63,.16)!important}
+/* Luxuriosa | Minha Conta — identidade principal, sem tema claro alternativo. */
+:root{
+  color-scheme:dark;
+  --account-wine:#8B1E3F;
+  --account-wine-deep:#5A1229;
+  --account-gold:#D4AF7C;
+  --account-blush:#F7D7D9;
+  --account-paper:#0B0B0B;
+  --account-panel:#151114;
+  --account-panel-2:#1D1015;
+  --account-ink:#FBF1F1;
+  --account-muted:#C9B3B6;
+  --account-line:rgba(212,175,124,.22);
+}
+html{color-scheme:dark}
+body{
+  color:var(--account-ink)!important;
+  background:
+    radial-gradient(ellipse at 78% 5%,rgba(139,30,63,.24),transparent 38%),
+    linear-gradient(135deg,#0B0B0B 0%,#12090D 100%)!important;
+}
+.top{color:var(--account-ink)!important}
+.brand-logo{color:var(--account-gold)!important}
+.brand-logo img{
+  object-fit:contain;
+  filter:brightness(0) saturate(100%) invert(76%) sepia(21%) saturate(555%) hue-rotate(355deg) brightness(91%) contrast(87%)!important;
+}
+.brand-logo span{border-color:var(--account-line)!important;color:var(--account-muted)!important}
+.back{color:var(--account-muted)!important}
+.back:hover,.text-action{color:var(--account-gold)!important}
+.intro .eyebrow,.intro .section-label{color:var(--account-gold)!important}
+.intro h1{color:var(--account-blush)!important}
+.intro h1 em{color:#F07898!important}
+.intro p,.lead{color:var(--account-muted)!important}
+.panel{
+  border:1px solid var(--account-line)!important;border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(139,30,63,.16),rgba(21,17,20,.98) 52%)!important;
+  box-shadow:0 22px 65px rgba(0,0,0,.34)!important;color:var(--account-ink)!important;
+}
+.tabs{border-color:var(--account-line)!important;background:#0D0B0C!important}
+.tab{color:var(--account-muted)!important}
+.tab[aria-selected=true]{
+  background:var(--account-wine)!important;color:#fff!important;
+  box-shadow:0 5px 14px rgba(139,30,63,.25)!important;
+}
+h2{color:var(--account-blush)!important}
+label{color:#E8D9DC!important}
+input,select,textarea{
+  border-color:rgba(212,175,124,.28)!important;
+  background:#0D0B0C!important;color:var(--account-ink)!important;
+}
+input::placeholder,textarea::placeholder{color:#8F7D83!important}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--account-gold)!important;
+  box-shadow:0 0 0 3px rgba(212,175,124,.12)!important;
+}
+.section-label{border-color:var(--account-line)!important;color:var(--account-gold)!important}
+.color-option{border-color:var(--account-line)!important;background:#171013!important;color:var(--account-muted)!important}
+.color-option input{accent-color:var(--account-wine)!important}
+.primary{
+  border-color:var(--account-wine)!important;background:var(--account-wine)!important;color:#fff!important;
+  box-shadow:0 7px 18px rgba(139,30,63,.22)!important;
+}
 .primary:hover{border-color:var(--account-wine-deep)!important;background:var(--account-wine-deep)!important}
-.text-action{color:var(--account-wine)}.legal,footer{color:#817579}
-.message{border-color:#EADFE2;background:#FBF5F6;color:#51464A}.message.error{border-color:#EFC4D0;background:#FFF2F5;color:#9E2F4C}
-.secondary{border-color:#DCCBD0!important;background:#FFFEFE!important;color:var(--account-wine)!important}
-.account-box,.orders-panel,.order-card,.account-section,.account-club,.profile-progress{border-color:var(--account-line)!important;background:#fff!important;color:var(--account-ink)!important}
-.account-box p,.orders-intro,.orders-empty,.email-change-help,.order-meta,.account-club p,.profile-progress small{color:var(--account-muted)!important}
-.account-email strong,.order-number,.account-home strong,.account-section>summary{color:var(--account-ink)!important}.order-status{color:var(--account-wine)!important}.order-products{color:#51464A!important}
-.account-welcome,.account-club{border-color:#E8D7DB!important;background:linear-gradient(115deg,#FFF5F6,#FFFFFF)!important}
-.account-welcome strong,.account-club strong{color:var(--account-wine)!important}
-.account-home a{border-color:var(--account-line)!important;background:linear-gradient(145deg,#FFFFFF,#FCF7F8)!important}
-.account-home a:hover{border-color:#C99AA7!important;background:#FFF6F7!important}
-.account-home strong{color:var(--account-ink)!important}.account-home span:not(.tile-icon){color:var(--account-muted)!important}
-.account-home .tile-icon{border-color:#EAD2D8!important;background:#FFF1F3!important;color:var(--account-wine)!important}
-.account-home .account-tile-featured{border-color:#E5C9D0!important;background:linear-gradient(110deg,#FFF1F3,#F9F4F6)!important}
-.account-section>summary{color:var(--account-ink)!important}.account-section>summary:after{color:var(--account-wine)!important}
-.account-inline-details{border-color:var(--account-line)!important;background:#FCF9FA!important}.account-inline-details>summary{color:var(--account-ink)!important}.account-inline-details>summary:after{color:var(--account-wine)!important}
-.profile-progress{background:#FCF9FA!important}.profile-progress-head{color:var(--account-ink)!important}.profile-progress-track{background:#EEE7E9!important}.profile-progress-track span{background:linear-gradient(90deg,var(--account-wine),var(--account-gold))!important}
-.danger-help{color:#985064!important}
-body:has(#signedInArea:not(.hidden)){background:linear-gradient(135deg,#FCF9FA 0%,#F4EFF1 100%)!important}
-body:has(#signedInArea:not(.hidden)) .panel{background:#fff!important;border-color:var(--account-line)!important;box-shadow:0 18px 52px rgba(57,35,42,.08)!important;color:var(--account-ink)!important}
-#signedInArea>.eyebrow{color:var(--account-gold)!important}#signedInArea>h2{color:var(--account-ink)!important}#signedInArea>.lead{color:var(--account-muted)!important}
-#signedInArea .account-box,#signedInArea .orders-panel,#signedInArea .order-card,#signedInArea .account-section,#signedInArea .profile-progress{border-color:var(--account-line)!important;background:#fff!important;color:var(--account-ink)!important}
-#signedInArea .account-email{border-color:var(--account-line)!important;background:#FCF9FA!important;color:var(--account-muted)!important}#signedInArea .account-email strong{color:var(--account-ink)!important}
-#signedInArea .account-home a{border-color:var(--account-line)!important;background:linear-gradient(145deg,#fff,#FCF7F8)!important}#signedInArea .account-home a:hover{border-color:#C99AA7!important;background:#FFF6F7!important}
-#signedInArea .account-home strong{color:var(--account-ink)!important}#signedInArea .account-home span:not(.tile-icon){color:var(--account-muted)!important}
-#signedInArea .account-home .tile-icon{border-color:#EAD2D8!important;background:#FFF1F3!important;color:var(--account-wine)!important}
-#signedInArea .account-section>summary,#signedInArea .account-subsection>summary{color:var(--account-ink)!important}#signedInArea .account-section>summary:after,#signedInArea .account-subsection>summary:after{color:var(--account-wine)!important}
-#signedInArea .account-subsection{border-color:var(--account-line)!important;background:#fff!important}#signedInArea .account-subsection>.account-section-content{border-color:#F0E8EA!important}
-#signedInArea label{color:#51464A!important}#signedInArea input:not([type=checkbox]),#signedInArea select{border-color:#DED3D6!important;background:#FFFEFE!important;color:var(--account-ink)!important}
-#signedInArea input:focus,#signedInArea select:focus{border-color:var(--account-wine)!important;box-shadow:0 0 0 3px rgba(139,30,63,.10)!important}
+.text-action{color:var(--account-gold)!important}
+.legal,footer{color:#A9959B!important}
+.message{border-color:var(--account-line)!important;background:rgba(212,175,124,.08)!important;color:var(--account-blush)!important}
+.message.error{border-color:rgba(240,120,152,.45)!important;background:rgba(139,30,63,.2)!important;color:#FFD6DE!important}
+.secondary{
+  border-color:rgba(212,175,124,.42)!important;background:transparent!important;color:var(--account-gold)!important;
+}
+.account-box,.orders-panel,.order-card,.account-section,.account-club,.profile-progress{
+  border-color:var(--account-line)!important;background:var(--account-panel)!important;color:var(--account-ink)!important;
+}
+.account-box p,.orders-intro,.orders-empty,.email-change-help,.order-meta,.account-club p,.profile-progress small{
+  color:var(--account-muted)!important;
+}
+.account-email strong,.order-number,.account-home strong,.account-section>summary{color:var(--account-blush)!important}
+.order-status{color:#F07898!important}
+.order-products{color:var(--account-ink)!important}
+.account-welcome,.account-club{
+  border-color:rgba(212,175,124,.3)!important;
+  background:linear-gradient(115deg,rgba(139,30,63,.22),rgba(21,17,20,.92))!important;
+}
+.account-welcome strong,.account-club strong{color:var(--account-gold)!important}
+.account-home a{
+  border-color:var(--account-line)!important;
+  background:linear-gradient(145deg,#1D1015,#150D10)!important;
+}
+.account-home a:hover{border-color:var(--account-gold)!important;background:rgba(139,30,63,.28)!important}
+.account-home strong{color:var(--account-blush)!important}
+.account-home span:not(.tile-icon){color:var(--account-muted)!important}
+.account-home .tile-icon{
+  border-color:rgba(212,175,124,.34)!important;background:rgba(212,175,124,.09)!important;color:var(--account-gold)!important;
+}
+.account-home .account-tile-featured{
+  border-color:rgba(212,175,124,.48)!important;
+  background:linear-gradient(110deg,rgba(139,30,63,.34),rgba(212,175,124,.08))!important;
+}
+.account-section>summary{color:var(--account-blush)!important}
+.account-section>summary:after{color:var(--account-gold)!important}
+.account-inline-details{
+  border-color:var(--account-line)!important;background:#171013!important;
+}
+.account-inline-details>summary{color:var(--account-blush)!important}
+.account-inline-details>summary:after{color:var(--account-gold)!important}
+.profile-progress{background:rgba(212,175,124,.045)!important}
+.profile-progress-head{color:var(--account-blush)!important}
+.profile-progress-track{background:rgba(255,255,255,.10)!important}
+.profile-progress-track span{background:linear-gradient(90deg,var(--account-wine),var(--account-gold))!important}
+.danger-help{color:#F0A4B3!important}
+body:has(#signedInArea:not(.hidden)){background:linear-gradient(135deg,#0B0B0B 0%,#12090D 100%)!important}
+body:has(#signedInArea:not(.hidden)) .panel{
+  background:linear-gradient(145deg,rgba(139,30,63,.16),rgba(21,17,20,.98) 52%)!important;
+  border-color:var(--account-line)!important;box-shadow:0 22px 65px rgba(0,0,0,.34)!important;color:var(--account-ink)!important;
+}
+#signedInArea>.eyebrow{color:var(--account-gold)!important}
+#signedInArea>h2{color:var(--account-blush)!important}
+#signedInArea>.lead{color:var(--account-muted)!important}
+#signedInArea .account-box,#signedInArea .orders-panel,#signedInArea .order-card,
+#signedInArea .account-section,#signedInArea .profile-progress{
+  border-color:var(--account-line)!important;background:var(--account-panel)!important;color:var(--account-ink)!important;
+}
+#signedInArea .account-email{border-color:var(--account-line)!important;background:#0D0B0C!important;color:var(--account-muted)!important}
+#signedInArea .account-email strong{color:var(--account-blush)!important}
+#signedInArea .account-home a{border-color:var(--account-line)!important;background:linear-gradient(145deg,#1D1015,#150D10)!important}
+#signedInArea .account-home a:hover{border-color:var(--account-gold)!important;background:rgba(139,30,63,.28)!important}
+#signedInArea .account-home strong{color:var(--account-blush)!important}
+#signedInArea .account-home span:not(.tile-icon){color:var(--account-muted)!important}
+#signedInArea .account-home .tile-icon{border-color:rgba(212,175,124,.34)!important;background:rgba(212,175,124,.09)!important;color:var(--account-gold)!important}
+#signedInArea .account-section>summary,#signedInArea .account-subsection>summary{color:var(--account-blush)!important}
+#signedInArea .account-section>summary:after,#signedInArea .account-subsection>summary:after{color:var(--account-gold)!important}
+#signedInArea .account-subsection{border-color:var(--account-line)!important;background:var(--account-panel)!important}
+#signedInArea .account-subsection>.account-section-content{border-color:rgba(212,175,124,.14)!important}
+#signedInArea label{color:#E8D9DC!important}
+#signedInArea input:not([type=checkbox]),#signedInArea select{
+  border-color:rgba(212,175,124,.28)!important;background:#0D0B0C!important;color:var(--account-ink)!important;
+}
+#signedInArea input:focus,#signedInArea select:focus{border-color:var(--account-gold)!important;box-shadow:0 0 0 3px rgba(212,175,124,.12)!important}
 #signedInArea .section-label{color:var(--account-gold)!important;border-color:var(--account-line)!important}
-#signedInArea .primary{background:var(--account-wine)!important;border-color:var(--account-wine)!important}#signedInArea .primary:hover{background:var(--account-wine-deep)!important;border-color:var(--account-wine-deep)!important}
-#signedInArea .secondary{background:#fff!important;border-color:#DCCBD0!important;color:var(--account-wine)!important}
-#signedInArea .account-welcome,#signedInArea .account-club{border-color:#E8D7DB!important;background:linear-gradient(115deg,#FFF5F6,#FFFFFF)!important}
-#signedInArea .account-welcome strong,#signedInArea .account-club strong{color:var(--account-wine)!important}
-#signedInArea .account-signout{border-color:var(--account-line)!important}#signedInArea .account-signout .secondary{border-color:#E8CDD4!important;background:#FFF9FA!important;color:#985064!important}
-#signedInArea .profile-progress-head{color:var(--account-ink)!important}#signedInArea .profile-progress small{color:var(--account-muted)!important}#signedInArea .danger-help{color:#985064!important}
-:focus-visible{outline:3px solid rgba(139,30,63,.45);outline-offset:3px}
+#signedInArea .primary{background:var(--account-wine)!important;border-color:var(--account-wine)!important}
+#signedInArea .primary:hover{background:var(--account-wine-deep)!important;border-color:var(--account-wine-deep)!important}
+#signedInArea .secondary{background:transparent!important;border-color:rgba(212,175,124,.42)!important;color:var(--account-gold)!important}
+#signedInArea .account-welcome,#signedInArea .account-club{
+  border-color:rgba(212,175,124,.3)!important;background:linear-gradient(115deg,rgba(139,30,63,.22),rgba(21,17,20,.92))!important;
+}
+#signedInArea .account-welcome strong,#signedInArea .account-club strong{color:var(--account-gold)!important}
+#signedInArea .account-signout{border-color:var(--account-line)!important}
+#signedInArea .account-signout .secondary{border-color:rgba(240,120,152,.38)!important;color:#F0A4B3!important}
+#signedInArea .profile-progress-head{color:var(--account-blush)!important}
+#signedInArea .profile-progress small{color:var(--account-muted)!important}
+#signedInArea .danger-help{color:#F0A4B3!important}
+:focus-visible{outline:3px solid rgba(212,175,124,.65)!important;outline-offset:3px}
+a:not(.primary):not(.secondary):not(.back){color:var(--account-gold)!important}
+a:not(.primary):not(.secondary):not(.back):hover{color:var(--account-blush)!important}
+@media(max-width:560px){
+  .brand-logo img{width:clamp(120px,38vw,150px);max-height:48px}
+  .brand-logo span{font-size:8px;padding-left:9px}
+}
+@media(max-width:360px){.brand-logo span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-a:not(.primary):not(.secondary):not(.back){color:var(--account-wine)!important}
-a:not(.primary):not(.secondary):not(.back):hover{color:var(--account-wine-deep)!important}
