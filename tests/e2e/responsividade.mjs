@@ -672,19 +672,58 @@ try {
   const sizeOptions = await page.locator("#catalogSizeFilter option").evaluateAll(options =>
     options.map(option => option.value)
   );
-  const firstAvailableSize = sizeOptions.find(value => value !== "Todos");
-  if (!firstAvailableSize) {
-    throw new Error("O filtro de lingerie não disponibilizou tamanhos para seleção.");
+  assert.deepEqual(sizeOptions, ["Todos", "P", "M", "U", "G", "GG", "G1"],
+    "O filtro deve apresentar os tamanhos disponíveis na ordem definida pela Luxuriosa.");
+
+  const sizeFilterResults = {};
+  for (const size of sizeOptions.filter(value => value !== "Todos")) {
+    await page.locator("#catalogSizeFilter").selectOption(size);
+
+    const expectedNames = catalogData.produtos
+      .filter(product => product.categoria === "Lingerie" || product.tipoProduto === "Lingerie")
+      .filter(product => {
+        const values = Array.isArray(product.tamanhos)
+          ? product.tamanhos
+          : String(product.tamanhos || "").split(/[,;/|]+/);
+        const available = values.map(value => String(value || "").trim().toUpperCase());
+        return available.includes(size) ||
+          (available.includes("U") && ["P", "M", "G"].includes(size));
+      })
+      .map(product => product.nome)
+      .sort();
+
+    const actualNames = (await page.locator("#grid .product").evaluateAll(cards =>
+      cards.map(card => (card.getAttribute("aria-label") || "").replace(/^Ver detalhes de /, ""))
+    )).sort();
+
+    assert.deepEqual(actualNames, expectedNames,
+      "O filtro " + size + " deve exibir exatamente as peças compatíveis, incluindo tamanho único U apenas em P, M e G.");
+    sizeFilterResults[size] = actualNames.length;
   }
 
-  await page.locator("#catalogSizeFilter").selectOption(firstAvailableSize);
-  const lingerieCountAfterSizeFilter = await page.locator("#grid .product").count();
+  const firstAvailableSize = sizeOptions.find(value => value !== "Todos");
+  const lingerieCountAfterSizeFilter = sizeFilterResults[firstAvailableSize];
+
   await page.locator("#catalogSizeFilter").selectOption("Todos");
   await page.waitForFunction(
     () => document.querySelectorAll("#grid .product").length === 14,
     null,
     { timeout: 10000 }
   );
+
+  const sizeFilter390 = await page.locator("#catalogSizeFilter").evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return {
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+      viewportWidth: document.documentElement.clientWidth,
+      right: Math.round(rect.right)
+    };
+  });
+  assert.ok(sizeFilter390.width > 0 && sizeFilter390.height >= 44 &&
+    sizeFilter390.right <= sizeFilter390.viewportWidth + 1,
+    "O filtro de tamanho deve caber na tela e manter área de toque confortável em 390 px: " +
+    JSON.stringify(sizeFilter390));
 
   await page.locator("#catalogFilterToggle").click();
   await page.waitForFunction(() => {
@@ -720,8 +759,10 @@ try {
     ...result.catalogFilterExperience,
     lingerieCount: 14,
     sizeOptions,
+    sizeFilterResults,
     firstAvailableSize,
     lingerieCountAfterSizeFilter,
+    sizeFilter390,
     searchMatchCount
   };
   await capture(page, "catalogo-filtros-unificados-mobile-390");
@@ -1327,6 +1368,22 @@ try {
     null,
     { timeout: 15000 }
   );
+  const sizeFilter320 = await page.locator("#catalogSizeFilter").evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return {
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+      viewportWidth: document.documentElement.clientWidth,
+      right: Math.round(rect.right)
+    };
+  });
+  assert.ok(sizeFilter320.width > 0 && sizeFilter320.height >= 44 &&
+    sizeFilter320.right <= sizeFilter320.viewportWidth + 1,
+    "O filtro de tamanho deve caber na tela e manter área de toque confortável em 320 px: " +
+    JSON.stringify(sizeFilter320));
+  await assertNoHorizontalOverflow(page, "Filtro de tamanhos Lingerie 320 px");
+  result.catalogSizeFilterMobile = { mobile320: sizeFilter320, mobile390: sizeFilter390 };
+
   const lingerieCard320 = page.locator("#grid .product").filter({
     hasText: "Body Sensual Rendado — Frente Única"
   }).first();
