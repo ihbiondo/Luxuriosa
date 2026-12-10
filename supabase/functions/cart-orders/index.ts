@@ -41,10 +41,17 @@ async function rateLimitRequest(req: Request, sessionKey: string, eventsOnly: bo
   return await consumeRateLimit("cart_session", sessionKey, eventsOnly ? 120 : 30);
 }
 
+class InvalidCartSessionError extends Error {}
+
 async function resolveCartUserId(token: string): Promise<string | null> {
+  // No token means a deliberate guest checkout. An invalid supplied token
+  // must never silently downgrade a signed-in customer to an unlinked order.
   if (!token) return null;
   const { data, error } = await admin.auth.getUser(token);
-  return !error ? data.user?.id || null : null;
+  if (error || !data.user?.id) {
+    throw new InvalidCartSessionError("Sua sessão expirou. Entre novamente para vincular o pedido à sua conta, ou saia da conta para continuar como visitante.");
+  }
+  return data.user.id;
 }
 
 async function rateLimitAndResolveUser(
@@ -480,7 +487,12 @@ Deno.serve(async (req: Request) => {
     if (!body || typeof body !== "object" || Array.isArray(body)) return response({ error: "Corpo da solicitação inválido." }, 400, origin);
     const action = body?.action;
     actionName = typeof action === "string" ? action : "unknown";
-    const token = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+    const authorizationHeader = (req.headers.get("authorization") || "").trim();
+    const tokenMatch = authorizationHeader.match(/^Bearer\s+(.+)$/i);
+    const token = tokenMatch?.[1]?.trim() || "";
+    if (authorizationHeader && !token) {
+      return response({ code: "invalid_session", error: "Sua sessão não foi reconhecida. Entre novamente ou remova a sessão para continuar como visitante." }, 401, origin);
+    }
     let userId: string | null = null;
 
     if (action === "visitor_heartbeat") {
@@ -956,7 +968,8 @@ Deno.serve(async (req: Request) => {
     }, 200, origin);
   } catch (error) {
     console.error("cart-orders:", error);
-    const status = error instanceof ClubMembershipValidationError ? 503 :
+    const status = error instanceof InvalidCartSessionError ? 401 :
+      error instanceof ClubMembershipValidationError ? 503 :
       error instanceof CartInstanceConflictError ? 409 : 400;
     return response({ error: error instanceof Error ? error.message : "Não foi possível registrar." }, status, origin);
   } finally {
