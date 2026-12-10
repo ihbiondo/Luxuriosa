@@ -1102,3 +1102,61 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.38),transpare
 .ed-feedback{border-left-color:var(--shared-lilac)!important}
 .ed-footer{border-top-color:rgba(203,182,216,.25)!important}
 .ed-skip-link{background:var(--shared-lilac)!important;color:#24152D!important}
+
+
+/* Ajuste final: Educação usa lavanda/lilás como identidade, sem rosa-fúcsia residual. */
+:root{
+  --pink:#CBB6D8;
+  --ed-lilac:#CBB6D8;
+  --ed-lilac-light:#EEE5F4;
+  --shared-lilac:#CBB6D8;
+  --shared-lilac-light:#EEE5F4;
+  --ed-plum:#493451;
+  --ed-plum-deep:#191020;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 7%,rgba(203,182,216,.22),transparent 39%),
+    radial-gradient(ellipse at 92% 82%,rgba(154,118,174,.13),transparent 35%),
+    linear-gradient(145deg,#130B17,#24132C 55%,#170E1C)!important;
+}
+.ed-header,.header{border-bottom-color:rgba(203,182,216,.25)!important;background:rgba(25,16,32,.97)!important}
+.ed-menu nav a:hover,.ed-menu nav a[aria-current=page],.ed-menu nav a[aria-current=location],
+.header nav a.global-nav-link--education,.header nav a[aria-current=page]{
+  color:#EEE5F4!important;
+}
+.ed-hero{
+  background:
+    radial-gradient(ellipse at 86% 10%,rgba(203,182,216,.22),transparent 43%),
+    radial-gradient(ellipse at 10% 90%,rgba(154,118,174,.12),transparent 50%),
+    linear-gradient(120deg,#2B1935,#130D18 72%)!important;
+}
+.ed-kicker,.ed-page-intro .ed-kicker,.ed-faq-kicker{color:#CBB6D8!important}
+.ed-hero h1 em,.ed-article h1 em{color:#EEE5F4!important}
+.ed-button{
+  border-color:#9A76AE!important;background:#9A76AE!important;color:#fff!important;
+}
+.ed-button:hover{border-color:#81608F!important;background:#81608F!important;color:#fff!important}
+.ed-button--ghost{border-color:#CBB6D8!important;background:transparent!important;color:#EEE5F4!important}
+.ed-button--ghost:hover{background:rgba(203,182,216,.14)!important}
+.ed-card:hover,.ed-category-card:hover,.ed-faq-item[open]{border-color:#CBB6D8!important}
+.ed-arrow,.ed-related a,.ed-search span,.ed-faq-related-arrow{color:#CBB6D8!important}
+.ed-search:focus-within,.ed-faq-search-control:focus-within{border-color:#CBB6D8!important;box-shadow:0 0 0 3px rgba(203,182,216,.16)!important}
+.ed-option input,.ed-check input,.ed-age-confirm input{accent-color:#B99ACB!important}
+.ed-progress span{background:linear-gradient(90deg,#9A76AE,#CBB6D8)!important}
+.ed-feedback,.ed-note{border-left-color:#CBB6D8!important}
+.ed-faq-item summary:after{border-color:rgba(203,182,216,.55)!important;color:#EEE5F4!important}
+.ed-faq-answer a,.ed-faq-store-link,.ed-faq-related-link:hover{color:#EEE5F4!important}
+.ed-faq-related-link:hover{border-color:#CBB6D8!important;background:#302039!important}
+.ed-faq-search-control svg{stroke:#CBB6D8!important}
+.ed-faq-related-type{color:#DCCBE8!important}
+.ed-next-step-actions>a:first-child,.ed-age-confirm{
+  border-color:#9A76AE!important;background:#9A76AE!important;color:#fff!important;
+}
+.ed-discovery-panel{border-color:rgba(203,182,216,.28)!important}
+.ed-discovery-option:hover,.ed-discovery-option[aria-pressed=true]{
+  border-color:#CBB6D8!important;background:linear-gradient(145deg,rgba(154,118,174,.26),#100B12)!important;
+}
+.ed-footer{border-top-color:rgba(203,182,216,.25)!important}
+.ed-skip-link{background:#9A76AE!important;color:#fff!important}
+:focus-visible{outline-color:#EEE5F4!important}
