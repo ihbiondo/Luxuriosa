@@ -98,3 +98,14 @@ test("explica a medição interna e usa link absoluto para a política de privac
   assert.ok(areaConsent.includes(".footer{flex-wrap:wrap;max-width:100%;box-sizing:border-box}"));
   assert.ok(areaConsent.includes(".footer>.lux-cookie-preferences-link{flex:0 0 100%"));
 });
+
+
+test("oferece adesão explícita ao Clube na área logada e separa o consentimento de marketing", () => {
+  assert.ok(account.includes("Quero participar do Clube Luxuriosa"));
+  assert.ok(account.includes("indicadores estatísticos agregados e anonimizados"));
+  assert.ok(account.includes("Não compartilhamos com parceiros seu nome, e-mail, telefone, endereço"));
+  assert.ok(account.includes("Esta escolha é independente da participação no Clube"));
+  assert.ok(account.includes("SALVAR MINHAS PREFERÊNCIAS"));
+  assert.ok(account.includes('p_purpose: "aggregated_insights_sharing"'));
+  assert.ok(account.includes('id="accountWhatsappMarketingConsent"'));
+});
