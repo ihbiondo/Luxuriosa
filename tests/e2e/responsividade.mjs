@@ -1543,6 +1543,27 @@ try {
             return Boolean(image && image.complete && image.naturalWidth > 0);
           }, null, { timeout: 5000 });
 
+          const initialViewerFocus = await page.evaluate(() => {
+            const root = document.querySelector("#luxProductImageViewer");
+            const close = root?.querySelector(".lux-product-image-viewer-close");
+            return Boolean(root && close && document.activeElement === close);
+          });
+          assert.ok(initialViewerFocus, "Ao abrir, o foco deve ir para o botão de fechar do visualizador.");
+
+          await page.keyboard.press("Shift+Tab");
+          const shiftTabStayedInside = await page.evaluate(() => {
+            const root = document.querySelector("#luxProductImageViewer");
+            return Boolean(root && root.contains(document.activeElement));
+          });
+          assert.ok(shiftTabStayedInside, "Shift+Tab não pode levar o foco para trás do visualizador.");
+
+          await page.keyboard.press("Tab");
+          const tabStayedInside = await page.evaluate(() => {
+            const root = document.querySelector("#luxProductImageViewer");
+            return Boolean(root && root.contains(document.activeElement));
+          });
+          assert.ok(tabStayedInside, "Tab não pode levar o foco para fora do visualizador.");
+
           const metrics = await page.evaluate(() => {
             const root = document.querySelector("#luxProductImageViewer");
             const image = root?.querySelector("img");
@@ -1647,6 +1668,8 @@ try {
           result.productImageViewerChecks[fixture.orientation] = metrics;
           await viewer.locator(".lux-product-image-viewer-close").click();
           await viewer.waitFor({ state: "hidden" });
+          const focusRestoredToImage = await mainImage.evaluate(image => document.activeElement === image);
+          assert.ok(focusRestoredToImage, "Ao fechar, o foco deve voltar à imagem que abriu o visualizador.");
         }
 
         await mainImage.evaluate((image, source) => {
