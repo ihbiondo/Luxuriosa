@@ -213,14 +213,14 @@ try {
     "Total estimado precisa somar produto e frete."
   );
 
-  for (const emoji of ["❤️", "🛵", "🛍", "💰", "👤", "💬", "🔒"]) {
+  for (const emoji of ["❤️", "🛵", "🛍", "💰", "👤", "💬"]) {
     assert.ok(preview.includes(emoji), "Emoji ausente na mensagem: " + emoji);
   }
 
-  const firstItemLine = preview.split("\n").find(line => line.includes("01."));
-  assert.ok(firstItemLine && firstItemLine.startsWith("   01."),
-    "Itens precisam ficar indentados e numerados.");
-  assert.match(preview, /^ {7}1x/m, "Quantidade e preço precisam ficar na segunda linha indentada.");
+  assert.match(preview, /• 1x .* — R\$/,
+    "Cada item deve ficar em uma única linha com quantidade e valor.");
+  assert.ok(preview.split("\\n").length <= 19,
+    "O resumo de um pedido simples deve permanecer compacto.");
   assert.ok(!preview.includes("InfinitePay"));
   assert.ok(!preview.includes("chave PIX"));
 
@@ -262,6 +262,22 @@ try {
   assert.equal(finalUrls[1], finalUrls[0],
     "A reabertura deve reutilizar exatamente o mesmo resumo.");
   openedUrls.push(...finalUrls);
+
+  // A modalidade de retirada gera um resumo próprio, sem endereço de entrega.
+  await page.locator("#customerEditButton").click();
+  await page.locator("#customerFulfillmentMode").selectOption("pickup");
+  await page.locator("#customerPickupDate").fill("2026-12-12");
+  await page.locator("#customerPickupTime").fill("17:30");
+  await page.locator("#customerReviewButton").click();
+  await page.locator("#customerReview:not([hidden])").waitFor({ state: "visible" });
+  const pickupPreview = await page.locator("#customerMessagePreview").textContent();
+  assert.ok(pickupPreview.includes("📍 Retirada agendada: grátis"));
+  assert.ok(pickupPreview.includes("📍 *RETIRADA AGENDADA*"));
+  assert.ok(pickupPreview.includes("Data: 2026-12-12 · Horário: 17:30"));
+  assert.ok(pickupPreview.includes("Rua Madre Clélia"));
+  assert.ok(!pickupPreview.includes("🛵 *ENDEREÇO DE ENTREGA*"));
+  assert.ok(!pickupPreview.includes("CEP "));
+  assert.ok(pickupPreview.includes("TOTAL ESTIMADO"));
 
   const whatsapp = new URL(finalUrls[0]);
   assert.equal(whatsapp.hostname, "api.whatsapp.com");

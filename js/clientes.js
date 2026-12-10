@@ -559,74 +559,63 @@
     var lines = [
       "\u{2764}\u{FE0F} *PEDIDO | LUXURIOSA*",
       "",
-      "\u{1F6CD} *ITENS DO PEDIDO*"
+      "\u{1F6CD} *ITENS*"
     ];
 
-    items.forEach(function (item, index) {
+    items.forEach(function (item) {
       var quantity = Number(item.quantidade) || 0;
       var price = Number(item.preco) || 0;
-      var number = String(index + 1).padStart(2, "0");
       var resumoPrecoItem = window.LuxuriosaCarrinho.obterResumoPrecoItem(item);
-      lines.push("   " + number + ". " + item.nome);
+      lines.push("• " + quantity + "x " + item.nome + " — " +
+        formatarPreco(resumoPrecoItem ? resumoPrecoItem.total : price * quantity));
+
       if (String(item.id) === "11" && resumoPrecoItem) {
-        lines.push("       " + quantity + "x — " + formatarPreco(resumoPrecoItem.total));
-        var faixaProgressiva = "       Oferta: 1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
+        var faixaProgressiva = "  Oferta: 1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
           " · 2ª " + formatarPreco(resumoPrecoItem.baseUnitPrice - 2) +
           " · 3ª+ " + formatarPreco(resumoPrecoItem.baseUnitPrice - 4) + " cada";
         if (resumoPrecoItem.quantity >= 2) {
-          faixaProgressiva += " · Economia " + formatarPreco(resumoPrecoItem.savings);
+          faixaProgressiva += " · economia " + formatarPreco(resumoPrecoItem.savings);
         }
         lines.push(faixaProgressiva);
-      } else {
-        lines.push("       " + quantity + "x — " + formatarPreco(price * quantity));
       }
+
       if (item.kit_variant_name) {
-        lines.push("       Variação: " + item.kit_variant_name);
+        lines.push("  Variação: " + item.kit_variant_name);
       }
     });
 
-    lines.push("", "\u{1F4B0} *RESUMO DOS VALORES*");
-    lines.push("   Produtos: " + formatarPreco(subtotal));
+    lines.push("", "\u{1F4B0} Produtos: " + formatarPreco(subtotal));
 
     if (data.fulfillmentType === "pickup") {
-      lines.push(
-        "   Recebimento: retirada agendada",
-        "   Frete: grátis",
-        "   *TOTAL ESTIMADO: " + formatarPreco(subtotal) + "*"
-      );
+      lines.push("\u{1F4CD} Retirada agendada: grátis");
+      lines.push("*TOTAL ESTIMADO: " + formatarPreco(subtotal) + "*");
     } else if (freight.fee === null) {
-      lines.push(
-        "   Região: " + (freight.locality || "A confirmar"),
-        "   Frete: a confirmar com a equipe",
-        "   *TOTAL ESTIMADO: a confirmar*"
-      );
+      lines.push("\u{1F6F5} Entrega (" + (freight.locality || "região a confirmar") + "): a confirmar");
+      lines.push("*TOTAL ESTIMADO: a confirmar*");
     } else {
-      lines.push(
-        "   Região: " + freight.locality,
-        "   Frete: " + formatarPreco(freight.fee),
-        "   *TOTAL ESTIMADO: " + formatarPreco(freight.total) + "*"
-      );
+      lines.push("\u{1F6F5} Entrega (" + freight.locality + "): " + formatarPreco(freight.fee));
+      lines.push("*TOTAL ESTIMADO: " + formatarPreco(freight.total) + "*");
     }
 
     if (freight.minimum > 0 && subtotal < freight.minimum) {
-      lines.push("   \u{26A0}\u{FE0F} Pedido mínimo: " + formatarPreco(freight.minimum) + " em produtos.");
+      lines.push("\u{26A0}\u{FE0F} Pedido mínimo: " + formatarPreco(freight.minimum) + " em produtos.");
     }
     if (freight.tollIncluded) {
-      lines.push("   Pedágio incluído no valor do frete.");
+      lines.push("Pedágio incluído no frete.");
     }
 
-    lines.push("", "\u{1F464} *DADOS DE CONTATO*");
-    lines.push("   Nome: " + data.name);
-    lines.push("   WhatsApp: " + data.phone);
+    lines.push(
+      "",
+      "\u{1F464} Cliente: " + data.name,
+      "WhatsApp: " + data.phone
+    );
 
     if (data.fulfillmentType === "pickup") {
       lines.push(
         "",
-        "\u{1F4CD} *RETIRADA*",
-        "   Retirada agendada em Bauru.",
-        "   Local: Rua Madre Clélia, nº 5-44, Jardim Cruzeiro do Sul, Bauru/SP.",
-        "   Data pretendida: " + texto("customerPickupDate"),
-        "   Horário pretendido: " + texto("customerPickupTime")
+        "\u{1F4CD} *RETIRADA AGENDADA*",
+        "Data: " + texto("customerPickupDate") + " · Horário: " + texto("customerPickupTime"),
+        "Local: Rua Madre Clélia, nº 5-44, Jardim Cruzeiro do Sul, Bauru/SP."
       );
     } else {
       var address = data.address || {};
@@ -635,25 +624,17 @@
       lines.push(
         "",
         "\u{1F6F5} *ENDEREÇO DE ENTREGA*",
-        "   " + street,
-        "   " + [address.district, address.city].filter(Boolean).join(" — ") + (address.state ? "/" + address.state : "")
+        street,
+        [address.district, address.city].filter(Boolean).join(" · ") +
+          (address.state ? "/" + address.state : "") +
+          (address.zip ? " · CEP " + address.zip : "")
       );
-      if (address.zip) lines.push("   CEP: " + address.zip);
-      if (address.reference) lines.push("   Referência: " + address.reference);
+      if (address.reference) lines.push("Referência: " + address.reference);
     }
 
-    lines.push(
-      "",
-      "\u{1F4AC} *PRÓXIMOS PASSOS*",
-      "   A equipe confirmará a disponibilidade, o prazo e o valor final.",
-      "   As instruções de pagamento serão enviadas após essa confirmação.",
-      "",
-      "\u{1F512} _O pedido será confirmado após a identificação do pagamento._"
-    );
-
+    lines.push("", "\u{1F4AC} A equipe confirma disponibilidade, prazo e pagamento por aqui.");
     return lines.join("\n");
   }
-
   function abrir() {
     if (!overlay) return;
     /* Invalida qualquer consulta de CEP pendente de uma etapa anterior. */

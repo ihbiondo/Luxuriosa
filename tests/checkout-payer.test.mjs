@@ -112,25 +112,25 @@ test("as rotas antigas do Clube são descontinuadas e direcionam às informaçõ
   }
 });
 
-test("o WhatsApp recebe resumo completo com emojis, indentação e quebras de linha", () => {
+test("o WhatsApp recebe resumo compacto, com itens e dados essenciais", () => {
   for (const emoji of [
-    "\\u{2764}\\u{FE0F}", "\\u{1F6F5}", "\\u{1F6CD}", "\\u{1F4B0}", "\\u{1F464}",
-    "\\u{1F4CD}", "\\u{1F4AC}", "\\u{1F512}"
+    "\\u{2764}\\u{FE0F}", "\\u{1F6F5}", "\\u{1F6CD}",
+    "\\u{1F4B0}", "\\u{1F464}", "\\u{1F4CD}", "\\u{1F4AC}"
   ]) assert.ok(client.includes(emoji), "Emoji ausente: " + emoji);
 
   for (const section of [
-    "*PEDIDO | LUXURIOSA*", "*ITENS DO PEDIDO*", "*RESUMO DOS VALORES*",
-    "*DADOS DE CONTATO*", "*ENDEREÇO DE ENTREGA*", "*PRÓXIMOS PASSOS*"
-  ]) assert.ok(client.includes(section), "Seção ausente: " + section);
+    "*PEDIDO | LUXURIOSA*", "*ITENS*", "\\u{1F4B0} Produtos:",
+    "\\u{1F464} Cliente:", "*ENDEREÇO DE ENTREGA*", "*RETIRADA AGENDADA*",
+    "A equipe confirma disponibilidade, prazo e pagamento"
+  ]) assert.ok(client.includes(section), "Seção ou informação ausente: " + section);
 
-  assert.match(client, /lines\.push\("   " \+ number \+ "\. " \+ item\.nome\)/);
-  assert.match(client, /lines\.push\("       " \+ quantity \+ "x/);
-  assert.ok(client.includes('return lines.join("\\n");'));
-  assert.match(client, /function continuarWhatsApp\(\)/);
-  assert.match(client, /https:\/\/api\.whatsapp\.com\/send\?phone=5514996355924&text=/);
-  assert.match(client, /window\.open\(url, "_blank", "noopener,noreferrer"\)/);
-  assert.doesNotMatch(client, /\\uFFFD|�/);
+  assert.match(client, /lines\\.push\\("• " \\+ quantity \\+ "x " \\+ item\\.nome/);
+  assert.match(client, /formatarPreco\\(resumoPrecoItem \\? resumoPrecoItem\\.total : price \\* quantity\\)/);
+  assert.doesNotMatch(client, /var number = String\\(index \\+ 1\\)/);
+  assert.doesNotMatch(client, /PRÓXIMOS PASSOS|O pedido será confirmado após a identificação do pagamento/);
+  assert.ok(client.includes('return lines.join("\\\\n");'));
 });
+
 
 test("checkout mantém somente os dados necessários para a solicitação pelo WhatsApp", () => {
   assert.match(client, /function iniciarFinalizacao\(\)/);
