@@ -152,8 +152,8 @@ try {
   const historyRecovery = await page.locator("#historyRecoveryNote").innerText();
   assert.ok(historyRecovery.includes("mesmo número de WhatsApp"),
     "A recuperação de compras antigas deve exigir conferência pelo mesmo WhatsApp.");
-  assert.ok(!historyRecovery.includes("nome e telefone"),
-    "A interface não deve sugerir associação automática por dados pessoais.");
+  assert.ok(historyRecovery.includes("não associamos compras anteriores apenas com nome e telefone"),
+    "A interface deve deixar claro que dados pessoais isolados não autorizam associação.");
   assert.ok(!(await page.locator("#orders").innerText()).includes("Associar compras anteriores"),
     "A tela não deve mencionar o antigo formulário de associação.");
   const recoveryLink = await page.locator("#historyRecoveryNote a").getAttribute("href");
