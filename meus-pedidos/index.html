@@ -69,21 +69,11 @@
         <p>Acompanhe suas compras com transparência, desde a confirmação até a entrega. Suas informações são privadas e exibimos somente pedidos vinculados à sua conta.</p>
       </section>
       <div class="toolbar"><span id="lastUpdated" class="muted">Consultando seus pedidos…</span><button id="refresh" type="button">ATUALIZAR</button></div>
-      <form id="claimHistoryForm" class="history-note" hidden>
-        <strong>Associar compras anteriores</strong>
-        <p>Informe o nome completo e o WhatsApp usados na compra. A consulta só é feita depois que você entra na sua conta.</p>
-        <p class="share-help">Digite os dados como foram informados no pedido. Compras muito antigas ou com dados diferentes podem precisar de conferência pelo <a href="/atendimento.html">atendimento</a>.</p>
-        <div class="share-field">
-          <label for="historyName">Nome completo usado na compra</label>
-          <input id="historyName" name="name" type="text" autocomplete="name" maxlength="160" placeholder="Nome informado no pedido" required>
-        </div>
-        <div class="share-field">
-          <label for="historyPhone">WhatsApp usado na compra, com DDD</label>
-          <input id="historyPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="(14) 99999-9999" required>
-        </div>
-        <button id="claimHistoryButton" type="submit">LOCALIZAR COMPRAS ANTERIORES</button>
-        <p id="claimHistoryFeedback" class="share-help" role="status" aria-live="polite"></p>
-      </form>
+      <section id="historyRecoveryNote" class="history-note" aria-labelledby="historyRecoveryTitle" hidden>
+        <strong id="historyRecoveryTitle">Compras realizadas sem entrar na conta</strong>
+        <p>Por segurança, não associamos compras anteriores apenas com nome e telefone. Entre em contato com a Luxuriosa usando o mesmo número de WhatsApp informado no pedido. Nossa equipe confere a solicitação antes de vincular a compra à sua conta.</p>
+        <a class="button" href="https://api.whatsapp.com/send?phone=5514996355924&amp;text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20a%20associa%C3%A7%C3%A3o%20de%20uma%20compra%20anterior%20%C3%A0%20minha%20conta%20Luxuriosa.%20Estou%20entrando%20em%20contato%20pelo%20WhatsApp%20utilizado%20no%20pedido." target="_blank" rel="noopener noreferrer">FALAR COM A LUXURIOSA</a>
+      </section>
       <section id="orders" aria-live="polite"><div class="message">Carregando seus pedidos com segurança…</div></section>
     </main>
     <footer>Luxuriosa · Sinta-se ainda mais você. · Atendimento discreto.</footer>
@@ -293,12 +283,12 @@
         const {data:{session},error:sessionError}=await supabase.auth.getSession();
         if(sessionError)throw sessionError;
         if(!session?.user){
-          $("claimHistoryForm").hidden = true;
+          $("historyRecoveryNote").hidden = true;
           $("orders").replaceChildren();
           const box=el("div","message empty");box.append(el("strong","","Entre na sua conta para acompanhar seus pedidos."),el("p","","Por segurança, o histórico não é consultado por número de pedido ou link público."),Object.assign(el("a","button","ENTRAR NA MINHA CONTA"),{href:"/minha-conta/?redirect=meus-pedidos/"}));
           $("orders").append(box);$("lastUpdated").textContent="Acesso restrito a clientes autenticados.";return;
         }
-        $("claimHistoryForm").hidden = false;
+        $("historyRecoveryNote").hidden = false;
         const user=session.user;
         const {data:orders,error}=await supabase.from("orders")
           .select("id,order_number,status,payment_status,payment_checkout_url,payment_expires_at,subtotal,shipping_amount,total_amount,club_discount_amount_cents,club_discount_percent,customer_name,customer_phone,payment_payer_type,payment_payer_name,payment_payer_phone,payment_method,fulfillment_type,delivery_address,created_at,paid_at,dispatch_started_at,dispatched_at,route_started_at,delivered_at,updated_at")
@@ -313,42 +303,7 @@
       }catch(error){console.error("Falha ao carregar acompanhamento:",error);$("orders").replaceChildren(el("div","message","Não foi possível consultar seus pedidos agora. Atualize a página ou entre novamente na sua conta."));$("lastUpdated").textContent="Consulta indisponível";}
       finally{button.disabled=false;}
     }
-    $("claimHistoryForm").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const button = $("claimHistoryButton");
-      const feedback = $("claimHistoryFeedback");
-      const name = $("historyName").value.trim();
-      const phone = $("historyPhone").value.trim();
-      button.disabled = true;
-      button.textContent = "CONFERINDO DADOS...";
-      feedback.textContent = "";
-      try {
-        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-        if (sessionError) throw sessionError;
-        if (!sessionData.session?.user) {
-          throw new Error("Entre na sua conta antes de localizar compras anteriores.");
-        }
-        if (!sessionData.session.user.email_confirmed_at) {
-          throw new Error("Confirme o e-mail da sua conta antes de associar compras.");
-        }
-        const { data, error } = await supabase.functions.invoke("claim-order-history", {
-          body: { name, phone }
-        });
-        if (error) throw error;
-        if (data?.linked_count > 0 || data?.already_linked_count > 0) {
-          feedback.textContent = "Compras localizadas e associadas. Seu histórico foi atualizado abaixo.";
-          await load();
-        } else {
-          feedback.textContent = "Não encontramos compras com essa combinação. Confira o nome completo e o WhatsApp informados na compra.";
-        }
-      } catch (error) {
-        console.error("Falha ao associar compras anteriores:", error);
-        feedback.textContent = error?.message || "Não foi possível conferir os dados agora. Tente novamente.";
-      } finally {
-        button.disabled = false;
-        button.textContent = "LOCALIZAR COMPRAS ANTERIORES";
-      }
-    });
+
     $("refresh").addEventListener("click",load);
     supabase.auth.onAuthStateChange((event)=>{if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED")load();});
     load();
