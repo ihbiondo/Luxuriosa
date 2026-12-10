@@ -1381,8 +1381,19 @@ try {
     sizeFilter320.right <= sizeFilter320.viewportWidth + 1,
     "O filtro de tamanho deve caber na tela e manter área de toque confortável em 320 px: " +
     JSON.stringify(sizeFilter320));
-  await assertNoHorizontalOverflow(page, "Filtro de tamanhos Lingerie 320 px");
-  result.catalogSizeFilterMobile = { mobile320: sizeFilter320, mobile390: sizeFilter390 };
+  const sizeFilterLayout320 = await inspectLayout(
+    page,
+    "/catalogo/lingerie/ (filtro 320 px)",
+    { name: "mobile-320", width: 320, height: 740 }
+  );
+  assert.equal(sizeFilterLayout320.horizontalOverflow, false,
+    "O filtro de tamanhos da lingerie não deve gerar rolagem horizontal em 320 px: " +
+    JSON.stringify(sizeFilterLayout320));
+  result.catalogSizeFilterMobile = {
+    mobile320: sizeFilter320,
+    mobile390: sizeFilter390,
+    layout320: sizeFilterLayout320
+  };
 
   const lingerieCard320 = page.locator("#grid .product").filter({
     hasText: "Body Sensual Rendado — Frente Única"
