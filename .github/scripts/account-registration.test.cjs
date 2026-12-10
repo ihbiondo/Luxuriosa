@@ -38,14 +38,14 @@ test("o histórico de compras exige sessão e direciona visitantes ao cadastro r
 });
 
 
-test("o histórico explica como associar compras feitas antes da conta", () => {
+test("o histórico encaminha compras antigas para conferência pelo mesmo WhatsApp", () => {
   const html = read("meus-pedidos/index.html");
-  assert.ok(html.includes('href="/minha-conta/"'));
-  assert.ok(html.includes('href="/atendimento.html"'));
-  assert.ok(html.includes("Associar compras anteriores"));
-  assert.ok(html.includes("nome completo e o WhatsApp usados na compra"));
-  assert.ok(html.includes("A consulta só é feita depois que você entra na sua conta"));
-  assert.ok(html.includes("podem precisar de conferência pelo"));
+  assert.ok(html.includes('id="historyRecoveryNote"'));
+  assert.ok(html.includes("não associamos compras anteriores apenas com nome e telefone"));
+  assert.ok(html.includes("mesmo número de WhatsApp informado no pedido"));
+  assert.ok(html.includes('href="https://api.whatsapp.com/send?phone=5514996355924'));
+  assert.ok(!html.includes("claimHistoryForm"));
+  assert.ok(!html.includes("claim-order-history"));
 });
 
 test("a loja e o catálogo oferecem acesso à conta sem obrigar cadastro na compra", () => {
