@@ -390,8 +390,10 @@
       var alturaImagem = imagem.offsetHeight || imagem.naturalHeight;
       var larguraPalco = palco.clientWidth || window.innerWidth;
       var alturaPalco = palco.clientHeight || window.innerHeight;
-      var limiteX = Math.max(0, (larguraImagem * escala - larguraPalco) / 2);
-      var limiteY = Math.max(0, (alturaImagem * escala - alturaPalco) / 2);
+      /* Reserva alguns pixels para compensar diferenças fracionárias de layout e DPR. */
+      var margemSeguranca = 5;
+      var limiteX = Math.max(0, (larguraImagem * escala - larguraPalco) / 2 - margemSeguranca);
+      var limiteY = Math.max(0, (alturaImagem * escala - alturaPalco) / 2 - margemSeguranca);
 
       deslocamentoX = limitar(deslocamentoX, -limiteX, limiteX);
       deslocamentoY = limitar(deslocamentoY, -limiteY, limiteY);
