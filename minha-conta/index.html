@@ -451,7 +451,7 @@
     }
 
 </style>
-  <link rel="stylesheet" href="/css/account-brand.css?v=20261209-account-ui-v2">
+  <link rel="stylesheet" href="/css/account-brand.css?v=20261209-club-consent-card-v1">
 </head>
 <body>
   <div class="shell">
@@ -552,25 +552,35 @@
               <p class="email-change-help">Use pelo menos 8 caracteres, incluindo letras e números.</p>
               <div class="actions"><button class="secondary" id="saveAccountPasswordButton" type="submit">ALTERAR SENHA</button></div>
             </form>
-            <form id="accountDataConsentForm" class="account-form">
-              <div class="section-label">Privacidade e uso de dados opcionais</div>
-              <p class="email-change-help">As autorizações são opcionais e não afetam seu acesso à conta nem o atendimento. A adesão ao Clube habilita condições especiais de frete; a autorização de ofertas por WhatsApp é independente.</p>
-              <div class="field full" style="margin:12px 0">
-                <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
-                  <input id="accountAggregatedConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
-                  <span>Permitir uso de indicadores limitados para estatísticas agregadas e anonimizadas, que podem ser compartilhadas com parceiros sem identificação individual. Não inclui nome, contato, endereço ou histórico individual de compras.</span>
+            <form id="accountDataConsentForm" class="account-form account-consent-form">
+              <section class="club-membership-card" aria-labelledby="clubMembershipTitle">
+                <div class="club-membership-head">
+                  <div>
+                    <span class="club-membership-kicker">CLUBE LUXURIOSA</span>
+                    <h3 id="clubMembershipTitle">Benefícios para quem participa</h3>
+                  </div>
+                  <span id="accountClubStatus" class="club-membership-status" role="status" aria-live="polite">Consultando...</span>
+                </div>
+                <p class="club-membership-description">A participação habilita condições especiais de frete nas regiões atendidas, conforme a tabela vigente. É opcional e não altera o acesso à sua conta, suas compras ou o atendimento.</p>
+                <label class="club-membership-choice" for="accountAggregatedConsent">
+                  <input id="accountAggregatedConsent" type="checkbox">
+                  <span>
+                    <strong>Quero participar do Clube Luxuriosa</strong>
+                    <small>Autorizo o uso de indicadores estatísticos agregados e anonimizados, que podem ser compartilhados com parceiros sem identificação individual.</small>
+                  </span>
                 </label>
-              </div>
-              <p id="accountClubStatus" class="email-change-help" aria-live="polite">Consultando sua participação no Clube...</p>
-              <div class="field full" style="margin:12px 0">
-                <label style="display:flex;gap:10px;align-items:flex-start;letter-spacing:0;line-height:1.6">
-                  <input id="accountWhatsappMarketingConsent" type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--wine)">
-                  <span>Quero receber novidades e ofertas da Luxuriosa pelo WhatsApp. Posso cancelar quando quiser. Esta autorização é opcional e não interfere nos pedidos ou no atendimento.</span>
-                </label>
-                <small id="accountContactConsentStatus" class="email-change-help" aria-live="polite"></small>
-              </div>
+                <p class="club-membership-privacy">Não compartilhamos com parceiros seu nome, e-mail, telefone, endereço, identificador de conta ou sessão, carrinho, pedidos individuais, conversas ou histórico de navegação associado a você. <a href="/privacidade.html" target="_blank" rel="noopener">Leia a Política de Privacidade.</a></p>
+              </section>
+
+              <div class="section-label">Ofertas pelo WhatsApp (opcional)</div>
+              <p class="email-change-help">Esta escolha é independente da participação no Clube.</p>
+              <label class="club-marketing-choice" for="accountWhatsappMarketingConsent">
+                <input id="accountWhatsappMarketingConsent" type="checkbox">
+                <span>Quero receber novidades e ofertas da Luxuriosa pelo WhatsApp. Posso cancelar quando quiser. Esta autorização não interfere nos pedidos ou no atendimento.</span>
+              </label>
+              <small id="accountContactConsentStatus" class="email-change-help" aria-live="polite"></small>
               <p id="accountConsentStatus" class="email-change-help" aria-live="polite"></p>
-              <div class="actions"><button class="secondary" id="saveAccountDataConsentButton" type="submit">SALVAR AUTORIZAÇÕES</button></div>
+              <div class="actions"><button class="secondary" id="saveAccountDataConsentButton" type="submit">SALVAR MINHAS PREFERÊNCIAS</button></div>
             </form>
             <form id="accountForm" class="account-form">
               <div class="section-label">Meus dados</div>
@@ -983,12 +993,14 @@
       try {
         const { data: clubState, error: clubError } = await supabase.rpc("get_club_membership_state");
         if (clubError) throw clubError;
-        $("accountClubStatus").textContent = clubState?.is_member
-          ? "Sua participação no Clube está ativa. As condições especiais de frete serão aplicadas conforme as regras vigentes."
-          : "Você ainda não participa do Clube. Marque a opção acima e salve para aderir.";
+        const clubStatus = $("accountClubStatus");
+        clubStatus.textContent = clubState?.is_member ? "Membro ativo" : "Ainda não participa";
+        clubStatus.classList.toggle("is-active", clubState?.is_member === true);
       } catch (clubError) {
         console.warn("Não foi possível consultar a participação no Clube:", clubError);
-        $("accountClubStatus").textContent = "Não foi possível consultar sua participação no Clube agora.";
+        const clubStatus = $("accountClubStatus");
+        clubStatus.textContent = "Status indisponível";
+        clubStatus.classList.remove("is-active");
       }
     }
 
@@ -1128,6 +1140,7 @@
     $("accountDataConsentForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = $("saveAccountDataConsentButton");
+      const wantsClubMembership = $("accountAggregatedConsent").checked;
       button.disabled = true;
       button.textContent = "SALVANDO...";
       try {
@@ -1147,7 +1160,9 @@
         ]);
         const failure = results.find(result => result.error);
         if (failure) throw failure.error;
-        message("Suas autorizações e a preferência de ofertas por WhatsApp foram atualizadas. Você pode alterar essas escolhas a qualquer momento.");
+        message(wantsClubMembership
+          ? "Sua adesão ao Clube Luxuriosa foi registrada. As condições especiais de frete serão aplicadas no checkout conforme a região. A autorização de ofertas pelo WhatsApp continua sendo uma escolha separada."
+          : "Sua participação no Clube foi desativada. O frete seguirá a tarifa normal. A autorização de ofertas pelo WhatsApp continua sendo uma escolha separada.");
         const { data } = await supabase.auth.getUser();
         if (data.user) await loadAccountData(data.user);
       } catch (error) {
@@ -1155,7 +1170,7 @@
         message("Não foi possível atualizar suas autorizações. " + friendlyError(error), true);
       } finally {
         button.disabled = false;
-        button.textContent = "SALVAR AUTORIZAÇÕES";
+        button.textContent = "SALVAR MINHAS PREFERÊNCIAS";
       }
     });
 
