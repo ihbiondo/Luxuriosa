@@ -4,3 +4,114 @@
 .lux-account-link:focus-visible{outline:2px solid #d4af7c;outline-offset:3px}
 @media(max-width:700px){.lux-account-link,.ed-menu nav a.lux-account-link,.ea-nav a.lux-account-link,.top nav a.lux-account-link,.header nav a.lux-account-link{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.lux-account-link{transition:none}}
+
+/* Acesso à conta em fundo escuro, sem cartão branco fora do padrão. */
+.lux-account-link,.ed-menu nav a.lux-account-link,.ea-nav a.lux-account-link,.top nav a.lux-account-link,.header nav a.lux-account-link{
+  border-color:rgba(212,175,124,.55)!important;background:rgba(139,30,63,.22)!important;color:#F7D7D9!important;
+}
+.lux-account-link:hover,.ed-menu nav a.lux-account-link:hover,.ea-nav a.lux-account-link:hover,.top nav a.lux-account-link:hover,.header nav a.lux-account-link:hover{
+  border-color:#D4AF7C!important;background:#8B1E3F!important;color:#fff!important;
+}
+/* Tema compartilhado das páginas internas de Experiências.
+   Educação fica fora deste seletor e conserva o seu tema lavanda. */
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)){
+  --exp-red:#8B1E3F;--exp-pink:#F07898;--exp-gold:#D4AF7C;
+  --exp-bg:#0B0B0B;--exp-panel:#171013;--exp-text:#F8F0F2;--exp-muted:#D2C2C8;
+  background:
+    radial-gradient(ellipse at 10% 5%,rgba(139,30,63,.30),transparent 40%),
+    linear-gradient(145deg,#13090D,#0B0B0B 68%)!important;
+  color:#F8F0F2!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) header,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .top,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .header,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-header{
+  border-bottom-color:rgba(212,175,124,.22)!important;background:rgba(11,11,11,.96)!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .brand{
+  color:#D4AF7C!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) nav a{
+  color:#D2C2C8!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) nav a:hover{
+  color:#F7D7D9!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) h1,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) h2,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) h3,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .question{
+  color:#F7D7D9!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) h1 em,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .result h2,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .kicker{
+  color:#F07898!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) p,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) small,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) label{
+  color:#D2C2C8!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .panel,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .card,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-panel,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-card,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-choice,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .zodiac-tool,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .compatibility,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .sign-detail-section,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .sign-detail-panel,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .sign-classification,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .sign-journey{
+  border-color:rgba(212,175,124,.24)!important;
+  background:linear-gradient(145deg,#1D1015,#150D10 85%)!important;
+  color:#F8F0F2!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.24)!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .option,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-option,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-bingo button,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .form-row input,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) input,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) select,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) textarea{
+  border-color:rgba(212,175,124,.25)!important;background:#0D0B0C!important;color:#F8F0F2!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .option:hover,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .option[aria-pressed=true],
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-option:has(input:checked){
+  border-color:#F07898!important;background:rgba(139,30,63,.28)!important;color:#FFE0E8!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) button:not(.quiet),
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .btn,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-button,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .sign-submit{
+  border-color:#8B1E3F!important;background:#8B1E3F!important;color:#fff!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) button:hover,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .btn:hover,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-button:hover{
+  border-color:#68152F!important;background:#68152F!important;color:#fff!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .track,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .progress,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-progress{background:#39252D!important}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .track span,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .progress span,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-progress span{
+  background:linear-gradient(90deg,#8B1E3F,#F07898)!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .reflection,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-note,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .note{
+  border-left-color:#D4AF7C!important;background:rgba(139,30,63,.18)!important;color:#F2DDE2!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .footer,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) footer,
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) .ea-footer{
+  border-top-color:rgba(212,175,124,.2)!important;background:rgba(11,11,11,.9)!important;color:#C9B3B6!important;
+}
+body:has(a[href^="/experiencias/"]):not(:has(.ed-header)):not(:has(.ed-menu)) :focus-visible{
+  outline:3px solid #F07898!important;outline-offset:3px;
+}
