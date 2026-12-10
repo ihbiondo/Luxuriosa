@@ -453,7 +453,38 @@
       if (evento.key === "Escape") {
         evento.preventDefault();
         fecharVisualizador();
-      } else if (horizontal && evento.key === "+") {
+        return;
+      }
+
+      if (evento.key === "Tab") {
+        var elementosFocaveis = visualizador.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        var controlesVisiveis = Array.prototype.filter.call(elementosFocaveis, function (elemento) {
+          return elemento.getClientRects().length > 0 && !elemento.closest("[hidden]");
+        });
+
+        if (!controlesVisiveis.length) {
+          evento.preventDefault();
+          fechar.focus({ preventScroll: true });
+          return;
+        }
+
+        var primeiroControle = controlesVisiveis[0];
+        var ultimoControle = controlesVisiveis[controlesVisiveis.length - 1];
+        var focoAtual = document.activeElement;
+
+        if (evento.shiftKey && (focoAtual === primeiroControle || !visualizador.contains(focoAtual))) {
+          evento.preventDefault();
+          ultimoControle.focus({ preventScroll: true });
+        } else if (!evento.shiftKey && (focoAtual === ultimoControle || !visualizador.contains(focoAtual))) {
+          evento.preventDefault();
+          primeiroControle.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      if (horizontal && evento.key === "+") {
         definirEscala(escala + .5);
       } else if (horizontal && evento.key === "-") {
         definirEscala(escala - .5);
