@@ -188,3 +188,19 @@ test("cards identificam corretamente os estados de disponibilidade", () => {
   assert.match(css, /product-state-button--pre-venda/);
   assert.match(css, /product-state-button--sob-consulta/);
 });
+
+
+test("o filtro de lingerie usa a ordem de tamanhos definida pela Luxuriosa", () => {
+  const match = catalogScript.match(/var ORDEM_TAMANHOS = \[([^\\]]+)\];/);
+  assert.ok(match, "A ordem central de tamanhos deve existir.");
+  assert.deepEqual(JSON.parse("[" + match[1] + "]"), ["P", "M", "U", "G", "GG", "G1"]);
+
+  const lingeriePage = read("catalogo/lingerie/index.html");
+  const select = lingeriePage.match(/<select id="catalogSizeFilter"[^>]*>([\\s\\S]*?)<\\/select>/);
+  assert.ok(select, "A página de lingerie deve apresentar o filtro de tamanhos.");
+  const options = [...select[1].matchAll(/<option value="([^"]+)"/g)].map(item => item[1]);
+  assert.deepEqual(options, ["Todos", "P", "M", "U", "G", "GG", "G1"]);
+
+  assert.match(catalogScript, /tamanhosProduto\.indexOf\("U"\) !== -1 &&\\s*\["P", "M", "G"\]\.indexOf\(tamanho\) !== -1/);
+  assert.match(lingeriePage, /U = tamanho único, veste do P ao G/);
+});
