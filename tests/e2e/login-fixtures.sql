@@ -78,9 +78,15 @@ create table public.orders (
   customer_id uuid not null references auth.users(id) on delete cascade,
   order_number text,
   status text,
+  payment_method text,
   subtotal numeric(12,2),
   shipping_amount numeric(12,2),
   total_amount numeric(12,2),
+  paid_at timestamptz,
+  dispatch_started_at timestamptz,
+  dispatched_at timestamptz,
+  route_started_at timestamptz,
+  delivered_at timestamptz,
   created_at timestamptz not null default now()
 );
 

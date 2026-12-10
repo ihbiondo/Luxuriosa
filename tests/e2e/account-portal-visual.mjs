@@ -157,8 +157,18 @@ try {
   assert.equal(await page.title(), "Minhas compras | Luxuriosa",
     "O título da página deve acompanhar o nome usado no menu e no Portal.");
   await page.locator("#historyRecoveryNote:not([hidden])").waitFor({ state: "visible", timeout: 20000 });
-  await page.getByText("Você ainda não tem pedidos vinculados.", { exact: true })
-    .waitFor({ state: "visible", timeout: 20000 });
+  await page.locator("#orders .message").waitFor({ state: "visible", timeout: 20000 });
+  const emptyHistoryMessage = (await page.locator("#orders .message").innerText()).trim();
+  assert.ok(
+    emptyHistoryMessage.includes("Você ainda não tem pedidos vinculados."),
+    "A consulta autenticada do histórico deve retornar a mensagem de lista vazia, não uma falha. Retorno: " + emptyHistoryMessage
+  );
+  const historyLoadedAt = await page.locator("#lastUpdated").innerText();
+  assert.match(
+    historyLoadedAt,
+    /^Atualizado às /,
+    "O histórico deve confirmar que a consulta ao Supabase foi concluída. Retorno: " + historyLoadedAt
+  );
   const historyRecovery = await page.locator("#historyRecoveryNote").innerText();
   assert.ok(historyRecovery.includes("mesmo número de WhatsApp"),
     "A recuperação de compras antigas deve exigir conferência pelo mesmo WhatsApp.");
