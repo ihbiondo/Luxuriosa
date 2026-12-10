@@ -125,7 +125,7 @@ try {
   assert.deepEqual(accountView.links,
     ["/portal/", "/meus-pedidos/", "/educacao/", "/experiencias/"],
     "Minha Conta autenticada deve oferecer Portal, Minhas compras, Educação e Experiências.");
-  assert.equal(accountView.colorScheme, "light", "Minha Conta deve manter a superficie clara.");
+  assert.equal(accountView.colorScheme, "dark", "Minha Conta deve seguir a identidade principal Luxuriosa.");
   assert.equal(accountView.wineIcon, "rgb(139, 30, 63)", "Atalhos devem usar o vinho da marca.");
   assert.equal(accountView.primaryBackground, "rgb(139, 30, 63)", "Botao principal deve usar o vinho.");
   assert.notEqual(accountView.logoFilter, "none", "Logotipo precisa de contraste no fundo claro.");
@@ -154,7 +154,7 @@ try {
         .map(link => link.textContent.trim())
     };
   });
-  assert.equal(portalView.colorScheme, "light", "Portal deve manter a superficie clara.");
+  assert.equal(portalView.colorScheme, "dark", "Portal deve seguir o tema principal Luxuriosa.");
   assert.equal(portalView.educationBorder, "rgb(154, 118, 174)", "Educacao deve conservar o detalhe lilas.");
   assert.equal(portalView.experiencesBorder, "rgb(196, 91, 120)", "Experiencias deve usar detalhe rosa/vinho.");
   assert.notEqual(portalView.logoFilter, "none", "Logotipo do Portal precisa de contraste.");
