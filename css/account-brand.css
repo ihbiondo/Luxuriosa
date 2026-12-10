@@ -265,3 +265,80 @@ body:has(#signedInArea:not(.hidden)) .panel{
   #signedInArea .account-home strong{font-size:9px!important}
   #signedInArea .account-home span:not(.tile-icon){font-size:8px!important}
 }
+
+
+/* Clube Luxuriosa — adesão voluntária explicada e separada do marketing. */
+#account-consent-section .club-membership-card{
+  margin:14px 0 22px;padding:18px;
+  border:1px solid rgba(212,175,124,.32);border-radius:14px;
+  background:linear-gradient(145deg,rgba(139,30,63,.22),#150D10 72%);
+}
+#account-consent-section .club-membership-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+}
+#account-consent-section .club-membership-kicker{
+  display:block;margin-bottom:5px;color:#D4AF7C;
+  font-size:9px;font-weight:750;letter-spacing:.17em;
+}
+#account-consent-section .club-membership-head h3{
+  margin:0;color:#F7D7D9;font:500 21px/1.25 var(--serif);
+}
+#account-consent-section .club-membership-status{
+  display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;
+  min-height:27px;padding:4px 9px;border:1px solid rgba(212,175,124,.28);
+  border-radius:999px;background:rgba(212,175,124,.08);color:#E6D1AE;
+  font-size:9px;font-weight:700;line-height:1.2;text-align:center;
+}
+#account-consent-section .club-membership-status.is-active{
+  border-color:rgba(212,175,124,.55);background:rgba(212,175,124,.16);color:#F1D8A9;
+}
+#account-consent-section .club-membership-description{
+  margin:12px 0 15px;color:#C9B3B6;font-size:11px;line-height:1.65;
+}
+#account-consent-section .club-membership-choice,
+#account-consent-section .club-marketing-choice{
+  display:flex;align-items:flex-start;gap:11px;margin:0;padding:13px;
+  border:1px solid rgba(212,175,124,.25);border-radius:10px;
+  background:rgba(11,11,11,.5);color:#F7D7D9;cursor:pointer;
+}
+#account-consent-section .club-membership-choice input,
+#account-consent-section .club-marketing-choice input{
+  width:18px!important;height:18px!important;min-height:18px!important;flex:0 0 18px;
+  margin:2px 0 0;accent-color:#8B1E3F;cursor:pointer;
+}
+#account-consent-section .club-membership-choice>span{
+  display:grid;gap:5px;min-width:0;
+}
+#account-consent-section .club-membership-choice strong{
+  color:#F7D7D9;font-size:12px;line-height:1.4;
+}
+#account-consent-section .club-membership-choice small{
+  color:#C9B3B6;font-size:10px;font-weight:400;line-height:1.6;
+}
+#account-consent-section .club-membership-privacy{
+  margin:12px 0 0;color:#A9959B;font-size:9px;line-height:1.65;
+}
+#account-consent-section .club-membership-privacy a{
+  color:#D4AF7C;text-decoration:underline;text-underline-offset:2px;
+}
+#account-consent-section>.section-label{
+  margin-top:20px;color:#D4AF7C;
+}
+#account-consent-section .club-marketing-choice{
+  margin:12px 0 8px;border-color:rgba(212,175,124,.16);background:#120C0F;
+  color:#C9B3B6;font-size:10px;line-height:1.6;
+}
+#account-consent-section #accountContactConsentStatus,
+#account-consent-section #accountConsentStatus{
+  display:block;margin:9px 0;color:#A9959B;font-size:9px;line-height:1.6;
+}
+#account-consent-section #saveAccountDataConsentButton{
+  width:100%;min-height:47px;border-radius:9px;
+  border-color:#8B1E3F;background:#8B1E3F;color:#fff;
+}
+@media(max-width:560px){
+  #account-consent-section .club-membership-card{padding:14px}
+  #account-consent-section .club-membership-head{flex-direction:column;gap:9px}
+  #account-consent-section .club-membership-head h3{font-size:19px}
+  #account-consent-section .club-membership-status{min-height:25px}
+}
