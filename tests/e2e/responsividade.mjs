@@ -1812,9 +1812,11 @@ const failed = result.routeFailures.length > 0 ||
   !result.catalogFilterExperience?.searchInsidePanel ||
   !result.catalogFilterExperience?.sortInsidePanel ||
   !result.catalogFilterExperience?.categoriesInsidePanel ||
-  !result.catalogFilterExperience?.categoriesVisible ||
-  result.catalogFilterExperience?.categoryLayout !== "grid" ||
-  result.catalogFilterExperience?.gridColumns !== 2 ||
+  result.catalogFilterExperience?.categoriesVisible !== false ||
+  result.catalogFilterExperience?.categoryLayout !== "none" ||
+  result.catalogFilterExperience?.expandedCategoriesVisible !== true ||
+  result.catalogFilterExperience?.expandedCategoryLayout !== "grid" ||
+  result.catalogFilterExperience?.expandedGridColumns !== 2 ||
   result.catalogFilterExperience?.lingerieCount !== 14 ||
   result.catalogFilterExperience?.lingerieCountAfterSizeFilter < 1 ||
   result.catalogFilterExperience?.lingerieCountAfterSizeFilter > 14 ||
