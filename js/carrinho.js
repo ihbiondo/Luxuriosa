@@ -772,18 +772,25 @@
       ? Math.round((precoBase + Number.EPSILON) * 100)
       : 0;
     var progressivo = String(item && item.id) === "11";
+    var precoReferencia = Number(item && item.precoRegular);
+    var referenciaEconomiaCentavos = progressivo &&
+      Number.isFinite(precoReferencia) && precoReferencia > 0
+      ? Math.round((precoReferencia + Number.EPSILON) * 100)
+      : precoBaseCentavos;
+    var precoAplicadoCentavos = precoBaseCentavos;
     var precosUnitariosCentavos = [];
     var totalCentavos = 0;
 
+    /* A faixa escolhida vale para todas as unidades do mesmo produto. */
+    if (progressivo && quantidade === 2) {
+      precoAplicadoCentavos = 1250;
+    } else if (progressivo && quantidade >= 3) {
+      precoAplicadoCentavos = 990;
+    }
+
     for (var indice = 0; indice < quantidade; indice += 1) {
-      var precoUnitario = precoBaseCentavos;
-      if (progressivo && indice === 1) {
-        precoUnitario = Math.max(1, precoBaseCentavos - 200);
-      } else if (progressivo && indice >= 2) {
-        precoUnitario = Math.max(1, precoBaseCentavos - 400);
-      }
-      precosUnitariosCentavos.push(precoUnitario);
-      totalCentavos += precoUnitario;
+      precosUnitariosCentavos.push(precoAplicadoCentavos);
+      totalCentavos += precoAplicadoCentavos;
     }
 
     return {
@@ -792,7 +799,7 @@
       baseUnitPrice: precoBaseCentavos / 100,
       unitPrices: precosUnitariosCentavos.map(function (valor) { return valor / 100; }),
       total: totalCentavos / 100,
-      savings: Math.max(0, (precoBaseCentavos * quantidade - totalCentavos) / 100)
+      savings: Math.max(0, (referenciaEconomiaCentavos * quantidade - totalCentavos) / 100)
     };
   }
 
@@ -1027,20 +1034,9 @@
         var resumoPrecoItem = obterResumoPrecoItem(item);
         var textoPrecoItem = formatarPreco(item.preco);
 
-        if (resumoPrecoItem.progressive) {
-          if (resumoPrecoItem.quantity === 1) {
-            textoPrecoItem = "1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
-              " · 2ª " + formatarPreco(resumoPrecoItem.baseUnitPrice - 2) +
-              " · 3ª+ " + formatarPreco(resumoPrecoItem.baseUnitPrice - 4);
-          } else if (resumoPrecoItem.quantity === 2) {
-            textoPrecoItem = "1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
-              " + 2ª " + formatarPreco(resumoPrecoItem.unitPrices[1]);
-          } else {
-            textoPrecoItem = "1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
-              " + 2ª " + formatarPreco(resumoPrecoItem.unitPrices[1]) +
-              " + " + (resumoPrecoItem.quantity - 2) + "× " +
-              formatarPreco(resumoPrecoItem.unitPrices[2]);
-          }
+        if (resumoPrecoItem.progressive && resumoPrecoItem.quantity >= 2) {
+          textoPrecoItem = resumoPrecoItem.quantity + "× " +
+            formatarPreco(resumoPrecoItem.unitPrices[0]) + " cada";
         }
 
         info.appendChild(
@@ -1049,8 +1045,8 @@
 
         if (resumoPrecoItem.progressive) {
           var mensagemProgressiva = resumoPrecoItem.quantity === 1
-            ? "Adicione a 2ª por " + formatarPreco(resumoPrecoItem.baseUnitPrice - 2) +
-              "; da 3ª em diante, " + formatarPreco(resumoPrecoItem.baseUnitPrice - 4) + " cada."
+            ? "Leve 2 por " + formatarPreco(12.5) +
+              " cada; 3 ou mais por " + formatarPreco(9.9) + " cada."
             : "Subtotal: " + formatarPreco(resumoPrecoItem.total) +
               " · Economia: " + formatarPreco(resumoPrecoItem.savings);
           info.appendChild(
