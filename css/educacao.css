@@ -1160,3 +1160,14 @@ body{
 .ed-footer{border-top-color:rgba(203,182,216,.25)!important}
 .ed-skip-link{background:#9A76AE!important;color:#fff!important}
 :focus-visible{outline-color:#EEE5F4!important}
+
+
+/* Navegação da Educação: o acesso à conta mantém o acento lavanda. */
+.header nav a.global-nav-link--account{
+  border-color:rgba(203,182,216,.55)!important;
+  background:rgba(203,182,216,.13)!important;
+  color:#EEE5F4!important;
+}
+.header nav a.global-nav-link--account:hover{
+  border-color:#CBB6D8!important;background:#9A76AE!important;color:#fff!important;
+}
