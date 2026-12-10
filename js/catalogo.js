@@ -927,7 +927,7 @@
         criarElemento(
           "p",
           "product-progressive-offer",
-          "Leve 3 e economize R$ 6,00"
+          "2 por R$ 12,50 cada · 3+ por R$ 9,90"
         )
       );
     }
