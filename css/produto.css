@@ -838,7 +838,7 @@
 }
 
 @media (max-width: 380px) {
-  .product-detail-page .product-detail-page > .container {
+  .product-detail-page > .container {
     width: min(calc(100% - 24px), 560px);
   }
 
