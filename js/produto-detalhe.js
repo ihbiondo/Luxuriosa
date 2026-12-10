@@ -378,7 +378,27 @@
       return Math.max(minimo, Math.min(maximo, valor));
     }
 
+    /* Mantém a foto ampliada cobrindo o palco, sem permitir que o arraste a esconda. */
+    function limitarDeslocamento() {
+      if (!horizontal) {
+        deslocamentoX = 0;
+        deslocamentoY = 0;
+        return;
+      }
+
+      var larguraImagem = imagem.offsetWidth || imagem.naturalWidth;
+      var alturaImagem = imagem.offsetHeight || imagem.naturalHeight;
+      var larguraPalco = palco.clientWidth || window.innerWidth;
+      var alturaPalco = palco.clientHeight || window.innerHeight;
+      var limiteX = Math.max(0, (larguraImagem * escala - larguraPalco) / 2);
+      var limiteY = Math.max(0, (alturaImagem * escala - alturaPalco) / 2);
+
+      deslocamentoX = limitar(deslocamentoX, -limiteX, limiteX);
+      deslocamentoY = limitar(deslocamentoY, -limiteY, limiteY);
+    }
+
     function aplicarTransformacao() {
+      limitarDeslocamento();
       imagem.style.transform =
         "translate3d(" + deslocamentoX + "px," + deslocamentoY + "px,0) scale(" + escala + ")";
       imagem.dataset.zoom = escala.toFixed(2);
@@ -410,6 +430,7 @@
       visualizador.hidden = true;
       visualizador.setAttribute("aria-hidden", "true");
       document.removeEventListener("keydown", tratarTecla);
+      window.removeEventListener("resize", tratarRedimensionamento);
       document.body.style.position = estilosBody.position;
       document.body.style.top = estilosBody.top;
       document.body.style.left = estilosBody.left;
@@ -437,6 +458,10 @@
       }
     }
 
+    function tratarRedimensionamento() {
+      if (!visualizador.hidden) aplicarTransformacao();
+    }
+
     function abrirVisualizador() {
       if (!imagemPrincipal || (!imagemPrincipal.currentSrc && !imagemPrincipal.src)) return;
       elementoFocoAnterior = document.activeElement;
@@ -448,9 +473,10 @@
         right: document.body.style.right,
         width: document.body.style.width
       };
-      imagem.src = imagemPrincipal.currentSrc || imagemPrincipal.src;
-      imagem.alt = imagemPrincipal.alt || nomeProduto || "Produto Luxuriosa";
       imagem.onload = atualizarOrientacao;
+      imagem.onerror = fecharVisualizador;
+      imagem.alt = imagemPrincipal.alt || nomeProduto || "Produto Luxuriosa";
+      imagem.src = imagemPrincipal.currentSrc || imagemPrincipal.src;
       visualizador.hidden = false;
       visualizador.setAttribute("aria-hidden", "false");
       document.body.style.position = "fixed";
@@ -459,6 +485,7 @@
       document.body.style.right = "0";
       document.body.style.width = "100%";
       document.addEventListener("keydown", tratarTecla);
+      window.addEventListener("resize", tratarRedimensionamento);
       if (imagem.complete && imagem.naturalWidth > 0) atualizarOrientacao();
       fechar.focus({ preventScroll: true });
     }

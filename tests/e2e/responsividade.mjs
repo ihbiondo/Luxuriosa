@@ -1527,6 +1527,43 @@ try {
               stage?.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1, pointerType: "touch" }));
               stage?.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 2, pointerType: "touch" }));
             });
+
+            const panCoverage = await page.evaluate(() => {
+              const stage = document.querySelector("#luxProductImageViewer .lux-product-image-viewer-stage");
+              const image = document.querySelector("#luxProductImageViewer img");
+              if (!stage || !image) throw new Error("Imagem ou palco ausente durante o teste de arraste.");
+              stage.setPointerCapture = function () {};
+
+              function arrastar(pointerId, destinoX) {
+                const inicioX = 160;
+                const emitir = (type, x) => stage.dispatchEvent(new PointerEvent(type, {
+                  bubbles: true,
+                  pointerId,
+                  pointerType: "touch",
+                  isPrimary: true,
+                  clientX: x,
+                  clientY: 180,
+                  button: 0,
+                  buttons: type === "pointerup" ? 0 : 1
+                }));
+                emitir("pointerdown", inicioX);
+                emitir("pointermove", destinoX);
+                const stageRect = stage.getBoundingClientRect();
+                const imageRect = image.getBoundingClientRect();
+                emitir("pointerup", destinoX);
+                return imageRect.left <= stageRect.left + 2 &&
+                  imageRect.right >= stageRect.right - 2;
+              }
+
+              return {
+                positive: arrastar(3, 12000),
+                negative: arrastar(4, -12000)
+              };
+            });
+            metrics.zoom = Number(pinchZoom);
+            metrics.panCoverage = panCoverage;
+            assert.ok(panCoverage.positive && panCoverage.negative,
+              "O arraste não pode deslocar a foto horizontal para fora da área visível.");
           }
 
           result.productImageViewerChecks[fixture.orientation] = metrics;
