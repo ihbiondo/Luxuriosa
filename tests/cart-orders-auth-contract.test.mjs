@@ -18,7 +18,7 @@ assert.ok(parserEnd > parserStart, "Bloco de autorização incompleto.");
 const parser = cartOrders.slice(parserStart, parserEnd);
 
 assert.ok(
-  parser.includes(String.raw`authorizationHeader.match(/^Bearer\\s+(.+)$/i)`),
+  parser.includes(String.raw`authorizationHeader.match(/^Bearer\s+(.+)$/i)`),
   "A sessão precisa aceitar o formato Bearer padrão (sem escapar a barra invertida incorretamente)."
 );
 assert.ok(parser.includes("if (authorizationHeader && !token)"),
@@ -29,7 +29,7 @@ assert.ok(parser.includes('code: "invalid_session"') && parser.includes("401"),
 // Exercise the same regular-expression contract used by the Edge Function.
 const parseAuthorization = header => {
   const authorizationHeader = (header || "").trim();
-  const tokenMatch = authorizationHeader.match(/^Bearer\\s+(.+)$/i);
+  const tokenMatch = authorizationHeader.match(/^Bearer\s+(.+)$/i);
   const token = tokenMatch?.[1]?.trim() || "";
   return { token, invalid: Boolean(authorizationHeader && !token) };
 };
