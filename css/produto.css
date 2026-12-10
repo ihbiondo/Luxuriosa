@@ -719,6 +719,11 @@
     text-align: center;
   }
 
+  /* O retorno fica no topo e no fim da página, não junto da chamada de compra. */
+  .product-detail-page .product-detail-actions a[href*="loja.html"] {
+    display: none;
+  }
+
   .product-detail-page .product-detail-copy > p:not(.product-detail-note) {
     grid-column: 1 / -1;
     order: 6;
