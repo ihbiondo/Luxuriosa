@@ -1,72 +1,48 @@
-/* Base estrutural do Portal Luxuriosa. A identidade visual fica em portal-hub.css. */
+/* Portal Luxuriosa — base estrutural no tema principal da marca. */
 :root{
-  color-scheme:light;
+  color-scheme:dark;
   --serif:"Playfair Display",Georgia,serif;
   --sans:Montserrat,Arial,sans-serif;
+  --lux-black:#0B0B0B;
+  --lux-surface:#150D10;
+  --lux-surface-2:#1D1015;
+  --lux-wine:#8B1E3F;
+  --lux-gold:#D4AF7C;
+  --lux-blush:#F7D7D9;
+  --lux-text:#FBF1F1;
+  --lux-muted:#C9B3B6;
+  --lux-line:rgba(212,175,124,.22);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{min-width:320px;scroll-behavior:smooth}
+html{min-width:320px;scroll-behavior:smooth;color-scheme:dark}
 body{
   min-height:100vh;
   margin:0;
-  background:#fcf9fa;
-  color:#21191d;
+  background:var(--lux-black);
+  color:var(--lux-text);
   font:15px/1.6 var(--sans);
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit}
 .skip{
-  position:fixed;
-  top:-70px;
-  left:14px;
-  z-index:100;
-  padding:12px 16px;
-  border-radius:9px;
-  background:#8B1E3F;
-  color:#fff;
+  position:fixed;top:-70px;left:14px;z-index:100;
+  padding:12px 16px;border:1px solid var(--lux-gold);border-radius:9px;
+  background:var(--lux-wine);color:#fff;
 }
 .skip:focus{top:12px}
 .loading{
-  display:flex;
-  min-height:100vh;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  padding:24px;
-  background:#fcf9fa;
-  color:#72666a;
-  text-align:center;
+  display:flex;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:24px;background:var(--lux-black);color:var(--lux-muted);text-align:center;
 }
-.loading strong{color:#21191d;font:400 26px/1.2 var(--serif)}
+.loading strong{color:var(--lux-blush);font:400 26px/1.2 var(--serif)}
 .loading small{max-width:320px;font-size:12px;line-height:1.6}
 .loading .primary{
-  display:inline-flex;
-  min-height:44px;
-  align-items:center;
-  justify-content:center;
-  margin-top:8px;
-  padding:0 18px;
-  border:1px solid #8B1E3F;
-  border-radius:999px;
-  background:#8B1E3F;
-  color:#fff;
-  font-size:11px;
-  font-weight:700;
+  display:inline-flex;min-height:44px;align-items:center;justify-content:center;margin-top:8px;
+  padding:0 18px;border:1px solid var(--lux-gold);border-radius:999px;
+  background:var(--lux-gold);color:#2A0D17;font-size:11px;font-weight:700;
 }
-:focus-visible{outline:3px solid rgba(139,30,63,.35);outline-offset:3px}
+:focus-visible{outline:3px solid rgba(212,175,124,.65);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-
-/* Cabeçalho das páginas descontinuadas: a marca não ultrapassa telas estreitas. */
-.retired-page .topbar > .brand{
-  display:block;
-  width:min(360px,100%);
-  max-width:100%;
-}
-.retired-page .topbar > .brand img{
-  display:block;
-  width:100%;
-  max-width:100%;
-  height:auto;
-}
+.retired-page .topbar>.brand{display:block;width:min(360px,100%);max-width:100%}
+.retired-page .topbar>.brand img{display:block;width:100%;max-width:100%;height:auto}
