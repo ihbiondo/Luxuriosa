@@ -570,12 +570,13 @@
         formatarPreco(resumoPrecoItem ? resumoPrecoItem.total : price * quantity));
 
       if (String(item.id) === "11" && resumoPrecoItem) {
-        var faixaProgressiva = "  Oferta: 1ª " + formatarPreco(resumoPrecoItem.unitPrices[0]) +
-          " · 2ª " + formatarPreco(resumoPrecoItem.baseUnitPrice - 2) +
-          " · 3ª+ " + formatarPreco(resumoPrecoItem.baseUnitPrice - 4) + " cada";
-        if (resumoPrecoItem.quantity >= 2) {
-          faixaProgressiva += " · economia " + formatarPreco(resumoPrecoItem.savings);
-        }
+        var faixaProgressiva = resumoPrecoItem.quantity === 1
+          ? "  Oferta: 1 por " + formatarPreco(14.9) +
+            " · 2 por " + formatarPreco(12.5) + " cada · 3 ou mais por " +
+            formatarPreco(9.9) + " cada"
+          : "  Oferta aplicada: " + resumoPrecoItem.quantity + " unidades a " +
+            formatarPreco(resumoPrecoItem.unitPrices[0]) + " cada · economia " +
+            formatarPreco(resumoPrecoItem.savings);
         lines.push(faixaProgressiva);
       }
 
