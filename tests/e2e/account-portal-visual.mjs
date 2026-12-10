@@ -146,6 +146,10 @@ try {
   await capture(page, "minha-conta-autenticada-desktop-1440");
 
   await page.goto(BASE_URL + "/meus-pedidos/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("heading", { name: "Minhas compras", level: 1 })
+    .waitFor({ state: "visible", timeout: 20000 });
+  assert.equal(await page.title(), "Minhas compras | Luxuriosa",
+    "O título da página deve acompanhar o nome usado no menu e no Portal.");
   await page.locator("#historyRecoveryNote:not([hidden])").waitFor({ state: "visible", timeout: 20000 });
   await page.getByText("Você ainda não tem pedidos vinculados.", { exact: true })
     .waitFor({ state: "visible", timeout: 20000 });
