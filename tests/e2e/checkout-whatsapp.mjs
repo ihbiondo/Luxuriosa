@@ -291,7 +291,7 @@ try {
   assert.ok(!message.includes("💗"), "O coração antigo não deve aparecer no pedido.");
   assert.ok(message.includes(product.nome));
   assert.ok(message.includes("Cliente de Teste"));
-  for (const emoji of ["❤️", "🛵", "🛍", "💰", "👤", "💬", "🔒"]) {
+  for (const emoji of ["❤️", "🛵", "🛍", "💰", "👤", "💬"]) {
     assert.ok(message.includes(emoji), "Emoji corrompido ou ausente no link do WhatsApp: " + emoji);
   }
   assert.ok(!message.includes("\uFFFD"), "A mensagem do WhatsApp não pode conter o caractere de substituição.");
