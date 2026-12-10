@@ -18,6 +18,7 @@ on:
       - "acompanhar-pedido/**"
       - "meus-pedidos/**"
       - "js/pedido-whatsapp.js"
+      - "js/produto-detalhe.js"
       - "tests/pedido-whatsapp.test.mjs"
       - "tests/consent-ui.test.mjs"
       - "tests/product-css.test.mjs"
