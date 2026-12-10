@@ -1550,9 +1550,18 @@ try {
                 emitir("pointermove", destinoX);
                 const stageRect = stage.getBoundingClientRect();
                 const imageRect = image.getBoundingClientRect();
-                emitir("pointerup", destinoX);
-                return imageRect.left <= stageRect.left + 2 &&
+                const coversStage = imageRect.left <= stageRect.left + 2 &&
                   imageRect.right >= stageRect.right - 2;
+                // Libera cada ponteiro antes de simular o próximo arraste.
+                emitir("pointerup", destinoX);
+                return {
+                  coversStage,
+                  imageLeft: Math.round(imageRect.left),
+                  imageRight: Math.round(imageRect.right),
+                  stageLeft: Math.round(stageRect.left),
+                  stageRight: Math.round(stageRect.right),
+                  zoom: Number(image.dataset.zoom || "1")
+                };
               }
 
               return {
@@ -1562,8 +1571,9 @@ try {
             });
             metrics.zoom = Number(pinchZoom);
             metrics.panCoverage = panCoverage;
-            assert.ok(panCoverage.positive && panCoverage.negative,
-              "O arraste não pode deslocar a foto horizontal para fora da área visível.");
+            assert.ok(panCoverage.positive.coversStage && panCoverage.negative.coversStage,
+              "O arraste não pode deslocar a foto horizontal para fora da área visível: " +
+              JSON.stringify(panCoverage));
           }
 
           result.productImageViewerChecks[fixture.orientation] = metrics;
