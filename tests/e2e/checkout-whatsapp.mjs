@@ -219,7 +219,7 @@ try {
 
   assert.match(preview, /• 1x .* — R\$/,
     "Cada item deve ficar em uma única linha com quantidade e valor.");
-  assert.ok(preview.split("\\n").length <= 19,
+  assert.ok(preview.split("\n").length <= 19,
     "O resumo de um pedido simples deve permanecer compacto.");
   assert.ok(!preview.includes("InfinitePay"));
   assert.ok(!preview.includes("chave PIX"));

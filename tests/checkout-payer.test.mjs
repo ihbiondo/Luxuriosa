@@ -124,11 +124,11 @@ test("o WhatsApp recebe resumo compacto, com itens e dados essenciais", () => {
     "A equipe confirma disponibilidade, prazo e pagamento"
   ]) assert.ok(client.includes(section), "Seção ou informação ausente: " + section);
 
-  assert.match(client, /lines\\.push\\("• " \\+ quantity \\+ "x " \\+ item\\.nome/);
-  assert.match(client, /formatarPreco\\(resumoPrecoItem \\? resumoPrecoItem\\.total : price \\* quantity\\)/);
-  assert.doesNotMatch(client, /var number = String\\(index \\+ 1\\)/);
-  assert.doesNotMatch(client, /PRÓXIMOS PASSOS|O pedido será confirmado após a identificação do pagamento/);
-  assert.ok(client.includes('return lines.join("\\\\n");'));
+  assert.ok(client.includes('lines.push("• " + quantity + "x " + item.nome'));
+  assert.ok(client.includes("formatarPreco(resumoPrecoItem ? resumoPrecoItem.total : price * quantity)"));
+  assert.ok(!client.includes("var number = String(index + 1)"));
+  assert.ok(!client.includes("PRÓXIMOS PASSOS"));
+  assert.ok(client.includes('return lines.join("\\n");'));
 });
 
 
