@@ -12,108 +12,143 @@
 .lux-account-link:hover,.ed-menu nav a.lux-account-link:hover,.ea-nav a.lux-account-link:hover,.top nav a.lux-account-link:hover,.header nav a.lux-account-link:hover{
   border-color:#D4AF7C!important;background:#8B1E3F!important;color:#fff!important;
 }
-/* Tema compartilhado das páginas internas de Experiências.
-   Educação fica fora deste seletor e conserva o seu tema lavanda. */
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)){
-  --exp-red:#8B1E3F;--exp-pink:#F07898;--exp-gold:#D4AF7C;
-  --exp-bg:#0B0B0B;--exp-panel:#171013;--exp-text:#F8F0F2;--exp-muted:#D2C2C8;
+/* Identidade definitiva da trilha Experiências.
+   Escopo pela URL canônica: não altera a Loja nem a trilha Educação. */
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) {
+  color-scheme:dark;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body {
+  --exp-bg:#12070C;
+  --exp-surface:#1B0A12;
+  --exp-panel:#2A0D19;
+  --exp-red:#B3133D;
+  --exp-red-strong:#D52B50;
+  --exp-pink:#F05B7A;
+  --exp-gold:#D4AF7C;
+  --exp-text:#FBF1F3;
+  --exp-muted:#DCC8CE;
+  --exp-line:rgba(229,65,102,.34);
   background:
-    radial-gradient(ellipse at 10% 5%,rgba(139,30,63,.30),transparent 40%),
-    linear-gradient(145deg,#13090D,#0B0B0B 68%)!important;
-  color:#F8F0F2!important;
+    radial-gradient(ellipse at 8% 4%,rgba(185,20,59,.34),transparent 38%),
+    radial-gradient(ellipse at 92% 82%,rgba(213,43,80,.15),transparent 36%),
+    linear-gradient(145deg,#16070D 0%,#250A16 52%,#10070B 100%)!important;
+  color:var(--exp-text)!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) header,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .top,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .header,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-header{
-  border-bottom-color:rgba(212,175,124,.22)!important;background:rgba(11,11,11,.96)!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(header,.top,.header,.ea-header) {
+  border-bottom:1px solid rgba(255,220,228,.18)!important;
+  background:linear-gradient(105deg,#9C153B 0%,#74102F 52%,#3A0B1D 100%)!important;
+  color:#FFF7F8!important;
+  box-shadow:0 9px 28px rgba(33,3,13,.20);
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .brand{
-  color:#D4AF7C!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.brand,.ea-brand) {
+  color:#FFF6F6!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) nav a{
-  color:#D2C2C8!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.brand small,.ea-brand small) {
+  color:#F2C895!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) nav a:hover{
-  color:#F7D7D9!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body nav a {
+  color:#F8E7EB!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) h1,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) h2,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) h3,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .question{
-  color:#F7D7D9!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body nav a:hover,
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body nav a[aria-current="page"],
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body nav a[aria-current="location"] {
+  color:#FFFFFF!important;
+  background:rgba(239,71,108,.28)!important;
+  border-radius:8px;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) h1 em,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .result h2,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .kicker{
-  color:#F07898!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(h1,h2,h3,.question,.tool-heading h2,.result-copy h3) {
+  color:#FFF2F4!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) p,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) small,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) label{
-  color:#D2C2C8!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(h1 em,.kicker,.ea-kicker,.ea-adult-kicker,.ea-adult-label,.sign-detail-kicker,.sign-detail-section>small,.share-eyebrow,.result-copy>small,.compatibility-result>small,.tool-heading small,.type,.step-label) {
+  color:var(--exp-pink)!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .panel,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .card,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-panel,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-card,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-choice,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .zodiac-tool,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .compatibility,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .sign-detail-section,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .sign-detail-panel,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .sign-classification,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .sign-journey{
-  border-color:rgba(212,175,124,.24)!important;
-  background:linear-gradient(145deg,#1D1015,#150D10 85%)!important;
-  color:#F8F0F2!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(p,.ea-muted,.privacy-note,.zodiac-disclaimer,.sign-detail-intro,.sign-detail-period,.sign-detail-panel p,.sign-detail-panel ul,.share-guidance,.result-copy>p) {
+  color:var(--exp-muted)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.panel,.card,.ea-panel,.ea-card,.ea-choice,.ea-copy,.zodiac-tool,.compatibility,.sign-detail-section,.sign-detail-panel,.sign-classification,.sign-journey,.sign-share-studio,.journey-panel,.source-links) {
+  border-color:var(--exp-line)!important;
+  background:linear-gradient(145deg,#32101F 0%,#210B15 62%,#17080F 100%)!important;
+  color:var(--exp-text)!important;
   box-shadow:0 14px 34px rgba(0,0,0,.24)!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .option,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-option,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-bingo button,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .form-row input,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) input,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) select,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) textarea{
-  border-color:rgba(212,175,124,.25)!important;background:#0D0B0C!important;color:#F8F0F2!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-card strong,.ea-adult-card strong,.sign-detail-panel h3,.sign-classification h3,.result-title,.ea-result h2) {
+  color:#FFDDE4!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .option:hover,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .option[aria-pressed=true],
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-option:has(input:checked){
-  border-color:#F07898!important;background:rgba(139,30,63,.28)!important;color:#FFE0E8!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-adult-label,.tag,.result-tags span,.sign-keyword,.sign-detail-meta span) {
+  border-color:rgba(236,76,111,.38)!important;
+  background:rgba(179,19,61,.30)!important;
+  color:#FFDDE4!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) button:not(.quiet),
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .btn,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-button,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .sign-submit{
-  border-color:#8B1E3F!important;background:#8B1E3F!important;color:#fff!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(input,select,textarea,.form-row input,.compatibility-form select,.ea-input,.ea-select) {
+  border-color:rgba(231,77,111,.38)!important;
+  background:#16080F!important;
+  color:#FFF4F6!important;
+  accent-color:var(--exp-red-strong);
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) button:hover,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .btn:hover,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-button:hover{
-  border-color:#68152F!important;background:#68152F!important;color:#fff!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body input::placeholder,
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body textarea::placeholder {
+  color:#BE9DA7!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .track,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .progress,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-progress{background:#39252D!important}
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .track span,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .progress span,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-progress span{
-  background:linear-gradient(90deg,#8B1E3F,#F07898)!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.option,.ea-option,.ea-bingo button,.sign-form input,.share-format-picker button) {
+  border-color:rgba(231,77,111,.34)!important;
+  background:#1A0911!important;
+  color:#F8E8EC!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .reflection,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-note,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .note{
-  border-left-color:#D4AF7C!important;background:rgba(139,30,63,.18)!important;color:#F2DDE2!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.option:hover,.option[aria-pressed="true"],.ea-option:has(input:checked),.share-format-picker button[aria-pressed="true"]) {
+  border-color:var(--exp-pink)!important;
+  background:rgba(179,19,61,.40)!important;
+  color:#FFFFFF!important;
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .footer,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) footer,
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) .ea-footer{
-  border-top-color:rgba(212,175,124,.2)!important;background:rgba(11,11,11,.9)!important;color:#C9B3B6!important;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(button:not(.quiet),.btn,.ea-button,.sign-submit,.share-download,.primary,.experience-dialog .primary) {
+  border-color:var(--exp-red-strong)!important;
+  background:linear-gradient(135deg,#D52B50,#A9143B)!important;
+  color:#FFFFFF!important;
+  box-shadow:0 7px 20px rgba(139,12,47,.22);
 }
-body:has(a[href^="/experiencias/"]):not(:has(.ed-main)) :focus-visible{
-  outline:3px solid #F07898!important;outline-offset:3px;
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(button:not(.quiet):hover,.btn:hover,.ea-button:hover,.sign-submit:hover,.share-download:hover,.primary:hover) {
+  border-color:#F06A85!important;
+  background:linear-gradient(135deg,#E84968,#BC1945)!important;
+  color:#FFFFFF!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.secondary,.back,.secondary-button,.ea-button.secondary,.share-native,.share-whatsapp,.sign-detail-actions .secondary) {
+  border-color:rgba(240,91,122,.48)!important;
+  background:rgba(112,12,43,.20)!important;
+  color:#FFDDE4!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.track,.progress,.ea-progress,.experience-progress) {
+  background:#48202D!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.track span,.progress span,.ea-progress span,.experience-progress span) {
+  background:linear-gradient(90deg,#A9143B,#F05B7A)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.reflection,.ea-note,.note,.result-advice) {
+  border-left-color:var(--exp-pink)!important;
+  background:rgba(179,19,61,.22)!important;
+  color:#FBE8EC!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.footer,footer,.ea-footer) {
+  border-top-color:rgba(212,175,124,.22)!important;
+  background:rgba(16,5,10,.88)!important;
+  color:#D7C3C9!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.lux-account-link,.ea-nav a.lux-account-link,.top nav a.lux-account-link,.header nav a.lux-account-link) {
+  border-color:rgba(255,227,233,.42)!important;
+  background:rgba(213,43,80,.24)!important;
+  color:#FFF2F5!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.lux-account-link:hover,.ea-nav a.lux-account-link:hover,.top nav a.lux-account-link:hover,.header nav a.lux-account-link:hover) {
+  border-color:#D4AF7C!important;
+  background:#A9143B!important;
+  color:#FFFFFF!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :focus-visible {
+  outline:3px solid #F05B7A!important;
+  outline-offset:3px;
+}
+@media(max-width:700px) {
+  html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.top,.header,.ea-header) {
+    background:linear-gradient(105deg,#9C153B 0%,#74102F 62%,#3A0B1D 100%)!important;
+  }
 }
 
 
@@ -129,4 +164,64 @@ body:has(.ed-main) .lux-account-link:hover,
 body:has(.ed-main) .ed-menu nav a.lux-account-link:hover,
 body:has(.ed-main) .header nav a.lux-account-link:hover{
   border-color:#CBB6D8!important;background:#9A76AE!important;color:#fff!important;
+}
+
+
+/* Acabamentos específicos: atividades, signos, resultados e confirmação 18+. */
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-result,.result,.sign-result,.compatibility-result,.sign-footer-note,.sign-detail-bottom,.sign-load-error,.ea-age-dialog,.age-dialog,.experience-dialog) {
+  border-color:var(--exp-line)!important;
+  background:linear-gradient(145deg,#32101F 0%,#210B15 65%,#17080F 100%)!important;
+  color:var(--exp-text)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-result h3,.result h2,.compatibility-result h3,.sign-footer-note h2,.sign-detail-bottom h2,.age-dialog h2,.experience-dialog h2,.experience-dialog h3,.ea-age-dialog h2) {
+  color:#FFE3E8!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-result p,.result p,.compatibility-result p,.sign-footer-note p,.sign-detail-bottom p,.sign-detail-error,.ea-age-dialog p,.age-dialog p,.experience-dialog p) {
+  color:var(--exp-muted)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card,.sign-related-link,.sign-classification,.sign-card-details[open]) {
+  border-color:var(--exp-line)!important;
+  background:linear-gradient(145deg,#2B0E1A,#1A0911)!important;
+  color:var(--exp-text)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card h3,.sign-related-link strong,.sign-classification h3,.sign-detail-panel h3) {
+  color:#FFE3E8!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card p,.sign-card-details p,.sign-related-link small,.sign-classification p,.sign-detail-panel ul,.sign-detail-panel p) {
+  color:var(--exp-muted)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card-symbol,.related-glyph,.tool-symbol,.sign-detail-symbol) {
+  color:#F17891!important;
+  border-color:rgba(240,91,122,.42)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card-meta,.sign-card-link,.sign-card-details summary,.related-arrow,.sign-journey-kicker,.sign-journey-actions a,.sign-journey-portal,.ea-back,.more a,.resources a) {
+  color:#F18BA0!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-journey-actions a,.sign-related-link,.sign-card) {
+  border-color:var(--exp-line)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body .sign-journey-actions a {
+  background:#240B15!important;
+  color:#FFE3E8!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body .sign-journey-actions a:hover {
+  border-color:var(--exp-pink)!important;
+  background:#551027!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-note,.ea-tag,.tag,.num,.chips span,.result-tags span,.sign-detail-meta span,.sign-keyword) {
+  border-color:rgba(240,91,122,.36)!important;
+  background:rgba(179,19,61,.24)!important;
+  color:#FFDCE3!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-age-mark,.mark) {
+  border-color:var(--exp-gold)!important;
+  color:var(--exp-gold)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-age-actions button,.dialog-actions .primary) {
+  border-color:var(--exp-red-strong)!important;
+  background:linear-gradient(135deg,#D52B50,#A9143B)!important;
+  color:#FFFFFF!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-age-actions a,.dialog-actions a) {
+  color:#FFE3E8!important;
 }
