@@ -165,3 +165,63 @@ body:has(.ed-main) .ed-menu nav a.lux-account-link:hover,
 body:has(.ed-main) .header nav a.lux-account-link:hover{
   border-color:#CBB6D8!important;background:#9A76AE!important;color:#fff!important;
 }
+
+
+/* Acabamentos específicos: atividades, signos, resultados e confirmação 18+. */
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-result,.result,.sign-result,.compatibility-result,.sign-footer-note,.sign-detail-bottom,.sign-load-error,.ea-age-dialog,.age-dialog,.experience-dialog) {
+  border-color:var(--exp-line)!important;
+  background:linear-gradient(145deg,#32101F 0%,#210B15 65%,#17080F 100%)!important;
+  color:var(--exp-text)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-result h3,.result h2,.compatibility-result h3,.sign-footer-note h2,.sign-detail-bottom h2,.age-dialog h2,.experience-dialog h2,.experience-dialog h3,.ea-age-dialog h2) {
+  color:#FFE3E8!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-result p,.result p,.compatibility-result p,.sign-footer-note p,.sign-detail-bottom p,.sign-detail-error,.ea-age-dialog p,.age-dialog p,.experience-dialog p) {
+  color:var(--exp-muted)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card,.sign-related-link,.sign-classification,.sign-card-details[open]) {
+  border-color:var(--exp-line)!important;
+  background:linear-gradient(145deg,#2B0E1A,#1A0911)!important;
+  color:var(--exp-text)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card h3,.sign-related-link strong,.sign-classification h3,.sign-detail-panel h3) {
+  color:#FFE3E8!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card p,.sign-card-details p,.sign-related-link small,.sign-classification p,.sign-detail-panel ul,.sign-detail-panel p) {
+  color:var(--exp-muted)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card-symbol,.related-glyph,.tool-symbol,.sign-detail-symbol) {
+  color:#F17891!important;
+  border-color:rgba(240,91,122,.42)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-card-meta,.sign-card-link,.sign-card-details summary,.related-arrow,.sign-journey-kicker,.sign-journey-actions a,.sign-journey-portal,.ea-back,.more a,.resources a) {
+  color:#F18BA0!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.sign-journey-actions a,.sign-related-link,.sign-card) {
+  border-color:var(--exp-line)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body .sign-journey-actions a {
+  background:#240B15!important;
+  color:#FFE3E8!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body .sign-journey-actions a:hover {
+  border-color:var(--exp-pink)!important;
+  background:#551027!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-note,.ea-tag,.tag,.num,.chips span,.result-tags span,.sign-detail-meta span,.sign-keyword) {
+  border-color:rgba(240,91,122,.36)!important;
+  background:rgba(179,19,61,.24)!important;
+  color:#FFDCE3!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-age-mark,.mark) {
+  border-color:var(--exp-gold)!important;
+  color:var(--exp-gold)!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-age-actions button,.dialog-actions .primary) {
+  border-color:var(--exp-red-strong)!important;
+  background:linear-gradient(135deg,#D52B50,#A9143B)!important;
+  color:#FFFFFF!important;
+}
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-age-actions a,.dialog-actions a) {
+  color:#FFE3E8!important;
+}
