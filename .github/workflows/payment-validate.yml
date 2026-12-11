@@ -433,7 +433,7 @@ jobs:
           fi
       - name: Setup Supabase CLI
         if: steps.supabase_scope.outputs.required == 'true'
-        uses: supabase/setup-cli@v1
+        uses: supabase/setup-cli@v3
         with:
           version: 3.0.0
       - name: Testar banco e jornada E2E em ambiente local descartável
