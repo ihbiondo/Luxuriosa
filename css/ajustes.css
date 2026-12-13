@@ -3646,3 +3646,129 @@ body.customer-open { overflow: hidden; }
     margin-top: 10px;
   }
 }
+
+/* PRODUTO — ALVO CONFORTÁVEL PARA CONSULTA PELO WHATSAPP */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-actions > a[href*="wa.me"] {
+    min-height: 44px !important;
+    padding: 10px 0 !important;
+  }
+}
+
+/* PRODUTO — TÍTULO ANTES DA FOTO E COMPRA APÓS A FOTO */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-layout.product-detail-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-items: start !important;
+    column-gap: 12px !important;
+    row-gap: 0 !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy {
+    display: contents !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > * {
+    grid-column: 1 / -1 !important;
+    order: 50 !important;
+    min-width: 0 !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > .kicker {
+    order: 0 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > .tag {
+    order: 1 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > h1 {
+    order: 2 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > p.product-detail-note:first-of-type {
+    order: 3 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-image {
+    order: 4 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 0 auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > .product-detail-price {
+    order: 5 !important;
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    align-self: start !important;
+    margin: 12px 0 17px !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > .product-detail-actions {
+    order: 6 !important;
+    grid-column: 2 !important;
+    grid-row: auto !important;
+    align-self: start !important;
+    margin: 12px 0 11px !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > p:not(.product-detail-note) {
+    order: 7 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > .product-progressive-promo {
+    order: 8 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > #productCartStatus {
+    order: 9 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > p.product-detail-note:last-of-type {
+    order: 10 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-copy > .product-detail-description {
+    order: 11 !important;
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+}
+
+/* PRODUTO — IMAGEM MOBILE EM 70% DA TELA E MINIATURAS CENTRALIZADAS */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-layout .product-detail-image {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    grid-template-rows: 70dvh auto !important;
+    gap: 7px !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-image > img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-gallery {
+    justify-content: center !important;
+  }
+}

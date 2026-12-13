@@ -128,42 +128,46 @@ test("o catálogo reúne busca e ordenação com categorias recolhidas por padr�
 });
 
 
-test("páginas individuais seguem a sequência universal no mobile", () => {
+test("páginas individuais seguem a sequência mobile: título, foto, preço e compra", () => {
   const detailScript = read("js/produto-detalhe.js");
-  assert.match(detailScript, /PADRÃO UNIVERSAL DE PÁGINA DE PRODUTO/);
-  assert.match(detailScript, /display: contents !important/);
-  assert.match(detailScript, /grid-template-columns: minmax\(0, \.85fr\) minmax\(0, 1\.15fr\) !important/);
-  assert.match(detailScript, /order: 0 !important/);
-  assert.match(detailScript, /height: min\(70dvh, 560px\) !important/);
-  assert.match(detailScript, /object-fit: cover !important/);
-  assert.match(detailScript, /object-position: center center !important/);
-  assert.match(detailScript, /transform: none !important/);
-  assert.match(detailScript, /order: 3 !important/);
-  assert.match(detailScript, /order: 4 !important/);
-  assert.match(detailScript, /position: static !important/);
+  const detailCss = read("css/produto.css");
+  const adjustmentsCss = read("css/ajustes.css");
+
+  assert.match(detailCss, /MOBILE — PÁGINA DE PRODUTO EM COLUNA ÚNICA/);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout\.product-detail-layout\s*\{[^}]*display: grid !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy\s*\{[^}]*display: contents !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > h1\s*\{[^}]*order: 2 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-image\s*\{[^}]*order: 4 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > \.product-detail-price\s*\{[^}]*grid-column: 1 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > \.product-detail-actions\s*\{[^}]*grid-column: 2 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > \.product-detail-description\s*\{[^}]*order: 11 !important;/s);
+  assert.match(detailCss, /\.product-detail-page \.product-detail-image > img[\s\S]*object-fit: contain !important/);
   assert.doesNotMatch(detailScript, /lux-product-mobile-buybar-height/);
-  assert.match(detailScript, /product-detail-gallery[\s\S]*flex-wrap: nowrap !important/);
 });
 
 
-test("miniaturas da página individual ficam centralizadas e permitem rolagem horizontal", () => {
-  const detailScript = read("js/produto-detalhe.js");
-  assert.match(detailScript, /\.product-detail-gallery[\s\S]*justify-content: center !important/);
-  assert.match(detailScript, /overflow-x: auto !important/);
-  assert.match(detailScript, /flex-wrap: nowrap !important/);
+test("miniaturas da página individual permitem rolagem horizontal no celular", () => {
+  const detailCss = read("css/produto.css");
+  assert.match(detailCss, /\.product-detail-page \.product-detail-gallery\s*\{[^}]*overflow-x: auto;/s);
+  assert.match(detailCss, /\.product-detail-page \.product-detail-gallery\s*\{[^}]*-webkit-overflow-scrolling: touch;/s);
+  assert.match(detailCss, /\.product-detail-page \.product-detail-gallery-thumb\s*\{[^}]*flex: 0 0 50px;/s);
 });
+
 
 test("páginas individuais oferecem imagem fullscreen com zoom para fotos horizontais", () => {
   const detailScript = read("js/produto-detalhe.js");
+  const detailCss = read("css/produto.css");
   assert.match(detailScript, /function criarVisualizadorImagem/);
   assert.match(detailScript, /aria-modal/);
   assert.match(detailScript, /naturalWidth > imagem\.naturalHeight/);
-  assert.match(detailScript, /height: 80dvh/);
-  assert.match(detailScript, /touch-action: none/);
+  assert.match(detailCss, /\.lux-product-image-viewer\s*\{[^}]*position: fixed;[^}]*inset: 0;/s);
+  assert.match(detailCss, /\.lux-product-image-viewer-image\s*\{[^}]*touch-action: none;/s);
+  assert.match(detailCss, /\.lux-product-image-viewer\[data-orientation="portrait"\] \.lux-product-image-viewer-image\s*\{[^}]*max-height: 80dvh;/s);
   assert.match(detailScript, /data-zoom-in/);
   assert.match(detailScript, /pointermove/);
   assert.match(detailScript, /dblclick/);
 });
+
 
 test("páginas de produto colocam a compra logo após o preço no mobile", () => {
   const css = read("css/ajustes.css");
