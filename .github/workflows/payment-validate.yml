@@ -81,6 +81,7 @@ on:
       - "termos-experiencias.html"
       - "privacidade.html"
       - "data/produtos.json"
+      - "scripts/validate-catalog.mjs"
       - "tests/product-featured.test.mjs"
       - "tests/product-copy.test.mjs"
       - "tests/catalogo-categorias.test.mjs"
@@ -166,6 +167,7 @@ on:
       - "termos-experiencias.html"
       - "privacidade.html"
       - "data/produtos.json"
+      - "scripts/validate-catalog.mjs"
       - "tests/product-featured.test.mjs"
       - "css/**"
       - "js/catalogo.js"
@@ -295,6 +297,7 @@ jobs:
           JSON.parse(fs.readFileSync("data/produtos.json","utf8"));
           console.log("Catálogo público válido.");
           NODE
+          node scripts/validate-catalog.mjs
       - name: Validar dados históricos e regras de privacidade de experiências
         run: |
           python -m pip install "pglast>=7,<8"
