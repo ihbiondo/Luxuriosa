@@ -128,18 +128,19 @@ test("o catálogo reúne busca e ordenação com categorias recolhidas por padr�
 });
 
 
-test("páginas individuais seguem a sequência mobile definida no CSS", () => {
+test("páginas individuais seguem a sequência mobile: título, foto, preço e compra", () => {
   const detailScript = read("js/produto-detalhe.js");
   const detailCss = read("css/produto.css");
   const adjustmentsCss = read("css/ajustes.css");
 
   assert.match(detailCss, /MOBILE — PÁGINA DE PRODUTO EM COLUNA ÚNICA/);
-  assert.match(detailCss, /\.product-detail-page \.product-detail-layout\s*\{[^}]*display: flex !important;[^}]*flex-direction: column !important;/s);
-  assert.match(detailCss, /\.product-detail-page \.product-detail-image\s*\{[^}]*order: 0 !important;/s);
-  assert.match(detailCss, /\.product-detail-page \.product-detail-copy\s*\{[^}]*order: 1 !important;/s);
-  assert.match(adjustmentsCss, /\.product-detail-copy > \.product-detail-price \{ order: 4; \}/);
-  assert.match(adjustmentsCss, /\.product-detail-copy > \.product-detail-actions \{ order: 5; \}/);
-  assert.match(adjustmentsCss, /\.product-detail-copy > \.product-detail-description \{ order: 10; \}/);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout\.product-detail-layout\s*\{[^}]*display: grid !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy\s*\{[^}]*display: contents !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > h1\s*\{[^}]*order: 2 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-image\s*\{[^}]*order: 4 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > \.product-detail-price\s*\{[^}]*grid-column: 1 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > \.product-detail-actions\s*\{[^}]*grid-column: 2 !important;/s);
+  assert.match(adjustmentsCss, /\.product-detail-page \.product-detail-layout \.product-detail-copy > \.product-detail-description\s*\{[^}]*order: 11 !important;/s);
   assert.match(detailCss, /\.product-detail-page \.product-detail-image > img[\s\S]*object-fit: contain !important/);
   assert.doesNotMatch(detailScript, /lux-product-mobile-buybar-height/);
 });
