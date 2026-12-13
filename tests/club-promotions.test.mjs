@@ -67,7 +67,7 @@ test("os valores públicos de entrega coincidem com o cálculo do checkout", () 
 test("os preços promocionais permanecem públicos nas páginas de catálogo e produto", () => {
   assert.deepEqual(
     publicPromotions.map(product => product.id).sort((a, b) => a - b),
-    [10, 11, 17, 18, 22, 23, 24, 25, 26, 27]
+    [9, 10, 11, 17, 18, 22, 23, 24, 25, 26, 27]
   );
   assert.match(catalogScript, /formatarPreco\(produto\.preco\)/);
   assert.match(catalogScript, /formatarPreco\(\s*produto\.precoAntigo\s*\)/);
