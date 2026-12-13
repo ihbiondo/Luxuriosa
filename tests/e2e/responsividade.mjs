@@ -1706,7 +1706,7 @@ try {
       });
       if (thumbCount !== expectedThumbCount || !changedAfterClick ||
           item.imageFillRatio < 0.98 || item.imageCenterDelta > 2 ||
-          item.imageObjectFit !== "cover" ||
+          item.imageObjectFit !== "contain" ||
           item.imageObjectPosition !== "50% 50%" ||
           item.imageZoom !== 1 ||
           item.imageHeight < item.viewportHeight * 0.64 ||
