@@ -3750,3 +3750,25 @@ body.customer-open { overflow: hidden; }
     grid-row: auto !important;
   }
 }
+
+/* PRODUTO — IMAGEM MOBILE EM 70% DA TELA E MINIATURAS CENTRALIZADAS */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-layout .product-detail-image {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    grid-template-rows: 70dvh auto !important;
+    gap: 7px !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-image > img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .product-detail-page .product-detail-layout .product-detail-gallery {
+    justify-content: center !important;
+  }
+}
