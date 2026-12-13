@@ -3646,3 +3646,11 @@ body.customer-open { overflow: hidden; }
     margin-top: 10px;
   }
 }
+
+/* PRODUTO — ALVO CONFORTÁVEL PARA CONSULTA PELO WHATSAPP */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-actions > a[href*="wa.me"] {
+    min-height: 44px !important;
+    padding: 10px 0 !important;
+  }
+}
