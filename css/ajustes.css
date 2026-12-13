@@ -3654,3 +3654,16 @@ body.customer-open { overflow: hidden; }
     padding: 10px 0 !important;
   }
 }
+
+/* PRODUTO — PREÇO ANTES DA AÇÃO, SEM PERDER A COMPRA EM DUAS COLUNAS */
+@media (max-width: 760px) {
+  .product-detail-page .product-detail-copy > .product-detail-price {
+    align-self: start !important;
+    margin-top: 8px !important;
+  }
+
+  .product-detail-page .product-detail-copy > .product-detail-actions {
+    align-self: start !important;
+    margin-top: 12px !important;
+  }
+}
