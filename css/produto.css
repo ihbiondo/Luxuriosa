@@ -751,8 +751,8 @@
   .product-detail-page .product-detail-actions > a[href*="wa.me"] {
     align-self: center;
     width: 100%;
-    min-height: 44px;
-    padding: 10px 0;
+    min-height: 34px;
+    padding: 6px 0;
     font-size: 9px;
     line-height: 1.2;
     text-align: center;
