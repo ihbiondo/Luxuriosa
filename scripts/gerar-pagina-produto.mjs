@@ -114,6 +114,13 @@ function pageAssetPath(image) {
   return "../" + image.replace(/^\/+/, "").replace(/^\.\//, "");
 }
 
+function serializeJsonLd(value) {
+  return JSON.stringify(value, null, 2)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026");
+}
+
 function createProductSchema(product, id, canonical, images, description, siteUrl) {
   const unavailable = product.esgotado === true || product.sobConsulta === true;
   return {
@@ -198,10 +205,10 @@ export function renderProductPage(product, { siteUrl = SITE_URL } = {}) {
     '  <link rel="stylesheet" href="../css/produto.css?v=20261210-price-cart-row-v4">',
     '  <link rel="stylesheet" href="../css/navigation.css?v=20261203-account-menu-v4">',
     '  <script type="application/ld+json">',
-    JSON.stringify(productSchema, null, 2),
+    serializeJsonLd(productSchema),
     "  </script>",
     '  <script type="application/ld+json">',
-    JSON.stringify(breadcrumbSchema, null, 2),
+    serializeJsonLd(breadcrumbSchema),
     "  </script>",
     "</head>",
     "<body>",
