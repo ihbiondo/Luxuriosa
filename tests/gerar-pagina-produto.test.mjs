@@ -72,12 +72,29 @@ test("escapa conteúdo fornecido no cadastro e não injeta HTML", () => {
   assert.ok(html.includes("\\u003c/script\\u003e"), "JSON-LD deve escapar fechamento de script.");
 });
 
-test("exige controle de estoque para novos produtos físicos", () => {
+test("exige modelo explícito para kits e estoque ativo para kits prontos", () => {
   assert.throws(
     () => validateProduct({ ...sample, exigirControleEstoque: false }),
     /precisa de exigirControleEstoque/
   );
-  assert.doesNotThrow(() => validateProduct({ ...sample, categoria: "Kits", exigirControleEstoque: undefined }));
+  assert.throws(
+    () => validateProduct({ ...sample, categoria: "Kits", modeloEstoque: undefined, exigirControleEstoque: undefined }),
+    /precisa definir modeloEstoque/
+  );
+  assert.doesNotThrow(() => validateProduct({
+    ...sample, categoria: "Kits", modeloEstoque: "composicao", exigirControleEstoque: undefined
+  }));
+  assert.doesNotThrow(() => validateProduct({
+    ...sample, categoria: "Kits", modeloEstoque: "proprio", exigirControleEstoque: true
+  }));
+  assert.throws(
+    () => validateProduct({ ...sample, categoria: "Kits", modeloEstoque: "proprio", exigirControleEstoque: false }),
+    /estoque próprio.*exigirControleEstoque/
+  );
+  assert.throws(
+    () => validateProduct({ ...sample, categoria: "Acessórios", modeloEstoque: "composicao" }),
+    /Somente produtos da categoria Kits/
+  );
 });
 
 test("não aceita página ou imagem fora das pastas públicas permitidas", () => {

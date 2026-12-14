@@ -197,7 +197,8 @@
       "maisVendido": false,
       "tipoProduto": "Kits",
       "pagina": "produtos/10-kit-gel-funcional-xana-loka-ku-loko.html",
-      "sobConsulta": false
+      "sobConsulta": false,
+      "modeloEstoque": "composicao"
     },
     {
       "id": 11,
@@ -434,7 +435,8 @@
       "maisVendido": false,
       "tipoProduto": "Kits",
       "pagina": "produtos/22-kit-basico.html",
-      "sobConsulta": false
+      "sobConsulta": false,
+      "modeloEstoque": "composicao"
     },
     {
       "id": 23,
@@ -453,7 +455,8 @@
       "maisVendido": false,
       "tipoProduto": "Kits",
       "pagina": "produtos/23-kit-intermediario.html",
-      "sobConsulta": false
+      "sobConsulta": false,
+      "modeloEstoque": "composicao"
     },
     {
       "id": 24,
@@ -472,7 +475,8 @@
       "maisVendido": false,
       "tipoProduto": "Kits",
       "pagina": "produtos/24-kit-premium.html",
-      "sobConsulta": false
+      "sobConsulta": false,
+      "modeloEstoque": "composicao"
     },
     {
       "id": 25,
@@ -491,7 +495,8 @@
       "maisVendido": false,
       "tipoProduto": "Kits",
       "pagina": "produtos/25-kit-ela.html",
-      "sobConsulta": false
+      "sobConsulta": false,
+      "modeloEstoque": "composicao"
     },
     {
       "id": 26,
@@ -510,7 +515,8 @@
       "maisVendido": false,
       "tipoProduto": "Kits",
       "pagina": "produtos/26-kit-ele.html",
-      "sobConsulta": false
+      "sobConsulta": false,
+      "modeloEstoque": "composicao"
     },
     {
       "id": 27,
@@ -529,7 +535,8 @@
       "maisVendido": false,
       "tipoProduto": "Kits",
       "pagina": "produtos/27-kit-extase.html",
-      "sobConsulta": false
+      "sobConsulta": false,
+      "modeloEstoque": "composicao"
     },
     {
       "id": 30,

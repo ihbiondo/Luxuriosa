@@ -73,13 +73,26 @@ test("a imagem principal de cada produto existe e está ligada à página indivi
   }
 });
 
-test("todo produto físico mantém a proteção de contagem obrigatória", () => {
-  const physicalProducts = products.filter(product =>
+test("kits declaram modelo de estoque e todo SKU próprio exige contagem ativa", () => {
+  const kits = products.filter(product =>
+    String(product.categoria || "").trim().toLowerCase() === "kits"
+  );
+  assert.ok(kits.length > 0);
+  assert.deepEqual(
+    kits.filter(product => !["proprio", "composicao"].includes(product.modeloEstoque)).map(product => String(product.id)),
+    [],
+    "Todo produto da categoria Kits precisa declarar modeloEstoque."
+  );
+  const invalidCompositions = products.filter(product =>
+    product.modeloEstoque === "composicao" &&
     String(product.categoria || "").trim().toLowerCase() !== "kits"
   );
+  assert.deepEqual(invalidCompositions.map(product => String(product.id)), []);
+
+  const physicalProducts = products.filter(product => product.modeloEstoque !== "composicao");
   assert.ok(physicalProducts.length > 0);
   const missing = physicalProducts
     .filter(product => product.exigirControleEstoque !== true)
     .map(product => String(product.id) + " — " + product.nome);
-  assert.deepEqual(missing, [], "Produtos físicos sem exigirControleEstoque: true: " + missing.join("; "));
+  assert.deepEqual(missing, [], "Produtos com estoque próprio sem exigirControleEstoque: true: " + missing.join("; "));
 });
