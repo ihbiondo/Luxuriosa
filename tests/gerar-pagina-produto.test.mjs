@@ -54,6 +54,7 @@ test("escapa conteúdo fornecido no cadastro e não injeta HTML", () => {
   assert.ok(html.includes("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;"));
   assert.ok(html.includes("&lt;img src=x onerror=alert(1)&gt;"));
   assert.ok(!html.includes('<img src=x onerror=alert(1)>'));
+  assert.ok(html.includes("\\u003c/script\\u003e"), "JSON-LD deve escapar fechamento de script.");
 });
 
 test("exige controle de estoque para novos produtos físicos", () => {
