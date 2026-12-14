@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
@@ -9,6 +9,21 @@ import {
   renderProductPage,
   validateProduct
 } from "../scripts/gerar-pagina-produto.mjs";
+
+const currentCatalog = JSON.parse(
+  readFileSync(new URL("../data/produtos.json", import.meta.url), "utf8")
+);
+
+test("o gerador consegue renderizar todos os produtos atuais sem sobrescrevê-los", () => {
+  assert.equal(currentCatalog.produtos.length, 45);
+  for (const product of currentCatalog.produtos) {
+    const html = renderProductPage(product);
+    assert.ok(html.includes('data-product-id="' + product.id + '"'));
+    assert.ok(html.includes('rel="canonical" href="https://luxuriosa.com.br/' + product.pagina + '"'));
+    assert.ok(html.includes('src="../' + product.imagem + '"'));
+  }
+});
+
 
 const sample = {
   id: 9001,
