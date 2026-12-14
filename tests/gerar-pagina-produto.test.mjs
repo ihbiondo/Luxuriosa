@@ -39,8 +39,8 @@ test("gera página com dados de SEO, produto, preço e botão ligado ao mesmo ID
   assert.match(html, /"availability": "https:\/\/schema\.org\/OutOfStock"/);
   assert.match(html, /data-product-id="9001"/);
   assert.match(html, /Tamanho \/ apresentação: <strong>U<\/strong>/);
-  assert.match(html, /R\$ 29,90/);
-  assert.match(html, /R\$ 39,90/);
+  assert.match(html, /R\$\s+29,90/);
+  assert.match(html, /R\$\s+39,90/);
   assert.match(html, /<strong>Produto de Teste<\/strong>/);
   assert.match(html, /<li>Primeiro detalhe<\/li>/);
   assert.match(html, /src="\.\.\/img\/produtos\/teste\.jpg"/);
