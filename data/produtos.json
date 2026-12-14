@@ -20,7 +20,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Jogos eróticos",
-      "pagina": "produtos/1-dado-do-prazer-gay.html"
+      "pagina": "produtos/1-dado-do-prazer-gay.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 2,
@@ -38,7 +39,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Jogos eróticos",
-      "pagina": "produtos/2-dado-do-prazer-hetero.html"
+      "pagina": "produtos/2-dado-do-prazer-hetero.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 3,
@@ -56,7 +58,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Jogos eróticos",
-      "pagina": "produtos/3-dado-do-prazer-lesbico.html"
+      "pagina": "produtos/3-dado-do-prazer-lesbico.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 4,
@@ -74,7 +77,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Anéis penianos",
-      "pagina": "produtos/4-anel-peniano-com-vibro.html"
+      "pagina": "produtos/4-anel-peniano-com-vibro.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 5,
@@ -92,7 +96,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Anéis penianos",
-      "pagina": "produtos/5-anel-peniano-comum.html"
+      "pagina": "produtos/5-anel-peniano-comum.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 6,
@@ -110,7 +115,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Higiene íntima",
-      "pagina": "produtos/6-ducha-higienica-unissex.html"
+      "pagina": "produtos/6-ducha-higienica-unissex.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 7,
@@ -128,7 +134,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Géis e cremes íntimos",
-      "pagina": "produtos/7-gel-adstringente-virgem-total.html"
+      "pagina": "produtos/7-gel-adstringente-virgem-total.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 8,
@@ -151,7 +158,8 @@
         "img/produtos/novas/luxuriosa-egg-masturbador-stepper.jpg",
         "img/produtos/novas/luxuriosa-egg-masturbador-spider.jpg",
         "img/produtos/novas/luxuriosa-egg-masturbador-twister.jpg"
-      ]
+      ],
+      "exigirControleEstoque": true
     },
     {
       "id": 9,
@@ -169,7 +177,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Próteses",
-      "pagina": "produtos/9-protese-sem-vibro-com-ventosa-tamanho-m.html"
+      "pagina": "produtos/9-protese-sem-vibro-com-ventosa-tamanho-m.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 10,
@@ -206,7 +215,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Estimulantes",
-      "pagina": "produtos/11-hot-ball-xana-loka.html"
+      "pagina": "produtos/11-hot-ball-xana-loka.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 12,
@@ -224,7 +234,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Géis e estimulantes íntimos",
-      "pagina": "produtos/12-gel-funcional-xana-loka.html"
+      "pagina": "produtos/12-gel-funcional-xana-loka.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 13,
@@ -242,7 +253,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Géis e lubrificantes íntimos",
-      "pagina": "produtos/13-gel-funcional-anal-ku-loko.html"
+      "pagina": "produtos/13-gel-funcional-anal-ku-loko.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 14,
@@ -260,7 +272,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Estimulantes",
-      "pagina": "produtos/14-elixir-afrodisiaco-tesao-de-vaca.html"
+      "pagina": "produtos/14-elixir-afrodisiaco-tesao-de-vaca.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 15,
@@ -278,7 +291,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Estimulantes",
-      "pagina": "produtos/15-elixir-afrodisiaco-tesao-de-touro.html"
+      "pagina": "produtos/15-elixir-afrodisiaco-tesao-de-touro.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 16,
@@ -296,7 +310,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Perfumes sensuais",
-      "pagina": "produtos/16-perfume-sensual-melancia.html"
+      "pagina": "produtos/16-perfume-sensual-melancia.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 17,
@@ -314,7 +329,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Vibradores",
-      "pagina": "produtos/17-vibrador-golfinho-tamanho-p-rosa.html"
+      "pagina": "produtos/17-vibrador-golfinho-tamanho-p-rosa.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 18,
@@ -332,7 +348,8 @@
       "esgotado": false,
       "maisVendido": false,
       "tipoProduto": "Vibradores",
-      "pagina": "produtos/18-vibrador-golfinho-tamanho-p-preto.html"
+      "pagina": "produtos/18-vibrador-golfinho-tamanho-p-preto.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 19,
@@ -354,7 +371,8 @@
       ],
       "maisVendido": false,
       "tipoProduto": "Plugs anais",
-      "pagina": "produtos/19-plug-anal-com-pedra-tamanho-p-rosa.html"
+      "pagina": "produtos/19-plug-anal-com-pedra-tamanho-p-rosa.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 20,
@@ -376,7 +394,8 @@
       ],
       "maisVendido": false,
       "tipoProduto": "Plugs anais",
-      "pagina": "produtos/20-plug-anal-com-pedra-tamanho-p-vermelho.html"
+      "pagina": "produtos/20-plug-anal-com-pedra-tamanho-p-vermelho.html",
+      "exigirControleEstoque": true
     },
     {
       "id": 21,
@@ -395,7 +414,8 @@
       "maisVendido": false,
       "tipoProduto": "Higiene íntima",
       "pagina": "produtos/21-ducha-higienica-azul.html",
-      "imagens": []
+      "imagens": [],
+      "exigirControleEstoque": true
     },
     {
       "id": 22,
