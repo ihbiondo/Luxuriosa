@@ -23,6 +23,9 @@ on:
       - "tests/consent-ui.test.mjs"
       - "tests/product-css.test.mjs"
       - "tests/catalog-integrity.test.mjs"
+      - "docs/OPERACAO-CADASTRO-PRODUTOS.md"
+      - "tests/gerar-pagina-produto.test.mjs"
+      - "scripts/gerar-pagina-produto.mjs"
       - "clube.html"
       - "clube/index.html"
       - "tests/club-promotions.test.mjs"
@@ -113,6 +116,9 @@ on:
       - "tests/consent-ui.test.mjs"
       - "tests/product-css.test.mjs"
       - "tests/catalog-integrity.test.mjs"
+      - "docs/OPERACAO-CADASTRO-PRODUTOS.md"
+      - "tests/gerar-pagina-produto.test.mjs"
+      - "scripts/gerar-pagina-produto.mjs"
       - "tests/checkout-payer.test.mjs"
       - "clube.html"
       - "clube/index.html"
@@ -265,6 +271,7 @@ jobs:
           node --test tests/product-featured.test.mjs
           node --test tests/product-copy.test.mjs
           node --test tests/catalog-integrity.test.mjs
+          node --test tests/gerar-pagina-produto.test.mjs
           node --test tests/physical-stock-policy.test.mjs
           node --test tests/catalogo-categorias.test.mjs
           node --test tests/consent-ui.test.mjs
