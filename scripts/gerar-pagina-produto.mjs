@@ -88,8 +88,15 @@ export function validateProduct(product) {
     throw new Error("Preço inválido no produto " + id + ".");
   }
   const category = product.categoria.trim().toLocaleLowerCase("pt-BR");
-  if (category !== "kits" && product.exigirControleEstoque !== true) {
-    throw new Error("Produto físico " + id + " precisa de exigirControleEstoque: true.");
+  const stockModel = product.modeloEstoque || (category === "kits" ? "" : "proprio");
+  if (category === "kits" && !["proprio", "composicao"].includes(stockModel)) {
+    throw new Error("Kit " + id + " precisa definir modeloEstoque como proprio ou composicao.");
+  }
+  if (category !== "kits" && stockModel !== "proprio") {
+    throw new Error("Somente produtos da categoria Kits podem usar estoque por composição (produto " + id + ").");
+  }
+  if (stockModel === "proprio" && product.exigirControleEstoque !== true) {
+    throw new Error("Produto com estoque próprio " + id + " precisa de exigirControleEstoque: true.");
   }
   assertSafeRelativePath(product.pagina, "Página", id, "produtos/");
   if (!product.pagina.endsWith(".html")) {
