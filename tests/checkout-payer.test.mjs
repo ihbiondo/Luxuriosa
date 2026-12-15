@@ -160,7 +160,8 @@ test("abrir o WhatsApp registra o pedido no painel com os dados do cliente", () 
   assert.ok(!client.includes('registrarEtapa("whatsapp_opened"'));
   assert.ok(intelligence.includes("function registrarPedido(items, customer, shippingAmount)"));
   assert.ok(intelligence.includes("customer: customer"));
-  assert.ok(intelligence.includes('action: "whatsapp_opened", items: normalizeItems(items),'));
+  assert.match(intelligence, /return sendCartAction\(\{\s*action: "whatsapp_opened",\s*items: normalizedItems,/);
+  assert.ok(intelligence.includes("}, normalizedItems).then(function (result)"));
 });
 
 test("pedido mínimo das localidades com tarifa fixa é aplicado antes de revisar", () => {
