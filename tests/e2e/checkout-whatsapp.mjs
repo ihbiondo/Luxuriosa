@@ -93,6 +93,7 @@ await page.route("**/functions/v1/cart-orders", async route => {
 
   orderRequests.push(body);
   const customerReady = Boolean(
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(body.cart_instance_id || "")) &&
     body.customer &&
     typeof body.customer.name === "string" && body.customer.name.trim() &&
     typeof body.customer.phone === "string" && body.customer.phone.trim() &&
@@ -243,6 +244,12 @@ try {
 
   const orderPayload = orderResponse.request().postDataJSON();
   assert.equal(orderPayload.action, "whatsapp_opened");
+  assert.match(
+    String(orderPayload.cart_instance_id || ""),
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+    "O pedido precisa carregar o identificador da tentativa, mesmo sem consentimento analítico."
+  );
+  assert.equal(orderPayload.analytics_consent, false);
   assert.equal(orderPayload.customer.name, "Cliente de Teste");
   assert.equal(orderPayload.customer.phone, "(14) 99999-9999");
   assert.ok(Array.isArray(orderPayload.items) && orderPayload.items.length === 1);
