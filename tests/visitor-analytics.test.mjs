@@ -413,7 +413,6 @@ test("tentativa encerrada é substituída uma vez após conflito 409", async () 
   harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
   harness.window.LuxuriosaInteligencia.registrarCarrinho(items);
   const originalId = harness.localStorage.getItem("luxuriosa_cart_instance_v1");
-  await harness.flushTimeouts();
 
   const result = await harness.window.LuxuriosaInteligencia.registrarEtapa("checkout_started", items);
   assert.equal(result.ok, true);
@@ -425,6 +424,10 @@ test("tentativa encerrada é substituída uma vez após conflito 409", async () 
     harness.localStorage.getItem("luxuriosa_cart_instance_v1"),
     checkoutRequests[1].body.cart_instance_id
   );
+
+  await harness.flushTimeouts();
+  const snapshot = harness.requests.find(request => request.body.action === "cart_snapshot");
+  assert.equal(snapshot.body.cart_instance_id, checkoutRequests[1].body.cart_instance_id);
 });
 
 test("sem consentimento analítico preserva o vínculo operacional do pedido sem enviar analytics", async () => {
