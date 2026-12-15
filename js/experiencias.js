@@ -5,7 +5,7 @@
     if (window.LuxuriosaInteligencia ||
         document.querySelector('script[data-luxuriosa-visitor-analytics="true"]')) return;
     var script = document.createElement("script");
-    script.src = "/js/inteligencia.js?v=20261123-visitor-session-v2";
+    script.src = "/js/inteligencia.js?v=20261215-cart-instance-v1";
     script.async = true;
     script.setAttribute("data-luxuriosa-visitor-analytics", "true");
     (document.head || document.documentElement).appendChild(script);

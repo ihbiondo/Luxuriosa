@@ -2,9 +2,13 @@
   "use strict";
   var ENDPOINT = "https://byiykxfugvxuowueuxca.supabase.co/functions/v1/cart-orders";
   var STORAGE_KEY = "luxuriosa_cart_session";
+  var CART_STORAGE_KEY = "luxuriosa_carrinho";
+  var CART_INSTANCE_STORAGE_KEY = "luxuriosa_cart_instance_v1";
+  var CART_INSTANCE_REGISTERED_KEY = "luxuriosa_cart_instance_registered_v1";
   var sessionKey = null;
   var pendingTimer = null;
   var pendingCartSnapshot = null;
+  var pendingCartInstanceId = null;
   var VISIT_STORAGE_KEY = "luxuriosa_visit_session_v1";
   var VISIT_IDLE_MS = 30 * 60 * 1000;
   var HEARTBEAT_INTERVAL_MS = 30 * 1000;
@@ -78,7 +82,12 @@
       keepalive: true
     }).then(function (response) {
       return response.json().then(function (data) {
-        if (!response.ok) throw new Error(data.error || "Falha ao registrar atividade.");
+        if (!response.ok) {
+          var error = new Error(data.error || "Falha ao registrar atividade.");
+          error.status = response.status;
+          error.payload = data;
+          throw error;
+        }
         return data;
       });
     });
@@ -146,6 +155,106 @@
   function isValidUuid(value) {
     return typeof value === "string" &&
       /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
+  }
+
+  function readCartItems() {
+    try {
+      var items = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+      return Array.isArray(items) ? items : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function readStoredCartInstanceId() {
+    try {
+      var id = localStorage.getItem(CART_INSTANCE_STORAGE_KEY);
+      if (isValidUuid(id)) return id;
+      if (id) {
+        localStorage.removeItem(CART_INSTANCE_STORAGE_KEY);
+        localStorage.removeItem(CART_INSTANCE_REGISTERED_KEY);
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function persistCartInstanceId(id) {
+    if (!isValidUuid(id)) return false;
+    try {
+      var previous = localStorage.getItem(CART_INSTANCE_STORAGE_KEY);
+      if (previous !== id) localStorage.removeItem(CART_INSTANCE_REGISTERED_KEY);
+      localStorage.setItem(CART_INSTANCE_STORAGE_KEY, id);
+      return localStorage.getItem(CART_INSTANCE_STORAGE_KEY) === id;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function ensureCartInstanceId(items) {
+    if (!Array.isArray(items) || items.length === 0) return null;
+    var current = readStoredCartInstanceId();
+    if (current) return current;
+    var created = uuid();
+    return persistCartInstanceId(created) ? created : null;
+  }
+
+  function markCartInstanceRegistered(id) {
+    if (!isValidUuid(id) || readStoredCartInstanceId() !== id) return;
+    try { localStorage.setItem(CART_INSTANCE_REGISTERED_KEY, id); } catch (_) {}
+  }
+
+  function clearCartInstanceId(id) {
+    if (!isValidUuid(id)) return;
+    try {
+      if (localStorage.getItem(CART_INSTANCE_STORAGE_KEY) === id) {
+        localStorage.removeItem(CART_INSTANCE_STORAGE_KEY);
+      }
+      if (localStorage.getItem(CART_INSTANCE_REGISTERED_KEY) === id) {
+        localStorage.removeItem(CART_INSTANCE_REGISTERED_KEY);
+      }
+    } catch (_) {}
+  }
+
+  function getRegisteredCartInstanceId() {
+    if (readCartItems().length === 0) return null;
+    var id = readStoredCartInstanceId();
+    if (!id) return null;
+    try {
+      return localStorage.getItem(CART_INSTANCE_REGISTERED_KEY) === id ? id : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function sendCartAction(payload, items, preferredId) {
+    var normalizedItems = Array.isArray(items) ? items : [];
+    var cartInstanceId = preferredId ||
+      (normalizedItems.length ? ensureCartInstanceId(normalizedItems) : null);
+    var requestPayload = Object.assign({}, payload);
+
+    function sendWithId(id) {
+      if (id) requestPayload.cart_instance_id = id;
+      else delete requestPayload.cart_instance_id;
+      return send(requestPayload).then(function (result) {
+        if (id && result && result.cart_cleared !== true) markCartInstanceRegistered(id);
+        if (id && result && result.cart_cleared === true) clearCartInstanceId(id);
+        return result;
+      });
+    }
+
+    return sendWithId(cartInstanceId).catch(function (error) {
+      var closedAttempt = error && error.status === 409 &&
+        /este carrinho já foi encerrado/i.test(String(error.message || ""));
+      if (!closedAttempt || !cartInstanceId || normalizedItems.length === 0 ||
+          readStoredCartInstanceId() !== cartInstanceId) {
+        throw error;
+      }
+
+      var replacementId = uuid();
+      if (!persistCartInstanceId(replacementId)) throw error;
+      if (pendingCartInstanceId === cartInstanceId) pendingCartInstanceId = replacementId;
+      return sendWithId(replacementId);
+    });
   }
 
   function normalizeVisitUtm(value) {
@@ -298,6 +407,8 @@
       event_name: eventName,
       page_type: options.page_type || pageType()
     }, visitRequestFields(visit));
+    var cartInstanceId = getRegisteredCartInstanceId();
+    if (cartInstanceId) payload.cart_instance_id = cartInstanceId;
     if (options.product_id != null) payload.product_id = String(options.product_id).slice(0, 100);
     if (Number.isInteger(options.quantity) && options.quantity >= 1 && options.quantity <= 99) payload.quantity = options.quantity;
     if (["navigation", "product", "cta", "whatsapp"].indexOf(options.target_type) >= 0) payload.target_type = options.target_type;
@@ -329,6 +440,8 @@
       action: "visitor_heartbeat",
       page_type: pageType()
     }, visitRequestFields(visit));
+    var cartInstanceId = getRegisteredCartInstanceId();
+    if (cartInstanceId) payload.cart_instance_id = cartInstanceId;
     return send(payload).then(function (result) {
       visit.last_activity_at = Date.now();
       persistVisit(visit);
@@ -475,12 +588,17 @@
   function registrarEvento(eventName, options) {
     if (!analyticsConsentGranted()) return Promise.resolve({ skipped: true });
     var visit = getCurrentVisit();
-    if (eventName !== "page_view" && lastPageViewVisitId !== visit.visit_id) {
-      return recordSiteEvent("page_view", {}, visit).then(function () {
-        return recordSiteEvent(eventName, options || {}, visit);
-      });
-    }
-    return recordSiteEvent(eventName, options || {}, visit);
+    var cartSync = eventName === "add_to_cart" && pendingCartSnapshot
+      ? flushPendingCartSnapshot()
+      : Promise.resolve(null);
+    return cartSync.then(function () {
+      if (eventName !== "page_view" && lastPageViewVisitId !== visit.visit_id) {
+        return recordSiteEvent("page_view", {}, visit).then(function () {
+          return recordSiteEvent(eventName, options || {}, visit);
+        });
+      }
+      return recordSiteEvent(eventName, options || {}, visit);
+    });
   }
   function normalizeItems(items) {
     return (Array.isArray(items) ? items : []).slice(0, 80).map(function (item) {
@@ -496,6 +614,7 @@
       pendingTimer = null;
     }
     pendingCartSnapshot = null;
+    pendingCartInstanceId = null;
   }
 
   function flushPendingCartSnapshot() {
@@ -510,20 +629,42 @@
     if (!pendingCartSnapshot) return Promise.resolve({ skipped: true });
 
     var snapshot = pendingCartSnapshot;
+    var cartInstanceId = pendingCartInstanceId;
     pendingCartSnapshot = null;
-    return send({ action: "cart_snapshot", items: snapshot }).catch(function (error) {
+    pendingCartInstanceId = null;
+    return sendCartAction({ action: "cart_snapshot", items: snapshot }, snapshot, cartInstanceId).catch(function (error) {
       console.warn("Luxuriosa: não foi possível sincronizar o carrinho.", error);
       return { error: true };
     });
   }
 
   function registrarCarrinho(items) {
-    if (!analyticsConsentGranted()) {
-      clearPendingCartSnapshot();
+    var snapshot = normalizeItems(items);
+    if (pendingTimer !== null) {
+      clearTimeout(pendingTimer);
+      pendingTimer = null;
+    }
+    pendingCartSnapshot = null;
+    pendingCartInstanceId = null;
+
+    if (snapshot.length === 0) {
+      var previousId = readStoredCartInstanceId();
+      if (previousId) clearCartInstanceId(previousId);
+      if (!analyticsConsentGranted() || !previousId) return;
+      send({
+        action: "cart_snapshot",
+        cart_instance_id: previousId,
+        items: []
+      }).catch(function (error) {
+        console.warn("Luxuriosa: não foi possível encerrar a tentativa de carrinho.", error);
+      });
       return;
     }
-    if (pendingTimer !== null) clearTimeout(pendingTimer);
-    pendingCartSnapshot = normalizeItems(items);
+
+    var cartInstanceId = ensureCartInstanceId(snapshot);
+    if (!analyticsConsentGranted()) return;
+    pendingCartSnapshot = snapshot;
+    pendingCartInstanceId = cartInstanceId;
     pendingTimer = window.setTimeout(flushPendingCartSnapshot, 900);
   }
 
@@ -533,19 +674,24 @@
   function registrarEtapa(action, items, customer) {
     var explicitWhatsAppOptIn = action === "checkout_reviewed" && customer && customer.marketingWhatsappOptIn === true;
     if (!analyticsConsentGranted() && !explicitWhatsAppOptIn) return Promise.resolve({ skipped: true });
-    return send({
-      action: action, items: normalizeItems(items),
+    var normalizedItems = normalizeItems(items);
+    return sendCartAction({
+      action: action,
+      items: normalizedItems,
       customer: explicitWhatsAppOptIn ? customer : undefined
-    }).then(function (result) {
+    }, normalizedItems).then(function (result) {
       if (action === "checkout_started" || action === "checkout_reviewed") registrarEvento(action);
       return result;
     });
   }
   function registrarPedido(items, customer, shippingAmount) {
-    return send({
-      action: "whatsapp_opened", items: normalizeItems(items),
-      customer: customer, shipping_amount: shippingAmount
-    }).then(function (result) {
+    var normalizedItems = normalizeItems(items);
+    return sendCartAction({
+      action: "whatsapp_opened",
+      items: normalizedItems,
+      customer: customer,
+      shipping_amount: shippingAmount
+    }, normalizedItems).then(function (result) {
       registrarEvento("whatsapp_opened");
       return result;
     });
