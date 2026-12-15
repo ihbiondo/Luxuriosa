@@ -396,11 +396,11 @@ test("evento de adição aguarda o snapshot para não referenciar uma tentativa 
 });
 
 test("tentativa encerrada é substituída uma vez após conflito 409", async () => {
-  const rejectedIds = new Set();
+  let checkoutConflictReturned = false;
   const harness = createHarness({
     fetchResponse: ({ body }) => {
-      if (body.action === "checkout_started" && !rejectedIds.has(body.cart_instance_id)) {
-        rejectedIds.add(body.cart_instance_id);
+      if (body.action === "checkout_started" && !checkoutConflictReturned) {
+        checkoutConflictReturned = true;
         return {
           status: 409,
           body: { error: "Este carrinho já foi encerrado. Inicie uma nova tentativa de compra." }
