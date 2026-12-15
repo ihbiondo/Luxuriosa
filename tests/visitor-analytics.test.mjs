@@ -458,6 +458,6 @@ test("os quatro scripts compartilhados carregam o rastreador com consentimento",
   for (const controller of controllers) {
     const content = fs.readFileSync(controller, "utf8");
     assert.match(content, /data-luxuriosa-visitor-analytics/);
-    assert.match(content, /js\/inteligencia\.js\?v=20261123-visitor-session-v2/);
+    assert.match(content, /js\/inteligencia\.js\?v=20261215-cart-instance-v1/);
   }
 });
