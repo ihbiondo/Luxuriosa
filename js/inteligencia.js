@@ -252,6 +252,7 @@
 
       var replacementId = uuid();
       if (!persistCartInstanceId(replacementId)) throw error;
+      if (pendingCartInstanceId === cartInstanceId) pendingCartInstanceId = replacementId;
       return sendWithId(replacementId);
     });
   }
