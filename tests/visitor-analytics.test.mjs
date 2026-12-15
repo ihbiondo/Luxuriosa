@@ -70,6 +70,8 @@ function createHarness({
       callbacks.push(callback);
       windowListeners.set(name, callbacks);
     },
+    setTimeout: scheduleTimeout,
+    clearTimeout: clearScheduledTimeout,
     setInterval(callback, delay) {
       intervalCallback = callback;
       intervalDelay = delay;
