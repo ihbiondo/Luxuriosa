@@ -36,10 +36,13 @@ function createHarness({
   title = "Luxuriosa | Lingerie & Intimidade",
   analytics = true,
   localStorage = createStorage({ [CONSENT_KEY]: consent(analytics, now) }),
-  sessionStorage = createStorage()
+  sessionStorage = createStorage(),
+  fetchResponse = null
 } = {}) {
   let currentTime = now;
   const requests = [];
+  const timeouts = new Map();
+  let timeoutId = 0;
   const windowListeners = new Map();
   const documentListeners = new Map();
   let intervalCallback = null;
@@ -121,12 +124,33 @@ function createHarness({
 
   const fetch = async (urlValue, options = {}) => {
     const body = JSON.parse(options.body || "{}");
-    requests.push({ url: String(urlValue), body, options });
+    const request = { url: String(urlValue), body, options };
+    requests.push(request);
+    const customResponse = fetchResponse ? await fetchResponse(request) : null;
+    const status = customResponse && customResponse.status ? customResponse.status : 200;
+    const responseBody = customResponse && customResponse.body
+      ? customResponse.body
+      : {
+          ok: true,
+          cart_instance_id: body.cart_instance_id,
+          cart_cleared: body.action === "cart_snapshot" && Array.isArray(body.items) && body.items.length === 0
+        };
     return {
-      ok: true,
-      json: async () => ({ ok: true })
+      ok: status >= 200 && status < 300,
+      status,
+      json: async () => responseBody
     };
   };
+
+  function scheduleTimeout(callback) {
+    timeoutId += 1;
+    timeouts.set(timeoutId, callback);
+    return timeoutId;
+  }
+
+  function clearScheduledTimeout(id) {
+    timeouts.delete(id);
+  }
 
   vm.runInNewContext(source, {
     window,
@@ -139,8 +163,8 @@ function createHarness({
     URLSearchParams,
     Date: ControlledDate,
     console,
-    setTimeout,
-    clearTimeout
+    setTimeout: scheduleTimeout,
+    clearTimeout: clearScheduledTimeout
   }, { filename: "js/inteligencia.js" });
 
   return {
@@ -154,6 +178,14 @@ function createHarness({
     get intervalCallback() { return intervalCallback; },
     get intervalDelay() { return intervalDelay; },
     get clearedInterval() { return clearedInterval; },
+    async flushTimeouts() {
+      for (let i = 0; i < 5 && timeouts.size > 0; i += 1) {
+        const callbacks = [...timeouts.values()];
+        timeouts.clear();
+        callbacks.forEach(callback => callback());
+        await this.settle();
+      }
+    },
     async settle() {
       for (let i = 0; i < 5; i += 1) {
         await new Promise(resolve => setImmediate(resolve));
@@ -253,6 +285,137 @@ test("sem consentimento analítico não registra eventos nem inicia heartbeat", 
 
   assert.ok(harness.requests.some(request => request.body.event_name === "page_view"));
   assert.equal(typeof harness.intervalCallback, "function");
+});
+
+test("cada carrinho recebe um identificador próprio e eventos só o usam após a criação no backend", async () => {
+  const harness = createHarness();
+  const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
+  harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+
+  harness.window.LuxuriosaInteligencia.registrarCarrinho(items);
+  const cartInstanceId = harness.localStorage.getItem("luxuriosa_cart_instance_v1");
+  assert.match(cartInstanceId || "", /^[0-9a-f-]{36}$/i);
+
+  await harness.flushTimeouts();
+  const snapshot = harness.requests.find(request => request.body.action === "cart_snapshot");
+  assert.ok(snapshot, "O primeiro snapshot deve criar a tentativa individual no backend.");
+  assert.equal(snapshot.body.cart_instance_id, cartInstanceId);
+  assert.equal(
+    harness.localStorage.getItem("luxuriosa_cart_instance_registered_v1"),
+    cartInstanceId
+  );
+
+  await harness.window.LuxuriosaInteligencia.registrarEvento("add_to_cart", {
+    product_id: "31",
+    quantity: 1
+  });
+  await harness.settle();
+  const addToCart = harness.requests.find(request => request.body.event_name === "add_to_cart");
+  assert.ok(addToCart);
+  assert.equal(addToCart.body.cart_instance_id, cartInstanceId);
+
+  harness.intervalCallback();
+  await harness.settle();
+  const heartbeat = harness.requests.find(request => request.body.action === "visitor_heartbeat");
+  assert.ok(heartbeat);
+  assert.equal(heartbeat.body.cart_instance_id, cartInstanceId);
+});
+
+test("limpar o carrinho encerra a tentativa e o próximo carrinho recebe outro identificador", async () => {
+  const harness = createHarness();
+  const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
+  harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+  harness.window.LuxuriosaInteligencia.registrarCarrinho(items);
+  const firstId = harness.localStorage.getItem("luxuriosa_cart_instance_v1");
+  await harness.flushTimeouts();
+
+  harness.localStorage.setItem("luxuriosa_carrinho", "[]");
+  harness.window.LuxuriosaInteligencia.registrarCarrinho([]);
+  assert.equal(harness.localStorage.getItem("luxuriosa_cart_instance_v1"), null);
+  await harness.settle();
+
+  const clearRequest = harness.requests.find(request =>
+    request.body.action === "cart_snapshot" && request.body.items.length === 0
+  );
+  assert.ok(clearRequest);
+  assert.equal(clearRequest.body.cart_instance_id, firstId);
+
+  const nextItems = [{ id: "44", nome: "Outro produto", quantidade: 1, preco: 19.9 }];
+  harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(nextItems));
+  harness.window.LuxuriosaInteligencia.registrarCarrinho(nextItems);
+  const secondId = harness.localStorage.getItem("luxuriosa_cart_instance_v1");
+  assert.match(secondId || "", /^[0-9a-f-]{36}$/i);
+  assert.notEqual(secondId, firstId);
+  await harness.flushTimeouts();
+  const snapshots = harness.requests.filter(request => request.body.action === "cart_snapshot");
+  assert.equal(snapshots.at(-1).body.cart_instance_id, secondId);
+});
+
+test("evento de adição aguarda o snapshot para não referenciar uma tentativa ainda inexistente", async () => {
+  const harness = createHarness();
+  const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
+  harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+  harness.window.LuxuriosaInteligencia.registrarCarrinho(items);
+
+  await harness.window.LuxuriosaInteligencia.registrarEvento("add_to_cart", {
+    product_id: "31",
+    quantity: 1
+  });
+  await harness.settle();
+
+  const snapshotIndex = harness.requests.findIndex(request => request.body.action === "cart_snapshot");
+  const eventIndex = harness.requests.findIndex(request => request.body.event_name === "add_to_cart");
+  assert.ok(snapshotIndex >= 0);
+  assert.ok(eventIndex > snapshotIndex, "O snapshot precisa criar a linha antes do evento com chave estrangeira.");
+  assert.equal(
+    harness.requests[eventIndex].body.cart_instance_id,
+    harness.requests[snapshotIndex].body.cart_instance_id
+  );
+});
+
+test("tentativa encerrada é substituída uma vez após conflito 409", async () => {
+  const rejectedIds = new Set();
+  const harness = createHarness({
+    fetchResponse: ({ body }) => {
+      if (body.action === "checkout_started" && !rejectedIds.has(body.cart_instance_id)) {
+        rejectedIds.add(body.cart_instance_id);
+        return {
+          status: 409,
+          body: { error: "Este carrinho já foi encerrado. Inicie uma nova tentativa de compra." }
+        };
+      }
+      return null;
+    }
+  });
+  const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
+  harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+  harness.window.LuxuriosaInteligencia.registrarCarrinho(items);
+  const originalId = harness.localStorage.getItem("luxuriosa_cart_instance_v1");
+  await harness.flushTimeouts();
+
+  const result = await harness.window.LuxuriosaInteligencia.registrarEtapa("checkout_started", items);
+  assert.equal(result.ok, true);
+  const checkoutRequests = harness.requests.filter(request => request.body.action === "checkout_started");
+  assert.equal(checkoutRequests.length, 2);
+  assert.equal(checkoutRequests[0].body.cart_instance_id, originalId);
+  assert.notEqual(checkoutRequests[1].body.cart_instance_id, originalId);
+  assert.equal(
+    harness.localStorage.getItem("luxuriosa_cart_instance_v1"),
+    checkoutRequests[1].body.cart_instance_id
+  );
+});
+
+test("sem consentimento analítico mantém o identificador operacional, mas não envia eventos", async () => {
+  const harness = createHarness({ analytics: false });
+  const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
+  harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+  harness.window.LuxuriosaInteligencia.registrarCarrinho(items);
+  assert.match(
+    harness.localStorage.getItem("luxuriosa_cart_instance_v1") || "",
+    /^[0-9a-f-]{36}$/i
+  );
+  await harness.flushTimeouts();
+  assert.equal(harness.requests.length, 0);
 });
 
 test("Educação e Experiências registram apenas a seção, sem artigo ou resultado específico", async () => {
