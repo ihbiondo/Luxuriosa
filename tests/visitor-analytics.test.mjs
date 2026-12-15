@@ -323,6 +323,26 @@ test("cada carrinho recebe um identificador próprio e eventos só o usam após 
   assert.equal(heartbeat.body.cart_instance_id, cartInstanceId);
 });
 
+test("a identidade da tentativa permanece compartilhada entre páginas e abas", async () => {
+  const firstPage = createHarness();
+  const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
+  firstPage.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
+  firstPage.window.LuxuriosaInteligencia.registrarCarrinho(items);
+  const cartInstanceId = firstPage.localStorage.getItem("luxuriosa_cart_instance_v1");
+  await firstPage.flushTimeouts();
+
+  const secondPage = createHarness({
+    url: "https://luxuriosa.com.br/loja.html",
+    referrer: "https://luxuriosa.com.br/",
+    localStorage: firstPage.localStorage
+  });
+  await secondPage.settle();
+  const pageView = secondPage.requests.find(request => request.body.event_name === "page_view");
+  assert.ok(pageView);
+  assert.equal(pageView.body.cart_instance_id, cartInstanceId);
+  assert.equal(secondPage.localStorage.getItem("luxuriosa_cart_instance_v1"), cartInstanceId);
+});
+
 test("limpar o carrinho encerra a tentativa e o próximo carrinho recebe outro identificador", async () => {
   const harness = createHarness();
   const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
@@ -407,17 +427,28 @@ test("tentativa encerrada é substituída uma vez após conflito 409", async () 
   );
 });
 
-test("sem consentimento analítico mantém o identificador operacional, mas não envia eventos", async () => {
+test("sem consentimento analítico preserva o vínculo operacional do pedido sem enviar analytics", async () => {
   const harness = createHarness({ analytics: false });
   const items = [{ id: "31", nome: "Produto de teste", quantidade: 1, preco: 29.9 }];
   harness.localStorage.setItem("luxuriosa_carrinho", JSON.stringify(items));
   harness.window.LuxuriosaInteligencia.registrarCarrinho(items);
-  assert.match(
-    harness.localStorage.getItem("luxuriosa_cart_instance_v1") || "",
-    /^[0-9a-f-]{36}$/i
-  );
+  const cartInstanceId = harness.localStorage.getItem("luxuriosa_cart_instance_v1");
+  assert.match(cartInstanceId || "", /^[0-9a-f-]{36}$/i);
   await harness.flushTimeouts();
   assert.equal(harness.requests.length, 0);
+
+  await harness.window.LuxuriosaInteligencia.registrarPedido(items, {
+    name: "Cliente de teste",
+    phone: "14999999999",
+    fulfillmentType: "pickup",
+    pickupRequestedAt: "2026-12-20T14:00:00.000Z"
+  });
+  await harness.settle();
+  const orderRequest = harness.requests.find(request => request.body.action === "whatsapp_opened");
+  assert.ok(orderRequest);
+  assert.equal(orderRequest.body.cart_instance_id, cartInstanceId);
+  assert.equal(orderRequest.body.analytics_consent, false);
+  assert.equal(harness.requests.some(request => request.body.action === "site_event"), false);
 });
 
 test("Educação e Experiências registram apenas a seção, sem artigo ou resultado específico", async () => {
