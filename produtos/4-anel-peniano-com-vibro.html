@@ -28,28 +28,33 @@
   
   <link rel="stylesheet" href="../css/produto.css?v=20261210-price-cart-row-v4">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Anel Peniano com Vibro",
-    "description": "Anel Peniano com Vibro O Anel Peniano com Vibro, da Mega Import, é um acessório íntimo que combina o formato de anel com um recurso vibratório para acrescentar estímulo durante os momentos a dois. Seu formato compacto é uma alternativa para quem deseja conhecer acessórios dessa categoria. Antes de usar, confira na embalagem as informações sobre material, funcionamento, alimentação e tempo recomendado de uso. Siga as instruções do fabricante e interrompa o uso se houver dor, dormência ou desconforto.",
-    "image": "https://luxuriosa.com.br/img/produtos/novas/luxuriosa-anel-peniano-com-vibro.jpg",
-    "sku": "LX-4",
-    "category": "Anéis penianos",
-    "brand": {
-      "@type": "Brand",
-      "name": "Mega Import"
-    },
-    "offers": {
-      "@type": "Offer",
-      "url": "https://luxuriosa.com.br/produtos/4-anel-peniano-com-vibro.html",
-      "priceCurrency": "BRL",
-      "price": "9.90",
-      "availability": "https://schema.org/InStock",
-      "itemCondition": "https://schema.org/NewCondition",
-      "hasMerchantReturnPolicy": {"@id":"https://luxuriosa.com.br/#return-policy"}
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Anel Peniano com Vibro",
+  "description": "Anel Peniano com Vibro O Anel Peniano com Vibro, da Mega Import, é um acessório íntimo que combina o formato de anel com um recurso vibratório para acrescentar estímulo durante os momentos a dois. Seu formato compacto é uma alternativa para quem deseja conhecer acessórios dessa categoria. Antes de usar, confira na embalagem as informações sobre material, funcionamento, alimentação e tempo recomendado de uso. Siga as instruções do fabricante e interrompa o uso se houver dor, dormência ou desconforto.",
+  "image": [
+    "https://luxuriosa.com.br/img/produtos/novas/luxuriosa-anel-peniano-com-vibro.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/anel-com-vibro-transparente.jpg"
+  ],
+  "sku": "LX-4",
+  "category": "Anéis penianos",
+  "brand": {
+    "@type": "Brand",
+    "name": "Mega Import"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://luxuriosa.com.br/produtos/4-anel-peniano-com-vibro.html",
+    "priceCurrency": "BRL",
+    "price": "9.90",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "hasMerchantReturnPolicy": {
+      "@id": "https://luxuriosa.com.br/#return-policy"
     }
   }
+}
   </script>
   <script type="application/ld+json">
   {
@@ -113,6 +118,9 @@
         <div class="product-detail-image">
           <img src="../img/produtos/novas/luxuriosa-anel-peniano-com-vibro.jpg" alt="Anel Peniano com Vibro" width="720" height="720" fetchpriority="high" decoding="async">
         </div>
+        <div class="product-image-gallery" aria-label="Galeria de imagens de Anel Peniano com Vibro" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/anel-com-vibro-transparente.jpg" aria-label="Ver imagem 2 de Anel Peniano com Vibro" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/anel-com-vibro-transparente.jpg" alt="Anel Peniano com Vibro — imagem 2" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+        </div>
         <div class="product-detail-copy">
           <div class="kicker">Luxuriosa • Sexshop em Bauru</div>
           <span class="tag">Anéis penianos</span>
@@ -163,5 +171,6 @@
 <script src="../js/inteligencia.js?v=20261215-cart-instance-v1"></script>
 <script src="../js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 <script src="../js/app.js?v=20261203-menu-account-v4"></script>
+<script>(function(){var principal=document.querySelector('.product-detail-image img');document.querySelectorAll('.product-gallery-thumb').forEach(function(botao){botao.addEventListener('click',function(){var imagem=botao.getAttribute('data-image-src');if(principal&&imagem){principal.src=imagem;principal.alt=botao.querySelector('img').alt;}});});})();</script>
 </body>
 </html>
