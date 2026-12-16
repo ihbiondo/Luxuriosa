@@ -282,6 +282,11 @@
     imagemPrincipal.decoding = "async";
 
     if (!permitirGaleria) {
+      /* Ajuste pontual do enquadramento na vitrine: estes três itens
+         estavam ocupando visualmente espaço demais no card. */
+      if ([62, 63, 68].indexOf(Number(produto.id)) !== -1) {
+        imagemPrincipal.style.transform = "scale(.8)";
+      }
       imagemPrincipal.style.width = "100%";
       imagemPrincipal.style.maxWidth = "100%";
       imagemPrincipal.style.height = "100%";
