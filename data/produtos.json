@@ -1042,7 +1042,11 @@
       "tamanhos": "U",
       "cor": "Preto",
       "exigirControleEstoque": true,
-      "pagina": "produtos/48-cinta-de-couro-ajustavel-para-penis-com-ventosa.html"
+      "pagina": "produtos/48-cinta-de-couro-ajustavel-para-penis-com-ventosa.html",
+      "imagem": "img/produtos/novas/cinta-de-couro-ajustavel.jpg",
+      "imagens": [
+        "img/produtos/novas/cinta-de-couro-ajustavel.jpg"
+      ]
     },
     {
       "id": 49,
@@ -1062,7 +1066,12 @@
       "tamanhos": "U",
       "cor": "Rosa",
       "exigirControleEstoque": true,
-      "pagina": "produtos/49-kit-sado-erotico-bondage-7-itens-rosa.html"
+      "pagina": "produtos/49-kit-sado-erotico-bondage-7-itens-rosa.html",
+      "imagem": "img/produtos/novas/kit-sado-7-itens-1.png",
+      "imagens": [
+        "img/produtos/novas/kit-sado-7-itens-1.png",
+        "img/produtos/novas/kit-sado-7-itens-2.png"
+      ]
     },
     {
       "id": 50,
@@ -1082,7 +1091,12 @@
       "tamanhos": "25 g",
       "cor": "Morango",
       "exigirControleEstoque": true,
-      "pagina": "produtos/50-gel-deslizante-beijavel-morango-25g.html"
+      "pagina": "produtos/50-gel-deslizante-beijavel-morango-25g.html",
+      "imagem": "img/produtos/novas/gel-comestível-morango-25g-1.jpg",
+      "imagens": [
+        "img/produtos/novas/gel-comestível-morango-25g-1.jpg",
+        "img/produtos/novas/gel-comestível-morango-25g-2.jpg"
+      ]
     },
     {
       "id": 51,
@@ -1102,7 +1116,13 @@
       "tamanhos": "18 ml",
       "cor": "Padrão",
       "exigirControleEstoque": true,
-      "pagina": "produtos/51-gel-dessensibilizante-nocucedim-18ml.html"
+      "pagina": "produtos/51-gel-dessensibilizante-nocucedim-18ml.html",
+      "imagem": "img/produtos/novas/gel-dessenbilizante-nocucedim-18ml-1.jpg",
+      "imagens": [
+        "img/produtos/novas/gel-dessenbilizante-nocucedim-18ml-1.jpg",
+        "img/produtos/novas/gel-dessenbilizante-nocucedim-18ml-2.jpg",
+        "img/produtos/novas/gel-dessenbilizante-nocucedim-18ml-3.jpg"
+      ]
     },
     {
       "id": 52,
@@ -1122,7 +1142,12 @@
       "tamanhos": "5 g",
       "cor": "Menta",
       "exigirControleEstoque": true,
-      "pagina": "produtos/52-sache-lubrificante-intimo-menta-5g.html"
+      "pagina": "produtos/52-sache-lubrificante-intimo-menta-5g.html",
+      "imagem": "img/produtos/novas/Lubrificante-sache-menta-1.jpg",
+      "imagens": [
+        "img/produtos/novas/Lubrificante-sache-menta-1.jpg",
+        "img/produtos/novas/Lubrificante-sache-menta-2.jpg"
+      ]
     },
     {
       "id": 53,
@@ -1142,7 +1167,12 @@
       "tamanhos": "5 g",
       "cor": "Tradicional",
       "exigirControleEstoque": true,
-      "pagina": "produtos/53-sache-lubrificante-intimo-tradicional-5g.html"
+      "pagina": "produtos/53-sache-lubrificante-intimo-tradicional-5g.html",
+      "imagem": "img/produtos/novas/Lubrificante-sache-tradicional-1.jpg",
+      "imagens": [
+        "img/produtos/novas/Lubrificante-sache-tradicional-1.jpg",
+        "img/produtos/novas/Lubrificante-sache-tradicional-2.jpg"
+      ]
     },
     {
       "id": 54,
@@ -1163,7 +1193,12 @@
       "cor": "Amarelo",
       "opcao": "Riqueza",
       "exigirControleEstoque": true,
-      "pagina": "produtos/54-calcinha-calecon-rendada-riqueza.html"
+      "pagina": "produtos/54-calcinha-calecon-rendada-riqueza.html",
+      "imagem": "img/produtos/novas/calcinha-caleçon-rendada-gg-1.jpg",
+      "imagens": [
+        "img/produtos/novas/calcinha-caleçon-rendada-gg-1.jpg",
+        "img/produtos/novas/calcinha-caleçon-rendada-gg-2.jpg"
+      ]
     },
     {
       "id": 55,
@@ -1184,7 +1219,13 @@
       "cor": "Vermelho",
       "opcao": "Tarada",
       "exigirControleEstoque": true,
-      "pagina": "produtos/55-calcinha-fio-dental-plus-size-com-strass-tarada.html"
+      "pagina": "produtos/55-calcinha-fio-dental-plus-size-com-strass-tarada.html",
+      "imagem": "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-1.jpg",
+      "imagens": [
+        "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-1.jpg",
+        "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-2.jpg",
+        "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-3.jpg"
+      ]
     },
     {
       "id": 56,
@@ -1204,7 +1245,13 @@
       "tamanhos": "G",
       "cor": "Sensuale",
       "exigirControleEstoque": true,
-      "pagina": "produtos/56-conjunto-sensual-cropped-rendado-com-bojo-sensuale-g.html"
+      "pagina": "produtos/56-conjunto-sensual-cropped-rendado-com-bojo-sensuale-g.html",
+      "imagem": "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-1.jpg",
+      "imagens": [
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-1.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-2.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-3.jpg"
+      ]
     },
     {
       "id": 57,
@@ -1224,7 +1271,13 @@
       "tamanhos": "M",
       "cor": "Branco",
       "exigirControleEstoque": true,
-      "pagina": "produtos/57-conjunto-sensual-cropped-rendado-com-bojo-branco-m.html"
+      "pagina": "produtos/57-conjunto-sensual-cropped-rendado-com-bojo-branco-m.html",
+      "imagem": "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-1.jpg",
+      "imagens": [
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-1.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-2.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-3.jpg"
+      ]
     },
     {
       "id": 58,
@@ -1244,7 +1297,13 @@
       "tamanhos": "G",
       "cor": "Branco",
       "exigirControleEstoque": true,
-      "pagina": "produtos/58-conjunto-sensual-cropped-rendado-com-bojo-branco-g.html"
+      "pagina": "produtos/58-conjunto-sensual-cropped-rendado-com-bojo-branco-g.html",
+      "imagem": "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-1.jpg",
+      "imagens": [
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-1.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-2.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-branco-M-e-G-3.jpg"
+      ]
     },
     {
       "id": 59,
@@ -1264,7 +1323,13 @@
       "tamanhos": "M",
       "cor": "Sensuale",
       "exigirControleEstoque": true,
-      "pagina": "produtos/59-conjunto-sensual-cropped-rendado-com-bojo-sensuale-m.html"
+      "pagina": "produtos/59-conjunto-sensual-cropped-rendado-com-bojo-sensuale-m.html",
+      "imagem": "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-1.jpg",
+      "imagens": [
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-1.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-2.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-bojo-vinho-M-e-G-3.jpg"
+      ]
     },
     {
       "id": 60,
@@ -1284,7 +1349,13 @@
       "tamanhos": "GG",
       "cor": "Vermelho",
       "exigirControleEstoque": true,
-      "pagina": "produtos/60-conjunto-sensual-cropped-rendado-com-persex-vermelho.html"
+      "pagina": "produtos/60-conjunto-sensual-cropped-rendado-com-persex-vermelho.html",
+      "imagem": "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-persex-vermelho-GG-1.jpg",
+      "imagens": [
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-persex-vermelho-GG-1.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-persex-vermelho-GG-2.jpg",
+        "img/produtos/novas/lingerie-conjunto-cropped-rendado-com-persex-vermelho-GG-3.jpg"
+      ]
     },
     {
       "id": 61,
@@ -1304,7 +1375,13 @@
       "tamanhos": "GG",
       "cor": "Branco",
       "exigirControleEstoque": true,
-      "pagina": "produtos/61-conjunto-top-rendado-com-persex-branco.html"
+      "pagina": "produtos/61-conjunto-top-rendado-com-persex-branco.html",
+      "imagem": "img/produtos/novas/lingerie-conjunto-sensual-rendado-com-persex-branco-M-e-G-1.jpg",
+      "imagens": [
+        "img/produtos/novas/lingerie-conjunto-sensual-rendado-com-persex-branco-M-e-G-1.jpg",
+        "img/produtos/novas/lingerie-conjunto-sensual-rendado-com-persex-branco-M-e-G-2.jpg",
+        "img/produtos/novas/lingerie-conjunto-sensual-rendado-com-persex-branco-M-e-G-3.jpg"
+      ]
     },
     {
       "id": 62,
@@ -1324,7 +1401,14 @@
       "tamanhos": "G (9 × 4 cm)",
       "cor": "Pink",
       "exigirControleEstoque": true,
-      "pagina": "produtos/62-plug-anal-coracao-em-aco-g-pink.html"
+      "pagina": "produtos/62-plug-anal-coracao-em-aco-g-pink.html",
+      "imagem": "img/produtos/novas/plug-g-coração-pink-1.jpg",
+      "imagens": [
+        "img/produtos/novas/plug-g-coração-pink-1.jpg",
+        "img/produtos/novas/plug-g-coração-pink-2.jpg",
+        "img/produtos/novas/plug-g-coração-pink-3.jpg",
+        "img/produtos/novas/plug-g-coração-pink-4.jpg"
+      ]
     },
     {
       "id": 63,
@@ -1344,7 +1428,14 @@
       "tamanhos": "G (9 × 4 cm)",
       "cor": "Vermelho",
       "exigirControleEstoque": true,
-      "pagina": "produtos/63-plug-anal-coracao-em-aco-g-vermelho.html"
+      "pagina": "produtos/63-plug-anal-coracao-em-aco-g-vermelho.html",
+      "imagem": "img/produtos/novas/plug-g-coração-vermelho-1.jpg",
+      "imagens": [
+        "img/produtos/novas/plug-g-coração-vermelho-1.jpg",
+        "img/produtos/novas/plug-g-coração-vermelho-2.jpg",
+        "img/produtos/novas/plug-g-coração-vermelho-3.jpg",
+        "img/produtos/novas/plug-g-coração-vermelho-4.jpg"
+      ]
     },
     {
       "id": 64,
@@ -1364,7 +1455,13 @@
       "tamanhos": "P",
       "cor": "Rosa",
       "exigirControleEstoque": true,
-      "pagina": "produtos/64-plug-anal-em-aco-brilhante-p-rosa.html"
+      "pagina": "produtos/64-plug-anal-em-aco-brilhante-p-rosa.html",
+      "imagem": "img/produtos/novas/plug-p-rosa-1.jpg",
+      "imagens": [
+        "img/produtos/novas/plug-p-rosa-1.jpg",
+        "img/produtos/novas/plug-p-rosa-2.jpg",
+        "img/produtos/novas/plug-p-rosa-3.jpg"
+      ]
     },
     {
       "id": 65,
