@@ -3803,3 +3803,46 @@ body.customer-open { overflow: hidden; }
 .shop-page #grid.products .product-img.product-img--reduced-zoom .badges {
   z-index: 2;
 }
+
+
+/* CATÁLOGO — ETIQUETA DE NOVIDADE PEQUENA COM BRILHO SUAVE */
+.shop-page #grid.products .badges .badge.badge-new-arrival {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border: 1px solid rgba(212, 175, 124, .9);
+  border-radius: 999px;
+  background: rgba(11, 11, 11, .9);
+  color: #f7d7d9;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  box-shadow: 0 0 7px rgba(212, 175, 124, .24);
+  animation: luxuriosa-novidade-glow 2.4s ease-in-out infinite;
+}
+
+.shop-page #grid.products .badges .badge.badge-new-arrival::before {
+  content: "✦";
+  color: #d4af7c;
+  font-size: 9px;
+}
+
+@keyframes luxuriosa-novidade-glow {
+  0%, 100% {
+    border-color: rgba(212, 175, 124, .65);
+    box-shadow: 0 0 5px rgba(212, 175, 124, .16);
+  }
+  50% {
+    border-color: rgba(247, 215, 217, .95);
+    box-shadow: 0 0 4px 1px rgba(212, 175, 124, .42), 0 0 11px rgba(139, 30, 63, .38);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-page #grid.products .badges .badge.badge-new-arrival {
+    animation: none;
+  }
+}
