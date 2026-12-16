@@ -3772,3 +3772,34 @@ body.customer-open { overflow: hidden; }
     justify-content: center !important;
   }
 }
+
+
+/* CATÁLOGO — FOTOS VERTICAIS SEM CORTE (PLUGS G E PONTO G) */
+.shop-page #grid.products .product-img.product-img--reduced-zoom {
+  isolation: isolate;
+  background-color: var(--surface2);
+}
+.shop-page #grid.products .product-img.product-img--reduced-zoom::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  z-index: 0;
+  background-image: var(--product-img-backdrop);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(12px);
+  opacity: .38;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+.shop-page #grid.products .product-img.product-img--reduced-zoom > .product-card-main-image {
+  position: relative;
+  z-index: 1;
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 4%;
+}
+.shop-page #grid.products .product-img.product-img--reduced-zoom .badges {
+  z-index: 2;
+}
