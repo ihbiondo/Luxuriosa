@@ -282,9 +282,9 @@
     imagemPrincipal.decoding = "async";
 
     if (!permitirGaleria) {
-      /* Estes produtos têm fotos verticais: mostrar a imagem inteira
-         sem alterar o quadro quadrado do card do catálogo. */
-      var fotoVerticalSemCorte = [62, 63, 68].indexOf(Number(produto.id)) !== -1;
+      /* Estes produtos têm fotos verticais ou muito aproximadas:
+         mostrar a imagem inteira sem alterar o quadro quadrado do catálogo. */
+      var fotoVerticalSemCorte = [50, 62, 63, 64, 65, 66, 67, 68].indexOf(Number(produto.id)) !== -1;
       if (fotoVerticalSemCorte) {
         container.classList.add("product-img--reduced-zoom");
         container.style.setProperty(
@@ -784,6 +784,7 @@
   function criarBadges(produto, imagemContainer) {
     var badges = criarElemento("div", "badges");
     var estadoDisponibilidade = obterEstadoDisponibilidade(produto);
+    var pertenceAoLoteDeNovidades = Number(produto.id) >= 48 && Number(produto.id) <= 68;
 
     if (estadoDisponibilidade === "esgotado") {
       badges.appendChild(criarElemento("span", "badge sold", "Esgotado"));
@@ -791,8 +792,14 @@
       badges.appendChild(criarElemento("span", "badge pre-sale", "Pré-venda"));
     } else if (estadoDisponibilidade === "sob-consulta") {
       badges.appendChild(criarElemento("span", "badge inquiry", "Sob consulta"));
-    } else if (produto.novo) {
+    } else if (produto.novo && !pertenceAoLoteDeNovidades) {
       badges.appendChild(criarElemento("span", "badge", "Novo"));
+    }
+
+    /* O lote recém-cadastrado mantém a etiqueta de novidade mesmo
+       quando também precisa exibir um status de disponibilidade. */
+    if (pertenceAoLoteDeNovidades) {
+      badges.appendChild(criarElemento("span", "badge badge-new-arrival", "Novidade"));
     }
 
     if (estadoDisponibilidade === "disponivel" && produtoEmOferta(produto)) {
