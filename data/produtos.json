@@ -78,7 +78,11 @@
       "maisVendido": false,
       "tipoProduto": "Anéis penianos",
       "pagina": "produtos/4-anel-peniano-com-vibro.html",
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "imagens": [
+        "img/produtos/novas/luxuriosa-anel-peniano-com-vibro.jpg",
+        "img/produtos/novas/anel-com-vibro-transparente.jpg"
+      ]
     },
     {
       "id": 5,
@@ -1380,7 +1384,14 @@
       "tamanhos": "U",
       "cor": "Rosa",
       "exigirControleEstoque": true,
-      "pagina": "produtos/65-rosa-estimuladora-clitoris-pulsacao.html"
+      "pagina": "produtos/65-rosa-estimuladora-clitoris-pulsacao.html",
+      "imagem": "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-1.png",
+      "imagens": [
+        "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-1.png",
+        "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-2.jpg",
+        "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-3.png",
+        "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-4.jpg"
+      ]
     },
     {
       "id": 66,
@@ -1400,7 +1411,13 @@
       "tamanhos": "U",
       "cor": "Roxo",
       "exigirControleEstoque": true,
-      "pagina": "produtos/66-vibrador-baleia-por-app-roxo.html"
+      "pagina": "produtos/66-vibrador-baleia-por-app-roxo.html",
+      "imagem": "img/produtos/novas/vibrador-baleia-controle-por-app-roxo-1.jpg",
+      "imagens": [
+        "img/produtos/novas/vibrador-baleia-controle-por-app-roxo-1.jpg",
+        "img/produtos/novas/vibrador-baleia-controle-por-app-1.png",
+        "img/produtos/novas/vibrador-baleia-controle-por-app-6.png"
+      ]
     },
     {
       "id": 67,
@@ -1420,7 +1437,14 @@
       "tamanhos": "U",
       "cor": "Rosa",
       "exigirControleEstoque": true,
-      "pagina": "produtos/67-vibrador-baleia-por-app-rosa.html"
+      "pagina": "produtos/67-vibrador-baleia-por-app-rosa.html",
+      "imagem": "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-1.jpg",
+      "imagens": [
+        "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-1.jpg",
+        "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-2.jpg",
+        "img/produtos/novas/vibrador-baleia-controle-por-app-1.png",
+        "img/produtos/novas/vibrador-baleia-controle-por-app-6.png"
+      ]
     },
     {
       "id": 68,
@@ -1440,7 +1464,13 @@
       "tamanhos": "U",
       "cor": "Pink",
       "exigirControleEstoque": true,
-      "pagina": "produtos/68-vibrador-ponto-g-duplo-motor-pink.html"
+      "pagina": "produtos/68-vibrador-ponto-g-duplo-motor-pink.html",
+      "imagem": "img/produtos/novas/vibrador-ponto-g-duplo-motor-1.jpg",
+      "imagens": [
+        "img/produtos/novas/vibrador-ponto-g-duplo-motor-1.jpg",
+        "img/produtos/novas/vibrador-ponto-g-duplo-motor-2.jpg",
+        "img/produtos/novas/vibrador-ponto-g-duplo-motor-3.png"
+      ]
     }
   ]
 }
