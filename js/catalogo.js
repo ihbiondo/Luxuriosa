@@ -282,11 +282,17 @@
     imagemPrincipal.decoding = "async";
 
     if (!permitirGaleria) {
-      /* Ajuste pontual do enquadramento na vitrine: estes três itens
-         estavam ocupando visualmente espaço demais no card. */
-      if ([62, 63, 68].indexOf(Number(produto.id)) !== -1) {
-        imagemPrincipal.style.transform = "scale(.8)";
+      /* Estes produtos têm fotos verticais: mostrar a imagem inteira
+         sem alterar o quadro quadrado do card do catálogo. */
+      var fotoVerticalSemCorte = [62, 63, 68].indexOf(Number(produto.id)) !== -1;
+      if (fotoVerticalSemCorte) {
+        container.classList.add("product-img--reduced-zoom");
+        container.style.setProperty(
+          "--product-img-backdrop",
+          'url("' + imagemPrincipal.src + '")'
+        );
       }
+
       imagemPrincipal.style.width = "100%";
       imagemPrincipal.style.maxWidth = "100%";
       imagemPrincipal.style.height = "100%";
@@ -294,7 +300,8 @@
        * Lingeries 41–44 usam fotos fechadas no quadril/traseiro:
        * mantêm o enquadramento em zoom. Nas demais lingeries,
        * a imagem inteira deve aparecer, sem cortes ou distorção.
-       * As outras categorias preservam o preenchimento original.
+       * Os três itens verticais também exibem a foto inteira,
+       * sobre um fundo preenchido pela própria imagem suavizada.
        */
       var produtoEhLingerie = produto.categoria === "Lingerie" ||
         produto.tipoProduto === "Lingerie";
@@ -302,7 +309,9 @@
         [41, 42, 43, 44].indexOf(Number(produto.id)) !== -1;
 
       imagemPrincipal.style.objectFit =
-        produtoEhLingerie && !lingerieComFotoFechada ? "contain" : "cover";
+        fotoVerticalSemCorte || (produtoEhLingerie && !lingerieComFotoFechada)
+          ? "contain"
+          : "cover";
       imagemPrincipal.style.objectPosition = "center center";
       container.appendChild(imagemPrincipal);
       imagemPrincipal.onerror = function () {
