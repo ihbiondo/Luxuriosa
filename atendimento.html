@@ -94,7 +94,28 @@
     .contact-delivery-arrow{color:var(--gold);font-size:24px}
     @media(max-width:760px){.contact-hero{padding:32px 0 40px}.contact-section{padding:42px 0 54px}.contact-channel-grid{grid-template-columns:1fr;gap:12px}.contact-channel{min-height:0;padding:20px}.contact-channel-icon{margin-bottom:16px}.contact-channel-action{padding-top:16px}.contact-reassurance{align-items:flex-start;padding:18px}.contact-delivery-link{padding:17px}}
     @media(prefers-reduced-motion:reduce){.contact-channel,.contact-delivery-link{transition:none}.contact-channel:hover{transform:none}}
-</style>
+
+    .how-buy-section{padding:58px 0 66px;background:linear-gradient(180deg,#130b0f 0%,#0b0b0b 100%);border-top:1px solid rgba(212,175,124,.12)}
+    .how-buy-section .container{max-width:1080px}
+    .how-buy-heading{max-width:700px;margin-bottom:26px}
+    .how-buy-heading h2{margin:8px 0 10px;color:var(--blush);font-family:var(--serif);font-size:clamp(29px,3.6vw,40px);font-weight:400}
+    .how-buy-heading p{color:var(--muted);font-size:13px;line-height:1.75}
+    .how-buy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+    .how-buy-card{min-height:205px;padding:20px 18px;border:1px solid rgba(212,175,124,.22);border-radius:16px;background:linear-gradient(155deg,rgba(48,22,31,.68),rgba(17,12,14,.96))}
+    .how-buy-number{display:grid;width:38px;height:38px;place-items:center;margin-bottom:17px;border:1px solid rgba(212,175,124,.45);border-radius:12px;color:var(--gold);font-family:var(--serif);font-size:17px}
+    .how-buy-card h3{margin:0 0 8px;color:var(--blush);font-family:var(--serif);font-size:20px;font-weight:400}
+    .how-buy-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+    .how-buy-note{margin-top:18px;padding:17px 20px;border-left:2px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(212,175,124,.07);color:#ead9c5;font-size:12px;line-height:1.7}
+    .how-buy-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+    .how-buy-faq details{padding:15px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+    .how-buy-faq summary{color:var(--blush);font-size:12px;font-weight:600;line-height:1.5;cursor:pointer}
+    .how-buy-faq p{margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+    .how-buy-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+    .how-buy-cta a{color:var(--gold);font-size:12px;font-weight:600;text-underline-offset:4px}
+    @media(max-width:760px){.how-buy-section{padding:42px 0 50px}.how-buy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.how-buy-card{min-height:0;padding:17px 15px}.how-buy-faq{grid-template-columns:1fr;gap:9px}}
+    @media(max-width:390px){.how-buy-grid{grid-template-columns:1fr}.how-buy-card{display:grid;grid-template-columns:38px 1fr;column-gap:13px}.how-buy-number{grid-row:span 2;margin:0}.how-buy-card h3{align-self:end}.how-buy-card p{grid-column:2}}
+
+  </style>
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -183,6 +204,27 @@
             <span class="contact-channel-action">Página Luxuriosa <span aria-hidden="true">↗</span></span>
           </a>
         </div>
+
+        <section class="how-buy-section" id="como-comprar" aria-labelledby="howBuyTitle">
+          <div class="how-buy-heading">
+            <span class="kicker">Simples do começo ao fim</span>
+            <h2 id="howBuyTitle">Como funciona sua compra</h2>
+            <p>Você escolhe no seu tempo. A gente acompanha cada etapa para que tudo seja claro, confortável e discreto.</p>
+          </div>
+          <div class="how-buy-grid">
+            <article class="how-buy-card"><span class="how-buy-number" aria-hidden="true">01</span><h3>Escolha</h3><p>Explore o catálogo, conheça os detalhes e adicione ao carrinho os produtos que desejar.</p></article>
+            <article class="how-buy-card"><span class="how-buy-number" aria-hidden="true">02</span><h3>Revise</h3><p>Confira os itens e quantidades no carrinho e informe os dados necessários para preparar seu pedido.</p></article>
+            <article class="how-buy-card"><span class="how-buy-number" aria-hidden="true">03</span><h3>Receba</h3><p>Escolha entre entrega discreta ou retirada agendada. As condições são confirmadas conforme sua localidade.</p></article>
+            <article class="how-buy-card"><span class="how-buy-number" aria-hidden="true">04</span><h3>Confirme</h3><p>Envie o resumo pelo WhatsApp. Nossa equipe confirma disponibilidade, valor final e forma de pagamento.</p></article>
+          </div>
+          <div class="how-buy-note">O envio da mensagem pelo site não conclui automaticamente a compra nem gera cobrança. Nosso atendimento confirma os detalhes com você.</div>
+          <div class="how-buy-faq" aria-label="Dúvidas sobre a compra">
+            <details><summary>Preciso criar uma conta para comprar?</summary><p>Não. Você pode preparar seu pedido sem criar uma conta.</p></details>
+            <details><summary>A compra e a entrega são discretas?</summary><p>Sim. Tratamos seu pedido com discrição e combinamos os detalhes diretamente com você.</p></details>
+            <details><summary>Posso tirar dúvidas antes de escolher?</summary><p>Claro. Chame a gente no WhatsApp. Estamos aqui para orientar sem pressa e sem julgamentos.</p></details>
+          </div>
+          <div class="how-buy-cta"><a href="/catalogo/">Explorar catálogo</a><a href="/faq.html">Ver dúvidas frequentes</a><a href="https://wa.me/5514996355924?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20compra." target="_blank" rel="noopener noreferrer">Falar com a equipe</a></div>
+        </section>
 
         <div class="contact-reassurance">
           <span class="contact-reassurance-mark" aria-hidden="true">L</span>
