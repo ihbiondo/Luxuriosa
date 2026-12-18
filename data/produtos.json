@@ -274,7 +274,7 @@
       "imagem": "img/produtos/novas/luxuriosa-tesao-de-vaca-gotas-k-lab.jpg",
       "novo": false,
       "destaque": false,
-      "esgotado": false,
+      "esgotado": true,
       "maisVendido": false,
       "tipoProduto": "Estimulantes",
       "pagina": "produtos/14-elixir-afrodisiaco-tesao-de-vaca.html",
@@ -293,7 +293,7 @@
       "imagem": "img/produtos/novas/luxuriosa-tesao-de-touro-gotas-k-lab.jpg",
       "novo": false,
       "destaque": false,
-      "esgotado": false,
+      "esgotado": true,
       "maisVendido": false,
       "tipoProduto": "Estimulantes",
       "pagina": "produtos/15-elixir-afrodisiaco-tesao-de-touro.html",
@@ -440,7 +440,8 @@
       "tipoProduto": "Kits",
       "pagina": "produtos/22-kit-basico.html",
       "sobConsulta": false,
-      "modeloEstoque": "composicao"
+      "modeloEstoque": "composicao",
+      "oculto": true
     },
     {
       "id": 23,
@@ -460,7 +461,8 @@
       "tipoProduto": "Kits",
       "pagina": "produtos/23-kit-intermediario.html",
       "sobConsulta": false,
-      "modeloEstoque": "composicao"
+      "modeloEstoque": "composicao",
+      "oculto": true
     },
     {
       "id": 24,
@@ -480,7 +482,8 @@
       "tipoProduto": "Kits",
       "pagina": "produtos/24-kit-premium.html",
       "sobConsulta": false,
-      "modeloEstoque": "composicao"
+      "modeloEstoque": "composicao",
+      "oculto": true
     },
     {
       "id": 25,
@@ -540,7 +543,8 @@
       "tipoProduto": "Kits",
       "pagina": "produtos/27-kit-extase.html",
       "sobConsulta": false,
-      "modeloEstoque": "composicao"
+      "modeloEstoque": "composicao",
+      "oculto": true
     },
     {
       "id": 30,
