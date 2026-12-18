@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="css/ajustes.css?v=20261216-catalog-new-badges-photo-fit-v1">
 <link rel="stylesheet" href="css/navigation.css?v=20261203-account-menu-v4">
   <link rel="stylesheet" href="css/catalog-product-actions.css?v=20261203-cart-label-v1">
+  <link rel="stylesheet" href="css/guia-compra.css?v=20261218-guide-v1">
   <style>
     .delivery-fee-note {
       margin: 0 0 28px;
@@ -377,7 +378,9 @@
 
         </div>
 
-<div class="catalog-filter-panel" aria-label="Pesquisa e filtros do catálogo">
+<div class="guide-entry"><button type="button" id="openPurchaseGuide" aria-haspopup="dialog" aria-controls="purchaseGuide"><span class="guide-entry-mark" aria-hidden="true">?</span>Comece por aqui</button></div>
+
+        <div class="catalog-filter-panel" aria-label="Pesquisa e filtros do catálogo">
           <form class="catalog-search" id="catalogSearchForm" role="search">
           <label class="sr-only" for="catalogSearch">Pesquisar produtos</label>
           <span class="catalog-search-icon" aria-hidden="true">⌕</span>
@@ -469,6 +472,29 @@
     </section>
   </main>
 
+
+  <!-- GUIA RÁPIDO DE COMPRA -->
+  <div class="guide-overlay" id="purchaseGuide" aria-hidden="true">
+    <section class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guideTitle" tabindex="-1">
+      <button class="guide-close" type="button" data-guide-close aria-label="Fechar guia">×</button>
+      <p class="guide-kicker">Luxuriosa · compra sem complicação</p>
+      <h2 class="guide-title" id="guideTitle">Comece por aqui</h2>
+      <p class="guide-intro">São só quatro etapas. Você escolhe com calma e a gente ajuda no que precisar.</p>
+      <div class="guide-progress" aria-label="Progresso do guia"><span class="is-active"></span><span></span><span></span><span></span></div>
+      <div class="guide-step is-active" aria-hidden="false"><div class="guide-visual" aria-hidden="true">01</div><h3>Escolha o que combina com você</h3><p>Explore as categorias, pesquise pelo nome ou conheça os detalhes de cada produto. Quando encontrar algo que gostou, adicione ao carrinho.</p><div class="guide-tip">Ficou em dúvida sobre tamanho, características ou uso? Você pode perguntar antes de decidir. Sem pressa e sem julgamento.</div></div>
+      <div class="guide-step" aria-hidden="true"><div class="guide-visual" aria-hidden="true">02</div><h3>Revise seu pedido</h3><p>Abra o carrinho para conferir os itens e as quantidades. Depois, avance para informar os dados necessários para preparar seu pedido.</p><div class="guide-tip">O subtotal do carrinho considera os produtos. O valor da entrega é calculado conforme sua localidade.</div></div>
+      <div class="guide-step" aria-hidden="true"><div class="guide-visual" aria-hidden="true">03</div><h3>Escolha como receber</h3><p>Você pode combinar uma entrega discreta ou agendar a retirada. Informe seus dados para consultarmos as condições e o prazo.</p><div class="guide-tip"><a class="guide-inline-link" href="/entregas/" target="_blank" rel="noopener">Consulte localidades e tarifas de entrega</a>.</div></div>
+      <div class="guide-step" aria-hidden="true"><div class="guide-visual" aria-hidden="true">04</div><h3>Confirme pelo WhatsApp</h3><p>Ao continuar, o site prepara uma mensagem com o resumo do pedido. Envie para nosso atendimento: vamos confirmar disponibilidade, valores e forma de pagamento.</p><div class="guide-tip">A mensagem não confirma automaticamente a compra nem realiza cobrança. O pedido só é concluído depois da confirmação no atendimento.</div>
+        <div class="guide-faq" aria-label="Dúvidas rápidas">
+          <details><summary>Preciso criar uma conta?</summary><p>Não. Você pode preparar seu pedido sem criar uma conta.</p></details>
+          <details><summary>Minha compra é discreta?</summary><p>Sim. Tratamos os dados do pedido com discrição e combinamos a entrega diretamente com você.</p></details>
+          <details><summary>Posso tirar dúvidas antes de comprar?</summary><p>Claro. Nosso atendimento pode ajudar com informações, tamanhos, disponibilidade e condições.</p></details>
+        </div>
+        <div class="guide-faq-links"><a class="guide-inline-link" href="/faq.html" target="_blank" rel="noopener">Ver todas as dúvidas frequentes</a><a class="guide-inline-link" href="https://wa.me/5514996355924?text=Ol%C3%A1%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20compra." target="_blank" rel="noopener noreferrer">Falar com a gente</a></div>
+      </div>
+      <div class="guide-actions"><button class="guide-back" type="button" data-guide-back disabled>← Voltar</button><button class="guide-next" type="button" data-guide-next>Próxima etapa</button></div>
+    </section>
+  </div>
 
   <!-- =========================================================
        CARRINHO
@@ -809,6 +835,7 @@
   <script src="js/carrinho.js?v=20261209-cart-fulfillment-choice-v1"></script>
   <script src="js/clientes.js?v=20261203-consent-freight-v1"></script>
   <script src="js/catalogo.js?v=20261216-catalog-novidade-adjusted-images-v1"></script>
+  <script src="js/guia-compra.js?v=20261218-guide-v1"></script>
   <script src="js/app.js?v=20261208-catalog-label-v1"></script>
   <script src="js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 </body>
