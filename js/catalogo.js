@@ -1850,7 +1850,7 @@
 
             produtos =
               dados.produtos.filter(function (produto) {
-                return !produto.preVenda || config.preVendaVisivel === true;
+                return produto.oculto !== true && (!produto.preVenda || config.preVendaVisivel === true);
               });
 
           } else {
@@ -1892,7 +1892,7 @@
           atualizarCategoriasVisiveis();
           renderizarFiltros();
           renderizarProdutos();
-          renderizarColecaoPorIds("destaques-grid", [25, 26, 24, 27]);
+          renderizarColecaoPorIds("destaques-grid", [25, 26]);
           renderizarColecao("mais-vendidos-grid", "maisVendido");
           var secaoPreVenda = $("pre-venda");
           if (config.preVendaVisivel === true) {
