@@ -5,19 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#0B0B0B">
-  <meta http-equiv="refresh" content="0;url=https://wa.me/5514996355924?text=Oiii%2C%20Luxuriosa!%20%E2%9D%A4%EF%B8%8F%F0%9F%98%8D%20Tudo%20bem%3F%20Quero%20fazer%20um%20pedido%20e%20gostaria%20de%20uma%20ajudinha%20para%20escolher%20meus%20produtos%2C%20conferir%20a%20disponibilidade%20e%20organizar%20tudo%20no%20carrinho.%20%F0%9F%9B%8D%EF%B8%8F%F0%9F%9B%92%20Podem%20me%20orientar%20e%20me%20ajudar%20a%20finalizar%20minha%20compra%3F%20%F0%9F%92%96%20Agrade%C3%A7o%20desde%20j%C3%A1!">
   <title>Fale com a Luxuriosa</title>
   <link rel="canonical" href="https://luxuriosa.com.br/whatsapp/">
-  <script>
-    window.location.replace("https://wa.me/5514996355924?text=Oiii%2C%20Luxuriosa!%20%E2%9D%A4%EF%B8%8F%F0%9F%98%8D%20Tudo%20bem%3F%20Quero%20fazer%20um%20pedido%20e%20gostaria%20de%20uma%20ajudinha%20para%20escolher%20meus%20produtos%2C%20conferir%20a%20disponibilidade%20e%20organizar%20tudo%20no%20carrinho.%20%F0%9F%9B%8D%EF%B8%8F%F0%9F%9B%92%20Podem%20me%20orientar%20e%20me%20ajudar%20a%20finalizar%20minha%20compra%3F%20%F0%9F%92%96%20Agrade%C3%A7o%20desde%20j%C3%A1!");
-  </script>
   <style>
     * { box-sizing: border-box; }
     body {
       min-height: 100vh; margin: 0; padding: 24px;
       display: grid; place-items: center;
       background: radial-gradient(ellipse at top, rgba(139,30,63,.28), transparent 58%), #0B0B0B;
-      color: #F7D7D9; font-family: Montserrat, Arial, sans-serif; text-align: center;
+      color: #F7D7D9; font-family: Arial, Helvetica, sans-serif; text-align: center;
     }
     main { width: min(100%, 440px); }
     .brand { color: #D4AF7C; font: 500 15px Georgia, serif; letter-spacing: .2em; }
@@ -34,9 +30,18 @@
 <body>
   <main>
     <div class="brand">LUXURIOSA</div>
-    <h1>Vamos conversar? ❤️😍</h1>
-    <p>Estamos abrindo o WhatsApp para ajudar você com seu pedido. 🛍️🛒</p>
-    <a href="https://wa.me/5514996355924?text=Oiii%2C%20Luxuriosa!%20%E2%9D%A4%EF%B8%8F%F0%9F%98%8D%20Tudo%20bem%3F%20Quero%20fazer%20um%20pedido%20e%20gostaria%20de%20uma%20ajudinha%20para%20escolher%20meus%20produtos%2C%20conferir%20a%20disponibilidade%20e%20organizar%20tudo%20no%20carrinho.%20%F0%9F%9B%8D%EF%B8%8F%F0%9F%9B%92%20Podem%20me%20orientar%20e%20me%20ajudar%20a%20finalizar%20minha%20compra%3F%20%F0%9F%92%96%20Agrade%C3%A7o%20desde%20j%C3%A1!">Continuar para o WhatsApp</a>
+    <h1>Vamos conversar?</h1>
+    <p>Estamos abrindo o WhatsApp para ajudar você com seu pedido.</p>
+    <a id="whatsapp-link" href="https://wa.me/5514996355924?text=Oiii%2C%20Luxuriosa!%20%E2%9D%A4%EF%B8%8F%F0%9F%98%8D%0A%0ATudo%20bem%3F%20Quero%20fazer%20um%20pedido%20e%20gostaria%20de%20uma%20ajudinha%20para%20escolher%20meus%20produtos%2C%20conferir%20a%20disponibilidade%20e%20organizar%20tudo%20no%20carrinho.%20%F0%9F%9B%90%EF%B8%8F%F0%9F%9B%92%0A%0APodem%20me%20orientar%20e%20me%20ajudar%20a%20finalizar%20minha%20compra%3F%20%F0%9F%92%96%0A%0AAgrade%C3%A7o%20desde%20j%C3%A1!">Continuar para o WhatsApp</a>
   </main>
+  <script>
+    (function () {
+      var message = "Oiii, Luxuriosa! \u2764\uFE0F\uD83D\uDE0D\n\nTudo bem? Quero fazer um pedido e gostaria de uma ajudinha para escolher meus produtos, conferir a disponibilidade e organizar tudo no carrinho. \uD83D\uDED0\uFE0F\uD83D\uDED2\n\nPodem me orientar e me ajudar a finalizar minha compra? \uD83D\uDC96\n\nAgradeço desde já!";
+      var url = "https://wa.me/5514996355924?text=" + encodeURIComponent(message);
+      var link = document.getElementById("whatsapp-link");
+      link.href = url;
+      window.location.replace(url);
+    }());
+  </script>
 </body>
 </html>
