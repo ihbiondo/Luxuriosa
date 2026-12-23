@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="theme-color" content="#0B0B0B">
+  <meta name="theme-color" content="#F7F4F5">
   <title>Minhas compras | Luxuriosa</title>
   <link rel="icon" href="/img/site/favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,12 +55,31 @@
      footer{border-top:1px solid var(--line);padding-top:18px;margin-top:34px;color:#8d8187;font-size:10px;text-align:center}
     @media(max-width:560px){.wrap{width:min(100% - 24px,920px);padding-top:18px}.brand{font-size:22px}.order{padding:15px}.steps{gap:3px}.step-labels span{font-size:8px}.toolbar{align-items:flex-start;flex-direction:column}}
   </style>
+  <link rel="stylesheet" href="/css/area-cliente.css?v=20261222-v1">
 </head>
-<body>
+<body data-client-page="orders">
   <div class="wrap">
-    <header>
-      <a href="/" aria-label="Luxuriosa - início" style="text-decoration:none"><span class="brand">LUXURIOSA<small>LINGERIE &amp; INTIMIDADE</small></span></a>
-      <a class="back" href="/minha-conta/">Voltar à minha conta</a>
+    <header class="client-area-header">
+      <a class="client-area-brand" href="/" aria-label="Luxuriosa — início"><img src="/img/site/logo-usuario-luxuriosa.webp" alt="Luxuriosa"></a>
+      <nav class="client-area-nav" aria-label="Navegação da área do cliente">
+        <a href="/portal/">Meu espaço</a>
+        <a href="/meus-pedidos/" aria-current="page">Minhas compras</a>
+        <a href="/minha-conta/">Meu cadastro</a>
+        <a href="/educacao/">Educação</a>
+        <a href="/experiencias/">Experiências</a>
+        <a href="/digital/">Luxuriosa Digital</a>
+      </nav>
+      <details class="client-area-mobile">
+        <summary>Menu</summary>
+        <nav class="client-area-mobile-panel" aria-label="Navegação da área do cliente">
+          <a href="/portal/">Meu espaço</a>
+          <a href="/meus-pedidos/" aria-current="page">Minhas compras</a>
+          <a href="/minha-conta/">Meu cadastro</a>
+          <a href="/educacao/">Educação</a>
+          <a href="/experiencias/">Experiências</a>
+          <a href="/digital/">Luxuriosa Digital</a>
+        </nav>
+      </details>
     </header>
     <main>
       <section class="intro">
