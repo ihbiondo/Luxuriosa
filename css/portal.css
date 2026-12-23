@@ -3,14 +3,14 @@
   color-scheme:dark;
   --serif:"Playfair Display",Georgia,serif;
   --sans:Montserrat,Arial,sans-serif;
-  --lux-black:#0B0B0B;
-  --lux-surface:#150D10;
-  --lux-surface-2:#1D1015;
-  --lux-wine:#8B1E3F;
+  --lux-black:#100D0F;
+  --lux-surface:#1A1215;
+  --lux-surface-2:#26191E;
+  --lux-wine:#A35462;
   --lux-gold:#D4AF7C;
-  --lux-blush:#F7D7D9;
-  --lux-text:#FBF1F1;
-  --lux-muted:#C9B3B6;
+  --lux-blush:#F2D7DB;
+  --lux-text:#FFF6F4;
+  --lux-muted:#D0BFC2;
   --lux-line:rgba(212,175,124,.22);
 }
 *{box-sizing:border-box}
@@ -40,7 +40,7 @@ button{font:inherit}
 .loading .primary{
   display:inline-flex;min-height:44px;align-items:center;justify-content:center;margin-top:8px;
   padding:0 18px;border:1px solid var(--lux-gold);border-radius:999px;
-  background:var(--lux-gold);color:#2A0D17;font-size:11px;font-weight:700;
+  background:var(--lux-gold);color:#3D252B;font-size:11px;font-weight:700;
 }
 :focus-visible{outline:3px solid rgba(212,175,124,.65);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
