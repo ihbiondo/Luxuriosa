@@ -4,20 +4,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const supabase=createClient("https://byiykxfugvxuowueuxca.supabase.co","sb_publishable_LaMbeWQ1PNANEQ85SD_35Q_wDzswy8y",{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
 const DATA_URL="/digital/content.json", labels={individual:"INDIVIDUAL",duplas:"DUPLAS",trios:"TRIOS",quartetos:"QUARTETOS",quintetos:"QUINTETOS",sextetos:"SEXTETOS","grupo-de-sete":"7 PARTICIPANTES"};
 const $=s=>document.querySelector(s), ageKey="lux_digital_age_confirmed_v1", loginUrl="/minha-conta/?next=%2Fdigital%2F";
-let data,active="todos",query="",session=null,isClubMember=false,progress={};
+let data,active="todos",query="",session=null,progress={};
 if(localStorage.getItem(ageKey)!=="yes")$("#ageGate").classList.add("show");
 $("#ageConfirm").addEventListener("click",()=>{localStorage.setItem(ageKey,"yes");$("#ageGate").classList.remove("show")});
 function goLogin(){window.location.href=loginUrl}
 async function loadAccount(){
  const {data,error}=await supabase.auth.getSession();if(error)throw error;session=data.session;
  $("#accountLink").textContent=session?"Minha conta ↗":"Entrar na conta ↗";
- if(!session){progress={};isClubMember=false;renderCards();return}
- const [p,m]=await Promise.all([
-  supabase.from("digital_user_progress").select("card_id,is_favorite,last_opened_at,completed_at"),
-  supabase.rpc("get_club_membership_state")
- ]);
- if(!p.error){progress={};for(const row of p.data||[])progress[row.card_id]=row}
- if(!m.error)isClubMember=!!m.data?.is_member;
+ if(!session){progress={};renderCards();return}
+ const {data:rows,error:progressError}=await supabase.from("digital_user_progress").select("card_id,is_favorite,last_opened_at,completed_at");
+ if(!progressError){progress={};for(const row of rows||[])progress[row.card_id]=row}
  renderCards();
 }
 supabase.auth.onAuthStateChange(()=>{setTimeout(()=>loadAccount().catch(console.error),0)});
@@ -53,9 +49,8 @@ async function open(id){
 }
 function updateGate(){
  const status=$("#accessStatus"),cta=$("#lockedAccess");
- if(!session){status.textContent="Você está vendo a demonstração pública. Entre na sua conta para salvar favoritos e continuar.";cta.textContent="Entrar na minha conta";cta.href=loginUrl;return}
- if(!isClubMember){status.textContent="Sua conta está conectada. Para avançar para a área reservada, consulte a adesão ao Clube Luxuriosa.";cta.textContent="Acessar cadastro e Clube";cta.href="/minha-conta/";return}
- status.textContent="Clube reconhecido nesta conta. O conteúdo integral desta coleção ainda está em produção.";cta.textContent="Acesso reconhecido · conteúdo em produção";cta.href="/portal/";cta.classList.add("access-recognized");
+ if(!session){status.textContent="Você está vendo a demonstração pública. Entre na sua conta para salvar favoritos.";cta.textContent="Entrar na minha conta";cta.href=loginUrl;return}
+ status.textContent="Sua conta está conectada. A assinatura Digital é independente do Clube Luxuriosa. A vinculação da assinatura à sua conta e a liberação do conteúdo ainda estão em integração.";cta.textContent="Ver opções de assinatura";cta.href="#planos";
 }
 function close(){$("#cardDialog").hidden=true;document.body.style.overflow=""}
 $("#cardDialog").addEventListener("click",e=>{if(e.target.hasAttribute("data-close"))close()});
