@@ -362,7 +362,7 @@ body[data-client-page="account"] #signedInArea .account-home span:not(.tile-icon
   grid-column:2!important;color:#756970!important;font-size:8px!important;line-height:1.35!important;
 }
 body[data-client-page="account"] #signedInArea .account-home a[href="/digital/"] .tile-icon{
-  border-color:#EAD5DC!important;background:#FCF2F5!important;color:#A35462!important;
+  border-color:rgba(232,116,78,.48)!important;background:rgba(232,116,78,.14)!important;color:#E8754F!important;
 }
 
 /* Cores próprias dos atalhos da área da cliente */
@@ -378,9 +378,9 @@ body[data-client-page="account"] #signedInArea .account-home a[href="/educacao/"
   color:#DCCBE7!important;
 }
 body[data-client-page="account"] #signedInArea .account-home a[href="/experiencias/"] .tile-icon{
-  border-color:rgba(240,120,152,.48)!important;
-  background:rgba(240,120,152,.14)!important;
-  color:#F07898!important;
+  border-color:rgba(232,116,78,.48)!important;
+  background:rgba(232,116,78,.14)!important;
+  color:#E8754F!important;
 }
 body[data-client-page="account"] #signedInArea .account-home a[href="/digital/"] .tile-icon{
   border-color:#EAD5DC!important;
