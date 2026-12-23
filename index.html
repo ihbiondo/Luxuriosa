@@ -54,7 +54,7 @@
   >
 
   <!-- CSS -->
-  <link rel="stylesheet" href="css/style.css?v=20261223-marsala-v1">
+  <link rel="stylesheet" href="css/style.css?v=20261223-marsala-home-v2">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/ajustes.css?v=20261209-catalog-availability-states-v1">
   <link rel="stylesheet" href="css/navigation.css?v=20261203-account-menu-v4">
@@ -462,71 +462,27 @@
         <div class="section-head">
           <div>
             <div class="kicker">Escolhas da Luxuriosa</div>
-            <h2 id="selecionados-home-title">Uma seleção para descobrir</h2>
+            <h2 id="selecionados-home-title">Destaques que despertam.</h2>
           </div>
-          <p>Produtos para diferentes momentos, estilos e descobertas. Explore nossa seleção e encontre algo que combine com você.</p>
+          <p>Os itens premium e os produtos de maior valor de cada categoria, escolhidos para você descobrir.</p>
         </div>
 
-        <div class="products" id="destaques-grid" aria-label="Produtos selecionados da Luxuriosa">
-          <article class="product">
-            <a class="product-image-link" href="/produtos/45-mascara-sensual-de-tecido-preta.html" aria-label="Ver Máscara Sensual de Tecido — Preta">
-              <div class="product-img">
-                <img class="product-card-main-image" src="/img/produtos/novas/mascara-em-tecido-amarra-em-tiras-1.jpg" alt="Máscara Sensual de Tecido — Preta" width="700" height="700" loading="lazy" decoding="async">
-              </div>
-            </a>
-            <div class="product-body">
-              <span class="tag">Acessórios</span>
-              <h3>Máscara Sensual de Tecido — Preta</h3>
-              <a class="btn ghost small product-detail-link" href="/produtos/45-mascara-sensual-de-tecido-preta.html">Mais detalhes</a>
-              <div class="product-purchase-row"><div class="price"><span class="price-current">R$ 29,90</span></div></div>
-            </div>
-          </article>
-
-          <article class="product">
-            <a class="product-image-link" href="/produtos/7-gel-adstringente-virgem-total.html" aria-label="Ver Gel Adstringente — Virgem Total">
-              <div class="product-img">
-                <img class="product-card-main-image" src="/img/produtos/novas/luxuriosa-gel-total-virgem-hamamelis.jpg" alt="Gel Adstringente — Virgem Total" width="700" height="700" loading="lazy" decoding="async">
-              </div>
-            </a>
-            <div class="product-body">
-              <span class="tag">Géis e cremes íntimos</span>
-              <h3>Gel Adstringente — Virgem Total</h3>
-              <a class="btn ghost small product-detail-link" href="/produtos/7-gel-adstringente-virgem-total.html">Mais detalhes</a>
-              <div class="product-purchase-row"><div class="price"><span class="price-current">R$ 34,90</span></div></div>
-            </div>
-          </article>
-
-          <article class="product">
-            <a class="product-image-link" href="/produtos/46-oleo-de-massagem-120-ml.html" aria-label="Ver Óleo de Massagem — 120 ml">
-              <div class="product-img">
-                <img class="product-card-main-image" src="/img/produtos/novas/oleo-de-massagem-kama-sutra-1.jpg" alt="Óleo de Massagem — 120 ml" width="700" height="700" loading="lazy" decoding="async">
-              </div>
-            </a>
-            <div class="product-body">
-              <span class="tag">Óleos para massagem</span>
-              <h3>Óleo de Massagem — 120 ml</h3>
-              <a class="btn ghost small product-detail-link" href="/produtos/46-oleo-de-massagem-120-ml.html">Mais detalhes</a>
-              <div class="product-purchase-row"><div class="price"><span class="price-current">R$ 39,90</span></div></div>
-            </div>
-          </article>
-
-          <article class="product">
-            <a class="product-image-link" href="/produtos/17-vibrador-golfinho-tamanho-p-rosa.html" aria-label="Ver Vibrador Golfinho — Tamanho P — Rosa">
-              <div class="product-img">
-                <img class="product-card-main-image" src="/img/produtos/novas/luxuriosa-vibrador-golfinho-rosa.jpg" alt="Vibrador Golfinho — Tamanho P — Rosa" width="700" height="700" loading="lazy" decoding="async">
-              </div>
-            </a>
-            <div class="product-body">
-              <span class="tag">Vibradores</span>
-              <h3>Vibrador Golfinho — Tamanho P — Rosa</h3>
-              <a class="btn ghost small product-detail-link" href="/produtos/17-vibrador-golfinho-tamanho-p-rosa.html">Mais detalhes</a>
-              <div class="product-purchase-row">
-                <div class="price"><span class="price-current">R$ 39,90</span><s>R$ 49,90</s></div>
-              </div>
-            </div>
-          </article>
+        <div class="featured-carousel-topline">
+          <span class="featured-carousel-count" id="destaques-count">Seleção premium</span>
+          <div class="featured-carousel-controls" aria-label="Navegação dos destaques">
+            <button class="featured-carousel-arrow" type="button" data-carousel-prev aria-label="Ver produtos anteriores" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button class="featured-carousel-arrow" type="button" data-carousel-next aria-label="Ver próximos produtos">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
-
+        <div class="featured-carousel-viewport">
+          <div class="products featured-carousel-track" id="destaques-grid" aria-label="Produtos premium selecionados" tabindex="0" aria-live="off">
+            <p class="featured-carousel-loading">Carregando seleção da Luxuriosa…</p>
+          </div>
+        </div>
         <div class="featured-footer">
           <a class="btn ghost" href="/catalogo/">Explorar todo o catálogo</a>
         </div>
@@ -1004,6 +960,7 @@
   <script defer src="js/carrinho.js?v=20261209-cart-fulfillment-choice-v1"></script>
   <script defer src="js/clientes.js?v=20261203-consent-freight-v1"></script>
   <script defer src="js/app.js?v=20261208-catalog-label-v1"></script>
+  <script defer src="js/destaques-carrossel.js?v=20261223-v1"></script>
 
   <script defer src="js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 </body>
