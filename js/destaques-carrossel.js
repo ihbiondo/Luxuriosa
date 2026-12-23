@@ -161,6 +161,54 @@
         track.appendChild(makeCard(product, index));
       });
 
+      var isFeaturedPage = track.classList.contains("featured-page-grid");
+      if (isFeaturedPage && selected.length) {
+        track.classList.remove("products", "featured-page-grid");
+        track.classList.add("featured-carousel-viewport");
+        track.setAttribute("aria-label", "Carrossel de produtos em destaque");
+        track.setAttribute("tabindex", "0");
+        Array.prototype.forEach.call(track.children, function (card, index) {
+          card.classList.add("featured-carousel-slide");
+          card.setAttribute("aria-label", "Produto " + (index + 1) + " de " + selected.length);
+        });
+        var controls = document.createElement("div");
+        controls.className = "featured-carousel-controls";
+        var prevButton = document.createElement("button");
+        prevButton.type = "button"; prevButton.className = "featured-carousel-arrow";
+        prevButton.setAttribute("aria-label", "Produto anterior"); prevButton.textContent = "‹";
+        var position = document.createElement("span");
+        position.className = "featured-carousel-position"; position.setAttribute("aria-live", "polite");
+        var nextButton = document.createElement("button");
+        nextButton.type = "button"; nextButton.className = "featured-carousel-arrow";
+        nextButton.setAttribute("aria-label", "Próximo produto"); nextButton.textContent = "›";
+        controls.append(prevButton, position, nextButton); root.appendChild(controls);
+        var activeIndex = 0;
+        function refreshCarousel() {
+          var slides = Array.prototype.slice.call(track.children);
+          if (!slides.length) return;
+          var center = track.scrollLeft + track.clientWidth / 2;
+          var nearest = 0; var distance = Infinity;
+          slides.forEach(function (slide, index) {
+            var slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+            var delta = Math.abs(center - slideCenter);
+            if (delta < distance) { distance = delta; nearest = index; }
+          });
+          activeIndex = nearest;
+          position.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+          prevButton.disabled = activeIndex === 0; nextButton.disabled = activeIndex === slides.length - 1;
+          slides.forEach(function (slide, index) { slide.classList.toggle("is-active", index === activeIndex); });
+        }
+        function goTo(index) {
+          var slide = track.children[index]; if (!slide) return;
+          track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        }
+        prevButton.addEventListener("click", function () { goTo(activeIndex - 1); });
+        nextButton.addEventListener("click", function () { goTo(activeIndex + 1); });
+        track.addEventListener("scroll", refreshCarousel, { passive: true });
+        window.addEventListener("resize", refreshCarousel);
+        refreshCarousel(); requestAnimationFrame(function () { goTo(0); });
+      }
+
       if (countLabel) countLabel.textContent = selected.length + " produtos selecionados";
       if (!selected.length) {
         var empty = document.createElement("p");
