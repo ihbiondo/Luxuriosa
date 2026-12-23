@@ -1,5 +1,15 @@
+:root{
+  --lx-wine:#B83A49;
+  --lx-gold:#E5A45F;
+  --lx-pink:#E8754F;
+  --lx-ink:#100D0F;
+  --lx-plum:#170B10;
+  --lx-lilac:#CBB6D8;
+  --lx-lilac-light:#EEE5F4;
+  --lx-serif:"Playfair Display",Georgia,serif;
+}
 /* Luxuriosa — camada de direção visual integrada para Portal, Experiências e Educação */
-:root{--lx-wine:#B83A49;--lx-gold:#d4af7c;--lx-pink:#FFE3D7;--lx-ink:#0b0b0b;--lx-plum:#1b1020;--lx-serif:"Playfair Display",Georgia,serif}
+
 .portal-featured{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:28px;overflow:hidden;margin:24px 0 30px;padding:clamp(26px,5vw,54px);border:1px solid rgba(212,175,124,.36);border-radius:22px;background:radial-gradient(ellipse at 88% 12%,rgba(184,58,73,.45),transparent 42%),linear-gradient(120deg,#24121e,#120d16 68%,#24121e);box-shadow:0 22px 55px #0004}
 .portal-featured:after{position:absolute;inset:10px;content:"";border:1px solid rgba(212,175,124,.13);border-radius:15px;pointer-events:none}
 .portal-featured-copy{position:relative;z-index:1;max-width:720px}.portal-featured-copy h2{max-width:700px;margin:9px 0 12px;color:#fff5f3;font:400 clamp(30px,4.4vw,49px)/1.12 var(--serif,"Playfair Display",Georgia,serif);letter-spacing:-.025em}.portal-featured-copy h2 em{color:var(--lx-pink);font-style:normal}.portal-featured-copy p{max-width:620px;color:#d8c8ce;font-size:14px;line-height:1.8}.portal-featured-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.portal-featured-links a{min-height:44px;display:inline-flex;align-items:center;gap:15px;padding:0 16px;border:1px solid var(--lx-gold);border-radius:7px;color:#f6e7d4;font-size:11px;font-weight:700}.portal-featured-links a:first-child{background:var(--lx-gold);color:#1b1015}.portal-featured-stamp{display:grid;place-items:center;justify-self:center;width:150px;height:150px;border:1px solid rgba(212,175,124,.55);border-radius:50%;background:radial-gradient(circle,#4a1b30,#1b101c 68%);box-shadow:0 0 0 9px rgba(212,175,124,.06),0 0 0 18px rgba(212,175,124,.035);color:var(--lx-gold)}.portal-featured-stamp span{font:italic 82px/.8 var(--serif);}.portal-featured-stamp small{margin-top:-18px;text-align:center;font-size:8px;line-height:1.6;letter-spacing:.2em}.section-intro{margin:8px 0 0;color:#d0c0d7;font-size:13px}
@@ -11,15 +21,7 @@
 
 /* Componentes compartilhados com identidade definida por trilha.
    Experiências usa vinho/rosa; os caminhos ed-* permanecem em lilás para Educação. */
-:root{
-  --lx-wine:#B83A49;
-  --lx-gold:#D4AF7C;
-  --lx-pink:#E8754F;
-  --lx-ink:#170B10;
-  --lx-plum:#170B10;
-  --lx-lilac:#CBB6D8;
-  --lx-lilac-light:#EEE5F4;
-}
+
 /* Experiências */
 .portal-featured{
   border-color:rgba(212,175,124,.38);
