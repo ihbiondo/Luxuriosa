@@ -1,5 +1,5 @@
 .sign-hero{padding-bottom:48px}
-.zodiac-tool{padding:26px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 100% 0%,#8b1e3f2b,transparent 45%),linear-gradient(145deg,#21141a,#100B0D)}
+.zodiac-tool{padding:26px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 100% 0%,#B83A4938,transparent 45%),linear-gradient(145deg,#21141a,#100B0D)}
 .tool-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tool-heading small,.result-copy>small,.compatibility-result>small,.sign-footer-note small{color:var(--gold);font-size:8px;font-weight:700;letter-spacing:.17em}
 .tool-heading h2{margin:5px 0;font:400 clamp(26px,3.5vw,37px)/1.2 var(--serif)}
@@ -27,7 +27,7 @@
 .compatibility-form>div{min-width:0}
 .compatibility-form select{width:100%;min-height:43px}
 .compatibility-and{padding-bottom:8px;color:var(--gold);font:24px var(--serif)}
-.compatibility-result{margin-top:18px;padding:17px;border-left:2px solid var(--pink);border-radius:0 10px 10px 0;background:#8b1e3f22}
+.compatibility-result{margin-top:18px;padding:17px;border-left:2px solid var(--pink);border-radius:0 10px 10px 0;background:#B83A4928}
 .compatibility-result h3{margin:5px 0;font:400 23px var(--serif)}
 .compatibility-result p{margin:0;color:#F0D6CF;font-size:10px;line-height:1.8}
 .sign-catalog{padding:38px 0 48px}
@@ -38,7 +38,7 @@
 .sign-card h3{margin:3px 0;font:400 19px var(--serif)}
 .sign-card p{margin:0;color:var(--muted);font-size:8px}
 .sign-card span:last-child{margin-top:auto;padding-top:9px;color:#F29A73;font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.sign-footer-note{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 48px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#8b1e3f2b,#150f12)}
+.sign-footer-note{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 48px;padding:22px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#B83A4938,#150f12)}
 .sign-footer-note>div{max-width:690px}
 .sign-footer-note h2{margin:5px 0;font:400 25px var(--serif)}
 .sign-footer-note p{margin:0;color:var(--muted);font-size:9px;line-height:1.8}
@@ -72,7 +72,7 @@
 .timezone-settings label{margin-top:13px}
 .timezone-settings p{margin:7px 0 0;color:var(--muted);font-size:8px;line-height:1.7}
 .sign-submit{margin-top:16px}
-.calculator-error{margin:10px 0 0;padding:11px 13px;border-left:2px solid var(--pink);background:#8b1e3f22;color:#f4c8d7;font-size:9px;line-height:1.7}
+.calculator-error{margin:10px 0 0;padding:11px 13px;border-left:2px solid var(--pink);background:#B83A4928;color:#f4c8d7;font-size:9px;line-height:1.7}
 .sign-result .result-tags span:last-child{color:#f4b5ca}
 @media(max-width:560px){.solar-input-grid{grid-template-columns:1fr}.sign-submit{width:100%}}
 
@@ -162,7 +162,7 @@
 .sign-journey-copy p{max-width:650px;margin:0;color:#76534D;font-size:12px;line-height:1.7}
 .sign-journey-actions{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .sign-journey-actions a{color:#a8327b;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.sign-journey-actions a:focus-visible{outline:2px solid #c43c88;outline-offset:4px;border-radius:3px}
+.sign-journey-actions a:focus-visible{outline:2px solid #E8754F;outline-offset:4px;border-radius:3px}
 @media(max-width:700px){
  .sign-journey{grid-template-columns:1fr;gap:14px;margin:14px 0;padding:17px;border-radius:14px}
  .sign-journey-copy h2{font-size:20px}
