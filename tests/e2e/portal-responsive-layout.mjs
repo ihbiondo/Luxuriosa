@@ -29,6 +29,9 @@ try {
   });
   assert.ok(response && response.status() < 400, "O Portal deve abrir sem erro HTTP.");
   await page.locator("#portalApp").waitFor({ state: "visible", timeout: 10000 });
+  const areaClientCssHref = await page.locator('link[rel="stylesheet"][href*="/css/area-cliente.css"]').getAttribute("href");
+  assert.ok(areaClientCssHref && areaClientCssHref.includes("20261223-portal-cards-v1"),
+    "O Portal precisa carregar a versão atualizada da folha da área do cliente.");
   assert.equal(await page.locator(".portal-grid--personal .portal-card").count(), 6,
     "O Portal deve exibir os seis destinos previstos.");
 
