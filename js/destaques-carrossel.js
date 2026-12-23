@@ -186,10 +186,12 @@
         function refreshCarousel() {
           var slides = Array.prototype.slice.call(track.children);
           if (!slides.length) return;
-          var center = track.scrollLeft + track.clientWidth / 2;
+          var trackRect = track.getBoundingClientRect();
+          var center = trackRect.left + track.clientWidth / 2;
           var nearest = 0; var distance = Infinity;
           slides.forEach(function (slide, index) {
-            var slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+            var rect = slide.getBoundingClientRect();
+            var slideCenter = rect.left + rect.width / 2;
             var delta = Math.abs(center - slideCenter);
             if (delta < distance) { distance = delta; nearest = index; }
           });
@@ -200,7 +202,10 @@
         }
         function goTo(index) {
           var slide = track.children[index]; if (!slide) return;
-          track.scrollTo({ left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          var trackRect = track.getBoundingClientRect();
+          var slideRect = slide.getBoundingClientRect();
+          var targetLeft = track.scrollLeft + slideRect.left - trackRect.left - (track.clientWidth - slide.clientWidth) / 2;
+          track.scrollTo({ left: targetLeft, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         }
         prevButton.addEventListener("click", function () { goTo(activeIndex - 1); });
         nextButton.addEventListener("click", function () { goTo(activeIndex + 1); });
