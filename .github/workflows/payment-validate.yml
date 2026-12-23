@@ -91,6 +91,7 @@ on:
       - "tests/product-copy.test.mjs"
       - "tests/physical-stock-policy.test.mjs"
       - "tests/catalogo-categorias.test.mjs"
+      - "tests/portal-navigation-catalog.test.mjs"
       - "css/**"
       - "js/catalogo.js"
       - "produtos/**"
@@ -185,6 +186,7 @@ on:
       - "produtos/**"
       - "**/*.html"
       - "tests/catalogo-categorias.test.mjs"
+      - "tests/portal-navigation-catalog.test.mjs"
       - "sitemap.xml"
       - ".github/workflows/payment-validate.yml"
 
@@ -281,6 +283,7 @@ jobs:
           node --test tests/gerar-pagina-produto.test.mjs
           node --test tests/physical-stock-policy.test.mjs
           node --test tests/catalogo-categorias.test.mjs
+          node --test tests/portal-navigation-catalog.test.mjs
           node --test tests/consent-ui.test.mjs
           node --test tests/product-css.test.mjs
           node --test .github/scripts/account-registration.test.cjs
