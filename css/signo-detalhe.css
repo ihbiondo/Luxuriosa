@@ -1,5 +1,5 @@
 .sign-detail-hero{position:relative;display:grid;grid-template-columns:150px 1fr;align-items:center;gap:30px;padding:52px 0 42px}
-.sign-detail-symbol{display:grid;place-items:center;width:142px;height:142px;border:1px solid #d4af7c80;border-radius:50%;background:radial-gradient(circle,#8b1e3f55,transparent 70%);color:#F4B99E;font:400 76px var(--serif)}
+.sign-detail-symbol{display:grid;place-items:center;width:142px;height:142px;border:1px solid #d4af7c80;border-radius:50%;background:radial-gradient(circle,#B83A4955,transparent 70%);color:#F4B99E;font:400 76px var(--serif)}
 .sign-detail-kicker,.sign-detail-section>small{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.18em}
 .sign-detail-hero h1{margin:6px 0 4px;font:400 clamp(42px,7vw,68px)/1.08 var(--serif)}
 .sign-detail-subtitle{margin:0 0 9px;color:#F29A73;font:italic 18px var(--serif)}
@@ -32,7 +32,7 @@
 .related-copy strong{font:400 17px var(--serif)}
 .related-copy small{color:var(--muted);font-size:8px}
 .related-arrow{margin-left:auto;color:var(--pink)}
-.sign-detail-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 44px;padding:23px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#8b1e3f2a,#150f12)}
+.sign-detail-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 44px;padding:23px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#B83A492A,#150f12)}
 .sign-detail-bottom h2{margin:4px 0;font:400 25px var(--serif)}
 .sign-detail-bottom p{margin:0;color:var(--muted);font-size:9px;line-height:1.8}
 .sign-detail-error{margin:35px 0;padding:22px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
@@ -184,4 +184,4 @@
   border-color:#C96A84;
   background:#FFF5F7;
 }
-.sign-journey-portal{color:#8B1E3F}
+.sign-journey-portal{color:#B83A49}
