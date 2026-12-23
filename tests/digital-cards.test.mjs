@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const content = JSON.parse(readFileSync("digital/content.json", "utf8"));
 const html = readFileSync("digital/index.html", "utf8");
+const routeHtml = readFileSync("digital/kama-sutra/index.html", "utf8");
 const css = readFileSync("digital/digital.css", "utf8");
 const js = readFileSync("digital/digital.js", "utf8");
 const migration = readFileSync("supabase/migrations/20261223011839_create_kama_sutra_card_contents.sql", "utf8");
@@ -68,4 +69,33 @@ test("a coleção conserva a barreira de 18 anos e a navegação do portal", () 
   assert.ok(html.includes('name="robots" content="noindex,nofollow"'));
   assert.ok(html.includes('id="ageGate"'));
   assert.ok(html.includes('href="/portal/"'));
+});
+
+test("as 21 cartas geram arte escultural SVG na quantidade correta de participantes", () => {
+  const start = js.indexOf("function artMarkup(");
+  const end = js.indexOf("\\nasync function loadAccount()", start);
+  assert.ok(start >= 0 && end > start, "Gerador de ilustrações não encontrado");
+
+  const artMarkup = new Function(js.slice(start, end) + "; return artMarkup;")();
+  for (const card of content.cards) {
+    const svg = artMarkup(card.participants, card.id, "test");
+    const figures = svg.match(/class="sculpture-figure/g) || [];
+    assert.equal(figures.length, card.participants, card.id + ": quantidade de figuras incorreta");
+    assert.match(svg, /não explícita/, card.id + ": descrição acessível da ilustração ausente");
+
+    const gradientIds = [...svg.matchAll(/id="(clay-[^"]+)"/g)].map(match => match[1]);
+    const gradientRefs = [...svg.matchAll(/url\\(#(clay-[^)]+)\\)/g)].map(match => match[1]);
+    assert.equal(new Set(gradientIds).size, gradientIds.length, card.id + ": IDs SVG duplicados");
+    assert.ok(gradientRefs.every(ref => gradientIds.includes(ref)), card.id + ": gradiente SVG sem definição");
+  }
+});
+
+test("a página Kama Sutra usa a identidade escura e vermelha de Experiências", () => {
+  assert.ok(routeHtml.includes('class="kama-red-theme"'));
+  assert.ok(routeHtml.includes("digital.css?v=6-kama-sculpture"));
+  assert.ok(routeHtml.includes("digital.js?v=6-kama-sculpture"));
+  assert.ok(css.includes(".kama-red-theme .editorial-figure-art"));
+  assert.ok(css.includes("#8B1E3F"));
+  assert.ok(css.includes("#F07898"));
+  assert.ok(css.includes("#D4AF7C"));
 });
