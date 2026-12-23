@@ -625,6 +625,10 @@ try {
     expectedCatalogCards,
     { timeout: 30000 }
   );
+  // A rolagem acima existe apenas para acionar lazy loading; volte ao topo
+  // antes de medir a posição visível dos controles do painel.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => window.scrollY === 0);
   result.catalogFilterExperience = await page.evaluate(() => {
     const panel = document.querySelector(".catalog-filter-panel");
     const search = document.querySelector("#catalogSearchForm");

@@ -760,7 +760,7 @@ body[data-client-page="portal"] .portal-grid--personal .portal-card:hover{
 }
 body[data-client-page="portal"] .portal-grid--personal .portal-card--account{grid-column:span 3!important;min-height:164px!important}
 body[data-client-page="portal"] .portal-grid--personal .portal-card--education{border-top-color:#B99ACB!important}
-body[data-client-page="portal"] .portal-grid--personal .portal-card--experience{border-top-color:#C45B78!important}
+body[data-client-page="portal"] .portal-grid--personal .portal-card--experience{border-top-color:#E8754F!important}
 body[data-client-page="portal"] .portal-grid--personal .portal-card--digital{border-top-color:#A35462!important}
 body[data-client-page="portal"] .portal-grid--personal .portal-card-header{
   display:flex!important;
@@ -787,7 +787,7 @@ body[data-client-page="portal"] .portal-grid--personal .portal-card--education .
   border-color:#E4D6ED!important;background:#F7F2FA!important;color:#765D86!important;
 }
 body[data-client-page="portal"] .portal-grid--personal .portal-card--experience .portal-card-index{
-  border-color:#F0D6DE!important;background:#FFF4F6!important;color:#A13F5C!important;
+  border-color:#F6CABB!important;background:#FFF0E8!important;color:#B83A49!important;
 }
 body[data-client-page="portal"] .portal-grid--personal .portal-card-kicker{
   display:block!important;
@@ -834,7 +834,7 @@ body[data-client-page="portal"] .portal-grid--personal .portal-card--education .
   border-color:#E4D6ED!important;background:#F8F3FA!important;color:#6C527C!important;
 }
 body[data-client-page="portal"] .portal-grid--personal .portal-card--experience .portal-card-main-link{
-  border-color:#F0D6DE!important;background:#FFF4F6!important;color:#9D3A58!important;
+  border-color:#F6CABB!important;background:#FFF0E8!important;color:#B83A49!important;
 }
 body[data-client-page="portal"] .portal-grid--personal .portal-card-main-link span{font-size:15px!important}
 body[data-client-page="portal"] #portalApp .footer{
