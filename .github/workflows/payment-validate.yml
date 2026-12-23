@@ -19,6 +19,7 @@ on:
       - "pagamento-retorno.html"
       - "acompanhar-pedido/**"
       - "meus-pedidos/**"
+      - "tests/portal-navigation-catalog.test.mjs"
       - "js/pedido-whatsapp.js"
       - "js/produto-detalhe.js"
       - "tests/pedido-whatsapp.test.mjs"
@@ -91,7 +92,6 @@ on:
       - "tests/product-copy.test.mjs"
       - "tests/physical-stock-policy.test.mjs"
       - "tests/catalogo-categorias.test.mjs"
-      - "tests/portal-navigation-catalog.test.mjs"
       - "css/**"
       - "js/catalogo.js"
       - "produtos/**"
@@ -116,6 +116,7 @@ on:
       - "pagamento-retorno.html"
       - "acompanhar-pedido/**"
       - "meus-pedidos/**"
+      - "tests/portal-navigation-catalog.test.mjs"
       - "js/pedido-whatsapp.js"
       - "tests/pedido-whatsapp.test.mjs"
       - "tests/consent-ui.test.mjs"
@@ -186,7 +187,6 @@ on:
       - "produtos/**"
       - "**/*.html"
       - "tests/catalogo-categorias.test.mjs"
-      - "tests/portal-navigation-catalog.test.mjs"
       - "sitemap.xml"
       - ".github/workflows/payment-validate.yml"
 
@@ -269,6 +269,7 @@ jobs:
           node --check js/consentimento.js
           node --check js/consentimento-area.js
           node --test tests/visitor-analytics.test.mjs
+          node --test tests/portal-navigation-catalog.test.mjs
           node --test tests/ga4-event-tracking.test.mjs
           node --check js/carrinho.js
           node --check --input-type=module < digital/digital.js
