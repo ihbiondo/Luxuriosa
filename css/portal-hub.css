@@ -195,7 +195,7 @@
   min-height:42px;
   margin:0 0 13px;
   padding:0 14px;
-  border:1px solid rgba(139,30,63,.16);
+  border:1px solid rgba(163,84,98,.16);
   border-radius:9px;
   background:#fbf3f5;
   color:var(--portal-wine);
@@ -238,7 +238,7 @@
 }
 #portalApp .footer a:first-child{color:var(--portal-wine)}
 .portal-card a:focus-visible,#portalApp a:focus-visible,#portalApp button:focus-visible,#portalApp summary:focus-visible{
-  outline:3px solid rgba(139,30,63,.35);
+  outline:3px solid rgba(163,84,98,.35);
   outline-offset:3px;
 }
 
@@ -413,17 +413,17 @@
 #portalApp .desktop-nav a:after{background:var(--portal-gold)}
 #portalApp .desktop-nav a:hover{color:var(--portal-gold)}
 #portalApp .top-actions button{
-  border-color:var(--portal-line);background:var(--portal-surface-2,#1D1015);color:var(--portal-blush,#F7D7D9);
+  border-color:var(--portal-line);background:var(--portal-surface-2,#1D1015);color:var(--portal-blush,#F2D7DB);
 }
 #portalApp .top-actions button:hover{
-  border-color:var(--portal-gold);background:rgba(139,30,63,.28);color:#fff;
+  border-color:var(--portal-gold);background:rgba(163,84,98,.28);color:#fff;
 }
 #portalApp .main{color:var(--portal-ink)}
 .portal-hero{
   border-color:rgba(212,175,124,.34);
   background:
     radial-gradient(ellipse at 82% 30%,rgba(212,175,124,.13),transparent 29%),
-    radial-gradient(ellipse at 8% 95%,rgba(139,30,63,.27),transparent 48%),
+    radial-gradient(ellipse at 8% 95%,rgba(163,84,98,.27),transparent 48%),
     linear-gradient(110deg,#1D1015 0%,#150D10 58%,#211017 100%);
   box-shadow:0 18px 42px rgba(0,0,0,.28);
 }
@@ -443,15 +443,15 @@
 .portal-card>p{color:var(--portal-muted)}
 .portal-card-index{
   border-color:rgba(212,175,124,.35);
-  background:rgba(139,30,63,.22);
+  background:rgba(163,84,98,.22);
   color:var(--portal-gold);
 }
 .portal-card-main-link{
   border-color:rgba(212,175,124,.32);
-  background:rgba(139,30,63,.20);
-  color:var(--portal-blush,#F7D7D9);
+  background:rgba(163,84,98,.20);
+  color:var(--portal-blush,#F2D7DB);
 }
-.portal-card-main-link:hover{border-color:var(--portal-gold);background:rgba(139,30,63,.38)}
+.portal-card-main-link:hover{border-color:var(--portal-gold);background:rgba(163,84,98,.38)}
 .portal-card-links{border-top-color:rgba(212,175,124,.2)}
 .portal-card-links a{border-bottom-color:rgba(212,175,124,.13);color:var(--portal-muted)}
 .portal-card-links a span{color:var(--portal-gold)}
@@ -466,14 +466,14 @@
 }
 .portal-card--education .portal-card-main-link:hover{border-color:#CBB6D8;background:rgba(203,182,216,.2)}
 /* Experiências: vermelho provocante, combinado ao vinho da marca. */
-.portal-card--experience{border-top-color:#D98994}
+.portal-card--experience{border-top-color:#E8754F}
 .portal-card--experience .portal-card-index{
-  border-color:rgba(240,120,152,.48);background:rgba(139,30,63,.28);color:#F7D7D9;
+  border-color:rgba(232,117,79,.48);background:rgba(184,58,73,.28);color:#FFE3D7;
 }
 .portal-card--experience .portal-card-main-link{
-  border-color:rgba(240,120,152,.48);background:rgba(139,30,63,.25);color:#FFE0E8;
+  border-color:rgba(232,117,79,.48);background:rgba(184,58,73,.25);color:#FFE3D7;
 }
-.portal-card--experience .portal-card-main-link:hover{border-color:#D98994;background:rgba(139,30,63,.42)}
+.portal-card--experience .portal-card-main-link:hover{border-color:#E8754F;background:rgba(184,58,73,.42)}
 .portal-card--milestones{border-top-color:var(--portal-gold)}
 .portal-card--milestones .portal-card-index{background:rgba(212,175,124,.10);color:var(--portal-gold)}
 .portal-card-status{
@@ -493,7 +493,7 @@
     border-color:var(--portal-line);background:#150D10;box-shadow:0 18px 40px rgba(0,0,0,.48);
   }
   #portalApp .mobile-menu-panel a{color:var(--portal-muted)}
-  #portalApp .mobile-menu-panel a:hover{background:rgba(139,30,63,.25);color:var(--portal-blush,#F7D7D9)}
+  #portalApp .mobile-menu-panel a:hover{background:rgba(163,84,98,.25);color:var(--portal-blush,#F2D7DB)}
   #portalApp .mobile-menu-panel .mobile-account-link{border-top-color:var(--portal-line);color:var(--portal-gold)}
 }
 @media(prefers-reduced-motion:reduce){

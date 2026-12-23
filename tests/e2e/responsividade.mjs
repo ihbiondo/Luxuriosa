@@ -19,13 +19,16 @@ const expectedLingerieCards = catalogData.produtos.filter(product =>
   (product.categoria === "Lingerie" || product.tipoProduto === "Lingerie")
 ).length;
 const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44]);
+const REDUCED_ZOOM_PRODUCT_IDS = new Set([50, 62, 63, 64, 65, 66, 67, 68]);
 
 function expectedCatalogImageFit(product) {
   const isLingerie = product && (
     product.categoria === "Lingerie" ||
     product.tipoProduto === "Lingerie"
   );
-  return isLingerie && !LINGERIE_CLOSEUP_PRODUCT_IDS.has(Number(product.id))
+  const isVerticalPackshot = product && REDUCED_ZOOM_PRODUCT_IDS.has(Number(product.id));
+  return isVerticalPackshot ||
+    (isLingerie && !LINGERIE_CLOSEUP_PRODUCT_IDS.has(Number(product.id)))
     ? "contain"
     : "cover";
 }
