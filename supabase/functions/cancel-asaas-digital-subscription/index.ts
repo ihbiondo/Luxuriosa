@@ -76,7 +76,7 @@ Deno.serve(async (req: Request) => {
         ...(method === "POST" ? { body: "{}" } : {}),
         signal: controller.signal
       });
-      if (!result.ok && result.status !== 404) {
+      if (!result.ok && !(method === "DELETE" && result.status === 404)) {
         console.error("Asaas cancellation failed.", { status: result.status, subscriptionId: row.id });
         return response({ error: "O Asaas não confirmou o cancelamento. Tente novamente." }, 502);
       }

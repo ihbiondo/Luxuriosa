@@ -58,6 +58,7 @@ test("cancelamento encerra recorrência no Asaas sem apagar o período já pago"
   assert.match(cancel, /\/checkouts\//);
   assert.match(cancel, /status:\s*"canceled"/);
   assert.match(cancel, /accessUntil: row\.current_period_ends_at/);
+  assert.match(cancel, /method === "DELETE" && result\.status === 404/);
   assert.match(migration, /s\.status in \('active', 'past_due', 'paused', 'canceled'\)/);
 });
 
