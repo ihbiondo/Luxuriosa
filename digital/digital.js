@@ -18,9 +18,10 @@ function artMarkup(participants,id,view){
   const poses=[
    {x:150,y:126,s:.94,r:-5,pose:0},
    {x:150,y:127,s:.94,r:7,pose:1},
-   {x:150,y:130,s:.92,r:-10,pose:2}
-  ];
-  points=[poses[(seed-1)%poses.length]];
+   {x:150,y:130,s:.92,r:-10,pose:2},
+   {x:150,y:128,s:.90,r:4,pose:3},
+   {x:150,y:125,s:.95,r:-2,pose:1}
+  ];  points=[poses[(seed-1)%poses.length]];
  }else if(count===2){
   const duos={
    "KS-004":[{x:121,y:124,s:.76,r:17,pose:2},{x:179,y:124,s:.76,r:-17,pose:3}],
@@ -28,7 +29,18 @@ function artMarkup(participants,id,view){
    "KS-006":[{x:113,y:123,s:.76,r:-18,pose:2},{x:187,y:123,s:.76,r:18,pose:3}],
    "KS-007":[{x:116,y:128,s:.72,r:-22,pose:3},{x:184,y:128,s:.72,r:22,pose:3}],
    "KS-008":[{x:119,y:133,s:.72,r:-2,pose:0},{x:181,y:133,s:.72,r:2,pose:0}],
-   "KS-009":[{x:124,y:139,s:.68,r:-8,pose:3},{x:176,y:139,s:.68,r:8,pose:3}]
+   "KS-006":[{x:113,y:123,s:.76,r:-18,pose:2},{x:187,y:123,s:.76,r:18,pose:3}],
+   "KS-007":[{x:116,y:128,s:.72,r:-22,pose:3},{x:184,y:128,s:.72,r:22,pose:3}],
+   "KS-008":[{x:119,y:133,s:.72,r:-2,pose:0},{x:181,y:133,s:.72,r:2,pose:0}],
+   "KS-009":[{x:124,y:139,s:.68,r:-8,pose:3},{x:176,y:139,s:.68,r:8,pose:3}],
+   "KS-027":[{x:119,y:131,s:.72,r:-10,pose:0},{x:177,y:132,s:.72,r:-3,pose:3}],
+   "KS-028":[{x:120,y:126,s:.73,r:-15,pose:2},{x:180,y:126,s:.73,r:15,pose:2}],
+   "KS-029":[{x:120,y:142,s:.66,r:12,pose:3},{x:180,y:142,s:.66,r:-12,pose:3}],
+   "KS-030":[{x:121,y:131,s:.71,r:-12,pose:0},{x:179,y:131,s:.71,r:12,pose:0}],
+   "KS-031":[{x:123,y:127,s:.74,r:17,pose:1},{x:177,y:127,s:.74,r:-17,pose:1}],
+   "KS-032":[{x:118,y:135,s:.70,r:-7,pose:3},{x:182,y:135,s:.70,r:7,pose:3}],
+   "KS-033":[{x:123,y:139,s:.67,r:9,pose:3},{x:177,y:139,s:.67,r:-9,pose:3}],
+   "KS-034":[{x:115,y:129,s:.73,r:-5,pose:0},{x:185,y:129,s:.73,r:5,pose:2}]
   };
   points=duos[code]||[{x:119,y:126,s:.74,r:-10,pose:1},{x:181,y:126,s:.74,r:10,pose:1}];
  }else if(count===3){
@@ -122,7 +134,7 @@ function renderCards(){
     '<div class="card-cover-top"><span>KAMA SUTRA DIGITAL</span><span>VOL. 01</span></div>'+
     '<div class="card-cover-art">'+artMarkup(c.participants,c.id,"tile")+'<span class="card-cover-number">'+cardNumber(c.id)+'</span></div>'+
     '<div><h3 class="card-cover-title">'+escapeHTML(c.title)+'</h3><p class="card-cover-subtitle">'+escapeHTML(c.subtitle)+'</p></div>'+
-    '<div class="card-cover-bottom"><span>21 ESSENCIAIS</span><span>'+escapeHTML(c.participants+" "+(c.participants===1?"PESSOA":"PESSOAS"))+'</span></div>'+
+    '<div class="card-cover-bottom"><span>48 ESSENCIAIS</span><span>'+escapeHTML(c.participants+" "+(c.participants===1?"PESSOA":"PESSOAS"))+'</span></div>'+
    '</div><div class="card-body"><div class="card-meta"><span>'+escapeHTML(labels[c.category]||c.category)+'</span><span><i class="card-complete-dot '+(done?"done":"")+'"></i>'+(done?"EXPLORADA":"")+'</span></div>'+
    '<p>'+escapeHTML(c.summary)+'</p><div class="card-actions"><span class="card-open">ABRIR CARTA ↗</span><button class="favorite-btn '+(fav?"is-favorite":"")+'" data-favorite="'+escapeHTML(c.id)+'" aria-pressed="'+(fav?"true":"false")+'" aria-label="'+(fav?"Remover dos favoritos":"Adicionar aos favoritos")+'" title="'+(fav?"Remover dos favoritos":"Adicionar aos favoritos")+'">'+(fav?"★":"☆")+'</button></div></div></article>';
  }).join(""):'<p>Nenhuma carta encontrada.</p>';
@@ -159,7 +171,7 @@ function renderCardFace(){
  $("#flipCard").textContent=currentSide==="front"?"Virar carta ↻":"Ver a frente ↻";
  if(currentSide==="front"){
   $("#cardFace").innerHTML=
-   '<div class="card-face-top"><span>LUXURIOSA DIGITAL</span><span>21 ESSENCIAIS · VOL. 01</span></div>'+
+   '<div class="card-face-top"><span>LUXURIOSA DIGITAL</span><span>48 ESSENCIAIS · VOL. 01</span></div>'+
    '<div class="card-face-center"><span class="card-face-edition">KAMA SUTRA DIGITAL</span>'+artMarkup(c.participants,c.id,"modal")+
    '<span class="card-face-num">CARTA '+number+' · '+escapeHTML(labels[c.category]||c.category)+'</span>'+
    '<h3>'+escapeHTML(c.title)+'</h3><p>'+escapeHTML(c.subtitle)+'</p></div>'+

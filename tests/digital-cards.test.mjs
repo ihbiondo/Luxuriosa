@@ -9,11 +9,11 @@ const css = readFileSync("digital/digital.css", "utf8");
 const js = readFileSync("digital/digital.js", "utf8");
 const migration = readFileSync("supabase/migrations/20261223011839_create_kama_sutra_card_contents.sql", "utf8");
 
-test("a coleção pública contém as 21 capas da edição", () => {
-  assert.equal(content.cards.length, 21);
+test("a coleção pública contém as 48 capas da edição", () => {
+  assert.equal(content.cards.length, 48);
   assert.deepEqual(
     content.cards.map(card => card.id),
-    Array.from({ length: 21 }, (_, index) => "KS-" + String(index + 1).padStart(3, "0"))
+    Array.from({ length: 48 }, (_, index) => "KS-" + String(index + 1).padStart(3, "0"))
   );
 });
 
@@ -25,13 +25,13 @@ test("a distribuição cobre todas as configurações de participantes", () => {
     }, {})).sort(([a], [b]) => a.localeCompare(b))
   );
   assert.deepEqual(counts, {
-    duplas: 6,
-    "grupo-de-sete": 1,
-    individual: 3,
-    quartetos: 3,
-    quintetos: 2,
-    sextetos: 2,
-    trios: 4
+    duplas: 14,
+    "grupo-de-sete": 3,
+    individual: 8,
+    quartetos: 6,
+    quintetos: 5,
+    sextetos: 4,
+    trios: 8
   });
 });
 
@@ -49,7 +49,7 @@ test("a tela oferece cartas frente e verso, favoritos e progresso", () => {
   for (const id of ["cardFace", "flipCard", "dialogFavorite", "markComplete", "progressNote"]) {
     assert.ok(html.includes('id="' + id + '"'), "Controle não encontrado: " + id);
   }
-  assert.ok(html.includes('digital.js?v=4'));
+  assert.ok(html.includes('digital.js?v=6-kama-sculpture'));
   assert.ok(css.includes(".digital-card-face[data-side=\"back\"]"));
   assert.ok(js.includes("function renderCardFace"));
   assert.ok(js.includes("async function markComplete"));
@@ -71,7 +71,7 @@ test("a coleção conserva a barreira de 18 anos e a navegação do portal", () 
   assert.ok(html.includes('href="/portal/"'));
 });
 
-test("as 21 cartas geram arte escultural SVG na quantidade correta de participantes", () => {
+test("as 48 cartas geram arte escultural SVG na quantidade correta de participantes", () => {
   const start = js.indexOf("function artMarkup(");
   const end = js.indexOf("\nasync function loadAccount()", start);
   assert.ok(start >= 0 && end > start, "Gerador de ilustrações não encontrado");

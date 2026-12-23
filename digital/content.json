@@ -2,7 +2,7 @@
   "product": {
     "name": "Luxuriosa Digital",
     "featured": "Kama Sutra Digital",
-    "edition": "21 Essenciais · Volume 01",
+    "edition": "48 Essenciais · Volume 01",
     "language": "pt-BR",
     "stage": "preview"
   },
@@ -208,6 +208,222 @@
       "participants": 7,
       "summary": "Experiência coletiva com organização flexível e participação individual.",
       "subtitle": "Sete pessoas, sete autonomias."
+    },
+    {
+      "id": "KS-022",
+      "title": "Deitada de Lado",
+      "category": "individual",
+      "participants": 1,
+      "summary": "Uma postura lateral para relaxamento, conforto e percepção dos pontos de apoio.",
+      "subtitle": "Encontrar conforto também é uma descoberta."
+    },
+    {
+      "id": "KS-023",
+      "title": "Sentada com Apoio",
+      "category": "individual",
+      "participants": 1,
+      "summary": "Uma posição estável para respirar, observar sensações e escolher o próprio ritmo.",
+      "subtitle": "Estabilidade para escutar o próprio corpo."
+    },
+    {
+      "id": "KS-024",
+      "title": "Deitada de Costas",
+      "category": "individual",
+      "participants": 1,
+      "summary": "Uma postura de descanso com espaço para ajustar pernas, braços e respiração.",
+      "subtitle": "Soltar o peso sem perder o próprio ritmo."
+    },
+    {
+      "id": "KS-025",
+      "title": "Ajoelhada com Apoio",
+      "category": "individual",
+      "participants": 1,
+      "summary": "Uma postura opcional com apoio para joelhos, mãos e equilíbrio.",
+      "subtitle": "Apoio transforma esforço em escolha."
+    },
+    {
+      "id": "KS-026",
+      "title": "Em Pé com Estabilidade",
+      "category": "individual",
+      "participants": 1,
+      "summary": "Uma posição vertical com atenção à distribuição do peso e ao equilíbrio.",
+      "subtitle": "Presença começa pelos próprios pés."
+    },
+    {
+      "id": "KS-027",
+      "title": "Conchinha",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Duas pessoas lado a lado, na mesma direção, com proximidade ajustável.",
+      "subtitle": "Proximidade com espaço para respirar."
+    },
+    {
+      "id": "KS-028",
+      "title": "Frente a Frente Deitados",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Duas pessoas de lado, voltadas uma para a outra, com espaço para ajustar a distância.",
+      "subtitle": "Olhar e proximidade sem pressa."
+    },
+    {
+      "id": "KS-029",
+      "title": "Sentados Frente a Frente",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Uma postura sentada para conversar, observar e combinar movimentos.",
+      "subtitle": "Estar no mesmo nível muda a conversa."
+    },
+    {
+      "id": "KS-030",
+      "title": "Costas em Contato",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Duas pessoas sentadas ou reclinadas com as costas apoiadas uma na outra.",
+      "subtitle": "Apoio também pode ser silencioso."
+    },
+    {
+      "id": "KS-031",
+      "title": "Abraço em Pé com Apoio",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Uma aproximação em pé com base estável e apoio opcional.",
+      "subtitle": "Proximidade com segurança."
+    },
+    {
+      "id": "KS-032",
+      "title": "Lateral com Almofadas",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Uma variação de lado com apoios independentes para cada corpo.",
+      "subtitle": "O conforto não precisa ser igual para os dois."
+    },
+    {
+      "id": "KS-033",
+      "title": "Espelho Sentado",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Duas pessoas sentadas frente a frente, acompanhando movimentos simples em espelho.",
+      "subtitle": "Sincronia sem obrigação de igualdade."
+    },
+    {
+      "id": "KS-034",
+      "title": "Massagem Lado a Lado",
+      "category": "duplas",
+      "participants": 2,
+      "summary": "Uma disposição confortável para alternar cuidado e atenção corporal.",
+      "subtitle": "Cuidado compartilhado em ritmo combinado."
+    },
+    {
+      "id": "KS-035",
+      "title": "Triângulo Aberto",
+      "category": "trios",
+      "participants": 3,
+      "summary": "Três pessoas formam uma disposição aberta, com espaço central e distâncias combinadas.",
+      "subtitle": "Três pontos, espaço para cada escolha."
+    },
+    {
+      "id": "KS-036",
+      "title": "Semicírculo Compartilhado",
+      "category": "trios",
+      "participants": 3,
+      "summary": "Uma formação em arco que favorece visibilidade e comunicação.",
+      "subtitle": "Estar junto sem ficar preso a uma posição."
+    },
+    {
+      "id": "KS-037",
+      "title": "Alternância com Centro Livre",
+      "category": "trios",
+      "participants": 3,
+      "summary": "Três pessoas alternam posições ao redor de um centro que permanece desocupado.",
+      "subtitle": "A vez muda; a autonomia permanece."
+    },
+    {
+      "id": "KS-038",
+      "title": "Três Pontos de Apoio",
+      "category": "trios",
+      "participants": 3,
+      "summary": "Uma organização em três bases estáveis, com movimentos independentes.",
+      "subtitle": "Estabilidade coletiva começa em cada pessoa."
+    },
+    {
+      "id": "KS-039",
+      "title": "Duas Duplas em Espelho",
+      "category": "quartetos",
+      "participants": 4,
+      "summary": "Duas duplas ocupam espaços equivalentes, sem precisar copiar exatamente a outra.",
+      "subtitle": "Dois pares, autonomia em cada acordo."
+    },
+    {
+      "id": "KS-040",
+      "title": "Círculo de Quatro",
+      "category": "quartetos",
+      "participants": 4,
+      "summary": "Quatro pessoas organizadas em círculo, com distâncias ajustáveis.",
+      "subtitle": "Um círculo em que todos podem escolher."
+    },
+    {
+      "id": "KS-041",
+      "title": "Quadrante com Centro Livre",
+      "category": "quartetos",
+      "participants": 4,
+      "summary": "Quatro pontos ao redor de uma área central desocupada.",
+      "subtitle": "Quatro espaços, um centro sem obrigação."
+    },
+    {
+      "id": "KS-042",
+      "title": "Estrela Aberta",
+      "category": "quintetos",
+      "participants": 5,
+      "summary": "Cinco pessoas em formação radial, mantendo intervalos individuais.",
+      "subtitle": "Cinco presenças, cinco escolhas."
+    },
+    {
+      "id": "KS-043",
+      "title": "Arco de Cinco",
+      "category": "quintetos",
+      "participants": 5,
+      "summary": "Cinco pessoas em um arco aberto para facilitar conversa e circulação.",
+      "subtitle": "O grupo se organiza; a saída continua livre."
+    },
+    {
+      "id": "KS-044",
+      "title": "Núcleo e Contorno",
+      "category": "quintetos",
+      "participants": 5,
+      "summary": "Uma pessoa escolhe o centro e quatro formam um contorno aberto, com troca voluntária.",
+      "subtitle": "O centro é uma escolha, não um papel fixo."
+    },
+    {
+      "id": "KS-045",
+      "title": "Três Duplas em Círculo",
+      "category": "sextetos",
+      "participants": 6,
+      "summary": "Três duplas organizadas em círculo, com acordos independentes.",
+      "subtitle": "Três pares, três acordos próprios."
+    },
+    {
+      "id": "KS-046",
+      "title": "Duas Linhas de Três",
+      "category": "sextetos",
+      "participants": 6,
+      "summary": "Duas linhas paralelas de três pessoas, com espaços de circulação.",
+      "subtitle": "Duas linhas, nenhum lugar obrigatório."
+    },
+    {
+      "id": "KS-047",
+      "title": "Círculo de Sete",
+      "category": "grupo-de-sete",
+      "participants": 7,
+      "summary": "Sete pessoas em uma formação aberta, com espaço de circulação e pausas.",
+      "subtitle": "Sete pessoas, sete autonomias."
+    },
+    {
+      "id": "KS-048",
+      "title": "Duas Duplas e um Trio",
+      "category": "grupo-de-sete",
+      "participants": 7,
+      "summary": "Sete participantes organizados em dois núcleos independentes, com comunicação coletiva opcional.",
+      "subtitle": "Dois núcleos, uma conversa clara."
     }
   ]
 }
