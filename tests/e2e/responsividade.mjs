@@ -684,10 +684,10 @@ try {
   });
   await page.locator('#chips button[data-categoria="Lingerie"]').click();
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards &&
+    expected => document.querySelectorAll("#grid .product").length === expected &&
       document.querySelector("#catalogSizeFilterWrap") &&
       !document.querySelector("#catalogSizeFilterWrap").hidden,
-    null,
+    expectedLingerieCards,
     { timeout: 10000 }
   );
 
@@ -728,8 +728,8 @@ try {
 
   await page.locator("#catalogSizeFilter").selectOption("Todos");
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards,
-    null,
+    expected => document.querySelectorAll("#grid .product").length === expected,
+    expectedLingerieCards,
     { timeout: 10000 }
   );
 
@@ -1243,8 +1243,8 @@ try {
     { timeout: 15000 }
   );
   await page.waitForFunction(
-    () => [...document.querySelectorAll("#grid .product-card-main-image")].length === expectedLingerieCards,
-    null,
+    expected => [...document.querySelectorAll("#grid .product-card-main-image")].length === expected,
+    expectedLingerieCards,
     { timeout: 15000 }
   );
   await page.evaluate(async () => {
