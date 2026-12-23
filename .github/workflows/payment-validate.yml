@@ -6,6 +6,8 @@ on:
     paths:
       - "index.html"
       - "digital/**"
+      - "digital/assinatura/**"
+      - "tests/asaas-digital-subscriptions.test.mjs"
       - "tests/digital-cards.test.mjs"
       - "loja.html"
       - "atendimento.html"
@@ -53,6 +55,10 @@ on:
       - "supabase/functions/_shared/**"
       - "supabase/migrations/20261203180000_consent_based_club_shipping.sql"
       - "supabase/functions/infinitepay-webhook/**"
+      - "supabase/functions/create-asaas-subscription-checkout/**"
+      - "supabase/functions/asaas-digital-subscription-webhook/**"
+      - "supabase/functions/cancel-asaas-digital-subscription/**"
+      - "supabase/migrations/20261223020000_add_asaas_digital_subscriptions.sql"
       - "tests/infinitepay-webhook-notification.test.mjs"
       - "supabase/migrations/20261118162000_add_order_payer_identity.sql"
       - "supabase/migrations/20261118190000_add_account_whatsapp_marketing_consent.sql"
@@ -102,6 +108,8 @@ on:
     paths:
       - "index.html"
       - "digital/**"
+      - "digital/assinatura/**"
+      - "tests/asaas-digital-subscriptions.test.mjs"
       - "tests/digital-cards.test.mjs"
       - "loja.html"
       - "atendimento.html"
@@ -146,6 +154,10 @@ on:
       - "supabase/functions/_shared/**"
       - "supabase/migrations/20261203180000_consent_based_club_shipping.sql"
       - "supabase/functions/infinitepay-webhook/**"
+      - "supabase/functions/create-asaas-subscription-checkout/**"
+      - "supabase/functions/asaas-digital-subscription-webhook/**"
+      - "supabase/functions/cancel-asaas-digital-subscription/**"
+      - "supabase/migrations/20261223020000_add_asaas_digital_subscriptions.sql"
       - "tests/infinitepay-webhook-notification.test.mjs"
       - "supabase/migrations/20261118162000_add_order_payer_identity.sql"
       - "supabase/migrations/20261118190000_add_account_whatsapp_marketing_consent.sql"
@@ -271,6 +283,8 @@ jobs:
           node --check js/carrinho.js
           node --check --input-type=module < digital/digital.js
           node --test tests/digital-cards.test.mjs
+          node --check --input-type=module < digital/assinatura/assinatura.js
+          node --test tests/asaas-digital-subscriptions.test.mjs
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs
@@ -289,6 +303,9 @@ jobs:
           npx --yes esbuild@0.25.0 supabase/functions/cart-orders/index.ts --format=esm --platform=neutral --outfile=/tmp/cart-orders.js
           npx --yes esbuild@0.25.0 supabase/functions/infinitepay-webhook/index.ts --format=esm --platform=neutral --outfile=/tmp/infinitepay-webhook.js
           npx --yes esbuild@0.25.0 supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts --format=esm --platform=neutral --outfile=/tmp/infinitepay-payment.js
+          npx --yes esbuild@0.25.0 supabase/functions/create-asaas-subscription-checkout/index.ts --format=esm --platform=neutral --outfile=/tmp/create-asaas-subscription-checkout.js
+          npx --yes esbuild@0.25.0 supabase/functions/asaas-digital-subscription-webhook/index.ts --format=esm --platform=neutral --outfile=/tmp/asaas-digital-subscription-webhook.js
+          npx --yes esbuild@0.25.0 supabase/functions/cancel-asaas-digital-subscription/index.ts --format=esm --platform=neutral --outfile=/tmp/cancel-asaas-digital-subscription.js
           npx --yes esbuild@0.25.0 supabase/functions/delete-account/index.ts --bundle --format=esm --platform=neutral --external:npm:* --outfile=/tmp/delete-account.js
           node --input-type=module <<'NODE'
           import fs from "node:fs";
@@ -336,6 +353,7 @@ jobs:
           club_membership_migration = Path("supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql").read_text()
           account_deletion_migration = Path("supabase/migrations/20261124150000_cleanup_profile_after_auth_deletion.sql").read_text()
           digital_cards_migration = Path("supabase/migrations/20261223011839_create_kama_sutra_card_contents.sql").read_text()
+          asaas_subscriptions_migration = Path("supabase/migrations/20261223020000_add_asaas_digital_subscriptions.sql").read_text()
           freight_backend = Path("supabase/functions/create-payment-order/index.ts").read_text()
           delivery_page = Path("entregas/index.html").read_text()
           delivery_faq = Path("faq.html").read_text()
@@ -401,10 +419,17 @@ jobs:
           parse_sql(club_membership_migration)
           parse_sql(account_deletion_migration)
           parse_sql(digital_cards_migration)
+          parse_sql(asaas_subscriptions_migration)
           assert "enable row level security" in digital_cards_migration.lower()
           assert "revoke all on table public.digital_card_contents from public, anon, authenticated" in digital_cards_migration.lower()
           assert "public.has_digital_access(product_code)" in digital_cards_migration
           print("Sintaxe e controle de acesso da coleção Kama Sutra verificados.")
+          assert "create table public.digital_subscriptions" in asaas_subscriptions_migration.lower()
+          assert "create table public.digital_subscription_payments" in asaas_subscriptions_migration.lower()
+          assert "enable row level security" in asaas_subscriptions_migration.lower()
+          assert "grant execute on function public.process_asaas_digital_subscription_event" in asaas_subscriptions_migration.lower()
+          assert "s.current_period_ends_at > now()" in asaas_subscriptions_migration.lower()
+          print("Sintaxe SQL e controles das assinaturas Asaas verificados.")
           parse_sql(Path("tests/fixtures/account-deletion-schema.sql").read_text())
           parse_sql(Path("supabase/tests/database/account_deletion_cleanup.test.sql").read_text())
           print("Sintaxe SQL das migrações de frete e adesão ao Clube validada.")

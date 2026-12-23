@@ -4,7 +4,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 const supabase=createClient("https://byiykxfugvxuowueuxca.supabase.co","sb_publishable_LaMBeWQ1PNANEQ85SD_35Q_wDzswy8y",{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
 const DATA_URL="/digital/content.json", PRODUCT_CODE="kama-sutra-vol-01";
 const labels={individual:"INDIVIDUAL",duplas:"DUPLAS",trios:"TRIOS",quartetos:"QUARTETOS",quintetos:"QUINTETOS",sextetos:"SEXTETOS","grupo-de-sete":"7 PARTICIPANTES"};
-const $=s=>document.querySelector(s),ageKey="lux_digital_age_confirmed_v1",loginUrl="/minha-conta/?next=%2Fdigital%2F";
+const $=s=>document.querySelector(s),ageKey="lux_digital_age_confirmed_v1",loginUrl="/minha-conta/?next=%2Fdigital%2Fassinatura%2F";
 let data,active="todos",query="",session=null,hasDigitalAccess=false,progress={},currentCard=null,currentSide="front",currentContent=null,currentContentError="",contentCache={};
 if(localStorage.getItem(ageKey)!=="yes")$("#ageGate").classList.add("show");
 $("#ageConfirm").addEventListener("click",()=>{localStorage.setItem(ageKey,"yes");$("#ageGate").classList.remove("show")});
@@ -166,8 +166,8 @@ function updateDialogActions(){
 function updateGate(){
  const status=$("#accessStatus"),cta=$("#lockedAccess");
  if(!session){status.textContent="Prévia aberta. Entre na sua conta para salvar favoritos e consultar seu acesso digital.";cta.textContent="Entrar na minha conta →";cta.href=loginUrl;return}
- if(!hasDigitalAccess){status.textContent="Sua conta está conectada. Esta é a prévia da coleção; o verso completo exige acesso digital ativo, confirmado pelo sistema.";cta.textContent="Ver minha conta →";cta.href="/minha-conta/";return}
- status.textContent="Acesso digital reconhecido para esta coleção. Os versos completos e o progresso estão liberados nesta conta.";cta.textContent="Ir para meu portal →";cta.href="/portal/";
+ if(!hasDigitalAccess){status.textContent="Sua conta está conectada. Esta é a prévia da coleção; escolha um plano para liberar os versos completos.";cta.textContent="Ver planos e assinar →";cta.href="/digital/assinatura/";return}
+ status.textContent="Acesso digital reconhecido. Os versos completos e o progresso estão liberados nesta conta.";cta.textContent="Gerenciar assinatura →";cta.href="/digital/assinatura/";
 }
 function close(){$("#cardDialog").hidden=true;document.body.style.overflow="";currentCard=null;currentContent=null;currentContentError=""}
 $("#flipCard").addEventListener("click",()=>{

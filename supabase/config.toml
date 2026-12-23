@@ -33,3 +33,12 @@ port = 54330
 # a confirmação consultando payment_check; não depende de sessão de usuário.
 [functions.infinitepay-webhook]
 verify_jwt = false
+
+[functions.create-asaas-subscription-checkout]
+verify_jwt = true
+
+[functions.asaas-digital-subscription-webhook]
+verify_jwt = false
+
+[functions.cancel-asaas-digital-subscription]
+verify_jwt = true
