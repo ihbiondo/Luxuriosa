@@ -15,7 +15,7 @@ const currentCatalog = JSON.parse(
 );
 
 test("o gerador consegue renderizar todos os produtos atuais sem sobrescrevê-los", () => {
-  assert.equal(currentCatalog.produtos.length, 45);
+  assert.equal(currentCatalog.produtos.length, 66);
   for (const product of currentCatalog.produtos) {
     const html = renderProductPage(product);
     assert.ok(html.includes('data-product-id="' + product.id + '"'));
