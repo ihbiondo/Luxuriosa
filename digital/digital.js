@@ -11,11 +11,15 @@ $("#ageConfirm").addEventListener("click",()=>{localStorage.setItem(ageKey,"yes"
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function cardNumber(id){return String(Number(id.split("-")[1])||0).padStart(2,"0")}
 function symbolMarkup(participants,id){
- const count=Math.max(1,Math.min(7,Number(participants)||1)),seed=Number(id.split("-")[1])||1,rotation=(seed*17)%360,points=[];
- for(let i=0;i<count;i++){const angle=(Math.PI*2*i/count)+(rotation*Math.PI/180),radius=count===1?0:37;points.push({x:60+Math.cos(angle)*radius,y:53+Math.sin(angle)*radius})}
- const path=points.length>1?'<path d="'+points.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)).join(" ")+'Z"/>':"";
- const nodes=points.map(p=>'<circle class="node" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5"/>').join("");
- return '<svg viewBox="0 0 120 106" aria-hidden="true"><circle cx="60" cy="53" r="43"/><ellipse cx="60" cy="53" rx="53" ry="25" transform="rotate('+rotation+' 60 53)"/>'+path+nodes+'</svg>';
+ const seed=Math.max(1,Math.min(21,Number(id.split("-")[1])||1)),rotation=(seed*17)%360;
+ const count=Math.max(1,Math.min(7,Number(participants)||1)),parts=[];
+ parts.push('<circle cx="60" cy="53" r="'+(10+(seed%5)*7)+'"/>');
+ for(let i=0;i<3+(seed%4);i++){const angle=(i*360/(3+(seed%4))+rotation),rx=16+(i*7)+(seed%3)*3,ry=9+(i*4);parts.push('<ellipse cx="60" cy="53" rx="'+rx+'" ry="'+ry+'" transform="rotate('+angle+' 60 53)"/>')}
+ if(seed%3===0)parts.push('<path d="M14 53 Q60 3 106 53 Q60 103 14 53Z"/>');
+ if(seed%3===1)parts.push('<path d="M60 8L72 38L104 53L72 68L60 98L48 68L16 53L48 38Z"/>');
+ if(seed%3===2)parts.push('<path d="M18 76 Q25 12 60 53 T102 30 M18 30 Q55 95 102 76"/>');
+ const nodes=Array.from({length:count},(_,i)=>{const angle=(Math.PI*2*i/count)+(rotation*Math.PI/180),radius=count===1?0:35;return '<circle class="node" cx="'+(60+Math.cos(angle)*radius).toFixed(1)+'" cy="'+(53+Math.sin(angle)*radius).toFixed(1)+'" r="3.8"/>'}).join("");
+ return '<svg viewBox="0 0 120 106" data-motif="'+String(seed).padStart(2,"0")+'" aria-hidden="true"><g transform="rotate('+rotation+' 60 53)">'+parts.join("")+'</g>'+nodes+'</svg>';
 }
 async function loadAccount(){
  const {data:authData,error:authError}=await supabase.auth.getSession();
@@ -55,7 +59,7 @@ function renderCards(){
  $("#cards").innerHTML=list.length?list.map(c=>{
   const fav=!!progress[c.id]?.is_favorite,done=hasDigitalAccess&&!!progress[c.id]?.completed_at;
   return '<article class="experience-card" data-card="'+escapeHTML(c.id)+'" tabindex="0" role="button" aria-label="Abrir carta '+escapeHTML(c.title)+'">'+
-   '<div class="card-cover" data-category="'+escapeHTML(c.category)+'">'+
+   '<div class="card-cover" data-category="'+escapeHTML(c.category)+'" data-card-id="'+escapeHTML(c.id)+'">'+
     '<div class="card-cover-top"><span>KAMA SUTRA DIGITAL</span><span>VOL. 01</span></div>'+
     '<div class="card-cover-art">'+symbolMarkup(c.participants,c.id)+'<span class="card-cover-number">'+cardNumber(c.id)+'</span></div>'+
     '<div><h3 class="card-cover-title">'+escapeHTML(c.title)+'</h3><p class="card-cover-subtitle">'+escapeHTML(c.subtitle)+'</p></div>'+
@@ -91,7 +95,7 @@ function renderLockedBack(){
 function renderCardFace(){
  if(!currentCard)return;
  const c=currentCard,number=cardNumber(c.id);
- $("#cardFace").dataset.side=currentSide;$("#cardFace").dataset.category=c.category;
+ $("#cardFace").dataset.side=currentSide;$("#cardFace").dataset.category=c.category;$("#cardFace").dataset.cardId=c.id;
  $("#faceHint").textContent=currentSide==="front"?"FRENTE DA CARTA":(hasDigitalAccess?"VERSO · CONTEÚDO COMPLETO":"VERSO · PRÉVIA");
  $("#flipCard").textContent=currentSide==="front"?"Virar carta ↻":"Ver a frente ↻";
  if(currentSide==="front"){
@@ -166,7 +170,7 @@ function updateDialogActions(){
 function updateGate(){
  const status=$("#accessStatus"),cta=$("#lockedAccess");
  if(!session){status.textContent="Prévia aberta. Entre na sua conta para salvar favoritos e consultar seu acesso digital.";cta.textContent="Entrar na minha conta →";cta.href=loginUrl;return}
- if(!hasDigitalAccess){status.textContent="Sua conta está conectada. Esta é a prévia da coleção; o verso completo exige acesso digital ativo, confirmado pelo sistema.";cta.textContent="Ver minha conta →";cta.href="/minha-conta/";return}
+ if(!hasDigitalAccess){status.textContent="Sua conta está conectada. Esta é a prévia da coleção; assine um plano para solicitar a liberação do conteúdo completo.";cta.textContent="Ver planos e assinar →";cta.href="/digital/assinatura/";return}
  status.textContent="Acesso digital reconhecido para esta coleção. Os versos completos e o progresso estão liberados nesta conta.";cta.textContent="Ir para meu portal →";cta.href="/portal/";
 }
 function close(){$("#cardDialog").hidden=true;document.body.style.overflow="";currentCard=null;currentContent=null;currentContentError=""}

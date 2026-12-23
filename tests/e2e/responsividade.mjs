@@ -7,7 +7,15 @@ const BASE_URL = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
 const ROOT = process.cwd();
 const SCREENSHOT_DIR = process.env.RESPONSIVE_SCREENSHOT_DIR || "";
 const catalogData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/produtos.json"), "utf8"));
-const expectedCatalogCards = Array.isArray(catalogData.produtos) ? catalogData.produtos.length : 0;
+const expectedCatalogCards = Array.isArray(catalogData.produtos)
+  ? catalogData.produtos.filter(product => product.oculto !== true &&
+      (!product.preVenda || catalogData.config?.preVendaVisivel === true)).length
+  : 0;
+const expectedLingerieCards = catalogData.produtos.filter(product =>
+  product.oculto !== true &&
+  (!product.preVenda || catalogData.config?.preVendaVisivel === true) &&
+  (product.categoria === "Lingerie" || product.tipoProduto === "Lingerie")
+).length;
 const productsByName = new Map(catalogData.produtos.map(product => [product.nome, product]));
 const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44]);
 
@@ -662,7 +670,7 @@ try {
   });
   await page.locator('#chips button[data-categoria="Lingerie"]').click();
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === 14 &&
+    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards &&
       document.querySelector("#catalogSizeFilterWrap") &&
       !document.querySelector("#catalogSizeFilterWrap").hidden,
     null,
@@ -706,7 +714,7 @@ try {
 
   await page.locator("#catalogSizeFilter").selectOption("Todos");
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === 14,
+    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards,
     null,
     { timeout: 10000 }
   );
@@ -757,7 +765,7 @@ try {
 
   result.catalogFilterExperience = {
     ...result.catalogFilterExperience,
-    lingerieCount: 14,
+    lingerieCount: expectedLingerieCards,
     sizeOptions,
     sizeFilterResults,
     firstAvailableSize,
@@ -1221,7 +1229,7 @@ try {
     { timeout: 15000 }
   );
   await page.waitForFunction(
-    () => [...document.querySelectorAll("#grid .product-card-main-image")].length === 14,
+    () => [...document.querySelectorAll("#grid .product-card-main-image")].length === expectedLingerieCards,
     null,
     { timeout: 15000 }
   );
@@ -1340,7 +1348,7 @@ try {
   // A mesma regra vale na vitrine específica de Lingerie, mesmo com URL de diretório.
   await openPage(page, "/catalogo/lingerie/", { name: "mobile-390", width: 390, height: 844 });
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === 14,
+    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards,
     null,
     { timeout: 15000 }
   );
@@ -1364,7 +1372,7 @@ try {
   // Confirma o mesmo comportamento na menor largura e verifica o layout da página individual.
   await openPage(page, "/catalogo/lingerie/", { name: "mobile-320", width: 320, height: 740 });
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === 14,
+    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards,
     null,
     { timeout: 15000 }
   );
@@ -1840,9 +1848,9 @@ const failed = result.routeFailures.length > 0 ||
   result.catalogFilterExperience?.expandedCategoriesVisible !== true ||
   result.catalogFilterExperience?.expandedCategoryLayout !== "grid" ||
   result.catalogFilterExperience?.expandedGridColumns !== 2 ||
-  result.catalogFilterExperience?.lingerieCount !== 14 ||
+  result.catalogFilterExperience?.lingerieCount !== expectedLingerieCards ||
   result.catalogFilterExperience?.lingerieCountAfterSizeFilter < 1 ||
-  result.catalogFilterExperience?.lingerieCountAfterSizeFilter > 14 ||
+  result.catalogFilterExperience?.lingerieCountAfterSizeFilter > expectedLingerieCards ||
   result.catalogFilterExperience?.searchMatchCount < 1 ||
   result.catalogCardFrameFailures.length > 0 ||
   result.catalogCardPresentation.length !== expectedCatalogCards ||
@@ -2028,13 +2036,13 @@ assert.ok([
 assert.deepEqual(result.catalogFilterExperience?.sortOptions,
   ["relevancia", "alfabetica", "categoria", "menor-preco", "maior-preco"],
   "As opções de ordenação devem continuar disponíveis.");
-assert.equal(result.catalogFilterExperience?.lingerieCount, 14,
-  "O filtro Lingerie deve exibir as 14 peças disponíveis.");
+assert.equal(result.catalogFilterExperience?.lingerieCount, expectedLingerieCards,
+  "O filtro Lingerie deve exibir todas as peças disponíveis.");
 assert.ok(result.catalogFilterExperience?.sizeOptions.includes("P") &&
   result.catalogFilterExperience?.sizeOptions.includes("M"),
   "O filtro de tamanhos da lingerie deve disponibilizar tamanhos reais.");
 assert.ok(result.catalogFilterExperience?.lingerieCountAfterSizeFilter >= 1 &&
-  result.catalogFilterExperience?.lingerieCountAfterSizeFilter <= 14,
+  result.catalogFilterExperience?.lingerieCountAfterSizeFilter <= expectedLingerieCards,
   "A seleção de tamanho deve filtrar as peças sem quebrar a vitrine.");
 assert.ok(result.catalogFilterExperience?.searchMatchCount >= 1 &&
   result.catalogFilterExperience?.searchMatchCount < expectedCatalogCards,
@@ -2053,7 +2061,7 @@ assert.equal(result.catalogCardPresentation.filter(item =>
 assert.equal((result.imageFailures || []).length, 0, "Uma ou mais imagens de lingerie não carregaram.");
 assert.equal((result.imageFitFailures || []).length, 0, "Há imagens de lingerie fora do enquadramento esperado para cada peça.");
 assert.equal((result.lingerieFrameFailures || []).length, 0, "Os cards de lingerie devem manter a mesma moldura quadrada dos demais produtos.");
-assert.equal(result.lingerieCards.length, 14, "A auditoria deve conferir as 14 lingeries do catálogo.");
+assert.equal(result.lingerieCards.length, expectedLingerieCards, "A auditoria deve conferir todas as lingeries disponíveis no catálogo.");
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
 assert.ok(result.mobileMenu?.navigationHierarchyCorrect,
