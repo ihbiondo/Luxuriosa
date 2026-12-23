@@ -1,10 +1,10 @@
 .sign-detail-hero{position:relative;display:grid;grid-template-columns:150px 1fr;align-items:center;gap:30px;padding:52px 0 42px}
-.sign-detail-symbol{display:grid;place-items:center;width:142px;height:142px;border:1px solid #d4af7c80;border-radius:50%;background:radial-gradient(circle,#8b1e3f55,transparent 70%);color:#f4bad0;font:400 76px var(--serif)}
+.sign-detail-symbol{display:grid;place-items:center;width:142px;height:142px;border:1px solid #d4af7c80;border-radius:50%;background:radial-gradient(circle,#B83A4955,transparent 70%);color:#F4B99E;font:400 76px var(--serif)}
 .sign-detail-kicker,.sign-detail-section>small{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.18em}
 .sign-detail-hero h1{margin:6px 0 4px;font:400 clamp(42px,7vw,68px)/1.08 var(--serif)}
-.sign-detail-subtitle{margin:0 0 9px;color:#f2a5bd;font:italic 18px var(--serif)}
+.sign-detail-subtitle{margin:0 0 9px;color:#F29A73;font:italic 18px var(--serif)}
 .sign-detail-period{margin:0;color:var(--muted);font-size:10px}
-.sign-detail-intro{max-width:720px;margin:17px 0 0;color:#e7d5db;font-size:12px;line-height:1.9}
+.sign-detail-intro{max-width:720px;margin:17px 0 0;color:#F0D6CF;font-size:12px;line-height:1.9}
 .sign-detail-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:19px}
 .sign-detail-actions .secondary{border:0;background:transparent;cursor:pointer}
 .sign-detail-actions button.secondary{font-family:var(--sans)}
@@ -32,7 +32,7 @@
 .related-copy strong{font:400 17px var(--serif)}
 .related-copy small{color:var(--muted);font-size:8px}
 .related-arrow{margin-left:auto;color:var(--pink)}
-.sign-detail-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 44px;padding:23px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#8b1e3f2a,#150f12)}
+.sign-detail-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 44px;padding:23px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#B83A492A,#150f12)}
 .sign-detail-bottom h2{margin:4px 0;font:400 25px var(--serif)}
 .sign-detail-bottom p{margin:0;color:var(--muted);font-size:9px;line-height:1.8}
 .sign-detail-error{margin:35px 0;padding:22px;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
@@ -41,17 +41,17 @@
 .sign-detail-intro{grid-column:1/-1}
 .breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding-top:23px;color:var(--muted);font-size:8px}
 .breadcrumbs a:hover{color:var(--gold)}
-.breadcrumbs span:last-child{color:#f1a5bd}
+.breadcrumbs span:last-child{color:#F29A73}
 #shareFeedback{color:var(--muted);font-size:8px}
 .sign-detail-actions button.secondary{padding:8px 0;color:var(--muted);font-size:10px;text-decoration:underline;text-underline-offset:4px}
 .sign-detail-actions button.secondary:hover{color:var(--gold)}
 @media(max-width:700px){.sign-detail-intro{grid-column:1/-1}}
 
-.sign-deep-content>p{font-size:12px;line-height:2;color:#e7d5db}
+.sign-deep-content>p{font-size:12px;line-height:2;color:#F0D6CF}
 .sign-deep-content .sign-detail-panel{min-height:100%}
 .sign-deep-content .sign-growth-panel{margin-top:14px}
 .sign-deep-content .sign-growth-panel h3{margin:0 0 8px;font:400 21px var(--serif)}
-.sign-deep-content .sign-growth-panel p{margin:0;color:#e7d5db;font-size:10px;line-height:1.9}
+.sign-deep-content .sign-growth-panel p{margin:0;color:#F0D6CF;font-size:10px;line-height:1.9}
 
 /* Leitura confortável nas páginas individuais em telas pequenas. */
 @media(max-width:700px){
@@ -73,34 +73,34 @@
 .sign-detail-symbol{border-color:rgba(211,180,119,.7);background:radial-gradient(circle,rgba(185,154,203,.35),transparent 70%);color:#f6c5e0}
 .sign-detail-kicker,.sign-detail-section>small{color:#e1c68f}
 .sign-detail-hero h1{color:#fff3fb}
-.sign-detail-subtitle{color:#ff91c9}
+.sign-detail-subtitle{color:#F29A73}
 .sign-detail-period{color:#d2c4da}
 .sign-detail-intro{color:#e8ddec;font-size:14px;line-height:1.85}
 .breadcrumbs{color:#d1c2d9;font-size:10px}
 .breadcrumbs a{color:#e0c4eb}
-.breadcrumbs a:hover{color:#ff91c9}
-.breadcrumbs span:last-child{color:#ff91c9}
-.sign-detail-meta span,.sign-keyword{border-color:rgba(224,205,235,.28);background:rgba(255,255,255,.06);color:#eadcf1;font-size:10px}
-.sign-detail-section{border-color:#e1d4e9;background:linear-gradient(145deg,#faf7fc,#eee5f4);color:#493451;box-shadow:0 10px 28px rgba(0,0,0,.13)}
-.sign-detail-section h2{color:#493451}
+.breadcrumbs a:hover{color:#F29A73}
+.breadcrumbs span:last-child{color:#F29A73}
+.sign-detail-meta span,.sign-keyword{border-color:rgba(232,116,78,.28);background:rgba(255,255,255,.06);color:#eadcf1;font-size:10px}
+.sign-detail-section{border-color:#e1d4e9;background:linear-gradient(145deg,#faf7fc,#FFE7DC);color:#6F2E38;box-shadow:0 10px 28px rgba(0,0,0,.13)}
+.sign-detail-section h2{color:#6F2E38}
 .sign-detail-section>p,.sign-deep-content>p{color:#5e5367;font-size:14px;line-height:1.85}
 .sign-detail-columns{gap:16px}
-.sign-detail-panel,.sign-classification{border-color:#e1d5e9;background:#fff;color:#493451}
-.sign-detail-panel h3,.sign-classification h3{color:#493451}
+.sign-detail-panel,.sign-classification{border-color:#e1d5e9;background:#fff;color:#6F2E38}
+.sign-detail-panel h3,.sign-classification h3{color:#6F2E38}
 .sign-detail-panel ul,.sign-detail-panel p,.sign-deep-content .sign-growth-panel p{color:#655a6e;font-size:13px;line-height:1.8}
-.sign-detail-panel .reflection{color:#8a5d91}
+.sign-detail-panel .reflection{color:#B9604D}
 .sign-classification small{color:#94703d}
 .sign-classification p{color:#655a6e;font-size:12px;line-height:1.75}
-.sign-related-link{border-color:#dfd2e8;background:linear-gradient(130deg,#f7f2fa,#fff);color:#493451}
-.sign-related-link:hover{border-color:#e3449d}
-.related-glyph{color:#a77d45}.related-copy strong{color:#493451}
+.sign-related-link{border-color:#F0D6CF;background:linear-gradient(130deg,#FFF2EA,#fff);color:#6F2E38}
+.sign-related-link:hover{border-color:#E8754F}
+.related-glyph{color:#a77d45}.related-copy strong{color:#6F2E38}
 .related-copy small{color:#75697d;font-size:10px}
-.related-arrow{color:#c23488}
-.sign-detail-bottom{border-color:#dfd2e8;background:linear-gradient(110deg,#eee5f4,#fff1f7);color:#493451}
-.sign-detail-bottom h2{color:#493451}
+.related-arrow{color:#D65E4B}
+.sign-detail-bottom{border-color:#F0D6CF;background:linear-gradient(110deg,#FFE7DC,#fff1f7);color:#6F2E38}
+.sign-detail-bottom h2{color:#6F2E38}
 .sign-detail-bottom p{color:#655a6e;font-size:12px;line-height:1.75}
 .sign-detail-bottom>div>small{color:#987341}
-.sign-detail-error{border-color:#dfd2e8;background:#f7f2fa;color:#665a70}
+.sign-detail-error{border-color:#F0D6CF;background:#FFF2EA;color:#76534D}
 .sign-detail-actions .secondary,.sign-detail-actions button.secondary{color:#e8d8ef}
 .sign-detail-actions button.secondary:hover{color:#ff8ac7}
 @media(max-width:700px){
@@ -124,13 +124,13 @@
 }
 
 /* Continuidade editorial após a leitura do signo */
-.sign-journey{margin:0 0 46px;padding:22px;border:1px solid #e0d4e8;border-radius:15px;background:linear-gradient(115deg,#f3edf7,#fff3f8);color:#493451}
+.sign-journey{margin:0 0 46px;padding:22px;border:1px solid #e0d4e8;border-radius:15px;background:linear-gradient(115deg,#f3edf7,#fff3f8);color:#6F2E38}
 .sign-journey-kicker{color:#987342;font-size:9px;font-weight:700;letter-spacing:.16em}
-.sign-journey h2{margin:6px 0;font:500 clamp(22px,3vw,28px)/1.25 var(--serif);color:#493451}
-.sign-journey>p{max-width:760px;margin:0;color:#665a70;font-size:13px;line-height:1.75}
+.sign-journey h2{margin:6px 0;font:500 clamp(22px,3vw,28px)/1.25 var(--serif);color:#6F2E38}
+.sign-journey>p{max-width:760px;margin:0;color:#76534D;font-size:13px;line-height:1.75}
 .sign-journey-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .sign-journey-actions a{min-height:44px;display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #dfcfe8;border-radius:8px;background:#fff;color:#a72f78;font-size:11px;font-weight:700}
-.sign-journey-actions a:hover{border-color:#e3449d;background:#fff0f7}
+.sign-journey-actions a:hover{border-color:#E8754F;background:#FFF0E8}
 .sign-journey-portal{min-height:40px;display:inline-flex;align-items:center;margin-top:7px;color:#756a7d;font-size:10px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){.sign-journey{padding:17px}.sign-journey>p{font-size:14px}.sign-journey-actions{display:grid}.sign-journey-actions a{min-height:46px;font-size:12px}}
 
@@ -184,4 +184,4 @@
   border-color:#C96A84;
   background:#FFF5F7;
 }
-.sign-journey-portal{color:#8B1E3F}
+.sign-journey-portal{color:#B83A49}

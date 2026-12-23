@@ -139,10 +139,10 @@ try {
     "/portal/": "rgb(212, 175, 124)",
     "/meus-pedidos/": "rgb(212, 175, 124)",
     "/educacao/": "rgb(220, 203, 231)",
-    "/experiencias/": "rgb(240, 120, 152)",
-    "/digital/": "rgb(139, 30, 63)"
-  }, "Atalhos devem preservar dourado, lilas e rosa da identidade de cada area.");
-  assert.equal(accountView.primaryBackground, "rgb(139, 30, 63)", "Botao principal deve usar o vinho.");
+    "/experiencias/": "rgb(232, 117, 79)",
+    "/digital/": "rgb(232, 117, 79)"
+  }, "Atalhos devem preservar dourado, lavanda e coral das identidades de cada area.");
+  assert.equal(accountView.primaryBackground, "rgb(163, 84, 98)", "Botao principal deve usar o marsala da Luxuriosa.");
   assert.notEqual(accountView.logoFilter, "none", "Logotipo precisa de contraste no fundo claro.");
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -209,20 +209,20 @@ try {
     };
   });
   assert.equal(portalView.colorScheme, "dark", "Portal deve seguir o tema principal Luxuriosa.");
-  assert.equal(portalView.educationBorder, "rgb(154, 118, 174)", "Educacao deve conservar o detalhe lilas.");
-  assert.equal(portalView.experiencesBorder, "rgb(196, 91, 120)", "Experiencias deve usar detalhe rosa/vinho.");
+  assert.equal(portalView.educationBorder, "rgb(185, 154, 203)", "Educacao deve conservar o detalhe lilas.");
+  assert.equal(portalView.experiencesBorder, "rgb(232, 117, 79)", "Experiências devem usar o detalhe coral.");
   assert.notEqual(portalView.logoFilter, "none", "Logotipo do Portal precisa de contraste.");
   assert.deepEqual(portalView.desktopLinks,
-    ["Minhas compras", "Meu cadastro", "Educação", "Experiências"],
-    "Portal deve exibir os quatro destinos de navegacao.");
+    ["Meu espaço", "Minhas compras", "Meu cadastro", "Educação", "Experiências", "Luxuriosa Digital"],
+    "Portal deve exibir os seis destinos de navegação.");
 
   await page.setViewportSize({ width: 390, height: 844 });
   await assertNoHorizontalOverflow(page, "Portal autenticado 390 px");
   const mobileMenu = page.locator("#portalApp .mobile-menu");
   await mobileMenu.locator("summary").click();
   await mobileMenu.locator(".mobile-menu-panel a").first().waitFor({ state: "visible" });
-  assert.equal(await mobileMenu.locator(".mobile-menu-panel a").count(), 4,
-    "Menu do Portal deve expor quatro destinos em celular.");
+  assert.equal(await mobileMenu.locator(".mobile-menu-panel a").count(), 6,
+    "Menu do Portal deve expor seis destinos em celular.");
   await mobileMenu.locator("summary").click();
   await capture(page, "portal-autenticado-mobile-390");
   await page.setViewportSize({ width: 1440, height: 1000 });

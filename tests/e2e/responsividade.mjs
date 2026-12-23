@@ -19,13 +19,16 @@ const expectedLingerieCards = catalogData.produtos.filter(product =>
   (product.categoria === "Lingerie" || product.tipoProduto === "Lingerie")
 ).length;
 const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44]);
+const REDUCED_ZOOM_PRODUCT_IDS = new Set([50, 62, 63, 64, 65, 66, 67, 68]);
 
 function expectedCatalogImageFit(product) {
   const isLingerie = product && (
     product.categoria === "Lingerie" ||
     product.tipoProduto === "Lingerie"
   );
-  return isLingerie && !LINGERIE_CLOSEUP_PRODUCT_IDS.has(Number(product.id))
+  const isVerticalPackshot = product && REDUCED_ZOOM_PRODUCT_IDS.has(Number(product.id));
+  return isVerticalPackshot ||
+    (isLingerie && !LINGERIE_CLOSEUP_PRODUCT_IDS.has(Number(product.id)))
     ? "contain"
     : "cover";
 }
@@ -622,6 +625,10 @@ try {
     expectedCatalogCards,
     { timeout: 30000 }
   );
+  // A rolagem acima existe apenas para acionar lazy loading; volte ao topo
+  // antes de medir a posição visível dos controles do painel.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForFunction(() => window.scrollY === 0);
   result.catalogFilterExperience = await page.evaluate(() => {
     const panel = document.querySelector(".catalog-filter-panel");
     const search = document.querySelector("#catalogSearchForm");
@@ -870,6 +877,15 @@ try {
     return items > 0 && footer && !footer.hidden && checkout;
   }, null, { timeout: 8000 });
 
+  // O estado "visible" é atingido no início da transição CSS de abertura.
+  // Aguarda a gaveta terminar de entrar na viewport antes de validar seu layout.
+  await page.waitForFunction(() => {
+    const cart = document.querySelector("#cart");
+    if (!cart || !cart.classList.contains("open")) return false;
+    const rect = cart.getBoundingClientRect();
+    return rect.left >= -1 && rect.right <= window.innerWidth + 1;
+  }, null, { timeout: 2000 });
+
   const inspectCartDrawer = async (viewportName) => page.evaluate((name) => {
     const cart = document.querySelector("#cart");
     const items = document.querySelector("#cartItems");
@@ -1030,7 +1046,7 @@ try {
     result.overflowFailures.push(result.catalogViewport320);
   }
 
-  // O menu mobile deve ser uma lista plana, na ordem aprovada, sem destaques ou submenus.
+  // O menu mobile deve seguir a ordem aprovada, sem o link independente de Destaques ou submenus.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
   await page.locator("#burger").click();
   await page.locator("#navlinks.open").waitFor({ state: "visible", timeout: 8000 });
@@ -1544,7 +1560,7 @@ try {
 
           const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + fixture.width +
             '" height="' + fixture.height + '" viewBox="0 0 ' + fixture.width + ' ' + fixture.height +
-            '"><rect width="100%" height="100%" fill="#8b1e3f"/><circle cx="' +
+            '"><rect width="100%" height="100%" fill="#A35462"/><circle cx="' +
             (fixture.width / 2) + '" cy="' + (fixture.height / 2) + '" r="' +
             Math.min(fixture.width, fixture.height) / 5 + '" fill="#d4af7c"/></svg>';
           const dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -2079,7 +2095,7 @@ assert.equal(result.lingerieCards.length, expectedLingerieCards, "A auditoria de
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
 assert.ok(result.mobileMenu?.navigationHierarchyCorrect,
-  "O menu mobile deve exibir somente os sete links aprovados, em lista plana e sem destaques ou submenus: " +
+  "O menu mobile deve exibir os sete links da navegação atual, em lista plana e sem submenus: " +
   JSON.stringify(result.mobileMenu));
 assert.deepEqual(result.experiencesPresentationOrder?.categories,
   ["Conexão a dois", "Astrologia", "Quizzes", "Desafios", "Mais experiências", "Área 18+"],
