@@ -34,8 +34,8 @@ function artMarkup(participants,id,view){
   return '<g class="sculpture-figure tone-'+tone+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.r+') scale('+p.s+')">'+
    '<ellipse class="figure-ground" cx="0" cy="91" rx="26" ry="4"/>'+
    '<path class="figure-limb" d="'+leftArm+'"/><path class="figure-limb" d="'+rightArm+'"/>'+
-   '<circle class="figure-head" cx="0" cy="-39" r="11.5" fill="url(#clay-'+clay+'-'+suffix+')"/>'+
-   '<path class="figure-body" fill="url(#clay-'+clay+'-'+suffix+')" d="M-11 -27 C-20 -22 -22 -9 -17 3 C-14 11 -9 17 -10 25 L-15 47 C-16 54 -7 57 -3 50 L0 31 L4 50 C6 57 15 55 14 47 L10 24 C9 17 14 9 17 -2 C21 -14 15 -25 8 -27 C2 -30 -6 -30 -11 -27Z"/>'+
+   '<circle class="figure-head" cx="0" cy="-39" r="11.5" style="fill:url(#clay-'+clay+'-'+suffix+')"/>'+
+   '<path class="figure-body" style="fill:url(#clay-'+clay+'-'+suffix+')" d="M-11 -27 C-20 -22 -22 -9 -17 3 C-14 11 -9 17 -10 25 L-15 47 C-16 54 -7 57 -3 50 L0 31 L4 50 C6 57 15 55 14 47 L10 24 C9 17 14 9 17 -2 C21 -14 15 -25 8 -27 C2 -30 -6 -30 -11 -27Z"/>'+
    '<path class="figure-limb" d="M-7 48 C-10 61 -13 75 -17 87"/><path class="figure-limb" d="M7 48 C10 61 13 75 17 87"/>'+
    '<path class="figure-highlight" d="M-6 -17 C-11 -6 -7 8 -4 17"/>'+
   '</g>';
