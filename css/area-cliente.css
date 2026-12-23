@@ -364,6 +364,30 @@ body[data-client-page="account"] #signedInArea .account-home span:not(.tile-icon
 body[data-client-page="account"] #signedInArea .account-home a[href="/digital/"] .tile-icon{
   border-color:#EAD5DC!important;background:#FCF2F5!important;color:#8B1E3F!important;
 }
+
+/* Cores próprias dos atalhos da área da cliente */
+body[data-client-page="account"] #signedInArea .account-home a[href="/portal/"] .tile-icon,
+body[data-client-page="account"] #signedInArea .account-home a[href="/meus-pedidos/"] .tile-icon{
+  border-color:rgba(212,175,124,.42)!important;
+  background:rgba(212,175,124,.12)!important;
+  color:#D4AF7C!important;
+}
+body[data-client-page="account"] #signedInArea .account-home a[href="/educacao/"] .tile-icon{
+  border-color:rgba(220,203,231,.65)!important;
+  background:rgba(220,203,231,.25)!important;
+  color:#DCCBE7!important;
+}
+body[data-client-page="account"] #signedInArea .account-home a[href="/experiencias/"] .tile-icon{
+  border-color:rgba(240,120,152,.48)!important;
+  background:rgba(240,120,152,.14)!important;
+  color:#F07898!important;
+}
+body[data-client-page="account"] #signedInArea .account-home a[href="/digital/"] .tile-icon{
+  border-color:#EAD5DC!important;
+  background:#FCF2F5!important;
+  color:#8B1E3F!important;
+}
+
 body[data-client-page="account"] #signedInArea .account-section{
   margin:10px 0!important;border:1px solid var(--client-line)!important;border-radius:12px!important;
   background:#fff!important;overflow:hidden!important;
