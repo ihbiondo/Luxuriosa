@@ -37,7 +37,7 @@ try {
   await page.locator("#flipCard").click();
   await page.locator(".card-back-locked").waitFor({ state: "visible", timeout: 5000 });
   assert.equal(await page.locator("#faceHint").textContent(), "VERSO · PRÉVIA");
-  assert.match(await page.locator("#cardFace").innerText(), /Conteúdo reservado/);
+  assert.match(await page.locator("#cardFace").innerText(), /CONTEÚDO RESERVADO/i);
   assert.match(await page.locator("#accessStatus").textContent(), /acesso digital ativo/);
 
   await page.locator(".dialog-close").click();
