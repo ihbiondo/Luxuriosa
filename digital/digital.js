@@ -52,7 +52,7 @@ function artMarkup(participants,id,view){
   return '<g class="sculpture-figure tone-'+tone+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.r+') scale('+p.s+')">'+
    '<ellipse class="figure-ground" cx="0" cy="88" rx="27" ry="4"/>'+
    '<path class="figure-limb" d="'+leftArm+'"/><path class="figure-limb" d="'+rightArm+'"/>'+
-   '<path class="figure-limb figure-leg" d="'+leftLeg+'"/><path class="figure-limb figure-leg" d="'+rightLeg+'"/>'+
+
    '<circle class="figure-head" cx="0" cy="-39" r="11.5" style="fill:url(#clay-'+clay+'-'+suffix+')"/>'+
    '<path class="figure-body" style="fill:url(#clay-'+clay+'-'+suffix+')" d="M-11 -28 C-18 -24 -21 -13 -17 -1 C-14 9 -9 14 -10 23 C-11 31 -7 35 0 35 C7 35 11 31 10 23 C9 14 14 9 17 -1 C21 -13 18 -24 8 -28 C3 -31 -5 -31 -11 -28Z"/>'+
    '<path class="figure-highlight" d="M-7 -17 C-12 -7 -7 7 -4 15"/>'+
