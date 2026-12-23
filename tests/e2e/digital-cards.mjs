@@ -38,7 +38,7 @@ try {
   await page.locator(".card-back-locked").waitFor({ state: "visible", timeout: 5000 });
   assert.equal(await page.locator("#faceHint").textContent(), "VERSO · PRÉVIA");
   assert.match(await page.locator("#cardFace").innerText(), /CONTEÚDO RESERVADO/i);
-  assert.match(await page.locator("#accessStatus").textContent(), /acesso digital ativo/);
+  assert.match(await page.locator("#accessStatus").textContent(), /Prévia aberta/);
 
   await page.locator(".dialog-close").click();
   for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
