@@ -156,3 +156,17 @@ test("o menu público preserva a navegação aprovada e não injeta app.js dupli
   assert.ok(!navigation.includes('href="/digital/"'));
   assert.ok(!productScript.includes("carregarMenuPublico"));
 });
+
+
+test("as páginas regionais usam a versão atual do menu público", () => {
+  const pages = [
+    "../cidades/sex-shop-agudos.html",
+    "../cidades/sex-shop-lencois-paulista.html",
+    "../cidades/sex-shop-pederneiras.html",
+    "../cidades/sex-shop-piratininga.html"
+  ];
+  for (const page of pages) {
+    const html = readFileSync(new URL(page, import.meta.url), "utf8");
+    assert.ok(html.includes("../js/app.js?v=20261223-nav-menu-v2"));
+  }
+});
