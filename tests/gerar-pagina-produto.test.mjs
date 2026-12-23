@@ -146,12 +146,13 @@ test("as 66 páginas atuais de produto usam os ativos atuais de navegação", ()
   }
 });
 
-test("o menu público contém Destaques e Luxuriosa Digital sem loader duplicado", () => {
+test("o menu público preserva a navegação aprovada e não injeta app.js duplicado", () => {
   const navigation = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
   const productScript = readFileSync(new URL("../js/produto-detalhe.js", import.meta.url), "utf8");
-  assert.ok(navigation.includes('href="/destaques/"'));
-  assert.ok(navigation.includes("Destaques"));
-  assert.ok(navigation.includes('href="/digital/"'));
-  assert.ok(navigation.includes("Luxuriosa Digital"));
+  assert.ok(navigation.includes('href="/catalogo/"'));
+  assert.ok(navigation.includes('href="/educacao/"'));
+  assert.ok(navigation.includes('href="/experiencias/"'));
+  assert.ok(!navigation.includes('href="/destaques/"'));
+  assert.ok(!navigation.includes('href="/digital/"'));
   assert.ok(!productScript.includes("carregarMenuPublico"));
 });
