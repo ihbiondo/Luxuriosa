@@ -7,6 +7,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/digital/digital.css?v=20261223-quente-v2">
+
+<style id="ks-gallery-styles">
+.ks-gallery{max-width:1120px;margin:clamp(28px,5vw,64px) auto;padding:0 18px;color:inherit}
+.ks-gallery__intro{max-width:650px;margin:0 auto 24px;text-align:center}
+.ks-gallery__eyebrow{font-size:.7rem;letter-spacing:.18em;font-weight:700;color:#8B1E3F;margin:0 0 8px}
+.ks-gallery__intro h2{font-size:clamp(1.45rem,3vw,2.15rem);line-height:1.15;margin:0 0 10px}
+.ks-gallery__intro>p:last-child{font-size:.95rem;line-height:1.55;opacity:.76;margin:0 auto;max-width:560px}
+.ks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ks-card{min-width:0;border-radius:15px;overflow:hidden;background:rgba(128,128,128,.08);border:1px solid rgba(128,128,128,.16)}
+.ks-card__open{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:zoom-in}
+.ks-card__open img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:rgba(128,128,128,.12);transition:transform .25s ease}
+.ks-card__open:hover img{transform:scale(1.025)}
+.ks-card__caption{display:block;padding:10px 12px;font-size:.88rem;font-weight:600}
+.ks-note{text-align:center;font-size:.78rem;opacity:.65;line-height:1.5;margin:20px auto 0;max-width:620px}
+.ks-dialog{padding:0;border:0;border-radius:18px;max-width:min(92vw,760px);max-height:90dvh;width:fit-content;background:#111;color:#fff;box-shadow:0 20px 80px rgba(0,0,0,.45)}
+.ks-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+.ks-dialog__inner{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:6px;padding:12px}
+.ks-dialog__inner img{grid-column:2;grid-row:1;width:auto;max-width:min(72vw,620px);max-height:76dvh;object-fit:contain;justify-self:center;border-radius:8px}
+.ks-dialog__inner p{grid-column:1/4;text-align:center;margin:4px 0 0;font-size:.9rem}
+.ks-dialog__close,.ks-dialog__nav{border:0;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.ks-dialog__close{position:absolute;right:12px;top:12px;width:36px;height:36px;font-size:25px;z-index:2}
+.ks-dialog__nav{width:38px;height:48px;font-size:32px;line-height:1}
+.ks-dialog__prev{grid-column:1;grid-row:1}.ks-dialog__next{grid-column:3;grid-row:1}
+.ks-entry-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:24px 0;padding:18px 20px;border:1px solid rgba(139,30,63,.22);border-radius:16px;background:linear-gradient(120deg,rgba(139,30,63,.08),rgba(212,175,124,.08));color:inherit;text-decoration:none}
+.ks-entry-card strong{display:block;margin-bottom:4px}.ks-entry-card span{display:block;font-size:.88rem;opacity:.75}.ks-entry-card b{white-space:nowrap;color:#8B1E3F}
+@media(min-width:640px){.ks-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:920px){.ks-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(max-width:420px){.ks-dialog__inner{grid-template-columns:30px minmax(0,1fr) 30px;padding:8px 6px}.ks-dialog__nav{width:28px;height:42px;font-size:26px}.ks-dialog__inner img{max-width:68vw}.ks-entry-card{padding:14px}.ks-entry-card b{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.ks-card__open img{transition:none}}
+</style>
 </head><body class="kama-red-theme">
 <div class="age-gate" id="ageGate"><div class="age-card"><span class="eyebrow">LUXURIOSA DIGITAL</span><h2>Um espaço para adultos.</h2><p>Esta área é destinada exclusivamente a pessoas maiores de 18 anos.</p><button id="ageConfirm" class="btn primary">Tenho 18 anos ou mais</button><a href="/">Sair</a></div></div>
 <header class="site-header"><a class="wordmark" href="/"><span class="mark">L</span><span><small>LUXURIOSA</small><strong>Digital</strong></span></a><nav><a href="/catalogo/">Catálogo</a><a href="/portal/">Meu Portal</a><a href="/minha-conta/">Minha conta</a></nav><a class="header-cta" id="accountLink" href="/minha-conta/?next=%2Fdigital%2Fkama-sutra%2F">Entrar na conta <span>↗</span></a></header>
@@ -18,6 +48,140 @@
 <div class="results-line"><span id="count">48 cartas</span><span>Abra uma carta e vire para conhecer o conteúdo</span></div><div class="cards" id="cards"></div></section>
 <section class="how"><p class="eyebrow">COMO FUNCIONA</p><h2>Uma experiência em camadas.</h2><div class="steps"><article><b>01</b><h3>Conheça</h3><p>Veja a apresentação e a primeira prévia visual.</p></article><article><b>02</b><h3>Explore</h3><p>Uma segunda camada mostra parte da proposta e convida a continuar.</p></article><article><b>03</b><h3>Continue</h3><p>Conteúdos completos serão liberados pela área de acesso da Luxuriosa.</p></article></div></section>
 <section class="principles"><div><p class="eyebrow">NOSSOS PRINCÍPIOS</p><h2>Liberdade com cuidado.</h2></div><div class="principle-list"><p><strong>Consentimento:</strong> livre, específico, contínuo e revogável.</p><p><strong>Conforto:</strong> cada pessoa respeita seus limites e adaptações.</p><p><strong>Privacidade:</strong> suas escolhas e seus registros merecem proteção.</p></div></section>
+
+<section class="ks-gallery" id="ks-galeria" aria-labelledby="ks-galeria-title">
+  <div class="ks-gallery__intro">
+    <p class="ks-gallery__eyebrow">GUIA ILUSTRADO</p>
+    <h2 id="ks-galeria-title">14 posições para explorar</h2>
+    <p>Toque em uma imagem para ampliar. Descubram juntos o que faz sentido para vocês, sempre com diálogo, consentimento e conforto.</p>
+  </div>
+  <div class="ks-grid"><article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="0" aria-label="Ampliar ilustração da posição 01">
+      <img src="/img/experiencias/kamasutra/posicao-01.jpeg" alt="Ilustração da posição 01 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 01</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="1" aria-label="Ampliar ilustração da posição 02">
+      <img src="/img/experiencias/kamasutra/posicao-02.jpeg" alt="Ilustração da posição 02 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 02</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="2" aria-label="Ampliar ilustração da posição 03">
+      <img src="/img/experiencias/kamasutra/posicao-03.jpeg" alt="Ilustração da posição 03 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 03</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="3" aria-label="Ampliar ilustração da posição 04">
+      <img src="/img/experiencias/kamasutra/posicao-04.jpeg" alt="Ilustração da posição 04 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 04</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="4" aria-label="Ampliar ilustração da posição 05">
+      <img src="/img/experiencias/kamasutra/posicao-05.jpeg" alt="Ilustração da posição 05 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 05</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="5" aria-label="Ampliar ilustração da posição 06">
+      <img src="/img/experiencias/kamasutra/posicao-06.jpeg" alt="Ilustração da posição 06 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 06</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="6" aria-label="Ampliar ilustração da posição 07">
+      <img src="/img/experiencias/kamasutra/posicao-07.jpeg" alt="Ilustração da posição 07 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 07</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="7" aria-label="Ampliar ilustração da posição 08">
+      <img src="/img/experiencias/kamasutra/posicao-08.jpeg" alt="Ilustração da posição 08 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 08</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="8" aria-label="Ampliar ilustração da posição 09">
+      <img src="/img/experiencias/kamasutra/posicao-09.jpeg" alt="Ilustração da posição 09 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 09</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="9" aria-label="Ampliar ilustração da posição 10">
+      <img src="/img/experiencias/kamasutra/posicao-10.jpeg" alt="Ilustração da posição 10 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 10</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="10" aria-label="Ampliar ilustração da posição 11">
+      <img src="/img/experiencias/kamasutra/posicao-11.jpeg" alt="Ilustração da posição 11 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 11</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="11" aria-label="Ampliar ilustração da posição 12">
+      <img src="/img/experiencias/kamasutra/posicao-12.jpeg" alt="Ilustração da posição 12 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 12</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="12" aria-label="Ampliar ilustração da posição 13">
+      <img src="/img/experiencias/kamasutra/posicao-13.jpeg" alt="Ilustração da posição 13 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 13</span>
+    </button>
+  </article>
+<article class="ks-card">
+    <button class="ks-card__open" type="button" data-ks-open="13" aria-label="Ampliar ilustração da posição 14">
+      <img src="/img/experiencias/kamasutra/posicao-14.jpeg" alt="Ilustração da posição 14 do Kamasutra" loading="lazy" decoding="async">
+      <span class="ks-card__caption">Posição 14</span>
+    </button>
+  </article></div>
+  <p class="ks-note">Conteúdo para adultos. Respeite os limites, o ritmo e o bem-estar de cada pessoa.</p>
+</section>
+<dialog class="ks-dialog" id="ks-dialog" aria-label="Ilustração ampliada">
+  <div class="ks-dialog__inner">
+    <button class="ks-dialog__close" type="button" data-ks-close aria-label="Fechar">×</button>
+    <button class="ks-dialog__nav ks-dialog__prev" type="button" data-ks-prev aria-label="Imagem anterior">‹</button>
+    <img id="ks-dialog-image" src="" alt="">
+    <button class="ks-dialog__nav ks-dialog__next" type="button" data-ks-next aria-label="Próxima imagem">›</button>
+    <p id="ks-dialog-caption">Posição 01</p>
+  </div>
+</dialog>
 </main><footer><a class="wordmark" href="/"><span class="mark">L</span><span><small>LUXURIOSA</small><strong>Digital</strong></span></a><span>Sinta-se ainda mais você.</span><a href="/privacidade.html">Privacidade</a></footer>
 <div class="dialog" id="cardDialog" hidden><button class="dialog-backdrop" data-close aria-label="Fechar"></button><section class="dialog-panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="dialog-close" data-close aria-label="Fechar">×</button><div class="dialog-heading"><p class="eyebrow" id="dialogMeta"></p><h2 id="dialogTitle"></h2><p class="dialog-summary" id="dialogSummary"></p></div><div class="card-viewer"><div class="card-viewer-toolbar"><span id="faceHint">FRENTE DA CARTA</span><div><button class="favorite-btn dialog-favorite" id="dialogFavorite" type="button" aria-label="Adicionar aos favoritos">☆</button><button class="flip-button" id="flipCard" type="button">Virar carta ↻</button></div></div><article class="digital-card-face" id="cardFace" data-side="front"></article><div class="card-viewer-bottom"><button class="btn primary" id="markComplete" type="button">Marcar como explorada</button><span id="progressNote">Entre na conta para salvar seu progresso.</span></div></div><div class="dialog-access" id="accessStatus" aria-live="polite">Explore a carta no seu ritmo. Seus favoritos e o progresso podem ser salvos na sua conta.</div><a class="text-link dialog-account-link" id="lockedAccess" href="/minha-conta/?next=%2Fdigital%2Fkama-sutra%2F">Acessar minha conta →</a><div class="dialog-footnote">Coleção autoral da Luxuriosa. Conteúdo informativo e adaptável; nenhuma dinâmica exige contato ou participação sem consentimento.</div></section></div>
-<script type="module" src="/digital/digital.js?v=6-kama-sculpture"></script></body></html>
+<script type="module" src="/digital/digital.js?v=6-kama-sculpture"></script>
+<script id="ks-gallery-script">
+(()=>{
+ const dialog=document.getElementById('ks-dialog');
+ const largeImage=document.getElementById('ks-dialog-image');
+ const caption=document.getElementById('ks-dialog-caption');
+ if(!dialog||!largeImage||dialog.dataset.ready==='1') return;
+ dialog.dataset.ready='1';
+ const files=Array.from({length:14},(_,i)=>'/img/experiencias/kamasutra/posicao-'+String(i+1).padStart(2,'0')+'.jpeg');
+ let current=0;
+ const show=(index)=>{
+   current=(index+files.length)%files.length;
+   largeImage.src=files[current];
+   largeImage.alt='Ilustração da posição '+String(current+1).padStart(2,'0')+' do Kamasutra';
+   caption.textContent='Posição '+String(current+1).padStart(2,'0')+' · '+(current+1)+' de 14';
+ };
+ document.querySelectorAll('[data-ks-open]').forEach(button=>button.addEventListener('click',()=>{
+   show(Number(button.dataset.ksOpen));
+   if(typeof dialog.showModal==='function') dialog.showModal();
+   else dialog.setAttribute('open','');
+ }));
+ dialog.querySelector('[data-ks-close]')?.addEventListener('click',()=>dialog.close?.());
+ dialog.querySelector('[data-ks-prev]')?.addEventListener('click',()=>show(current-1));
+ dialog.querySelector('[data-ks-next]')?.addEventListener('click',()=>show(current+1));
+ dialog.addEventListener('click',event=>{if(event.target===dialog) dialog.close?.();});
+ document.addEventListener('keydown',event=>{
+   if(!dialog.open) return;
+   if(event.key==='ArrowLeft') show(current-1);
+   if(event.key==='ArrowRight') show(current+1);
+ });
+})();
+</script>
+</body></html>
