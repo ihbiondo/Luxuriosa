@@ -483,6 +483,7 @@ body[data-client-page="orders"] .button{
   background:#fff!important;color:#8B1E3F!important;
   font:650 10px var(--client-sans)!important;letter-spacing:.04em;
 }
+body[data-client-page="orders"] #refresh{min-height:44px!important;}
 body[data-client-page="orders"] button:hover,
 body[data-client-page="orders"] .button:hover{border-color:#B9955C!important;background:#FFF9FA!important}
 body[data-client-page="orders"] .message{
