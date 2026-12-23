@@ -208,7 +208,7 @@ html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias
   border-color:var(--exp-pink)!important;
   background:#593039!important;
 }
-html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-note,.ea-tag,.tag,.num,.chips span,.result-tags span,.sign-detail-meta span,.sign-keyword) {
+html:has(head link[rel="canonical"][href^="https://luxuriosa.com.br/experiencias/"]) body :is(.ea-note,.ea-tag,.tag,.num,.chips span,.chips a,.result-tags span,.sign-detail-meta span,.sign-keyword) {
   border-color:rgba(232,116,78,.36)!important;
   background:rgba(184,58,73,.24)!important;
   color:#FFE7DC!important;
