@@ -161,10 +161,11 @@
         track.appendChild(makeCard(product, index));
       });
 
+
       if (countLabel) countLabel.textContent = selected.length + " produtos selecionados";
       if (!selected.length) {
         var empty = document.createElement("p");
-        empty.className = "featured-carousel-loading";
+        empty.className = "featured-page-loading";
         empty.textContent = "Novos destaques em breve.";
         track.appendChild(empty);
       }
@@ -175,10 +176,10 @@
       if (previous) previous.addEventListener("click", function () { move(-1); });
       if (next) next.addEventListener("click", function () { move(1); });
     } catch (error) {
-      console.error("[Luxuriosa] Falha ao montar carrossel de destaques:", error);
+      console.error("[Luxuriosa] Falha ao carregar os destaques:", error);
       track.replaceChildren();
       var fallback = document.createElement("p");
-      fallback.className = "featured-carousel-loading";
+      fallback.className = "featured-page-loading";
       fallback.textContent = "Não foi possível carregar os destaques agora. Explore o catálogo completo.";
       track.appendChild(fallback);
     }
