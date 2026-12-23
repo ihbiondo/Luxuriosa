@@ -10,12 +10,48 @@ if(localStorage.getItem(ageKey)!=="yes")$("#ageGate").classList.add("show");
 $("#ageConfirm").addEventListener("click",()=>{localStorage.setItem(ageKey,"yes");$("#ageGate").classList.remove("show")});
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function cardNumber(id){return String(Number(id.split("-")[1])||0).padStart(2,"0")}
-function symbolMarkup(participants,id){
- const count=Math.max(1,Math.min(7,Number(participants)||1)),seed=Number(id.split("-")[1])||1,rotation=(seed*17)%360,points=[];
- for(let i=0;i<count;i++){const angle=(Math.PI*2*i/count)+(rotation*Math.PI/180),radius=count===1?0:37;points.push({x:60+Math.cos(angle)*radius,y:53+Math.sin(angle)*radius})}
- const path=points.length>1?'<path d="'+points.map((p,i)=>(i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1)).join(" ")+'Z"/>':"";
- const nodes=points.map(p=>'<circle class="node" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="5"/>').join("");
- return '<svg viewBox="0 0 120 106" aria-hidden="true"><circle cx="60" cy="53" r="43"/><ellipse cx="60" cy="53" rx="53" ry="25" transform="rotate('+rotation+' 60 53)"/>'+path+nodes+'</svg>';
+function artMarkup(participants,id,view){
+ const count=Math.max(1,Math.min(7,Number(participants)||1)),seed=Number(String(id).split("-")[1])||1;
+ const suffix=String(id).toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+(view||"tile");
+ const points=[];
+ if(count===1)points.push({x:150,y:125,s:1.02,r:0});
+ else if(count===2){points.push({x:108,y:124,s:.78,r:-5});points.push({x:192,y:124,s:.78,r:5})}
+ else if(count===3){points.push({x:150,y:77,s:.62,r:0},{x:99,y:151,s:.62,r:-7},{x:201,y:151,s:.62,r:7})}
+ else if(count===4){points.push({x:101,y:82,s:.57,r:-5},{x:199,y:82,s:.57,r:5},{x:101,y:151,s:.57,r:-5},{x:199,y:151,s:.57,r:5})}
+ else{
+  const radius=count===5?63:(count===6?68:73),scale=count===5?.51:(count===6?.47:.44);
+  for(let i=0;i<count;i++){
+   const angle=-Math.PI/2+(Math.PI*2*i/count);
+   points.push({x:150+Math.cos(angle)*radius,y:111+Math.sin(angle)*radius*.57,s:scale,r:((seed+i)%5-2)*4});
+  }
+ }
+ const figures=points.map((p,i)=>{
+  const pose=(seed+i)%4, tone=(seed+i)%3;
+  let leftArm="M-11 -21 C-25 -17 -28 -3 -23 11",rightArm="M11 -21 C25 -17 28 -3 23 11";
+  if(pose===1){leftArm="M-11 -21 C-27 -27 -31 -42 -25 -52";rightArm="M11 -21 C25 -14 29 -1 23 12"}
+  if(pose===2){leftArm="M-11 -21 C-23 -10 -18 4 -4 9";rightArm="M11 -21 C23 -10 18 4 4 9"}
+  if(pose===3){leftArm="M-11 -21 C-24 -24 -25 -8 -15 3";rightArm="M11 -21 C24 -24 25 -8 15 3"}
+  return '<g class="sculpture-figure tone-'+tone+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.r+') scale('+p.s+')">'+
+   '<ellipse class="figure-ground" cx="0" cy="91" rx="26" ry="4"/>'+
+   '<path class="figure-limb" d="'+leftArm+'"/><path class="figure-limb" d="'+rightArm+'"/>'+
+   '<circle class="figure-head" cx="0" cy="-39" r="11.5"/>'+
+   '<path class="figure-body" d="M-11 -27 C-20 -22 -22 -9 -17 3 C-14 11 -9 17 -10 25 L-15 47 C-16 54 -7 57 -3 50 L0 31 L4 50 C6 57 15 55 14 47 L10 24 C9 17 14 9 17 -2 C21 -14 15 -25 8 -27 C2 -30 -6 -30 -11 -27Z"/>'+
+   '<path class="figure-limb" d="M-7 48 C-10 61 -13 75 -17 87"/><path class="figure-limb" d="M7 48 C10 61 13 75 17 87"/>'+
+   '<path class="figure-highlight" d="M-6 -17 C-11 -6 -7 8 -4 17"/>'+
+  '</g>';
+ }).join("");
+ return '<svg class="editorial-figure-art" viewBox="0 0 300 220" role="img" aria-label="Ilustração escultural não explícita de '+count+' '+(count===1?"figura adulta":"figuras adultas")+'">'+
+  '<defs>'+
+   '<linearGradient id="clay-a-'+suffix+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9D9D1"/><stop offset=".52" stop-color="#EFAEAA"/><stop offset="1" stop-color="#B85B67"/></linearGradient>'+
+   '<linearGradient id="clay-b-'+suffix+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D7B0"/><stop offset=".55" stop-color="#D4AF7C"/><stop offset="1" stop-color="#98613F"/></linearGradient>'+
+   '<linearGradient id="clay-c-'+suffix+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7C5BD"/><stop offset=".55" stop-color="#D98A86"/><stop offset="1" stop-color="#91404E"/></linearGradient>'+
+  '</defs>'+
+  '<ellipse class="art-aura" cx="150" cy="108" rx="116" ry="82"/>'+
+  '<ellipse class="art-orbit" cx="150" cy="108" rx="102" ry="55" transform="rotate(-24 150 108)"/>'+
+  '<path class="art-plinth" d="M47 190 Q150 169 253 190"/>'+
+  figures+
+  '<path class="art-spark" d="M43 62l3 8 8 3-8 3-3 8-3-8-8-3 8-3z M255 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'+
+  '</svg>';
 }
 async function loadAccount(){
  const {data:authData,error:authError}=await supabase.auth.getSession();
@@ -57,7 +93,7 @@ function renderCards(){
   return '<article class="experience-card" data-card="'+escapeHTML(c.id)+'" tabindex="0" role="button" aria-label="Abrir carta '+escapeHTML(c.title)+'">'+
    '<div class="card-cover" data-category="'+escapeHTML(c.category)+'">'+
     '<div class="card-cover-top"><span>KAMA SUTRA DIGITAL</span><span>VOL. 01</span></div>'+
-    '<div class="card-cover-art">'+symbolMarkup(c.participants,c.id)+'<span class="card-cover-number">'+cardNumber(c.id)+'</span></div>'+
+    '<div class="card-cover-art">'+artMarkup(c.participants,c.id,"tile")+'<span class="card-cover-number">'+cardNumber(c.id)+'</span></div>'+
     '<div><h3 class="card-cover-title">'+escapeHTML(c.title)+'</h3><p class="card-cover-subtitle">'+escapeHTML(c.subtitle)+'</p></div>'+
     '<div class="card-cover-bottom"><span>21 ESSENCIAIS</span><span>'+escapeHTML(c.participants+" "+(c.participants===1?"PESSOA":"PESSOAS"))+'</span></div>'+
    '</div><div class="card-body"><div class="card-meta"><span>'+escapeHTML(labels[c.category]||c.category)+'</span><span><i class="card-complete-dot '+(done?"done":"")+'"></i>'+(done?"EXPLORADA":"")+'</span></div>'+
@@ -97,7 +133,7 @@ function renderCardFace(){
  if(currentSide==="front"){
   $("#cardFace").innerHTML=
    '<div class="card-face-top"><span>LUXURIOSA DIGITAL</span><span>21 ESSENCIAIS · VOL. 01</span></div>'+
-   '<div class="card-face-center"><span class="card-face-edition">KAMA SUTRA DIGITAL</span>'+symbolMarkup(c.participants,c.id)+
+   '<div class="card-face-center"><span class="card-face-edition">KAMA SUTRA DIGITAL</span>'+artMarkup(c.participants,c.id,"modal")+
    '<span class="card-face-num">CARTA '+number+' · '+escapeHTML(labels[c.category]||c.category)+'</span>'+
    '<h3>'+escapeHTML(c.title)+'</h3><p>'+escapeHTML(c.subtitle)+'</p></div>'+
    '<div class="card-face-bottom">RELEITURA ORIGINAL · LUXURIOSA</div>';
