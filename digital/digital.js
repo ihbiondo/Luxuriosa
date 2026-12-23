@@ -4,7 +4,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 const supabase=createClient("https://byiykxfugvxuowueuxca.supabase.co","sb_publishable_LaMBeWQ1PNANEQ85SD_35Q_wDzswy8y",{auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}});
 const DATA_URL="/digital/content.json", PRODUCT_CODE="kama-sutra-vol-01";
 const labels={individual:"INDIVIDUAL",duplas:"DUPLAS",trios:"TRIOS",quartetos:"QUARTETOS",quintetos:"QUINTETOS",sextetos:"SEXTETOS","grupo-de-sete":"7 PARTICIPANTES"};
-const $=s=>document.querySelector(s),ageKey="lux_digital_age_confirmed_v1",loginUrl="/minha-conta/?next=%2Fdigital%2F";
+const $=s=>document.querySelector(s),ageKey="lux_digital_age_confirmed_v1",loginUrl="/minha-conta/?next="+encodeURIComponent(window.location.pathname+window.location.search);
 let data,active="todos",query="",session=null,hasDigitalAccess=false,progress={},currentCard=null,currentSide="front",currentContent=null,currentContentError="",contentCache={};
 if(localStorage.getItem(ageKey)!=="yes")$("#ageGate").classList.add("show");
 $("#ageConfirm").addEventListener("click",()=>{localStorage.setItem(ageKey,"yes");$("#ageGate").classList.remove("show")});
