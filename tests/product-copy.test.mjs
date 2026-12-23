@@ -5,8 +5,8 @@ import { readFileSync } from "node:fs";
 const catalog = JSON.parse(readFileSync("data/produtos.json", "utf8"));
 const products = new Map(catalog.produtos.map(product => [product.id, product]));
 
-test("o catálogo mantém 45 produtos com descrição preenchida", () => {
-  assert.equal(catalog.produtos.length, 45);
+test("o catálogo mantém 66 produtos com descrição preenchida", () => {
+  assert.equal(catalog.produtos.length, 66);
   for (const product of catalog.produtos) {
     assert.ok(product.descricao && product.descricao.trim().length > 0, "Descrição ausente: " + product.nome);
   }
@@ -41,7 +41,7 @@ test("as variantes de cor, tamanho e detalhe têm descrições próprias", () =>
     [33, ["azul-marinho", "tamanho GG", "persex", "forro 100% algodão"]],
     [36, ["Preto", "tamanho M", "top cropped", "persex"]],
     [39, ["Vinho", "tamanho GG", "top cropped", "persex"]],
-    [40, ["Vermelho", "tamanho P", "top rendado", "persex"]],
+    [40, ["Vermelho", "P e GG", "top rendado", "persex"]],
     [43, ["Amor", "G1", "metal", "strass"]],
     [44, ["Tesão", "G1", "metal", "strass"]]
   ];
@@ -63,7 +63,7 @@ test("as páginas individuais exibem os mesmos diferenciais das descrições", (
     ["produtos/33-body-rendado-com-persex-azul-marinho.html", "azul-marinho"],
     ["produtos/36-conjunto-cropped-rendado-com-persex-preto.html", "tamanho M"],
     ["produtos/39-conjunto-cropped-rendado-com-persex-vinho.html", "tamanho GG"],
-    ["produtos/40-conjunto-top-rendado-com-persex-vermelho.html", "tamanho P"],
+    ["produtos/40-conjunto-top-rendado-com-persex-vermelho.html", "P e GG"],
     ["produtos/43-calcinha-fio-dental-plus-size-com-strass-amor.html", "palavra"],
     ["produtos/44-calcinha-fio-dental-plus-size-com-strass-tesao.html", "palavra"]
   ];
