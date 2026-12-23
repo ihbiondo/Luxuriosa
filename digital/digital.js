@@ -21,7 +21,7 @@ async function loadAccount(){
  const {data:authData,error:authError}=await supabase.auth.getSession();
  if(authError)throw authError;
  session=authData.session;
- $("#accountLink").textContent=session?"Minha conta ↗":"Entrar na conta ↗";
+ $("#accountLink").textContent=session?"Minha conta ↗":"Entrar na conta ↗";$("#accountLink").href=session?"/minha-conta/":loginUrl;
  if(!session){
   progress={};hasDigitalAccess=false;contentCache={};currentContent=null;
   renderCards();updateDialogActions();updateGate();
