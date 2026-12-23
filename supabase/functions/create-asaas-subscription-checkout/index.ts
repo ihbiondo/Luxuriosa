@@ -140,8 +140,8 @@ Deno.serve(async (req: Request) => {
   }
 
   const existing = (currentRows ?? []).find((row) =>
-    ["checkout_pending", "awaiting_payment", "active", "paused"].includes(row.status) ||
-    (["past_due", "canceled"].includes(row.status) && row.current_period_ends_at &&
+    ["checkout_pending", "awaiting_payment", "active", "past_due", "paused"].includes(row.status) ||
+    (row.status === "canceled" && row.current_period_ends_at &&
       new Date(row.current_period_ends_at) > now)
   );
 

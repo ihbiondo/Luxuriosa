@@ -128,8 +128,8 @@ async function loadPage() {
   } else {
     const now = Date.now();
     currentSubscription = (subscriptionsResult.data || []).find((row) => {
-      if (["checkout_pending", "awaiting_payment", "active", "paused"].includes(row.status)) return true;
-      return ["past_due", "canceled"].includes(row.status) && row.current_period_ends_at &&
+      if (["checkout_pending", "awaiting_payment", "active", "past_due", "paused"].includes(row.status)) return true;
+      return row.status === "canceled" && row.current_period_ends_at &&
         new Date(row.current_period_ends_at).getTime() > now;
     }) || null;
   }
