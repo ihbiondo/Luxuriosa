@@ -1095,8 +1095,8 @@ try {
       })(),
       firstDivider,
       secondDivider,
-      uniformHeights: heights.length === 8 && heights.every(value => value === heights[0]),
-      uniformTypography: fontSizes.length === 8 && fontSizes.every(value => value === "14px") &&
+      uniformHeights: heights.length === 7 && heights.every(value => value === heights[0]),
+      uniformTypography: fontSizes.length === 7 && fontSizes.every(value => value === "14px") &&
         fontWeights.every(value => value === "500")
     };
   });
