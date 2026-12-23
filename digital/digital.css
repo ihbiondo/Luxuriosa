@@ -226,9 +226,8 @@
 .kama-red-theme .editorial-figure-art .art-orbit{fill:none;stroke:#D4AF7C88;stroke-width:1;stroke-dasharray:2 5}
 .kama-red-theme .editorial-figure-art .art-plinth{fill:none;stroke:#D4AF7C77;stroke-width:1.4;stroke-linecap:round}
 .kama-red-theme .editorial-figure-art .figure-ground{fill:#0005;filter:blur(2px)}
-.kama-red-theme .editorial-figure-art .figure-head,.kama-red-theme .editorial-figure-art .figure-body{fill:url(#clay-a-KS-001-tile);stroke:#F7D7D9;stroke-opacity:.5;stroke-width:.8}
-.kama-red-theme .editorial-figure-art .tone-1 .figure-head,.kama-red-theme .editorial-figure-art .tone-1 .figure-body{fill:#D4AF7C}
-.kama-red-theme .editorial-figure-art .tone-2 .figure-head,.kama-red-theme .editorial-figure-art .tone-2 .figure-body{fill:#D98A86}
+.kama-red-theme .editorial-figure-art .figure-head,.kama-red-theme .editorial-figure-art .figure-body{stroke:#F7D7D9;stroke-opacity:.5;stroke-width:.8}
+
 .kama-red-theme .editorial-figure-art .figure-limb{fill:none;stroke:#E9A9A5;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .kama-red-theme .editorial-figure-art .tone-1 .figure-limb{stroke:#D4AF7C}
 .kama-red-theme .editorial-figure-art .tone-2 .figure-limb{stroke:#D98A86}
