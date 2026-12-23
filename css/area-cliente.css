@@ -252,7 +252,7 @@ body[data-client-page="portal"] #portalApp .footer{
 /* Minha conta — formulários, cadastro e preferências */
 body[data-client-page="account"]{
   --wine:#A35462;--wine2:#713E48;--black:#F7F4F5;--surface:#FFFFFF;--surface2:#FBF7F8;
-  --gold:#A77D43;--blush:#F7D7D9;--text:#30242A;--muted:#756970;
+  --gold:#A77D43;--blush:#F2D7DB;--text:#30242A;--muted:#756970;
   --line:#E9DDE1;
   background:#F7F4F5!important;color:#30242A!important;
 }
@@ -461,7 +461,7 @@ body[data-client-page="account"] footer{border-color:#E9DDE1!important;color:#75
 /* Minhas compras — mesma base clara e cartões com hierarquia consistente */
 body[data-client-page="orders"]{
   --bg:#F7F4F5;--panel:#fff;--line:#E9DDE1;--wine:#A35462;--gold:#A77D43;
-  --pink:#F7D7D9;--muted:#756970;
+  --pink:#F2D7DB;--muted:#756970;
   min-height:100vh;background:#F7F4F5!important;color:#30242A!important;
 }
 body[data-client-page="orders"] .wrap{
@@ -479,7 +479,7 @@ body[data-client-page="orders"] .toolbar{margin:14px 0 18px}
 body[data-client-page="orders"] .muted{color:#756970!important}
 body[data-client-page="orders"] button,
 body[data-client-page="orders"] .button{
-  min-height:42px;border:1px solid #E1D5D9!important;border-radius:9px!important;
+  min-height:44px;border:1px solid #E1D5D9!important;border-radius:9px!important;
   background:#fff!important;color:#A35462!important;
   font:650 10px var(--client-sans)!important;letter-spacing:.04em;
 }

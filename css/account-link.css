@@ -7,7 +7,7 @@
 
 /* Acesso à conta em fundo escuro, sem cartão branco fora do padrão. */
 .lux-account-link,.ed-menu nav a.lux-account-link,.ea-nav a.lux-account-link,.top nav a.lux-account-link,.header nav a.lux-account-link{
-  border-color:rgba(212,175,124,.55)!important;background:rgba(184,58,73,.22)!important;color:#F7D7D9!important;
+  border-color:rgba(212,175,124,.55)!important;background:rgba(184,58,73,.22)!important;color:#FFE3D7!important;
 }
 .lux-account-link:hover,.ed-menu nav a.lux-account-link:hover,.ea-nav a.lux-account-link:hover,.top nav a.lux-account-link:hover,.header nav a.lux-account-link:hover{
   border-color:#D4AF7C!important;background:#B83A49!important;color:#fff!important;
