@@ -170,3 +170,20 @@ test("as páginas regionais usam a versão atual do menu público", () => {
     assert.ok(html.includes("../js/app.js?v=20261223-nav-menu-v2"));
   }
 });
+
+
+test("as seis categorias do catálogo usam os ativos atuais de navegação", () => {
+  const pages = [
+    "../catalogo/gels-e-estimulantes/index.html",
+    "../catalogo/jogos-e-acessorios/index.html",
+    "../catalogo/kits/index.html",
+    "../catalogo/lingerie/index.html",
+    "../catalogo/perfumes-e-higiene/index.html",
+    "../catalogo/vibradores-e-masturbadores/index.html"
+  ];
+  for (const page of pages) {
+    const html = readFileSync(new URL(page, import.meta.url), "utf8");
+    assert.ok(html.includes("css/navigation.css?v=20261223-nav-menu-v2"));
+    assert.ok(html.includes("js/app.js?v=20261223-nav-menu-v2"));
+  }
+});
