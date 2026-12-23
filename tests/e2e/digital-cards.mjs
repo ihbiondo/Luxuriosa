@@ -15,16 +15,16 @@ try {
   await page.locator("#ageConfirm").click();
 
   await page.waitForFunction(
-    () => document.querySelectorAll("#cards .experience-card").length === 21,
+    () => document.querySelectorAll("#cards .experience-card").length === 48,
     null,
     { timeout: 15000 }
   );
 
-  assert.match(await page.locator("#count").textContent(), /21 cartas/);
+  assert.match(await page.locator("#count").textContent(), /48 cartas/);
 
   await page.locator('#filters [data-filter="duplas"]').click();
   await page.waitForFunction(
-    () => document.querySelectorAll("#cards .experience-card").length === 6,
+    () => document.querySelectorAll("#cards .experience-card").length === 14,
     null,
     { timeout: 5000 }
   );
@@ -41,6 +41,12 @@ try {
   assert.match(await page.locator("#accessStatus").textContent(), /Prévia aberta/);
 
   await page.locator(".dialog-close").click();
+
+  await page.locator('#cards [data-card="KS-048"]').click();
+  await page.locator("#cardDialog:not([hidden])").waitFor({ state: "visible", timeout: 5000 });
+  assert.equal(await page.locator("#cardFace .sculpture-figure").count(), 7, "A carta de sete participantes deve renderizar sete figuras.");
+  await page.locator(".dialog-close").click();
+
   for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 960 });
     const metrics = await page.evaluate(() => ({
@@ -54,8 +60,14 @@ try {
     );
   }
 
+  const kamaResponse = await page.goto(BASE_URL + "/digital/kama-sutra/", { waitUntil: "domcontentloaded" });
+  assert.equal(kamaResponse?.status(), 200, "A rota da coleção Kama Sutra deve abrir.");
+  await page.waitForFunction(() => document.querySelectorAll("#cards .experience-card").length === 48, null, { timeout: 15000 });
+  assert.match(await page.locator("#count").textContent(), /48 cartas/);
+  assert.equal(await page.locator("body").evaluate(node => node.classList.contains("kama-red-theme")), true);
+
   assert.deepEqual(pageErrors, [], "A página Digital não deve gerar exceções JavaScript.");
-  console.log("Kama Sutra Digital: 21 cartas, filtros, verso protegido e sete larguras responsivas: PASS.");
+  console.log("Kama Sutra Digital: 48 cartas, filtros, artes de 1 a 7 pessoas, verso protegido e sete larguras responsivas: PASS.");
 } finally {
   await browser.close();
 }
