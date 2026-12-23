@@ -140,9 +140,9 @@ test("renderiza descrição em texto seguro com parágrafos e listas", () => {
 test("as 66 páginas atuais de produto usam os ativos atuais de navegação", () => {
   for (const product of currentCatalog.produtos) {
     const html = readFileSync(new URL("../" + product.pagina, import.meta.url), "utf8");
-    assert.match(html, /navigation\\.css\\?v=20261223-nav-menu-v2/);
-    assert.match(html, /produto-detalhe\\.js\\?v=20261223-nav-menu-v2/);
-    assert.match(html, /app\\.js\\?v=20261223-nav-menu-v2/);
+    assert.ok(html.includes("../css/navigation.css?v=20261223-nav-menu-v2"));
+    assert.ok(html.includes("../js/produto-detalhe.js?v=20261223-nav-menu-v2"));
+    assert.ok(html.includes("../js/app.js?v=20261223-nav-menu-v2"));
   }
 });
 
