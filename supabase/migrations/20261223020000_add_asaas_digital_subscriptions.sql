@@ -14,6 +14,7 @@ create table public.digital_subscriptions (
       'paused', 'canceled', 'expired', 'failed', 'suspended', 'review'
     )),
   provider_checkout_id text unique,
+  provider_checkout_url text,
   provider_customer_id text,
   provider_subscription_id text unique,
   current_period_started_at timestamptz,

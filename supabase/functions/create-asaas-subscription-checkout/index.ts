@@ -7,8 +7,6 @@ const ASAAS_API_KEY = Deno.env.get("ASAAS_API_KEY") ?? "";
 const ASAAS_ENVIRONMENT = (Deno.env.get("ASAAS_ENVIRONMENT") ?? "sandbox").toLowerCase();
 const ASAAS_API_BASE = Deno.env.get("ASAAS_API_BASE_URL") ??
   (ASAAS_ENVIRONMENT === "sandbox" ? "https://api-sandbox.asaas.com/v3" : "https://api.asaas.com/v3");
-const ASAAS_CHECKOUT_BASE = Deno.env.get("ASAAS_CHECKOUT_BASE_URL") ??
-  (ASAAS_ENVIRONMENT === "production" ? "https://asaas.com/checkoutSession/show" : "");
 const SITE_URL = "https://luxuriosa.com.br";
 
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
@@ -32,21 +30,49 @@ function clean(value: unknown, max = 180): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
-function firstChargeDate(): string {
-  const date = new Date(Date.now() + 10 * 60 * 1000);
-  const parts = new Intl.DateTimeFormat("en-CA", {
+function businessDateParts(date = new Date()) {
+  return Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Sao_Paulo",
     year: "numeric",
     month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
-  }).formatToParts(date);
-  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return values.year + "-" + values.month + "-" + values.day + " " +
-    values.hour + ":" + values.minute + ":" + values.second;
+    day: "2-digit"
+  }).formatToParts(date).map((part) => [part.type, part.value]));
+}
+
+function isAdultBirthDate(value: unknown): boolean {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+  if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 ||
+      parsed.getUTCDate() !== day) return false;
+
+  const today = businessDateParts();
+  const currentYear = Number(today.year);
+  const currentMonth = Number(today.month);
+  const currentDay = Number(today.day);
+  let age = currentYear - year;
+  if (currentMonth < month || (currentMonth === month && currentDay < day)) age--;
+  return age >= 18;
+}
+
+function firstChargeDate(): string {
+  const today = businessDateParts();
+  const nextDay = new Date(Date.UTC(Number(today.year), Number(today.month) - 1, Number(today.day) + 1));
+  return nextDay.toISOString().slice(0, 10) + " 09:00:00";
+}
+
+function validatedCheckoutUrl(value: unknown): string | null {
+  const candidate = clean(value, 1000);
+  if (!candidate) return null;
+  try {
+    const url = new URL(candidate);
+    const expectedHost = ASAAS_ENVIRONMENT === "sandbox" ? "sandbox.asaas.com" : "asaas.com";
+    if (url.protocol !== "https:" || url.hostname !== expectedHost ||
+        !url.pathname.startsWith("/checkoutSession/show")) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
 }
 
 function normalizePhone(value: unknown): string | null {
@@ -95,7 +121,7 @@ Deno.serve(async (req: Request) => {
     return response({ error: "Confirme seu e-mail antes de contratar a assinatura." }, 403);
   }
 
-  if (!ASAAS_API_KEY || !ASAAS_CHECKOUT_BASE) {
+  if (!["sandbox", "production"].includes(ASAAS_ENVIRONMENT) || !ASAAS_API_KEY) {
     return response({ error: "O checkout de assinaturas ainda está em configuração." }, 503);
   }
 
@@ -128,7 +154,7 @@ Deno.serve(async (req: Request) => {
   const now = new Date();
   const { data: currentRows, error: currentError } = await admin
     .from("digital_subscriptions")
-    .select("id, status, provider_checkout_id, current_period_ends_at, created_at")
+    .select("id, status, provider_checkout_id, provider_checkout_url, current_period_ends_at, created_at")
     .eq("user_id", user.id)
     .in("status", ["checkout_pending", "awaiting_payment", "active", "past_due", "paused", "canceled"])
     .order("created_at", { ascending: false })
@@ -148,10 +174,13 @@ Deno.serve(async (req: Request) => {
   if (existing) {
     if (existing.status === "checkout_pending" && existing.provider_checkout_id &&
         now.getTime() - new Date(existing.created_at).getTime() < 55 * 60 * 1000) {
-      return response({
-        checkoutUrl: ASAAS_CHECKOUT_BASE + "?id=" + encodeURIComponent(existing.provider_checkout_id),
-        reused: true
-      });
+      const checkoutUrl = validatedCheckoutUrl(existing.provider_checkout_url);
+      if (!checkoutUrl) {
+        return response({
+          error: "Seu checkout anterior não tem um link válido. Entre em contato com o atendimento para continuar."
+        }, 409);
+      }
+      return response({ checkoutUrl, reused: true });
     }
     return response({
       error: "Você já possui uma contratação ou assinatura em andamento. Consulte sua área de assinaturas antes de iniciar outra."
@@ -160,7 +189,7 @@ Deno.serve(async (req: Request) => {
 
   const { data: profile, error: profileError } = await admin
     .from("profiles")
-    .select("full_name, display_name, phone")
+    .select("full_name, display_name, phone, birth_date")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -169,7 +198,16 @@ Deno.serve(async (req: Request) => {
     return response({ error: "Não foi possível carregar seus dados de cadastro." }, 500);
   }
 
-  const customerName = clean(profile?.full_name || profile?.display_name || user.email, 120);
+  if (!isAdultBirthDate(profile?.birth_date)) {
+    return response({
+      error: "Confirme sua maioridade nos dados da conta antes de contratar um plano digital."
+    }, 403);
+  }
+
+  const customerName = clean(profile?.full_name || profile?.display_name, 120);
+  if (!customerName) {
+    return response({ error: "Preencha seu nome no cadastro antes de contratar." }, 403);
+  }
   const customerPhone = normalizePhone(profile?.phone);
   const cycle = productCode === "digital-mensal-2026" ? "MONTHLY" : "YEARLY";
 
@@ -223,10 +261,16 @@ Deno.serve(async (req: Request) => {
       throw new Error("Asaas não retornou o identificador do Checkout.");
     }
 
+    const checkoutUrl = validatedCheckoutUrl(checkout?.link);
+    if (!checkoutUrl) {
+      throw new Error("Asaas não retornou um link válido para o ambiente configurado.");
+    }
+
     const { error: updateError } = await admin
       .from("digital_subscriptions")
       .update({
         provider_checkout_id: checkout.id,
+        provider_checkout_url: checkoutUrl,
         updated_at: new Date().toISOString()
       })
       .eq("id", subscription.id)
@@ -234,10 +278,7 @@ Deno.serve(async (req: Request) => {
 
     if (updateError) throw updateError;
 
-    return response({
-      checkoutUrl: ASAAS_CHECKOUT_BASE + "?id=" + encodeURIComponent(checkout.id),
-      reused: false
-    });
+    return response({ checkoutUrl, reused: false });
   } catch (error) {
     await admin.from("digital_subscriptions")
       .update({ status: "failed", updated_at: new Date().toISOString() })

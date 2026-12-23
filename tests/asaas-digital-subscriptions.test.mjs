@@ -40,7 +40,14 @@ test("checkout exige conta autenticada e usa o checkout hospedado do Asaas", () 
   assert.match(checkout, /subscription:\s*\{\s*cycle,/);
   assert.match(checkout, /externalReference: subscription\.id/);
   assert.match(checkout, /ASAAS_API_KEY/);
+  assert.match(checkout, /birth_date/);
+  assert.match(checkout, /age >= 18/);
+  assert.match(checkout, /nextDay\.toISOString\(\)/);
+  assert.match(checkout, /validatedCheckoutUrl\(checkout\?\.link\)/);
+  assert.match(checkout, /provider_checkout_url/);
   assert.match(checkout, /"active", "past_due", "paused"/);
+  assert.doesNotMatch(checkout, /ASAAS_CHECKOUT_BASE_URL/);
+  assert.match(migration, /provider_checkout_url text/);
   assert.doesNotMatch(checkout, /service_role.*(?:html|javascript)/i);
 });
 
