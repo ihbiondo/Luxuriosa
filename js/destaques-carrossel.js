@@ -20,9 +20,8 @@
 
   function makeCard(product, index) {
     var article = document.createElement("article");
-    article.className = "product featured-spotlight-card";
+    article.className = "product";
     article.dataset.productId = String(product.id);
-    if (index === 0) article.classList.add("is-spotlight-main");
 
     var imageLink = document.createElement("a");
     imageLink.className = "product-image-link";
