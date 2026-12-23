@@ -166,7 +166,7 @@ function updateDialogActions(){
 function updateGate(){
  const status=$("#accessStatus"),cta=$("#lockedAccess");
  if(!session){status.textContent="Prévia aberta. Entre na sua conta para salvar favoritos e consultar seu acesso digital.";cta.textContent="Entrar na minha conta →";cta.href=loginUrl;return}
- if(!hasDigitalAccess){status.textContent="Sua conta está conectada. Esta é a prévia da coleção; o verso completo exige acesso digital ativo, confirmado pelo sistema.";cta.textContent="Ver minha conta →";cta.href="/minha-conta/";return}
+ if(!hasDigitalAccess){status.textContent="Sua conta está conectada. Esta é a prévia da coleção; assine um plano para solicitar a liberação do conteúdo completo.";cta.textContent="Ver planos e assinar →";cta.href="/digital/assinatura/";return}
  status.textContent="Acesso digital reconhecido para esta coleção. Os versos completos e o progresso estão liberados nesta conta.";cta.textContent="Ir para meu portal →";cta.href="/portal/";
 }
 function close(){$("#cardDialog").hidden=true;document.body.style.overflow="";currentCard=null;currentContent=null;currentContentError=""}
