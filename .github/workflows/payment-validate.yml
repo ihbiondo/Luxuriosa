@@ -5,6 +5,8 @@ on:
     branches: [main, "audit/**"]
     paths:
       - "index.html"
+      - "digital/**"
+      - "tests/digital-cards.test.mjs"
       - "loja.html"
       - "atendimento.html"
       - "faq.html"
@@ -99,6 +101,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "digital/**"
+      - "tests/digital-cards.test.mjs"
       - "loja.html"
       - "atendimento.html"
       - "faq.html"
@@ -264,6 +268,8 @@ jobs:
           node --test tests/visitor-analytics.test.mjs
           node --test tests/ga4-event-tracking.test.mjs
           node --check js/carrinho.js
+          node --check --input-type=module < digital/digital.js
+          node --test tests/digital-cards.test.mjs
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs

@@ -2,3 +2,128 @@
 @media(max-width:760px){.site-header{height:64px;padding:0 15px}.site-header nav{display:none}.header-cta{padding:9px 12px}.hero{margin:14px 0 48px;padding:32px 24px 20px;grid-template-columns:1fr;min-height:0}.hero h1{font-size:42px}.hero-visual{min-height:190px}.hero-number{font-size:112px}.ring{width:190px;height:190px}.ring-b{width:150px;height:150px}.ring-c{width:230px;height:115px}.hero-caption{bottom:2px}.collection,.how,.principles{margin-bottom:50px}.section-intro{align-items:start;flex-direction:column}.section-intro h2,.how h2,.principles h2{font-size:32px}.product-intro{align-items:flex-start;gap:14px;padding:16px}.product-symbol{flex-basis:58px;height:58px;font-size:34px}.product-intro h3{font-size:18px}.toolbar{align-items:stretch;flex-direction:column}.filters{flex-wrap:nowrap}.search{width:100%}.results-line span:last-child{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.experience-card{padding:13px;min-height:158px}.experience-card h3{font-size:18px}.experience-card p{font-size:10px}.steps{grid-template-columns:1fr;gap:10px}.principles{grid-template-columns:1fr;padding:23px;gap:15px}.preview-grid{grid-template-columns:1fr}.art{height:120px}.preview-tile p{min-height:0}.dialog-panel{padding:24px 17px}.dialog-panel h2{font-size:28px}footer{padding:18px 15px;gap:10px;flex-wrap:wrap}footer>span{display:none}}
 @media(max-width:360px){.cards{grid-template-columns:1fr}.hero h1{font-size:36px}.edition-pill{font-size:8px}}
 .card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:auto}.card-actions .card-open{margin:0}.favorite-btn{width:34px;height:30px;border:1px solid #eadfe1;border-radius:18px;background:#fff;color:#8B1E3F;font-size:20px;line-height:1;cursor:pointer}.favorite-btn.is-favorite{background:#8B1E3F;color:#fff;border-color:#8B1E3F}.dialog-access{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f4e8eb;color:#5d2338;font-size:10px;line-height:1.7}.access-recognized{opacity:.75;pointer-events:none}
+
+
+/* Cartas completas — Kama Sutra Digital */
+.results-line span:first-child{font-weight:700;color:var(--wine)}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.experience-card{padding:0;min-height:0;overflow:hidden;border-radius:16px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.experience-card:hover{transform:translateY(-4px);border-color:#cda8b5;box-shadow:0 14px 30px #45132612}
+.card-cover{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:250px;aspect-ratio:.78;padding:14px 15px 13px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 46%,#b85878 0,#8B1E3F 42%,#3b1021 100%)}
+.card-cover:before,.card-cover:after{content:"";position:absolute;z-index:-1;border:1px solid #f7d7d988;border-radius:50%;pointer-events:none}
+.card-cover:before{width:190px;height:190px;left:50%;top:49%;transform:translate(-50%,-50%);box-shadow:0 0 0 16px #f7d7d914,0 0 0 35px #f7d7d90b}
+.card-cover:after{width:235px;height:125px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-35deg);border-color:#d4af7c88}
+.card-cover[data-category="individual"]{background:radial-gradient(circle at 50% 45%,#c16c89 0,#81213f 48%,#391020 100%)}
+.card-cover[data-category="duplas"]{background:radial-gradient(circle at 50% 45%,#a64a69 0,#751a3a 52%,#2c0d1a 100%)}
+.card-cover[data-category="trios"]{background:radial-gradient(circle at 50% 45%,#a77b6b 0,#69354a 50%,#281923 100%)}
+.card-cover[data-category="quartetos"]{background:radial-gradient(circle at 50% 45%,#8c6b73 0,#56313d 52%,#21171d 100%)}
+.card-cover[data-category="quintetos"]{background:radial-gradient(circle at 50% 45%,#a18b68 0,#654b3d 50%,#241b1a 100%)}
+.card-cover[data-category="sextetos"]{background:radial-gradient(circle at 50% 45%,#7a7d75 0,#444b48 52%,#1a2220 100%)}
+.card-cover[data-category="grupo-de-sete"]{background:radial-gradient(circle at 50% 45%,#977a9b 0,#583b61 52%,#211629 100%)}
+.card-cover-top,.card-cover-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:7px;font-weight:700;letter-spacing:1.2px;color:#f7e7e9}
+.card-cover-top span:last-child{color:var(--gold)}
+.card-cover-art{position:relative;display:grid;place-items:center;min-height:125px;margin:6px 0}
+.card-cover-art svg{width:100%;max-width:160px;height:130px;overflow:visible}
+.card-cover-art svg circle,.card-cover-art svg path,.card-cover-art svg ellipse{fill:none;stroke:#f7d7d9;stroke-width:1;opacity:.88}
+.card-cover-art svg .node{fill:#d4af7c;stroke:#fff0d8;stroke-width:1.2}
+.card-cover-number{position:absolute;right:0;bottom:-4px;font:500 38px/.9 var(--serif);color:#f7d7d9a8}
+.card-cover-title{position:relative;z-index:1;margin:2px 0 0;font:600 clamp(18px,1.8vw,23px)/1.12 var(--serif);color:#fff}
+.card-cover-subtitle{position:relative;z-index:1;margin:5px 0 0;color:#f5dfe4;font-size:9px;line-height:1.5}
+.card-cover-bottom{border-top:1px solid #f7d7d955;padding-top:9px}
+.card-body{padding:12px 14px 13px}
+.card-body .card-meta{font-size:8px}
+.card-body p{min-height:0;margin:7px 0 11px;font-size:10px}
+.card-open{font-size:8px}
+.favorite-btn{flex:0 0 auto}
+.card-complete-dot{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#9b9b9b;vertical-align:1px}
+.card-complete-dot.done{background:#2f805b}
+.card-viewer{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+.dialog-heading{padding-right:28px}
+.dialog-heading h2{margin:3px 0 2px}
+.dialog-heading .dialog-summary{margin:0}
+.card-viewer-toolbar{width:min(100%,480px);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;color:var(--wine);font-size:8px;font-weight:700;letter-spacing:1.2px}
+.card-viewer-toolbar>div{display:flex;align-items:center;gap:8px}
+.dialog-favorite{width:35px;height:32px;font-size:19px}
+.flip-button{border:1px solid #d9b9c3;border-radius:22px;background:#fff;padding:8px 13px;color:var(--wine);font:700 9px var(--sans);cursor:pointer}
+.digital-card-face{width:min(100%,480px);height:min(61vh,620px);min-height:440px;overflow:auto;border-radius:17px;box-shadow:0 16px 36px #29121d22;scrollbar-width:thin}
+.digital-card-face[data-side="front"]{display:flex;flex-direction:column;justify-content:space-between;position:relative;isolation:isolate;padding:21px 23px;color:#fff;background:radial-gradient(circle at 50% 44%,#bd6686 0,#81213f 47%,#310d1b 100%)}
+.digital-card-face[data-side="front"]:before,.digital-card-face[data-side="front"]:after{content:"";position:absolute;z-index:-1;border:1px solid #f7d7d988;border-radius:50%;pointer-events:none}
+.digital-card-face[data-side="front"]:before{width:280px;height:280px;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 0 24px #f7d7d914,0 0 0 50px #f7d7d90b}
+.digital-card-face[data-side="front"]:after{width:360px;height:190px;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-35deg);border-color:#d4af7c88}
+.digital-card-face[data-category="individual"]{background:radial-gradient(circle at 50% 44%,#c16c89 0,#81213f 48%,#391020 100%)}
+.digital-card-face[data-category="duplas"]{background:radial-gradient(circle at 50% 44%,#a64a69 0,#751a3a 52%,#2c0d1a 100%)}
+.digital-card-face[data-category="trios"]{background:radial-gradient(circle at 50% 44%,#a77b6b 0,#69354a 50%,#281923 100%)}
+.digital-card-face[data-category="quartetos"]{background:radial-gradient(circle at 50% 44%,#8c6b73 0,#56313d 52%,#21171d 100%)}
+.digital-card-face[data-category="quintetos"]{background:radial-gradient(circle at 50% 44%,#a18b68 0,#654b3d 50%,#241b1a 100%)}
+.digital-card-face[data-category="sextetos"]{background:radial-gradient(circle at 50% 44%,#7a7d75 0,#444b48 52%,#1a2220 100%)}
+.digital-card-face[data-category="grupo-de-sete"]{background:radial-gradient(circle at 50% 44%,#977a9b 0,#583b61 52%,#211629 100%)}
+.card-face-top,.card-face-bottom{display:flex;justify-content:space-between;gap:10px;color:#f6e2e7;font-size:8px;font-weight:700;letter-spacing:1.5px}
+.card-face-top span:last-child,.card-face-bottom span:last-child{color:var(--gold)}
+.card-face-center{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 0}
+.card-face-edition{color:var(--gold);font-size:8px;font-weight:700;letter-spacing:2px}
+.card-face-center svg{width:min(72%,220px);height:185px;margin:13px 0}
+.card-face-center svg circle,.card-face-center svg path,.card-face-center svg ellipse{fill:none;stroke:#f7d7d9;stroke-width:1.05;opacity:.9}
+.card-face-center svg .node{fill:#d4af7c;stroke:#fff0d8;stroke-width:1.2}
+.card-face-num{color:#f7d7d9;font:500 12px var(--sans);letter-spacing:2px}
+.card-face-center h3{max-width:350px;margin:9px 0 4px;color:#fff;font:600 clamp(29px,5vw,42px)/1.05 var(--serif)}
+.card-face-center p{max-width:320px;margin:4px 0 0;color:#f4dce3;font:italic 15px/1.5 var(--serif)}
+.card-face-bottom{padding-top:12px;border-top:1px solid #f7d7d966;text-align:center;color:#f2dfe3;font-size:8px;letter-spacing:1.7px}
+.digital-card-face[data-side="back"]{padding:20px 21px 22px;background:#fffaf8;color:var(--ink);border:1px solid #eadfe1}
+.card-back-top{display:flex;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--wine);font-size:8px;font-weight:700;letter-spacing:1.3px}
+.card-back-heading{padding:12px 0 8px}
+.card-back-heading small{color:#a17b62;font-size:8px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.card-back-heading h3{margin:3px 0 0;color:var(--wine);font:600 26px/1.1 var(--serif)}
+.card-back-content{display:grid;gap:10px}
+.card-back-section{padding:0 0 8px;border-bottom:1px solid #f0e7e7}
+.card-back-section h4{margin:0 0 3px;color:var(--wine);font:700 8px var(--sans);letter-spacing:1.1px;text-transform:uppercase}
+.card-back-section p{margin:0;color:#55484d;font-size:10px;line-height:1.65}
+.card-back-reflection{padding:10px 12px;border-radius:9px;background:#f5eaed}
+.card-back-reflection h4{margin:0 0 3px;color:var(--wine);font-size:8px;letter-spacing:1px;text-transform:uppercase}
+.card-back-reflection p{margin:0;color:#59404a;font:italic 13px/1.5 var(--serif)}
+.card-viewer-bottom{width:min(100%,480px);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}
+.card-viewer-bottom .btn{min-height:36px;padding:0 14px;font-size:9px;background:var(--wine);color:#fff}
+.card-viewer-bottom span{font-size:9px;color:var(--muted);text-align:right}
+.dialog-account-link{display:block;width:max-content;margin:12px auto 0}
+.dialog-footnote{max-width:480px;margin:13px auto 0;text-align:center;line-height:1.6}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card-cover{min-height:210px;padding:11px}
+ .card-cover-art{min-height:95px}
+ .card-cover-art svg{height:105px}
+ .card-cover-title{font-size:18px}
+ .card-cover-subtitle{font-size:8px}
+ .card-body{padding:10px}
+ .card-body p{font-size:9px}
+ .digital-card-face{height:min(59vh,590px);min-height:400px}
+ .digital-card-face[data-side="front"]{padding:16px}
+ .card-face-center svg{height:145px}
+ .card-face-center h3{font-size:31px}
+ .card-face-center p{font-size:13px}
+ .digital-card-face[data-side="back"]{padding:15px}
+ .card-back-section p{font-size:9px}
+ .card-viewer-bottom{align-items:flex-start;flex-direction:column}
+ .card-viewer-bottom span{text-align:left}
+ .dialog-heading h2{font-size:27px}
+}
+@media(max-width:380px){
+ .card-cover{min-height:190px;padding:9px}
+ .card-cover-top,.card-cover-bottom{font-size:6px}
+ .card-cover-art{min-height:80px}
+ .card-cover-title{font-size:16px}
+ .card-body .card-meta{font-size:7px}
+ .card-body p{font-size:8px}
+}
+
+@media(max-width:360px){.cards{grid-template-columns:1fr}.card-cover{min-height:230px}.card-cover-art{min-height:105px}}
+
+
+/* Estado de prévia e bloqueio do verso completo */
+.card-back-locked{background:linear-gradient(135deg,#f5eaed,#fff7f8);border:1px solid #e5cbd3;border-radius:10px;padding:12px}
+.card-back-locked h4{display:flex;align-items:center;gap:6px}
+.card-back-locked p{color:#73304a}
+.card-viewer-bottom .btn:disabled{opacity:.45;cursor:not-allowed}
+.card-back-loading{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.card-back-loading h3{font:600 23px var(--serif);color:var(--wine);margin:12px 0 4px}
+.card-back-loading p{max-width:290px;color:var(--muted);font-size:10px}
+.loading-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--wine);color:white;font:600 26px var(--serif)}

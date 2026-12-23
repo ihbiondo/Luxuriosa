@@ -46,147 +46,168 @@
       "title": "Mapa Sensorial",
       "category": "individual",
       "participants": 1,
-      "summary": "Percepção, presença e descoberta corporal."
+      "summary": "Percepção, presença e descoberta corporal.",
+      "subtitle": "Perceber antes de avançar."
     },
     {
       "id": "KS-002",
       "title": "Meu Próprio Ritmo",
       "category": "individual",
       "participants": 1,
-      "summary": "Autonomia, conforto, limites e respeito ao próprio tempo."
+      "summary": "Autonomia, conforto, limites e respeito ao próprio tempo.",
+      "subtitle": "Seu tempo é a medida."
     },
     {
       "id": "KS-003",
       "title": "Diário de Descoberta",
       "category": "individual",
       "participants": 1,
-      "summary": "Curiosidades, preferências e autoconhecimento guiado."
+      "summary": "Curiosidades, preferências e autoconhecimento guiado.",
+      "subtitle": "Transformar percepção em clareza."
     },
     {
       "id": "KS-004",
       "title": "Abraço Entrelaçado",
       "category": "duplas",
       "participants": 2,
-      "summary": "Acolhimento, proximidade e atenção à linguagem corporal."
+      "summary": "Acolhimento, proximidade e atenção à linguagem corporal.",
+      "subtitle": "Aproximar sem apressar."
     },
     {
       "id": "KS-005",
       "title": "Beijo e Aproximação",
       "category": "duplas",
       "participants": 2,
-      "summary": "Reciprocidade, comunicação e respeito ao ritmo compartilhado."
+      "summary": "Reciprocidade, comunicação e respeito ao ritmo compartilhado.",
+      "subtitle": "Aproximação em comum acordo."
     },
     {
       "id": "KS-006",
       "title": "Toques e Carícias",
       "category": "duplas",
       "participants": 2,
-      "summary": "Preferências, conforto e comunicação de limites."
+      "summary": "Preferências, conforto e comunicação de limites.",
+      "subtitle": "Escutar também com as mãos."
     },
     {
       "id": "KS-007",
       "title": "Frente a Frente",
       "category": "duplas",
       "participants": 2,
-      "summary": "Proximidade com foco em comunicação e conforto."
+      "summary": "Proximidade com foco em comunicação e conforto.",
+      "subtitle": "Olhar, conversar, ajustar."
     },
     {
       "id": "KS-008",
       "title": "Lado a Lado",
       "category": "duplas",
       "participants": 2,
-      "summary": "Proximidade com liberdade de movimento e adaptação."
+      "summary": "Proximidade com liberdade de movimento e adaptação.",
+      "subtitle": "Compartilhar espaço com leveza."
     },
     {
       "id": "KS-009",
       "title": "Conexão Sentada",
       "category": "duplas",
       "participants": 2,
-      "summary": "Apoio, estabilidade e atenção às necessidades individuais."
+      "summary": "Apoio, estabilidade e atenção às necessidades individuais.",
+      "subtitle": "Estabilidade para estar presente."
     },
     {
       "id": "KS-010",
       "title": "Triângulo",
       "category": "trios",
       "participants": 3,
-      "summary": "Dinâmica de participação compartilhada."
+      "summary": "Dinâmica de participação compartilhada.",
+      "subtitle": "Três pessoas, três escolhas."
     },
     {
       "id": "KS-011",
       "title": "Alternância",
       "category": "trios",
       "participants": 3,
-      "summary": "Organização com participação rotativa e acordada."
+      "summary": "Organização com participação rotativa e acordada.",
+      "subtitle": "A vez circula; a escolha permanece."
     },
     {
       "id": "KS-012",
       "title": "Equilíbrio",
       "category": "trios",
       "participants": 3,
-      "summary": "Atenção compartilhada e distribuição de espaço."
+      "summary": "Atenção compartilhada e distribuição de espaço.",
+      "subtitle": "Equilíbrio é incluir todas as vozes."
     },
     {
       "id": "KS-013",
       "title": "Sincronia",
       "category": "trios",
       "participants": 3,
-      "summary": "Comunicação e ritmo coletivo."
+      "summary": "Comunicação e ritmo coletivo.",
+      "subtitle": "Encontrar um ritmo em comum."
     },
     {
       "id": "KS-014",
       "title": "Dois Pares",
       "category": "quartetos",
       "participants": 4,
-      "summary": "Organização em duas duplas com acordos claros."
+      "summary": "Organização em duas duplas com acordos claros.",
+      "subtitle": "Duas duplas, acordos individuais."
     },
     {
       "id": "KS-015",
       "title": "Quadrante",
       "category": "quartetos",
       "participants": 4,
-      "summary": "Distribuição equilibrada no espaço e participação voluntária."
+      "summary": "Distribuição equilibrada no espaço e participação voluntária.",
+      "subtitle": "Quatro pontos de participação."
     },
     {
       "id": "KS-016",
       "title": "Círculo Compartilhado",
       "category": "quartetos",
       "participants": 4,
-      "summary": "Organização circular com comunicação contínua."
+      "summary": "Organização circular com comunicação contínua.",
+      "subtitle": "Um círculo em que todos podem falar."
     },
     {
       "id": "KS-017",
       "title": "Círculo de Cinco",
       "category": "quintetos",
       "participants": 5,
-      "summary": "Dinâmica coletiva circular e flexível."
+      "summary": "Dinâmica coletiva circular e flexível.",
+      "subtitle": "Cinco presenças, sem obrigação."
     },
     {
       "id": "KS-018",
       "title": "Núcleos Flexíveis",
       "category": "quintetos",
       "participants": 5,
-      "summary": "Formação em pequenos grupos com participação combinada."
+      "summary": "Formação em pequenos grupos com participação combinada.",
+      "subtitle": "O grupo se adapta às pessoas."
     },
     {
       "id": "KS-019",
       "title": "Três Duplas",
       "category": "sextetos",
       "participants": 6,
-      "summary": "Organização em unidades independentes e acordadas."
+      "summary": "Organização em unidades independentes e acordadas.",
+      "subtitle": "Três pares, três acordos próprios."
     },
     {
       "id": "KS-020",
       "title": "Dois Núcleos",
       "category": "sextetos",
       "participants": 6,
-      "summary": "Distribuição em dois grupos com comunicação entre participantes."
+      "summary": "Distribuição em dois grupos com comunicação entre participantes.",
+      "subtitle": "Dois espaços, uma conversa clara."
     },
     {
       "id": "KS-021",
       "title": "Círculo Expandido",
       "category": "grupo-de-sete",
       "participants": 7,
-      "summary": "Experiência coletiva com organização flexível e participação individual."
+      "summary": "Experiência coletiva com organização flexível e participação individual.",
+      "subtitle": "Sete pessoas, sete autonomias."
     }
   ]
 }

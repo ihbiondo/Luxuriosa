@@ -38,7 +38,7 @@ const CORE_ROUTES = [
   "/atendimento.html", "/faq.html", "/entregas/", "/privacidade.html",
   "/sobre.html", "/clube/", "/educacao/", "/educacao/interatividade/",
   "/experiencias/", "/experiencias/signos.html", "/portal/",
-  "/portal/conquistas/", "/produtos/31-body-sensual-rendado-frente-unica.html"
+  "/portal/conquistas/", "/produtos/31-body-sensual-rendado-frente-unica.html", "/digital/"
 ];
 
 const EXCLUDED_ROUTE = [
