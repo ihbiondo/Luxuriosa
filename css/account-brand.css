@@ -304,7 +304,7 @@ body:has(#signedInArea:not(.hidden)) .panel{
 #account-consent-section .club-membership-choice input,
 #account-consent-section .club-marketing-choice input{
   width:18px!important;height:18px!important;min-height:18px!important;flex:0 0 18px;
-  margin:2px 0 0;accent-color:#8B1E3F;cursor:pointer;
+  margin:2px 0 0;accent-color:#A35462;cursor:pointer;
 }
 #account-consent-section .club-membership-choice>span{
   display:grid;gap:5px;min-width:0;
@@ -334,7 +334,7 @@ body:has(#signedInArea:not(.hidden)) .panel{
 }
 #account-consent-section #saveAccountDataConsentButton{
   width:100%;min-height:47px;border-radius:9px;
-  border-color:#8B1E3F;background:#8B1E3F;color:#fff;
+  border-color:#A35462;background:#A35462;color:#fff;
 }
 @media(max-width:560px){
   #account-consent-section .club-membership-card{padding:14px}
