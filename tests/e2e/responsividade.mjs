@@ -7,7 +7,11 @@ const BASE_URL = process.env.E2E_BASE_URL || "http://127.0.0.1:4173";
 const ROOT = process.cwd();
 const SCREENSHOT_DIR = process.env.RESPONSIVE_SCREENSHOT_DIR || "";
 const catalogData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/produtos.json"), "utf8"));
-const expectedCatalogCards = Array.isArray(catalogData.produtos) ? catalogData.produtos.length : 0;
+const expectedCatalogCards = Array.isArray(catalogData.produtos)
+  ? catalogData.produtos.filter(product =>
+      product.oculto !== true && (!product.preVenda || catalogData.config?.preVendaVisivel === true)
+    ).length
+  : 0;
 const productsByName = new Map(catalogData.produtos.map(product => [product.nome, product]));
 const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44]);
 
