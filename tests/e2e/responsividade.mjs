@@ -12,6 +12,13 @@ const expectedCatalogCards = Array.isArray(catalogData.produtos)
       product.oculto !== true && (!product.preVenda || catalogData.config?.preVendaVisivel === true)
     ).length
   : 0;
+const expectedLingerieCards = Array.isArray(catalogData.produtos)
+  ? catalogData.produtos.filter(product =>
+      product.oculto !== true &&
+      (!product.preVenda || catalogData.config?.preVendaVisivel === true) &&
+      (product.categoria === "Lingerie" || product.tipoProduto === "Lingerie")
+    ).length
+  : 0;
 const productsByName = new Map(catalogData.produtos.map(product => [product.nome, product]));
 const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44]);
 
@@ -679,10 +686,10 @@ try {
   });
   await page.locator('#chips button[data-categoria="Lingerie"]').click();
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === 14 &&
+    expected => document.querySelectorAll("#grid .product").length === expected &&
       document.querySelector("#catalogSizeFilterWrap") &&
       !document.querySelector("#catalogSizeFilterWrap").hidden,
-    null,
+    expectedLingerieCards,
     { timeout: 10000 }
   );
 
@@ -723,8 +730,8 @@ try {
 
   await page.locator("#catalogSizeFilter").selectOption("Todos");
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === 14,
-    null,
+    expected => document.querySelectorAll("#grid .product").length === expected,
+    expectedLingerieCards,
     { timeout: 10000 }
   );
 
