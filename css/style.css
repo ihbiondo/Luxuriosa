@@ -2570,3 +2570,10 @@ footer {
   #destaques-grid.featured-carousel-track { scroll-behavior:auto; }
   .featured-carousel-arrow { transition:none; }
 }
+
+
+/* Duas saídas claras abaixo da seleção da página inicial */
+.featured-footer {
+  gap:12px;
+  flex-wrap:wrap;
+}

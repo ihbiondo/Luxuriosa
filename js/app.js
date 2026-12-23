@@ -96,6 +96,7 @@
 
     var caminho = window.location.pathname || "/";
     var produto = caminho.indexOf("/produtos/") === 0;
+    var destaques = caminho.indexOf("/destaques/") === 0;
     var loja = caminho === "/loja.html" || caminho.indexOf("/catalogo/") === 0 || produto;
     var lingerie = caminho.indexOf("/catalogo/lingerie") === 0 || caminho.indexOf("/loja/lingerie") === 0;
     var atendimento = caminho === "/atendimento.html";
@@ -119,6 +120,9 @@
         '<span class="nav-link-icon" aria-hidden="true">',
           '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>',
         '</span><span>Catálogo</span>',
+      '</a>',
+      '<a class="nav-primary-link nav-link-featured" href="/destaques/"' + (destaques ? ' aria-current="page"' : '') + '>',
+        '<span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span>Destaques</span>',
       '</a>',
       '<details class="nav-submenu nav-store-submenu" open>',
         '<summary>Categorias do catálogo</summary>',
