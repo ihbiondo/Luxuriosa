@@ -1046,7 +1046,7 @@ try {
     result.overflowFailures.push(result.catalogViewport320);
   }
 
-  // O menu mobile deve ser uma lista plana, na ordem aprovada, sem destaques ou submenus.
+  // O menu mobile deve seguir a ordem aprovada, incluindo Destaques, sem submenus.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
   await page.locator("#burger").click();
   await page.locator("#navlinks.open").waitFor({ state: "visible", timeout: 8000 });
@@ -1063,9 +1063,10 @@ try {
       return { left: Math.round(box.left), right: Math.round(box.right),
         width: Math.round(box.width), height: Math.round(box.height) };
     };
-    const visibleLinks = [...menu.querySelectorAll("a")].filter(link =>
+    const links = [...menu.querySelectorAll("a")].filter(link =>
       getComputedStyle(link).display !== "none" && link.getClientRects().length
-    ).map(link => link.textContent.trim());
+    );
+    const visibleLinks = links.map(link => link.textContent.trim());
     const hiddenSubmenus = [...menu.querySelectorAll(
       ".nav-store-submenu, .nav-menu-group > .nav-submenu"
     )].every(item => getComputedStyle(item).display === "none");
@@ -1074,8 +1075,6 @@ try {
     )].some(item => getComputedStyle(item).display !== "none");
     const firstDivider = help ? getComputedStyle(help).borderTopStyle : "none";
     const secondDivider = discover ? getComputedStyle(discover).borderTopStyle : "none";
-    const links = [account, shop, ...[...(help?.querySelectorAll(":scope > a") || [])],
-      ...[...(discover?.querySelectorAll(":scope > a") || [])]].filter(Boolean);
     const heights = links.map(item => Math.round(item.getBoundingClientRect().height));
     const fontSizes = links.map(item => getComputedStyle(item).fontSize);
     const fontWeights = links.map(item => getComputedStyle(item).fontWeight);
@@ -1083,7 +1082,7 @@ try {
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
       visibleLinks,
-      expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
+      expectedLinks: ["Minha conta", "Catálogo", "Destaques", "Atendimento", "Entregas",
         "Dúvidas frequentes", "Educação", "Experiências"],
       shop: rect(shop),
       accountFirst: Boolean(account && links[0] === account),
@@ -1095,8 +1094,8 @@ try {
       })(),
       firstDivider,
       secondDivider,
-      uniformHeights: heights.length === 7 && heights.every(value => value === heights[0]),
-      uniformTypography: fontSizes.length === 7 && fontSizes.every(value => value === "14px") &&
+      uniformHeights: heights.length === 8 && heights.every(value => value === heights[0]),
+      uniformTypography: fontSizes.length === 8 && fontSizes.every(value => value === "14px") &&
         fontWeights.every(value => value === "500")
     };
   });
@@ -2095,7 +2094,7 @@ assert.equal(result.lingerieCards.length, expectedLingerieCards, "A auditoria de
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
 assert.ok(result.mobileMenu?.navigationHierarchyCorrect,
-  "O menu mobile deve exibir somente os sete links aprovados, em lista plana e sem destaques ou submenus: " +
+  "O menu mobile deve exibir os oito links previstos, incluindo Destaques, em lista plana e sem submenus: " +
   JSON.stringify(result.mobileMenu));
 assert.deepEqual(result.experiencesPresentationOrder?.categories,
   ["Conexão a dois", "Astrologia", "Quizzes", "Desafios", "Mais experiências", "Área 18+"],
