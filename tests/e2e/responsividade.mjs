@@ -409,7 +409,7 @@ try {
               navigationCssVersion: [...document.querySelectorAll('link[rel="stylesheet"]')]
                 .find(link => (link.href || "").includes("navigation.css"))?.href || "",
               visibleLinks: links.map(link => link.textContent.trim()),
-              expectedLinks: ["Minha conta", "Catálogo", "Destaques", "Atendimento", "Entregas",
+              expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
                 "Dúvidas frequentes", "Educação", "Experiências"],
               accountIsFirst: Boolean(account && links[0] === account),
               hiddenSubmenus,
@@ -417,8 +417,8 @@ try {
               categoryGridVisible: Boolean(categoryGrid && getComputedStyle(categoryGrid).display !== "none"),
               firstDivider: help ? getComputedStyle(help).borderTopStyle : "none",
               secondDivider: discover ? getComputedStyle(discover).borderTopStyle : "none",
-              uniformHeights: heights.length === 8 && heights.every(value => value === heights[0]),
-              uniformTypography: fontSizes.length === 8 &&
+              uniformHeights: heights.length === 7 && heights.every(value => value === heights[0]),
+              uniformTypography: fontSizes.length === 7 &&
                 fontSizes.every(value => value === "14px") &&
                 fontWeights.every(value => value === "500")
             };
@@ -1046,7 +1046,7 @@ try {
     result.overflowFailures.push(result.catalogViewport320);
   }
 
-  // O menu mobile deve seguir a ordem aprovada, incluindo Destaques, sem submenus.
+  // O menu mobile deve seguir a ordem aprovada, sem o link independente de Destaques ou submenus.
   await openPage(page, "/", { name: "mobile-390", width: 390, height: 844 });
   await page.locator("#burger").click();
   await page.locator("#navlinks.open").waitFor({ state: "visible", timeout: 8000 });
@@ -1082,7 +1082,7 @@ try {
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
       visibleLinks,
-      expectedLinks: ["Minha conta", "Catálogo", "Destaques", "Atendimento", "Entregas",
+      expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
         "Dúvidas frequentes", "Educação", "Experiências"],
       shop: rect(shop),
       accountFirst: Boolean(account && links[0] === account),
@@ -1203,7 +1203,7 @@ try {
         backgroundLocked: document.body.classList.contains("mobile-menu-open"),
         visibleLinks,
         approvedLinksOnly: visibleLinks.join("|") === [
-          "Minha conta", "Catálogo", "Destaques", "Atendimento", "Entregas",
+          "Minha conta", "Catálogo", "Atendimento", "Entregas",
           "Dúvidas frequentes", "Educação", "Experiências"
         ].join("|"),
         hiddenSubmenus,
@@ -2094,7 +2094,7 @@ assert.equal(result.lingerieCards.length, expectedLingerieCards, "A auditoria de
 assert.ok(result.mobileMenu?.shopRowAligned,
   "O link Loja deve ser o primeiro item alinhado do menu mobile: " + JSON.stringify(result.mobileMenu));
 assert.ok(result.mobileMenu?.navigationHierarchyCorrect,
-  "O menu mobile deve exibir os oito links previstos, incluindo Destaques, em lista plana e sem submenus: " +
+  "O menu mobile deve exibir os sete links da navegação atual, em lista plana e sem submenus: " +
   JSON.stringify(result.mobileMenu));
 assert.deepEqual(result.experiencesPresentationOrder?.categories,
   ["Conexão a dois", "Astrologia", "Quizzes", "Desafios", "Mais experiências", "Área 18+"],
