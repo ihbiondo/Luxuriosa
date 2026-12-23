@@ -246,3 +246,24 @@
 .kama-red-theme .editorial-figure-art .art-link{fill:none;stroke:#E5A45F;stroke-width:1.5;stroke-linecap:round;opacity:.72}
 .kama-red-theme .editorial-figure-art .art-link-orbit{stroke:#E8754F;stroke-width:1;stroke-dasharray:3 5;opacity:.4}
 .kama-red-theme .editorial-figure-art .figure-leg{stroke-width:8.5}
+
+
+/* Controles móveis com área de toque confortável no Digital. */
+@media (max-width:760px) {
+  .filter {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:10px 14px;
+  }
+  .search input { min-height:44px; }
+  .favorite-btn {
+    display:grid;
+    place-items:center;
+    width:44px;
+    min-width:44px;
+    height:44px;
+    flex:0 0 44px;
+  }
+}

@@ -209,8 +209,8 @@ try {
     };
   });
   assert.equal(portalView.colorScheme, "dark", "Portal deve seguir o tema principal Luxuriosa.");
-  assert.equal(portalView.educationBorder, "rgb(154, 118, 174)", "Educacao deve conservar o detalhe lilas.");
-  assert.equal(portalView.experiencesBorder, "rgb(196, 91, 120)", "Experiencias deve usar detalhe rosa/vinho.");
+  assert.equal(portalView.educationBorder, "rgb(185, 154, 203)", "Educacao deve conservar o detalhe lilas.");
+  assert.equal(portalView.experiencesBorder, "rgb(232, 117, 79)", "Experiencias deve usar detalhe rosa/vinho.");
   assert.notEqual(portalView.logoFilter, "none", "Logotipo do Portal precisa de contraste.");
   assert.deepEqual(portalView.desktopLinks,
     ["Minhas compras", "Meu cadastro", "Educação", "Experiências"],

@@ -755,8 +755,8 @@ body{
 
 body{
   background:
-    radial-gradient(ellipse at 10% 5%,rgba(169,20,59,.42),transparent 40%),
-    radial-gradient(ellipse at 94% 82%,rgba(210,43,76,.17),transparent 36%),
+    radial-gradient(ellipse at 10% 5%,rgba(184,58,73,.42),transparent 40%),
+    radial-gradient(ellipse at 94% 82%,rgba(216,77,79,.17),transparent 36%),
     linear-gradient(145deg,#12070B,#260B17 54%,#10070B)!important;
   color:#FBF1F3!important;
 }
@@ -772,7 +772,7 @@ body{
 .header nav a[aria-current=location]{color:#E8754F!important}
 .hero{
   background:
-    radial-gradient(ellipse at 86% 0%,rgba(203,30,69,.30),transparent 46%),
+    radial-gradient(ellipse at 86% 0%,rgba(232,117,79,.30),transparent 46%),
     linear-gradient(115deg,rgba(105,10,38,.45),transparent 72%)!important;
 }
 .hero h1,.section-head h2,.experience-category-heading h2{color:#FBF1F3!important}
@@ -808,8 +808,8 @@ body{
   color:#F3DCE1!important;
 }
 .filters button:hover,.filters button.active{
-  border-color:#E34A67!important;
-  background:linear-gradient(135deg,rgba(177,25,65,.68),rgba(112,12,42,.72))!important;
+  border-color:#D84D4F!important;
+  background:linear-gradient(135deg,rgba(184,58,73,.68),rgba(113,62,72,.72))!important;
   color:#FFFFFF!important;
   box-shadow:0 4px 14px rgba(128,10,43,.18)!important;
 }
@@ -817,16 +817,16 @@ body{
 .experience-category-card{
   border-color:rgba(207,48,83,.42)!important;
   background:
-    radial-gradient(circle at 100% 0%,rgba(180,24,62,.25),transparent 52%),
+    radial-gradient(circle at 100% 0%,rgba(184,58,73,.25),transparent 52%),
     linear-gradient(145deg,#3A1020,#190910 80%)!important;
   color:#FBF1F3!important;
   box-shadow:0 10px 27px rgba(0,0,0,.25)!important;
 }
 .experience-category-card:hover{
-  border-color:#E65370!important;
+  border-color:#D84D4F!important;
   background:
     radial-gradient(circle at 100% 0%,rgba(207,37,76,.32),transparent 54%),
-    linear-gradient(145deg,#481225,#1C0910 80%)!important;
+    linear-gradient(145deg,#3A171F,#1C0910 80%)!important;
   color:#FFFFFF!important;
 }
 .experience-category-icon{
@@ -846,8 +846,8 @@ body{
   color:#FBF1F3!important;
 }
 .card:hover{
-  border-color:#E65370!important;
-  box-shadow:0 15px 34px rgba(0,0,0,.37),0 0 22px rgba(150,17,52,.12)!important;
+  border-color:#D84D4F!important;
+  box-shadow:0 15px 34px rgba(0,0,0,.37),0 0 22px rgba(184,58,73,.12)!important;
 }
 .card-top>small,.type{color:#F18B9D!important}
 .favorite{
@@ -856,8 +856,8 @@ body{
   color:#F6DCE2!important;
 }
 .favorite:hover,.favorite[aria-pressed=true]{
-  border-color:#E65370!important;
-  background:rgba(174,25,64,.48)!important;
+  border-color:#D84D4F!important;
+  background:rgba(184,58,73,.48)!important;
   color:#FFE8EC!important;
 }
 .card h3,.card h2{color:#FFE2E8!important}
@@ -907,7 +907,7 @@ body{
   color:#FBF1F3!important;
 }
 .experience-options button:hover,.experience-options button[aria-pressed=true]{
-  border-color:#E65370!important;
+  border-color:#D84D4F!important;
   background:rgba(163,24,61,.42)!important;
   color:#FFE8EC!important;
 }
@@ -938,7 +938,7 @@ body{
   color:#FFE2E8!important;
 }
 .journey-links a:hover{
-  border-color:#E65370!important;
+  border-color:#D84D4F!important;
   background:rgba(163,24,61,.35)!important;
 }
 .journey-portal{color:#D4AF7C!important}
@@ -947,7 +947,7 @@ body{
   color:#C9B3B6!important;
 }
 .footer a:last-child{color:#F5B2BE!important}
-:focus-visible{outline:3px solid #E65370!important;outline-offset:3px}
+:focus-visible{outline:3px solid #D84D4F!important;outline-offset:3px}
 
 
 /* Revisão estrutural do topo — Experiências Luxuriosa */
@@ -1353,4 +1353,18 @@ body{
 }
 @media(prefers-reduced-motion:reduce){
   .hero-cta,.header nav a{transition:none}
+}
+
+
+/* Alvos de toque mobile — filtros, busca e favoritos. */
+@media (max-width:760px) {
+  .filters button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px !important;
+    padding:8px 13px;
+  }
+  .search input { min-height:44px; }
+  .favorite { width:44px; height:44px; }
 }

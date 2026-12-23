@@ -33,7 +33,11 @@
 
     var image = document.createElement("img");
     image.className = "product-card-main-image";
-    image.src = productPath(product.imagem);
+    var featuredImage = product.imagem;
+    if (Number(product.id) === 67 && Array.isArray(product.imagens) && product.imagens[2]) {
+      featuredImage = product.imagens[2];
+    }
+    image.src = productPath(featuredImage);
     image.alt = product.nome;
     image.width = 700;
     image.height = 700;
@@ -63,17 +67,30 @@
     }
     if (badges.childElementCount) imageFrame.appendChild(badges);
 
-    var category = document.createElement("span");
-    category.className = "tag";
-    category.textContent = product.categoria || product.tipoProduto || "Selecionado";
-
+    var isMinimalPage = track.classList.contains("featured-page-grid");
     var title = document.createElement("h3");
-    title.textContent = product.nome;
+    if (isMinimalPage) {
+      var titleLink = document.createElement("a");
+      titleLink.className = "featured-product-title-link";
+      titleLink.href = productPath(product.pagina);
+      titleLink.textContent = product.nome;
+      title.appendChild(titleLink);
+    } else {
+      title.textContent = product.nome;
+    }
 
-    var details = document.createElement("a");
-    details.className = "btn ghost small product-detail-link";
-    details.href = productPath(product.pagina);
-    details.textContent = "Ver produto";
+    var category = null;
+    var details = null;
+    if (!isMinimalPage) {
+      category = document.createElement("span");
+      category.className = "tag";
+      category.textContent = product.categoria || product.tipoProduto || "Selecionado";
+
+      details = document.createElement("a");
+      details.className = "btn ghost small product-detail-link";
+      details.href = productPath(product.pagina);
+      details.textContent = "Ver produto";
+    }
 
     var purchaseRow = document.createElement("div");
     purchaseRow.className = "product-purchase-row";
@@ -93,9 +110,9 @@
     }
 
     purchaseRow.appendChild(price);
-    body.appendChild(category);
+    if (category) body.appendChild(category);
     body.appendChild(title);
-    body.appendChild(details);
+    if (details) body.appendChild(details);
     body.appendChild(purchaseRow);
     article.appendChild(imageLink);
     article.appendChild(body);

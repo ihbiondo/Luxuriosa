@@ -409,7 +409,7 @@ try {
               navigationCssVersion: [...document.querySelectorAll('link[rel="stylesheet"]')]
                 .find(link => (link.href || "").includes("navigation.css"))?.href || "",
               visibleLinks: links.map(link => link.textContent.trim()),
-              expectedLinks: ["Minha conta", "Catálogo", "Atendimento", "Entregas",
+              expectedLinks: ["Minha conta", "Catálogo", "Destaques", "Atendimento", "Entregas",
                 "Dúvidas frequentes", "Educação", "Experiências"],
               accountIsFirst: Boolean(account && links[0] === account),
               hiddenSubmenus,
@@ -417,8 +417,8 @@ try {
               categoryGridVisible: Boolean(categoryGrid && getComputedStyle(categoryGrid).display !== "none"),
               firstDivider: help ? getComputedStyle(help).borderTopStyle : "none",
               secondDivider: discover ? getComputedStyle(discover).borderTopStyle : "none",
-              uniformHeights: heights.length === 7 && heights.every(value => value === heights[0]),
-              uniformTypography: fontSizes.length === 7 &&
+              uniformHeights: heights.length === 8 && heights.every(value => value === heights[0]),
+              uniformTypography: fontSizes.length === 8 &&
                 fontSizes.every(value => value === "14px") &&
                 fontWeights.every(value => value === "500")
             };
@@ -1200,7 +1200,7 @@ try {
         backgroundLocked: document.body.classList.contains("mobile-menu-open"),
         visibleLinks,
         approvedLinksOnly: visibleLinks.join("|") === [
-          "Minha conta", "Catálogo", "Atendimento", "Entregas",
+          "Minha conta", "Catálogo", "Destaques", "Atendimento", "Entregas",
           "Dúvidas frequentes", "Educação", "Experiências"
         ].join("|"),
         hiddenSubmenus,
