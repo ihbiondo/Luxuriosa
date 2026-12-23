@@ -576,6 +576,14 @@ jobs:
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/index.ts" "$test_root/supabase/functions/infinitepay-webhook/index.ts"
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/fulfillment-notification.mjs" "$test_root/supabase/functions/infinitepay-webhook/fulfillment-notification.mjs"
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts" "$test_root/supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts"
+          # O config.toml também declara as funções Asaas. Inclua os fontes
+          # na pilha local descartável, mesmo sem invocá-las nos testes de conta.
+          mkdir -p "$test_root/supabase/functions/create-asaas-subscription-checkout"
+          cp "$GITHUB_WORKSPACE/supabase/functions/create-asaas-subscription-checkout/index.ts" "$test_root/supabase/functions/create-asaas-subscription-checkout/index.ts"
+          mkdir -p "$test_root/supabase/functions/asaas-digital-subscription-webhook"
+          cp "$GITHUB_WORKSPACE/supabase/functions/asaas-digital-subscription-webhook/index.ts" "$test_root/supabase/functions/asaas-digital-subscription-webhook/index.ts"
+          mkdir -p "$test_root/supabase/functions/cancel-asaas-digital-subscription"
+          cp "$GITHUB_WORKSPACE/supabase/functions/cancel-asaas-digital-subscription/index.ts" "$test_root/supabase/functions/cancel-asaas-digital-subscription/index.ts"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261115181510_create_experience_results.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/tests/fixtures/consent_timestamp_fixtures.sql" "$test_root/supabase/migrations/20261120130900_consent_timestamp_fixtures.sql"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261120171009_enforce_consent_event_timestamps.sql" "$test_root/supabase/migrations/"
