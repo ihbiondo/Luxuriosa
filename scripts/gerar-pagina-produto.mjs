@@ -210,7 +210,7 @@ export function renderProductPage(product, { siteUrl = SITE_URL } = {}) {
     '  <link rel="stylesheet" href="../css/responsive.css">',
     '  <link rel="stylesheet" href="../css/ajustes.css">',
     '  <link rel="stylesheet" href="../css/produto.css?v=20261210-price-cart-row-v4">',
-    '  <link rel="stylesheet" href="../css/navigation.css?v=20261203-account-menu-v4">',
+    '  <link rel="stylesheet" href="../css/navigation.css?v=20261223-nav-menu-v2">',
     '  <script type="application/ld+json">',
     serializeJsonLd(productSchema),
     "  </script>",
@@ -294,10 +294,10 @@ export function renderProductPage(product, { siteUrl = SITE_URL } = {}) {
     "    </div>",
     "  </footer>",
     '  <script src="../js/carrinho.js?v=20261201-friendly-checkout-v2"></script>',
-    '  <script src="../js/produto-detalhe.js?v=20261210-mobile-layout-fix-v2"></script>',
+    '  <script src="../js/produto-detalhe.js?v=20261223-nav-menu-v2"></script>',
     '  <script src="../js/inteligencia.js?v=20261215-cart-instance-v1"></script>',
     '  <script src="../js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>',
-    '  <script src="../js/app.js?v=20261203-menu-account-v4"></script>',
+    '  <script src="../js/app.js?v=20261223-nav-menu-v2"></script>',
     "</body>",
     "</html>"
   );

@@ -135,3 +135,55 @@ test("renderiza descrição em texto seguro com parágrafos e listas", () => {
   assert.match(html, /<p>Linha um\. Linha dois\.<\/p>/);
   assert.match(html, /<ul><li>Item A<\/li><li>Item B<\/li><\/ul>/);
 });
+
+
+test("as 66 páginas atuais de produto usam os ativos atuais de navegação", () => {
+  for (const product of currentCatalog.produtos) {
+    const html = readFileSync(new URL("../" + product.pagina, import.meta.url), "utf8");
+    assert.ok(html.includes("../css/navigation.css?v=20261223-nav-menu-v2"));
+    assert.ok(html.includes("../js/produto-detalhe.js?v=20261223-nav-menu-v2"));
+    assert.ok(html.includes("../js/app.js?v=20261223-nav-menu-v2"));
+  }
+});
+
+test("o menu público preserva a navegação aprovada e não injeta app.js duplicado", () => {
+  const navigation = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
+  const productScript = readFileSync(new URL("../js/produto-detalhe.js", import.meta.url), "utf8");
+  assert.ok(navigation.includes('href="/catalogo/"'));
+  assert.ok(navigation.includes('href="/educacao/"'));
+  assert.ok(navigation.includes('href="/experiencias/"'));
+  assert.ok(!navigation.includes('href="/destaques/"'));
+  assert.ok(!navigation.includes('href="/digital/"'));
+  assert.ok(!productScript.includes("carregarMenuPublico"));
+});
+
+
+test("as páginas regionais usam a versão atual do menu público", () => {
+  const pages = [
+    "../cidades/sex-shop-agudos.html",
+    "../cidades/sex-shop-lencois-paulista.html",
+    "../cidades/sex-shop-pederneiras.html",
+    "../cidades/sex-shop-piratininga.html"
+  ];
+  for (const page of pages) {
+    const html = readFileSync(new URL(page, import.meta.url), "utf8");
+    assert.ok(html.includes("../js/app.js?v=20261223-nav-menu-v2"));
+  }
+});
+
+
+test("as seis categorias do catálogo usam os ativos atuais de navegação", () => {
+  const pages = [
+    "../catalogo/gels-e-estimulantes/index.html",
+    "../catalogo/jogos-e-acessorios/index.html",
+    "../catalogo/kits/index.html",
+    "../catalogo/lingerie/index.html",
+    "../catalogo/perfumes-e-higiene/index.html",
+    "../catalogo/vibradores-e-masturbadores/index.html"
+  ];
+  for (const page of pages) {
+    const html = readFileSync(new URL(page, import.meta.url), "utf8");
+    assert.ok(html.includes("css/navigation.css?v=20261223-nav-menu-v2"));
+    assert.ok(html.includes("js/app.js?v=20261223-nav-menu-v2"));
+  }
+});
