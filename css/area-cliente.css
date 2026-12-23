@@ -176,6 +176,10 @@ body[data-client-page="portal"] #portalApp .topbar{
   box-shadow:0 4px 20px rgba(44,22,30,.045);
 }
 body[data-client-page="portal"] #portalApp .brand img{width:126px;max-height:44px}
+body[data-client-page="portal"] #portalLoading{background:#F8F5F6;color:#756970}
+body[data-client-page="portal"] #portalLoading strong{color:#30242A}
+body[data-client-page="portal"] #portalApp .desktop-nav a[aria-current="page"]{color:#8B1E3F}
+body[data-client-page="portal"] #portalApp .mobile-menu-panel a[aria-current="page"]{background:#FBF0F2;color:#8B1E3F}
 body[data-client-page="portal"] #portalApp .desktop-nav{gap:clamp(12px,2vw,26px)}
 body[data-client-page="portal"] #portalApp .desktop-nav a{font-size:11px}
 body[data-client-page="portal"] #portalApp .top-actions button{
@@ -273,7 +277,7 @@ body[data-client-page="account"] .intro h1{
 body[data-client-page="account"] .intro h1 em{color:var(--client-wine)!important}
 body[data-client-page="account"] .intro p{color:var(--client-muted)!important}
 body[data-client-page="account"] .panel,
-body:has(body[data-client-page="account"] #signedInArea:not(.hidden)) .panel{
+body[data-client-page="account"]:has(#signedInArea:not(.hidden)) .panel{
   width:100%!important;max-width:860px!important;margin:0 auto!important;justify-self:stretch!important;
   padding:clamp(20px,3.5vw,32px)!important;border:1px solid var(--client-line)!important;
   border-radius:18px!important;background:#fff!important;
@@ -439,7 +443,8 @@ body[data-client-page="orders"] .wrap{
   width:min(1120px,calc(100% - 40px));margin:0 auto;padding:26px 0 46px;
 }
 body[data-client-page="orders"] header{
-  display:block!important;padding:0!important;border:0!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;padding:10px 0!important;border:0!important;
 }
 body[data-client-page="orders"] .intro{padding:28px 0 16px}
 body[data-client-page="orders"] .eyebrow{color:#8B1E3F!important}
