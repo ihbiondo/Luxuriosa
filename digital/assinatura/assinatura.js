@@ -109,7 +109,7 @@ async function loadPage() {
       .select("id,product_code,status,cycle,current_period_ends_at,created_at,canceled_at")
       .eq("user_id", session.user.id)
       .order("created_at", { ascending: false })
-      .limit(1)
+      .limit(10)
   ]);
 
   if (productsResult.error) {
@@ -128,8 +128,8 @@ async function loadPage() {
   } else {
     const now = Date.now();
     currentSubscription = (subscriptionsResult.data || []).find((row) => {
-      if (["checkout_pending", "awaiting_payment", "active", "past_due", "paused"].includes(row.status)) return true;
-      return row.status === "canceled" && row.current_period_ends_at &&
+      if (["checkout_pending", "awaiting_payment", "active", "paused"].includes(row.status)) return true;
+      return ["past_due", "canceled"].includes(row.status) && row.current_period_ends_at &&
         new Date(row.current_period_ends_at).getTime() > now;
     }) || null;
   }
