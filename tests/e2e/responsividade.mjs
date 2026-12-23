@@ -1556,7 +1556,7 @@ try {
 
           const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + fixture.width +
             '" height="' + fixture.height + '" viewBox="0 0 ' + fixture.width + ' ' + fixture.height +
-            '"><rect width="100%" height="100%" fill="#8b1e3f"/><circle cx="' +
+            '"><rect width="100%" height="100%" fill="#A35462"/><circle cx="' +
             (fixture.width / 2) + '" cy="' + (fixture.height / 2) + '" r="' +
             Math.min(fixture.width, fixture.height) / 5 + '" fill="#d4af7c"/></svg>';
           const dataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
