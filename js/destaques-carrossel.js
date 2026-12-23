@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var FEATURED_IDS = [66, 65, 40, 9, 62, 46, 12, 6, 30];
+  var FEATURED_IDS = [67, 65, 40, 9, 62, 46, 12, 6, 30];
   var root = document.getElementById("destaques");
   var track = document.getElementById("destaques-grid");
   if (!root || !track) return;
