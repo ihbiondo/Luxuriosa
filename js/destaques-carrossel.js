@@ -156,6 +156,10 @@
         return Boolean(product.imagem && product.pagina && Number.isFinite(Number(product.preco)));
       });
 
+      selected.sort(function (a, b) {
+        return Number(b.preco) - Number(a.preco);
+      });
+
       track.replaceChildren();
       selected.forEach(function (product, index) {
         track.appendChild(makeCard(product, index));
