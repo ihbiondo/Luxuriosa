@@ -139,10 +139,10 @@ try {
     "/portal/": "rgb(212, 175, 124)",
     "/meus-pedidos/": "rgb(212, 175, 124)",
     "/educacao/": "rgb(220, 203, 231)",
-    "/experiencias/": "rgb(240, 120, 152)",
-    "/digital/": "rgb(139, 30, 63)"
-  }, "Atalhos devem preservar dourado, lilas e rosa da identidade de cada area.");
-  assert.equal(accountView.primaryBackground, "rgb(139, 30, 63)", "Botao principal deve usar o vinho.");
+    "/experiencias/": "rgb(232, 116, 78)",
+    "/digital/": "rgb(232, 116, 78)"
+  }, "Atalhos devem preservar dourado, lavanda e coral das identidades de cada area.");
+  assert.equal(accountView.primaryBackground, "rgb(163, 84, 98)", "Botao principal deve usar o marsala da Luxuriosa.");
   assert.notEqual(accountView.logoFilter, "none", "Logotipo precisa de contraste no fundo claro.");
 
   await page.setViewportSize({ width: 390, height: 844 });
