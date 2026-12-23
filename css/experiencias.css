@@ -16,12 +16,12 @@
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px/1.65 var(--sans)}a{color:inherit;text-decoration:none}button,input{font:inherit}
 .skip{position:fixed;top:-60px;left:12px;z-index:40;padding:10px;background:var(--gold);color:#180e12}.skip:focus{top:12px}
 .header{min-height:73px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px max(20px,calc((100vw - 1120px)/2));border-bottom:1px solid var(--line);background:#100B0Df5}
-.brand{display:flex;flex-direction:column;color:#f7d7d9;font:500 25px var(--serif);line-height:1.05}.brand small{margin-top:5px;color:var(--gold);font:600 8px var(--sans);letter-spacing:.2em}
+.brand{display:flex;flex-direction:column;color:#FFE3D7;font:500 25px var(--serif);line-height:1.05}.brand small{margin-top:5px;color:var(--gold);font:600 8px var(--sans);letter-spacing:.2em}
 .header nav{display:flex;gap:20px}.header nav a{color:var(--muted);font-size:10px}.header nav a:hover{color:var(--lilac-light)}
 .wrap{width:min(1100px,calc(100% - 40px));margin:auto}
 .hero{padding:clamp(50px,8vw,86px) 0 42px;background:radial-gradient(ellipse at 85% 0%,#F3B99E35,transparent 45%)}
 .hero>small,.section-head small,.note small{color:var(--gold);font-size:9px;font-weight:700;letter-spacing:.2em}
-.hero h1{max-width:830px;margin:12px 0;font:400 clamp(38px,6vw,64px)/1.08 var(--serif)}.hero h1 em{color:#d3b7e4;font-style:normal}
+.hero h1{max-width:830px;margin:12px 0;font:400 clamp(38px,6vw,64px)/1.08 var(--serif)}.hero h1 em{color:#FFE3D7;font-style:normal}
 .hero>p{max-width:650px;margin:0;color:var(--muted);font-size:13px}
 .hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:25px}
 .primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:43px;padding:0 16px;border:1px solid var(--gold);border-radius:7px;background:var(--gold);color:#1b0d12;font-size:9px;font-weight:700;cursor:pointer}
@@ -29,7 +29,7 @@
 .discovery{padding:34px 0 56px;border-top:1px solid var(--line)}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:18px}
 .section-head h2,.note h2{margin:5px 0 0;font:400 clamp(25px,3.6vw,37px)/1.2 var(--serif)}
-.section-label{padding:7px 10px;border:1px solid #F3B99E65;border-radius:99px;color:#dbc5e8;font-size:8px;font-weight:700;letter-spacing:.1em}
+.section-label{padding:7px 10px;border:1px solid #F3B99E65;border-radius:99px;color:#FFE3D7;font-size:8px;font-weight:700;letter-spacing:.1em}
 .controls{display:grid;gap:13px;margin-bottom:17px}
 .search{display:flex;align-items:center;gap:10px;width:min(100%,520px);min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:#120d10;color:var(--lilac)}
 .search>span{font-size:20px}.search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:10px}.search input::placeholder{color:#9e8990}
@@ -94,17 +94,17 @@
 
 /* Luxuriosa | identidade compartilhada das áreas de conteúdo */
 
-body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparent 38%),radial-gradient(ellipse at 94% 80%,rgba(240,79,168,.12),transparent 34%),linear-gradient(145deg,#130b17,#24132c 55%,#170e1c);color:var(--text);font-family:var(--sans)}
+body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparent 38%),radial-gradient(ellipse at 94% 80%,rgba(232,117,79,.12),transparent 34%),linear-gradient(145deg,#130b17,#24132c 55%,#170e1c);color:var(--text);font-family:var(--sans)}
 .header{background:rgba(27,15,33,.96);border-bottom-color:var(--line)}
 .brand{color:#f8effa}.brand small{color:#d9bd8c}
 .header nav a{min-height:42px;display:inline-flex;align-items:center;color:#e3d5eb;font-size:11px}
-.header nav a:hover{color:#ff8ac7}
+.header nav a:hover{color:#E8754F}
 .hero{background:radial-gradient(ellipse at 85% 0%,rgba(232,116,78,.22),transparent 45%),linear-gradient(120deg,rgba(37,22,46,.6),transparent 72%)}
 .hero>small,.section-head small,.note small{color:#dfc48e}
-.hero h1{color:#faf4fc}.hero h1 em{color:#ff8ac7}
+.hero h1{color:#faf4fc}.hero h1 em{color:#E8754F}
 .hero>p{color:#d5c8dc;font-size:14px;line-height:1.8}
 .primary{min-height:46px;border-color:#E8754F;background:#E8754F;color:#fff;font-size:11px;letter-spacing:.02em}
-.primary:hover{border-color:#c92f85;background:#c92f85;color:#fff}
+.primary:hover{border-color:#D84D4F;background:#D84D4F;color:#fff}
 .secondary{color:#e8d9ef;font-size:11px}
 .discovery{border-top-color:var(--line)}
 .section-head h2,.note h2{color:#f6eef9}
@@ -113,7 +113,7 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
 .search input{color:#fff;font-size:13px}
 .search input::placeholder{color:#c2b3ca}
 .filters button{min-height:40px;border-color:rgba(232,116,78,.24);color:#d7c9df;font-size:11px}
-.filters button:hover,.filters button.active{border-color:#E8754F;background:rgba(240,79,168,.17);color:#fff}
+.filters button:hover,.filters button.active{border-color:#E8754F;background:rgba(232,117,79,.17);color:#fff}
 .filters button span{color:#e2c28a}
 .grid{gap:16px}
 .card,.card.pink,.card.gold,.card.soft{
@@ -202,8 +202,8 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
 .header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .header nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px 12px}
 .header nav a{min-height:44px;padding:7px 9px;border-radius:8px;font-size:11px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-.header nav a:hover{background:rgba(240,79,168,.12)}
-.header nav a[aria-current="page"],.header nav a[aria-current="location"]{color:#ff8ac7;background:rgba(240,79,168,.13);font-weight:700}
+.header nav a:hover{background:rgba(232,117,79,.12)}
+.header nav a[aria-current="page"],.header nav a[aria-current="location"]{color:#E8754F;background:rgba(232,117,79,.13);font-weight:700}
 @media(max-width:680px){
  .header{align-items:center;gap:8px}
  .header nav{max-width:65%;gap:4px;row-gap:2px}
@@ -221,7 +221,7 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
 .journey-panel h3{margin:5px 0;font:500 21px/1.25 var(--serif);color:#6F2E38}
 .journey-panel p{margin:0;color:#675b70;font-size:12px;line-height:1.65}
 .journey-links{display:flex;flex-wrap:wrap;gap:9px}
-.journey-links a{min-height:42px;display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #dfcfe8;border-radius:8px;background:#fff;color:#a72f78;font-size:11px;font-weight:700}
+.journey-links a{min-height:42px;display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #dfcfe8;border-radius:8px;background:#fff;color:#D84D4F;font-size:11px;font-weight:700}
 .journey-links a:hover{border-color:#E8754F;background:#FFF0E8}
 .journey-portal{justify-self:start;min-height:36px;display:inline-flex;align-items:center;color:#756a7d;font-size:10px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:560px){.journey-panel{padding:15px}.journey-links{display:grid}.journey-links a{min-height:46px;font-size:12px}.journey-panel p{font-size:13px}}
@@ -438,12 +438,12 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
 /* Links globais seguem a mesma ordem e hierarquia da navegação da Educação. */
 .header nav a.global-nav-link--store { color: #e5c68d; }
 .header nav a.global-nav-link--portal { color: #e3d5eb; }
-.header nav a.global-nav-link--experiences { color: #ff8ac7; }
+.header nav a.global-nav-link--experiences { color: #E8754F; }
 .header nav a.global-nav-link--education { color: #FFE7DC; }
 .header nav a.global-nav-link[aria-current="page"],
 .header nav a.global-nav-link[aria-current="location"] {
-  color: #ff8ac7;
-  background: rgba(240,79,168,.13);
+  color: #E8754F;
+  background: rgba(232,117,79,.13);
   font-weight: 700;
 }
 
@@ -512,7 +512,7 @@ body{background:radial-gradient(ellipse at 10% 5%,rgba(113,69,132,.4),transparen
 
 
 /* Atalho de acesso à conta em desktop e mobile. */
-.header nav a.global-nav-link--account{border:1px solid rgba(229,164,95,.5);background:rgba(184,58,73,.24);color:#f7d7d9;font-weight:750}.header nav a.global-nav-link--account:hover{border-color:#d4af7c;background:rgba(184,58,73,.42);color:#fff}
+.header nav a.global-nav-link--account{border:1px solid rgba(229,164,95,.5);background:rgba(184,58,73,.24);color:#FFE3D7;font-weight:750}.header nav a.global-nav-link--account:hover{border-color:#d4af7c;background:rgba(184,58,73,.42);color:#fff}
 
 
 /* Experiências Luxuriosa — vinho, rosa, branco e dourado.
