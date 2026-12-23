@@ -1063,10 +1063,9 @@ try {
       return { left: Math.round(box.left), right: Math.round(box.right),
         width: Math.round(box.width), height: Math.round(box.height) };
     };
-    const links = [...menu.querySelectorAll("a")].filter(link =>
+    const visibleLinks = [...menu.querySelectorAll("a")].filter(link =>
       getComputedStyle(link).display !== "none" && link.getClientRects().length
-    );
-    const visibleLinks = links.map(link => link.textContent.trim());
+    ).map(link => link.textContent.trim());
     const hiddenSubmenus = [...menu.querySelectorAll(
       ".nav-store-submenu, .nav-menu-group > .nav-submenu"
     )].every(item => getComputedStyle(item).display === "none");
@@ -1075,6 +1074,8 @@ try {
     )].some(item => getComputedStyle(item).display !== "none");
     const firstDivider = help ? getComputedStyle(help).borderTopStyle : "none";
     const secondDivider = discover ? getComputedStyle(discover).borderTopStyle : "none";
+    const links = [account, shop, ...[...(help?.querySelectorAll(":scope > a") || [])],
+      ...[...(discover?.querySelectorAll(":scope > a") || [])]].filter(Boolean);
     const heights = links.map(item => Math.round(item.getBoundingClientRect().height));
     const fontSizes = links.map(item => getComputedStyle(item).fontSize);
     const fontWeights = links.map(item => getComputedStyle(item).fontWeight);
