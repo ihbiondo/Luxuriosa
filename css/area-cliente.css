@@ -9,7 +9,7 @@
   --client-paper:#FFFFFF;
   --client-bg:#F7F4F5;
   --client-soft:#FBF7F8;
-  --client-serf:"Playfair Display",Georgia,serif;
+  --client-serif:"Playfair Display",Georgia,serif;
   --client-sans:Montserrat,Arial,sans-serif;
 }
 html{scroll-behavior:smooth}
@@ -272,7 +272,7 @@ body[data-client-page="account"] .intro{
 body[data-client-page="account"] .intro .eyebrow{color:var(--client-wine)!important}
 body[data-client-page="account"] .intro h1{
   margin:8px 0 10px!important;color:#30242A!important;
-  font:400 clamp(34px,4vw,46px)/1.12 var(--client-serf)!important;
+  font:400 clamp(34px,4vw,46px)/1.12 var(--client-serif)!important;
 }
 body[data-client-page="account"] .intro h1 em{color:var(--client-wine)!important}
 body[data-client-page="account"] .intro p{color:var(--client-muted)!important}
@@ -283,7 +283,7 @@ body[data-client-page="account"]:has(#signedInArea:not(.hidden)) .panel{
   border-radius:18px!important;background:#fff!important;
   box-shadow:0 10px 30px rgba(51,31,38,.055)!important;color:#30242A!important;
 }
-body[data-client-page="account"] h2{color:#30242A!important;font:400 28px/1.2 var(--client-serf)!important}
+body[data-client-page="account"] h2{color:#30242A!important;font:400 28px/1.2 var(--client-serif)!important}
 body[data-client-page="account"] .lead,
 body[data-client-page="account"] .email-change-help,
 body[data-client-page="account"] .legal{color:#756970!important}
@@ -412,6 +412,7 @@ body[data-client-page="account"] #signedInArea .account-inline-details{
 }
 body[data-client-page="account"] #signedInArea .account-inline-details>summary{color:#51434A!important}
 body[data-client-page="account"] #signedInArea .danger-help{color:#8B1E3F!important}
+body[data-client-page="account"] footer{border-color:#E9DDE1!important;color:#756970!important}
 @media(max-width:900px){
   body[data-client-page="account"] #signedInArea .account-home{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
@@ -448,7 +449,7 @@ body[data-client-page="orders"] header{
 }
 body[data-client-page="orders"] .intro{padding:28px 0 16px}
 body[data-client-page="orders"] .eyebrow{color:#8B1E3F!important}
-body[data-client-page="orders"] h1{color:#30242A!important;font:400 clamp(34px,4vw,46px)/1.12 var(--client-serf)!important}
+body[data-client-page="orders"] h1{color:#30242A!important;font:400 clamp(34px,4vw,46px)/1.12 var(--client-serif)!important}
 body[data-client-page="orders"] .intro p{color:#756970!important}
 body[data-client-page="orders"] .toolbar{margin:14px 0 18px}
 body[data-client-page="orders"] .muted{color:#756970!important}
