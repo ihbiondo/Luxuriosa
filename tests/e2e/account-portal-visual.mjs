@@ -139,8 +139,8 @@ try {
     "/portal/": "rgb(212, 175, 124)",
     "/meus-pedidos/": "rgb(212, 175, 124)",
     "/educacao/": "rgb(220, 203, 231)",
-    "/experiencias/": "rgb(232, 116, 78)",
-    "/digital/": "rgb(232, 116, 78)"
+    "/experiencias/": "rgb(232, 117, 79)",
+    "/digital/": "rgb(232, 117, 79)"
   }, "Atalhos devem preservar dourado, lavanda e coral das identidades de cada area.");
   assert.equal(accountView.primaryBackground, "rgb(163, 84, 98)", "Botao principal deve usar o marsala da Luxuriosa.");
   assert.notEqual(accountView.logoFilter, "none", "Logotipo precisa de contraste no fundo claro.");

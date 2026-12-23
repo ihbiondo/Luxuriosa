@@ -870,6 +870,15 @@ try {
     return items > 0 && footer && !footer.hidden && checkout;
   }, null, { timeout: 8000 });
 
+  // O estado "visible" é atingido no início da transição CSS de abertura.
+  // Aguarda a gaveta terminar de entrar na viewport antes de validar seu layout.
+  await page.waitForFunction(() => {
+    const cart = document.querySelector("#cart");
+    if (!cart || !cart.classList.contains("open")) return false;
+    const rect = cart.getBoundingClientRect();
+    return rect.left >= -1 && rect.right <= window.innerWidth + 1;
+  }, null, { timeout: 2000 });
+
   const inspectCartDrawer = async (viewportName) => page.evaluate((name) => {
     const cart = document.querySelector("#cart");
     const items = document.querySelector("#cartItems");
