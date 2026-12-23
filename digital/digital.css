@@ -127,3 +127,32 @@
 .card-back-loading h3{font:600 23px var(--serif);color:var(--wine);margin:12px 0 4px}
 .card-back-loading p{max-width:290px;color:var(--muted);font-size:10px}
 .loading-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--wine);color:white;font:600 26px var(--serif)}
+
+/* 21 capas autorais: variação individual de luz, cor e composição */
+.card-cover[data-card-id="KS-001"]{background:radial-gradient(ellipse at 50% 38%,#c46d8b,#7d1d40 52%,#260b18)}
+.card-cover[data-card-id="KS-002"]{background:radial-gradient(ellipse at 35% 45%,#b85a78,#64162f 58%,#1e0a13)}
+.card-cover[data-card-id="KS-003"]{background:radial-gradient(ellipse at 70% 35%,#d08a9e,#812344 48%,#32101e)}
+.card-cover[data-card-id="KS-004"]{background:radial-gradient(ellipse at 50% 30%,#bd7183,#76223c 54%,#2d101b)}
+.card-cover[data-card-id="KS-005"]{background:radial-gradient(ellipse at 35% 55%,#a94e69,#65172f 58%,#210b14)}
+.card-cover[data-card-id="KS-006"]{background:radial-gradient(ellipse at 65% 40%,#d18b91,#84213f 50%,#2c0c19)}
+.card-cover[data-card-id="KS-007"]{background:radial-gradient(ellipse at 50% 55%,#a94c70,#60152f 58%,#200b16)}
+.card-cover[data-card-id="KS-008"]{background:radial-gradient(ellipse at 30% 35%,#c67b91,#7c2544 52%,#2a0d1b)}
+.card-cover[data-card-id="KS-009"]{background:radial-gradient(ellipse at 70% 60%,#b36b79,#6e1c35 55%,#240b15)}
+.card-cover[data-card-id="KS-010"]{background:radial-gradient(ellipse at 50% 40%,#b8897a,#713b4b 54%,#28151d)}
+.card-cover[data-card-id="KS-011"]{background:radial-gradient(ellipse at 35% 45%,#c18a7c,#704052 55%,#29141e)}
+.card-cover[data-card-id="KS-012"]{background:radial-gradient(ellipse at 65% 38%,#aa776e,#673748 56%,#25131c)}
+.card-cover[data-card-id="KS-013"]{background:radial-gradient(ellipse at 50% 60%,#c18d91,#713b51 54%,#29121d)}
+.card-cover[data-card-id="KS-014"]{background:radial-gradient(ellipse at 50% 35%,#a47c80,#603541 56%,#21131b)}
+.card-cover[data-card-id="KS-015"]{background:radial-gradient(ellipse at 35% 55%,#bd8990,#75414d 55%,#28151c)}
+.card-cover[data-card-id="KS-016"]{background:radial-gradient(ellipse at 70% 40%,#9e727c,#59313d 56%,#201219)}
+.card-cover[data-card-id="KS-017"]{background:radial-gradient(ellipse at 50% 35%,#b49b78,#70523f 56%,#281a17)}
+.card-cover[data-card-id="KS-018"]{background:radial-gradient(ellipse at 35% 55%,#c0a27d,#77533f 55%,#2a1a16)}
+.card-cover[data-card-id="KS-019"]{background:radial-gradient(ellipse at 65% 40%,#999b88,#51564e 56%,#1d211e)}
+.card-cover[data-card-id="KS-020"]{background:radial-gradient(ellipse at 40% 38%,#858f87,#414e49 56%,#171f1c)}
+.card-cover[data-card-id="KS-021"]{background:radial-gradient(ellipse at 50% 40%,#a58aa9,#62466a 56%,#25192c)}
+.card-cover-art svg{filter:drop-shadow(0 3px 8px #16070b55)}
+.card-cover-art svg path,.card-cover-art svg ellipse,.card-cover-art svg circle{transition:opacity .2s,stroke-width .2s}
+.card-cover:hover .card-cover-art svg{transform:scale(1.045);transition:transform .25s ease}
+.digital-card-face[data-card-id="KS-001"],.digital-card-face[data-card-id="KS-002"],.digital-card-face[data-card-id="KS-003"]{background-image:radial-gradient(circle at 50% 45%,#a94d6b,#57152d 70%,#210b15)}
+.digital-card-face[data-card-id^="KS-0"] .card-face-center svg{filter:drop-shadow(0 4px 12px #16070b66)}
+@media(prefers-reduced-motion:reduce){.card-cover:hover .card-cover-art svg{transform:none;transition:none}}
