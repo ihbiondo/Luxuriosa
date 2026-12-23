@@ -452,18 +452,37 @@
 
 </style>
   <link rel="stylesheet" href="/css/account-brand.css?v=20261209-club-consent-card-v1">
+  <link rel="stylesheet" href="/css/area-cliente.css?v=20261222-v1">
 </head>
-<body>
+<body data-client-page="account">
   <div class="shell">
-    <header class="top">
-      <a class="brand brand-logo" href="/" aria-label="Luxuriosa — início"><img src="/img/site/logo-usuario-luxuriosa.webp" alt="Luxuriosa"></a>
-      <a class="back" href="/catalogo/">← Voltar ao catálogo</a>
+    <header class="top client-area-header">
+      <a class="brand brand-logo client-area-brand" href="/" aria-label="Luxuriosa — início"><img src="/img/site/logo-usuario-luxuriosa.webp" alt="Luxuriosa"></a>
+      <nav class="client-area-nav" aria-label="Navegação da área do cliente">
+        <a href="/portal/">Meu espaço</a>
+        <a href="/meus-pedidos/">Minhas compras</a>
+        <a href="/minha-conta/" aria-current="page">Meu cadastro</a>
+        <a href="/educacao/">Educação</a>
+        <a href="/experiencias/">Experiências</a>
+        <a href="/digital/">Luxuriosa Digital</a>
+      </nav>
+      <details class="client-area-mobile">
+        <summary>Menu</summary>
+        <nav class="client-area-mobile-panel" aria-label="Navegação da área do cliente">
+          <a href="/portal/">Meu espaço</a>
+          <a href="/meus-pedidos/">Minhas compras</a>
+          <a href="/minha-conta/" aria-current="page">Meu cadastro</a>
+          <a href="/educacao/">Educação</a>
+          <a href="/experiencias/">Experiências</a>
+          <a href="/digital/">Luxuriosa Digital</a>
+        </nav>
+      </details>
     </header>
 
     <main>
       <section class="intro">
         <span class="eyebrow">LUXURIOSA · ÁREA DO CLIENTE</span>
-        <h1>Sua conta.<br><em>Seus pedidos.</em></h1>
+        <h1>Seu espaço.<br><em>Do seu jeito.</em></h1>
         
       </section>
 
@@ -530,6 +549,7 @@
               <a href="/meus-pedidos/"><span class="tile-icon" aria-hidden="true">▤</span><strong>Minhas compras</strong><span>Histórico e acompanhamento</span></a>
               <a href="/educacao/"><span class="tile-icon" aria-hidden="true">✧</span><strong>Educação</strong><span>Conteúdos e informação</span></a>
               <a href="/experiencias/"><span class="tile-icon" aria-hidden="true">◇</span><strong>Experiências</strong><span>Atividades e descobertas</span></a>
+              <a href="/digital/"><span class="tile-icon" aria-hidden="true">✦</span><strong>Luxuriosa Digital</strong><span>Coleções e conteúdos digitais</span></a>
             </nav>
             <p><a id="adminDashboardLink" class="hidden" href="#" rel="nofollow">Acessar Gestão Luxuriosa →</a></p>
             <form id="emailChangeForm" class="account-form email-change-form">
@@ -638,59 +658,48 @@
     });
 
     const $ = (id) => document.getElementById(id);
-    // Organiza o cadastro em três áreas principais e agrupa os controles sensíveis.
+    // Organiza o cadastro em quatro áreas diretas, sem menus aninhados.
     function organizeAccountSections() {
       const box = document.querySelector("#signedInArea .account-box");
       if (!box || box.dataset.organized === "true") return;
 
-      const profile = document.createElement("details");
-      profile.className = "account-section account-profile";
-      profile.id = "account-profile-section";
-      profile.open = true;
-
-      const profileSummary = document.createElement("summary");
-      profileSummary.textContent = "Meu cadastro";
-      const profileContent = document.createElement("div");
-      profileContent.className = "account-section-content account-profile-content";
-      profile.append(profileSummary, profileContent);
-
-      function createDisclosure(id, title, node = null, extraClass = "") {
+      function createDisclosure(id, title, extraClass = "") {
         const details = document.createElement("details");
-        details.className = "account-section account-subsection " + extraClass;
+        details.className = "account-section " + extraClass;
         details.id = id;
         const summary = document.createElement("summary");
         summary.textContent = title;
         const content = document.createElement("div");
         content.className = "account-section-content";
         details.append(summary, content);
-        if (node) content.append(node);
         return { details, content };
       }
 
-      const dataSection = createDisclosure("account-data-section", "Meus dados", $("accountForm"), "account-data-section");
-      const privacySection = createDisclosure("account-consent-section", "Opções da conta", $("accountDataConsentForm"), "account-privacy-section");
-      const settingsSection = createDisclosure("account-settings-section", "Configurações da conta", null, "account-settings-section");
+      const dataSection = createDisclosure("account-data-section", "Dados pessoais e endereço", "account-data-section");
+      dataSection.content.append($("accountForm"));
+      dataSection.details.open = true;
 
-      const settingsItems = [
-        ["account-email-section", "E-mail de acesso", $("emailChangeForm")],
-        ["account-password-section", "Trocar senha", $("accountPasswordForm")],
-        ["account-delete-section", "Encerrar conta", $("deleteAccountForm")]
-      ];
-      settingsItems.forEach(([id, title, node]) => {
-        if (!node) return;
-        if (id === "account-delete-section") node.hidden = false;
-        const item = createDisclosure(id, title, node, "account-settings-item");
-        settingsSection.content.append(item.details);
-      });
+      const preferencesSection = createDisclosure("account-consent-section", "Clube, privacidade e comunicações", "account-privacy-section");
+      preferencesSection.content.append($("accountDataConsentForm"));
 
-      profileContent.append(dataSection.details, privacySection.details, settingsSection.details);
-      box.append(profile);
+      const securitySection = createDisclosure("account-settings-section", "Acesso e segurança", "account-settings-section");
+      securitySection.content.append($("emailChangeForm"), $("accountPasswordForm"));
+
+      const deleteSection = createDisclosure("account-delete-section", "Encerrar conta", "account-delete-section");
+      const deleteForm = $("deleteAccountForm");
+      if (deleteForm) {
+        deleteForm.hidden = false;
+        deleteSection.content.append(deleteForm);
+      }
+
+      box.append(dataSection.details, preferencesSection.details, securitySection.details, deleteSection.details);
 
       const signOut = $("signOutButton")?.closest(".account-actions");
       if (signOut) {
-        profile.after(signOut);
+        box.append(signOut);
         signOut.classList.add("account-signout");
       }
+
       box.dataset.organized = "true";
 
       document.querySelectorAll("[data-open-account]").forEach(link => {
@@ -710,11 +719,6 @@
       const requestedSection = requestedSectionId ? document.getElementById(requestedSectionId) : null;
       if (requestedSection && requestedSection.matches("details.account-section")) {
         requestedSection.open = true;
-        let parent = requestedSection.parentElement?.closest("details.account-section");
-        while (parent) {
-          parent.open = true;
-          parent = parent.parentElement?.closest("details.account-section");
-        }
         window.setTimeout(() => requestedSection.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
       }
     }
