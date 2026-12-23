@@ -595,10 +595,23 @@ try {
   // A captura fullPage, sozinha, não rola a página e pode deixar cards abaixo da dobra em placeholder.
   await openPage(page, "/catalogo/", { name: "mobile-390", width: 390, height: 844 });
   await page.waitForFunction(
-    expected => document.querySelectorAll("#grid .product").length === expected &&
-      document.querySelectorAll("#grid .product-card-main-image").length === expected,
+    expected => document.querySelectorAll("#grid .product").length === expected,
     expectedCatalogCards,
     { timeout: 15000 }
+  );
+  // Aciona o carregamento lazy de cada imagem antes de validar a vitrine.
+  await page.evaluate(async () => {
+    const cards = [...document.querySelectorAll("#grid .product")];
+    for (const card of cards) {
+      card.scrollIntoView({ block: "center" });
+      await new Promise(resolve => setTimeout(resolve, 35));
+    }
+  });
+  await page.waitForFunction(
+    expected => [...document.querySelectorAll("#grid .product-card-main-image")]
+      .filter(image => image.complete && image.naturalWidth > 0).length === expected,
+    expectedCatalogCards,
+    { timeout: 30000 }
   );
   result.catalogFilterExperience = await page.evaluate(() => {
     const panel = document.querySelector(".catalog-filter-panel");
