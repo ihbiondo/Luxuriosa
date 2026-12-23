@@ -73,7 +73,7 @@ test("a coleção conserva a barreira de 18 anos e a navegação do portal", () 
 
 test("as 21 cartas geram arte escultural SVG na quantidade correta de participantes", () => {
   const start = js.indexOf("function artMarkup(");
-  const end = js.indexOf("\\nasync function loadAccount()", start);
+  const end = js.indexOf("\nasync function loadAccount()", start);
   assert.ok(start >= 0 && end > start, "Gerador de ilustrações não encontrado");
 
   const artMarkup = new Function(js.slice(start, end) + "; return artMarkup;")();
@@ -84,7 +84,7 @@ test("as 21 cartas geram arte escultural SVG na quantidade correta de participan
     assert.match(svg, /não explícita/, card.id + ": descrição acessível da ilustração ausente");
 
     const gradientIds = [...svg.matchAll(/id="(clay-[^"]+)"/g)].map(match => match[1]);
-    const gradientRefs = [...svg.matchAll(/url\\(#(clay-[^)]+)\\)/g)].map(match => match[1]);
+    const gradientRefs = [...svg.matchAll(/url\(#(clay-[^)]+)\)/g)].map(match => match[1]);
     assert.equal(new Set(gradientIds).size, gradientIds.length, card.id + ": IDs SVG duplicados");
     assert.ok(gradientRefs.every(ref => gradientIds.includes(ref)), card.id + ": gradiente SVG sem definição");
   }
