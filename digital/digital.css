@@ -127,3 +127,119 @@
 .card-back-loading h3{font:600 23px var(--serif);color:var(--wine);margin:12px 0 4px}
 .card-back-loading p{max-width:290px;color:var(--muted);font-size:10px}
 .loading-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--wine);color:white;font:600 26px var(--serif)}
+
+
+
+/* Kama Sutra Digital — identidade alinhada à área Experiências */
+.kama-red-theme{background:#0b090a;color:#f8eff1}
+.kama-red-theme .site-header{background:rgba(11,9,10,.97);border-bottom-color:rgba(212,175,124,.22)}
+.kama-red-theme .wordmark{color:#f8eff1}
+.kama-red-theme .wordmark small,.kama-red-theme .eyebrow{color:#D4AF7C}
+.kama-red-theme .site-header nav a{color:#cbb9be}
+.kama-red-theme .site-header nav a:hover{color:#F07898}
+.kama-red-theme .header-cta{border-color:rgba(212,175,124,.55);color:#F7D7D9}
+.kama-red-theme .hero{background:radial-gradient(ellipse at 82% 10%,rgba(139,30,63,.32),transparent 46%),linear-gradient(125deg,#170B10,#241018 62%,#10090d);border:1px solid rgba(212,175,124,.2);box-shadow:0 24px 70px #0006}
+.kama-red-theme .hero h1 em{color:#F07898}
+.kama-red-theme .hero-lead{color:#e2cbd1}
+.kama-red-theme .btn.primary{background:#F07898;color:#170B10;border-color:#F07898}
+.kama-red-theme .btn.primary:hover{background:#f58eaa;border-color:#f58eaa}
+.kama-red-theme .free-note{color:#D4AF7C}
+.kama-red-theme .ring{border-color:#D4AF7C88}
+.kama-red-theme .ring-b{border-color:#F0789888}
+.kama-red-theme .ring-c{border-color:#D4AF7C55}
+.kama-red-theme .hero-number{color:#F7D7D9}
+.kama-red-theme .hero-number span,.kama-red-theme .hero-caption{color:#D4AF7C}
+.kama-red-theme .section-intro h2,.kama-red-theme .how h2,.kama-red-theme .principles h2{color:#f8eff1}
+.kama-red-theme .section-intro p:not(.eyebrow){color:#cbb9be}
+.kama-red-theme .edition-pill{border-color:rgba(212,175,124,.4);background:#8B1E3F22;color:#F7D7D9}
+.kama-red-theme .product-intro{border-color:rgba(212,175,124,.25);background:linear-gradient(140deg,#211117,#130d10);color:#f8eff1}
+.kama-red-theme .product-symbol{background:#8B1E3F;color:#F7D7D9}
+.kama-red-theme .product-intro h3{color:#fff2f4}
+.kama-red-theme .product-intro p{color:#cbb9be}
+.kama-red-theme .filter{border-color:rgba(212,175,124,.25);background:#171013;color:#d8c7cc}
+.kama-red-theme .filter.active,.kama-red-theme .filter:hover{border-color:#F07898;background:#8B1E3F;color:#fff}
+.kama-red-theme .search{border-color:rgba(212,175,124,.28);background:#171013;color:#F07898}
+.kama-red-theme .search input{color:#f8eff1}
+.kama-red-theme .search input::placeholder{color:#a9959c}
+.kama-red-theme .results-line{color:#cbb9be}
+.kama-red-theme .results-line span:first-child{color:#F07898}
+.kama-red-theme .experience-card{border-color:rgba(212,175,124,.24);background:#171013;color:#f8eff1}
+.kama-red-theme .experience-card:hover{border-color:#F07898;box-shadow:0 16px 34px #0007}
+.kama-red-theme .card-cover{background:radial-gradient(ellipse at 50% 42%,#8B1E3F 0%,#4A1528 42%,#170B10 100%)}
+.kama-red-theme .card-cover[data-category]{background:radial-gradient(ellipse at 50% 42%,#8B1E3F 0%,#4A1528 42%,#170B10 100%)}
+.kama-red-theme .card-cover:before{border-color:#F0789855;box-shadow:0 0 0 16px #F0789812,0 0 0 35px #F0789809}
+.kama-red-theme .card-cover:after{border-color:#D4AF7C88}
+.kama-red-theme .card-cover-top,.kama-red-theme .card-cover-bottom{color:#F7D7D9}
+.kama-red-theme .card-cover-top span:last-child{color:#D4AF7C}
+.kama-red-theme .card-cover-title{color:#fff5f5}
+.kama-red-theme .card-cover-subtitle{color:#f0d7dc}
+.kama-red-theme .card-cover-bottom{border-top-color:#F7D7D955}
+.kama-red-theme .card-cover-number{color:#F7D7D966}
+.kama-red-theme .card-body{background:#171013}
+.kama-red-theme .card-body .card-meta{color:#F07898}
+.kama-red-theme .card-body p{color:#cbb9be}
+.kama-red-theme .card-open{color:#F07898}
+.kama-red-theme .favorite-btn{border-color:rgba(212,175,124,.3);background:#211117;color:#F7D7D9}
+.kama-red-theme .favorite-btn.is-favorite{background:#8B1E3F;color:#fff;border-color:#F07898}
+.kama-red-theme .card-complete-dot{background:#765a63}
+.kama-red-theme .card-complete-dot.done{background:#D4AF7C}
+.kama-red-theme .how .steps article{border-color:rgba(212,175,124,.22);background:#171013;color:#f8eff1}
+.kama-red-theme .how .steps article b{color:#F07898}
+.kama-red-theme .how .steps article h3{color:#fff0f4}
+.kama-red-theme .how .steps article p,.kama-red-theme .principle-list p{color:#cbb9be}
+.kama-red-theme .principles{border-color:rgba(212,175,124,.22);background:#171013}
+.kama-red-theme footer{border-top-color:rgba(212,175,124,.22);background:#0b090a;color:#cbb9be}
+.kama-red-theme .dialog-panel{border-color:rgba(212,175,124,.3);background:#170B10;color:#f8eff1;box-shadow:0 24px 90px #000c}
+.kama-red-theme .dialog-backdrop{background:rgba(5,3,4,.88)}
+.kama-red-theme .dialog-close{border-color:rgba(212,175,124,.35);background:#211117;color:#F7D7D9}
+.kama-red-theme .dialog-heading h2{color:#fff3f5}
+.kama-red-theme .dialog-heading .dialog-summary{color:#cbb9be}
+.kama-red-theme .card-viewer-toolbar{color:#F07898}
+.kama-red-theme .flip-button{border-color:rgba(212,175,124,.45);background:#211117;color:#F7D7D9}
+.kama-red-theme .digital-card-face{border:1px solid rgba(212,175,124,.25);background:#170B10;box-shadow:0 18px 50px #0008}
+.kama-red-theme .digital-card-face[data-side="front"]{background:radial-gradient(circle at 50% 42%,#8B1E3F 0,#4A1528 48%,#170B10 100%)}
+.kama-red-theme .digital-card-face[data-category]{background:radial-gradient(circle at 50% 42%,#8B1E3F 0,#4A1528 48%,#170B10 100%)}
+.kama-red-theme .digital-card-face[data-side="front"]:before{border-color:#F0789866;box-shadow:0 0 0 24px #F0789812,0 0 0 50px #F0789808}
+.kama-red-theme .digital-card-face[data-side="front"]:after{border-color:#D4AF7C88}
+.kama-red-theme .card-face-top,.kama-red-theme .card-face-bottom{color:#F7D7D9}
+.kama-red-theme .card-face-top span:last-child,.kama-red-theme .card-face-bottom span:last-child{color:#D4AF7C}
+.kama-red-theme .card-face-edition,.kama-red-theme .card-face-num{color:#D4AF7C}
+.kama-red-theme .card-face-center h3{color:#fff5f5}
+.kama-red-theme .card-face-center p{color:#f0d7dc}
+.kama-red-theme .digital-card-face[data-side="back"]{background:#171013;color:#f8eff1}
+.kama-red-theme .card-back-top{border-bottom-color:rgba(212,175,124,.24);color:#F07898}
+.kama-red-theme .card-back-heading small{color:#D4AF7C}
+.kama-red-theme .card-back-heading h3,.kama-red-theme .card-back-section h4,.kama-red-theme .card-back-reflection h4{color:#F07898}
+.kama-red-theme .card-back-section{border-bottom-color:rgba(212,175,124,.16)}
+.kama-red-theme .card-back-section p,.kama-red-theme .card-back-reflection p{color:#e2d4d8}
+.kama-red-theme .card-back-reflection,.kama-red-theme .card-back-locked{border:1px solid rgba(212,175,124,.2);background:#211117}
+.kama-red-theme .card-back-locked p{color:#e2cbd1}
+.kama-red-theme .card-back-loading h3{color:#F07898}
+.kama-red-theme .card-back-loading p,.kama-red-theme .progressNote{color:#cbb9be}
+.kama-red-theme .dialog-access{border:1px solid rgba(212,175,124,.2);background:#211117;color:#e2cbd1}
+.kama-red-theme .dialog-account-link{color:#F07898}
+.kama-red-theme .dialog-footnote{color:#a9959c}
+.kama-red-theme .card-viewer-bottom{color:#cbb9be}
+.kama-red-theme .editorial-figure-art{display:block;width:100%;height:100%;max-width:220px;max-height:150px;overflow:visible}
+.kama-red-theme .card-face-center .editorial-figure-art{width:min(92%,330px);max-width:330px;height:190px;max-height:190px;margin:8px 0 2px}
+.kama-red-theme .editorial-figure-art .art-aura{fill:#F0789808;stroke:#F0789838;stroke-width:1}
+.kama-red-theme .editorial-figure-art .art-orbit{fill:none;stroke:#D4AF7C88;stroke-width:1;stroke-dasharray:2 5}
+.kama-red-theme .editorial-figure-art .art-plinth{fill:none;stroke:#D4AF7C77;stroke-width:1.4;stroke-linecap:round}
+.kama-red-theme .editorial-figure-art .figure-ground{fill:#0005;filter:blur(2px)}
+.kama-red-theme .editorial-figure-art .figure-head,.kama-red-theme .editorial-figure-art .figure-body{fill:url(#clay-a-KS-001-tile);stroke:#F7D7D9;stroke-opacity:.5;stroke-width:.8}
+.kama-red-theme .editorial-figure-art .tone-1 .figure-head,.kama-red-theme .editorial-figure-art .tone-1 .figure-body{fill:#D4AF7C}
+.kama-red-theme .editorial-figure-art .tone-2 .figure-head,.kama-red-theme .editorial-figure-art .tone-2 .figure-body{fill:#D98A86}
+.kama-red-theme .editorial-figure-art .figure-limb{fill:none;stroke:#E9A9A5;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.kama-red-theme .editorial-figure-art .tone-1 .figure-limb{stroke:#D4AF7C}
+.kama-red-theme .editorial-figure-art .tone-2 .figure-limb{stroke:#D98A86}
+.kama-red-theme .editorial-figure-art .figure-highlight{fill:none;stroke:#fff5e8;stroke-width:1.2;stroke-linecap:round;opacity:.45}
+.kama-red-theme .editorial-figure-art .art-spark{fill:#D4AF7C;opacity:.8}
+.kama-red-theme .card-viewer-bottom .btn.primary{background:#F07898;color:#170B10;border-color:#F07898}
+.kama-red-theme .card-viewer-bottom #progressNote{color:#cbb9be}
+@media(max-width:760px){
+ .kama-red-theme .digital-card-face{height:min(59vh,590px);min-height:400px}
+ .kama-red-theme .card-face-center .editorial-figure-art{height:165px}
+ .kama-red-theme .card-cover-art{min-height:112px}
+ .kama-red-theme .card-cover-art .editorial-figure-art{max-height:125px}
+}
+@media(prefers-reduced-motion:reduce){.kama-red-theme *, .kama-red-theme *:before,.kama-red-theme *:after{transition:none!important}}
