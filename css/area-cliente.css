@@ -905,13 +905,13 @@ body[data-client-page="portal"] #portalApp .footer a:last-child{color:#756970!im
     flex-basis:31px!important;width:31px!important;height:31px!important;border-radius:9px!important;
   }
   body[data-client-page="portal"] .portal-grid--personal .portal-card-index svg{width:18px!important;height:18px!important}
-  body[data-client-page="portal"] .portal-grid--personal .portal-card-kicker{font-size:6px!important;letter-spacing:.07em!important}
-  body[data-client-page="portal"] .portal-grid--personal .portal-card h3{font-size:17px!important}
+  body[data-client-page="portal"] .portal-grid--personal .portal-card-kicker{font-size:7px!important;letter-spacing:.06em!important}
+  body[data-client-page="portal"] .portal-grid--personal .portal-card h3{font-size:18px!important}
   body[data-client-page="portal"] .portal-grid--personal .portal-card>p{
-    margin:9px 0 11px!important;font-size:9px!important;line-height:1.5!important;
+    margin:9px 0 11px!important;font-size:10px!important;line-height:1.5!important;
   }
   body[data-client-page="portal"] .portal-grid--personal .portal-card-main-link{
-    min-height:36px!important;gap:5px!important;padding:0 8px!important;font-size:8px!important;
+    min-height:36px!important;gap:5px!important;padding:0 8px!important;font-size:9px!important;
   }
   body[data-client-page="portal"] .portal-grid--personal .portal-card-main-link span{font-size:12px!important}
   body[data-client-page="portal"] .portal-grid--personal .portal-card--digital{grid-column:1/-1!important;min-height:126px!important}
@@ -932,4 +932,34 @@ body[data-client-page="portal"] #portalApp .footer a:last-child{color:#756970!im
   body[data-client-page="portal"] .portal-hero-art-caption{display:none!important}
   body[data-client-page="portal"] .portal-grid--personal{gap:8px!important}
   body[data-client-page="portal"] .portal-grid--personal .portal-card{padding:11px 9px 10px!important}
+}
+
+@media(min-width:761px) and (max-width:850px){
+  body[data-client-page="portal"] #portalApp .topbar{
+    display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;
+    min-height:64px!important;gap:10px!important;padding:8px 16px!important;
+  }
+  body[data-client-page="portal"] #portalApp .brand{flex:0 0 104px!important;width:104px!important}
+  body[data-client-page="portal"] #portalApp .brand img{width:104px!important;max-width:104px!important;max-height:38px!important}
+  body[data-client-page="portal"] #portalApp .desktop-nav{display:none!important}
+  body[data-client-page="portal"] #portalApp .mobile-menu{
+    display:block!important;position:relative!important;flex:0 0 auto!important;margin:0 0 0 auto!important;
+  }
+  body[data-client-page="portal"] #portalApp .mobile-menu>summary{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    min-width:76px!important;min-height:40px!important;padding:0 12px!important;
+    border:1px solid #E9DDE1!important;border-radius:9px!important;background:#fff!important;
+    color:#8B1E3F!important;font-size:10px!important;font-weight:750!important;list-style:none!important;
+  }
+  body[data-client-page="portal"] #portalApp .mobile-menu>summary::-webkit-details-marker{display:none!important}
+  body[data-client-page="portal"] #portalApp .mobile-menu-panel{
+    position:absolute!important;top:calc(100% + 8px)!important;right:0!important;z-index:90!important;
+    display:grid!important;gap:3px!important;width:min(290px,calc(100vw - 24px))!important;max-height:70vh!important;
+    overflow:auto!important;padding:9px!important;border:1px solid #E9DDE1!important;border-radius:13px!important;
+    background:#fff!important;box-shadow:0 16px 38px rgba(44,22,30,.15)!important;
+  }
+  body[data-client-page="portal"] #portalApp .mobile-menu-panel a{
+    display:flex!important;align-items:center!important;min-height:43px!important;padding:9px 11px!important;
+    border-radius:8px!important;color:#51454A!important;font-size:11px!important;font-weight:650!important;
+  }
 }
