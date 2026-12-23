@@ -12,44 +12,71 @@ function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&"
 function cardNumber(id){return String(Number(id.split("-")[1])||0).padStart(2,"0")}
 function artMarkup(participants,id,view){
  const count=Math.max(1,Math.min(7,Number(participants)||1)),seed=Number(String(id).split("-")[1])||1;
- const suffix=String(id).toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+(view||"tile");
- const points=[];
- if(count===1)points.push({x:150,y:125,s:1.02,r:0});
- else if(count===2){points.push({x:108,y:124,s:.78,r:-5});points.push({x:192,y:124,s:.78,r:5})}
- else if(count===3){points.push({x:150,y:77,s:.62,r:0},{x:99,y:151,s:.62,r:-7},{x:201,y:151,s:.62,r:7})}
- else if(count===4){points.push({x:101,y:82,s:.57,r:-5},{x:199,y:82,s:.57,r:5},{x:101,y:151,s:.57,r:-5},{x:199,y:151,s:.57,r:5})}
- else{
-  const radius=count===5?63:(count===6?68:73),scale=count===5?.51:(count===6?.47:.44);
+ const code=String(id||"").toUpperCase(),suffix=String(id).toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+(view||"tile");
+ let points=[];
+ if(count===1){
+  const poses=[
+   {x:150,y:126,s:.94,r:-5,pose:0},
+   {x:150,y:127,s:.94,r:7,pose:1},
+   {x:150,y:130,s:.92,r:-10,pose:2}
+  ];
+  points=[poses[(seed-1)%poses.length]];
+ }else if(count===2){
+  const duos={
+   "KS-004":[{x:121,y:124,s:.76,r:17,pose:2},{x:179,y:124,s:.76,r:-17,pose:3}],
+   "KS-005":[{x:122,y:124,s:.75,r:-12,pose:1},{x:178,y:124,s:.75,r:12,pose:1}],
+   "KS-006":[{x:113,y:123,s:.76,r:-18,pose:2},{x:187,y:123,s:.76,r:18,pose:3}],
+   "KS-007":[{x:116,y:128,s:.72,r:-22,pose:3},{x:184,y:128,s:.72,r:22,pose:3}],
+   "KS-008":[{x:119,y:133,s:.72,r:-2,pose:0},{x:181,y:133,s:.72,r:2,pose:0}],
+   "KS-009":[{x:124,y:139,s:.68,r:-8,pose:3},{x:176,y:139,s:.68,r:8,pose:3}]
+  };
+  points=duos[code]||[{x:119,y:126,s:.74,r:-10,pose:1},{x:181,y:126,s:.74,r:10,pose:1}];
+ }else if(count===3){
+  points=[{x:150,y:83,s:.57,r:0,pose:0},{x:99,y:151,s:.57,r:-18,pose:2},{x:201,y:151,s:.57,r:18,pose:3}];
+ }else if(count===4){
+  points=[{x:105,y:86,s:.52,r:-12,pose:1},{x:195,y:86,s:.52,r:12,pose:1},{x:105,y:151,s:.52,r:-12,pose:3},{x:195,y:151,s:.52,r:12,pose:3}];
+ }else{
+  const radius=count===5?65:(count===6?69:74),scale=count===5?.48:(count===6?.44:.40);
   for(let i=0;i<count;i++){
-   const angle=-Math.PI/2+(Math.PI*2*i/count);
-   points.push({x:150+Math.cos(angle)*radius,y:111+Math.sin(angle)*radius*.57,s:scale,r:((seed+i)%5-2)*4});
+   const angle=-Math.PI/2+(Math.PI*2*i/count)+(seed%5)*.11;
+   points.push({x:150+Math.cos(angle)*radius,y:111+Math.sin(angle)*radius*.59,s:scale,r:Math.atan2(111-(111+Math.sin(angle)*radius*.59),150-(150+Math.cos(angle)*radius))*180/Math.PI,pose:(seed+i)%4});
   }
  }
  const figures=points.map((p,i)=>{
-  const pose=(seed+i)%4, tone=(seed+i)%3, clay=["a","b","c"][tone];
-  let leftArm="M-11 -21 C-25 -17 -28 -3 -23 11",rightArm="M11 -21 C25 -17 28 -3 23 11";
-  if(pose===1){leftArm="M-11 -21 C-27 -27 -31 -42 -25 -52";rightArm="M11 -21 C25 -14 29 -1 23 12"}
-  if(pose===2){leftArm="M-11 -21 C-23 -10 -18 4 -4 9";rightArm="M11 -21 C23 -10 18 4 4 9"}
-  if(pose===3){leftArm="M-11 -21 C-24 -24 -25 -8 -15 3";rightArm="M11 -21 C24 -24 25 -8 15 3"}
+  const pose=p.pose??((seed+i)%4),tone=(seed+i)%3,clay=["a","b","c"][tone];
+  let leftArm="M-11 -22 C-25 -19 -28 -5 -23 10",rightArm="M11 -22 C25 -19 28 -5 23 10";
+  let leftLeg="M-6 18 C-12 36 -13 63 -18 86",rightLeg="M6 18 C12 36 13 63 18 86";
+  if(pose===1){leftArm="M-11 -22 C-23 -29 -28 -43 -23 -54";rightArm="M11 -22 C25 -16 28 -2 24 12"}
+  if(pose===2){leftArm="M-11 -22 C-26 -12 -25 3 -7 10";rightArm="M11 -22 C24 -11 27 3 17 13"}
+  if(pose===3){leftArm="M-11 -22 C-25 -27 -32 -13 -24 2";rightArm="M11 -22 C25 -27 32 -13 24 2";leftLeg="M-6 18 C-26 24 -32 42 -26 56 C-22 67 -12 72 -7 82";rightLeg="M6 18 C26 24 32 42 26 56 C22 67 12 72 7 82"}
   return '<g class="sculpture-figure tone-'+tone+'" transform="translate('+p.x.toFixed(1)+' '+p.y.toFixed(1)+') rotate('+p.r+') scale('+p.s+')">'+
-   '<ellipse class="figure-ground" cx="0" cy="91" rx="26" ry="4"/>'+
+   '<ellipse class="figure-ground" cx="0" cy="88" rx="27" ry="4"/>'+
    '<path class="figure-limb" d="'+leftArm+'"/><path class="figure-limb" d="'+rightArm+'"/>'+
+   '<path class="figure-limb figure-leg" d="'+leftLeg+'"/><path class="figure-limb figure-leg" d="'+rightLeg+'"/>'+
    '<circle class="figure-head" cx="0" cy="-39" r="11.5" style="fill:url(#clay-'+clay+'-'+suffix+')"/>'+
-   '<path class="figure-body" style="fill:url(#clay-'+clay+'-'+suffix+')" d="M-11 -27 C-20 -22 -22 -9 -17 3 C-14 11 -9 17 -10 25 L-15 47 C-16 54 -7 57 -3 50 L0 31 L4 50 C6 57 15 55 14 47 L10 24 C9 17 14 9 17 -2 C21 -14 15 -25 8 -27 C2 -30 -6 -30 -11 -27Z"/>'+
-   '<path class="figure-limb" d="M-7 48 C-10 61 -13 75 -17 87"/><path class="figure-limb" d="M7 48 C10 61 13 75 17 87"/>'+
-   '<path class="figure-highlight" d="M-6 -17 C-11 -6 -7 8 -4 17"/>'+
+   '<path class="figure-body" style="fill:url(#clay-'+clay+'-'+suffix+')" d="M-11 -28 C-18 -24 -21 -13 -17 -1 C-14 9 -9 14 -10 23 C-11 31 -7 35 0 35 C7 35 11 31 10 23 C9 14 14 9 17 -1 C21 -13 18 -24 8 -28 C3 -31 -5 -31 -11 -28Z"/>'+
+   '<path class="figure-highlight" d="M-7 -17 C-12 -7 -7 7 -4 15"/>'+
+   '<path class="figure-limb" d="M-4 31 C-9 44 -12 61 -17 84"/><path class="figure-limb" d="M4 31 C9 44 12 61 17 84"/>'+
   '</g>';
  }).join("");
- return '<svg class="editorial-figure-art" viewBox="0 0 300 220" role="img" aria-label="Ilustração escultural não explícita de '+count+' '+(count===1?"figura adulta":"figuras adultas")+'">'+
+ let connection="";
+ if(count===2){
+  const link=code==="KS-004"?"M91 90 Q150 22 209 90":(code==="KS-005"?"M104 95 Q150 59 196 95":(code==="KS-006"?"M86 122 Q150 80 214 122":(code==="KS-009"?"M101 158 Q150 177 199 158":"M94 108 Q150 138 206 108")));
+  connection='<path class="art-link" d="'+link+'"/>';
+ }else if(count>=3){
+  connection='<ellipse class="art-link art-link-orbit" cx="150" cy="112" rx="'+(count>=6?82:74)+'" ry="'+(count>=6?49:43)+'" transform="rotate(-18 150 112)"/>';
+ }
+ return '<svg class="editorial-figure-art" viewBox="0 0 300 220" role="img" aria-label="Composição escultural não explícita com '+count+' '+(count===1?"figura adulta":"figuras adultas")+'">'+
   '<defs>'+
    '<linearGradient id="clay-a-'+suffix+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9D9D1"/><stop offset=".52" stop-color="#EFAEAA"/><stop offset="1" stop-color="#B85B67"/></linearGradient>'+
    '<linearGradient id="clay-b-'+suffix+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D7B0"/><stop offset=".55" stop-color="#D4AF7C"/><stop offset="1" stop-color="#98613F"/></linearGradient>'+
    '<linearGradient id="clay-c-'+suffix+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7C5BD"/><stop offset=".55" stop-color="#D98A86"/><stop offset="1" stop-color="#91404E"/></linearGradient>'+
+   '<filter id="soft-shadow-'+suffix+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>'+
   '</defs>'+
   '<ellipse class="art-aura" cx="150" cy="108" rx="116" ry="82"/>'+
   '<ellipse class="art-orbit" cx="150" cy="108" rx="102" ry="55" transform="rotate(-24 150 108)"/>'+
-  '<path class="art-plinth" d="M47 190 Q150 169 253 190"/>'+
-  figures+
+  connection+figures+
+  '<path class="art-plinth" d="M43 192 Q150 171 257 192"/>'+
   '<path class="art-spark" d="M43 62l3 8 8 3-8 3-3 8-3-8-8-3 8-3z M255 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>'+
   '</svg>';
 }
