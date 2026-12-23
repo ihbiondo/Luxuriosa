@@ -50,7 +50,7 @@ try {
       );
       const cardWidths = cards.map(card => card.getBoundingClientRect().width);
       return {
-        columns: style.gridTemplateColumns.trim().split(/\\s+/).filter(Boolean).length,
+        columns: style.gridTemplateColumns.trim().split(" ").filter(Boolean).length,
         cardCount: cards.length,
         documentWidth: document.documentElement.scrollWidth,
         viewportWidth: window.innerWidth,
