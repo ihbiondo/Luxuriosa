@@ -20,7 +20,7 @@ test("exibe os dois planos recorrentes já criados na InfinitePay", () => {
 test("vincula a solicitação de ativação à conta autenticada e orienta conferência manual", () => {
   assert.match(client, /supabase\.auth\.getSession/);
   assert.match(client, /session\.user\.email/);
-  assert.match(client, /whatsapp/);
+  assert.match(client, /wa\\.me/);
   assert.match(client, /Podem conferir a assinatura e liberar o acesso/);
   assert.match(page, /A liberação ainda é manual/);
   assert.match(page, /não libera o conteúdo/);
