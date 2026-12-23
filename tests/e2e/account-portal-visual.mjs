@@ -132,14 +132,15 @@ try {
     };
   });
   assert.deepEqual(accountView.links,
-    ["/portal/", "/meus-pedidos/", "/educacao/", "/experiencias/"],
-    "Minha Conta autenticada deve oferecer Portal, Minhas compras, Educação e Experiências.");
+    ["/portal/", "/meus-pedidos/", "/educacao/", "/experiencias/", "/digital/"],
+    "Minha Conta autenticada deve oferecer Portal, Minhas compras, Educação, Experiências e Luxuriosa Digital.");
   assert.equal(accountView.colorScheme, "dark", "Minha Conta deve seguir a identidade principal Luxuriosa.");
   assert.deepEqual(accountView.iconColors, {
     "/portal/": "rgb(212, 175, 124)",
     "/meus-pedidos/": "rgb(212, 175, 124)",
     "/educacao/": "rgb(220, 203, 231)",
-    "/experiencias/": "rgb(240, 120, 152)"
+    "/experiencias/": "rgb(240, 120, 152)",
+    "/digital/": "rgb(139, 30, 63)"
   }, "Atalhos devem preservar dourado, lilas e rosa da identidade de cada area.");
   assert.equal(accountView.primaryBackground, "rgb(139, 30, 63)", "Botao principal deve usar o vinho.");
   assert.notEqual(accountView.logoFilter, "none", "Logotipo precisa de contraste no fundo claro.");
