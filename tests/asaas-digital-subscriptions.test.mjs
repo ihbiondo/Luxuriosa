@@ -29,6 +29,7 @@ test("libera acesso somente dentro de período pago e válido", () => {
   assert.match(migration, /s\.current_period_ends_at > now\(\)/);
   assert.match(migration, /process_asaas_digital_subscription_event/);
   assert.match(migration, /service_role is required/);
+  assert.match(migration, /security invoker/i);
   assert.match(migration, /revoke all on function public\.process_asaas_digital_subscription_event/i);
 });
 
@@ -64,7 +65,7 @@ test("página de assinatura não coleta cartão nem libera por callback", () => 
   assert.match(page, /digital-anual-2026/);
   assert.match(client, /create-asaas-subscription-checkout/);
   assert.match(client, /window\.location\.assign/);
-  assert.match(client, /Acesso será atualizado automaticamente após a confirmação/);
+  assert.match(client, /acesso será atualizado automaticamente após a confirmação/i);
   assert.doesNotMatch(client, /cardNumber|cvv|creditCardNumber/i);
   assert.match(digitalClient, /digital\/assinatura/);
 });
