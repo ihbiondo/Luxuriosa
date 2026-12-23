@@ -1362,8 +1362,8 @@ try {
   // A mesma regra vale na vitrine específica de Lingerie, mesmo com URL de diretório.
   await openPage(page, "/catalogo/lingerie/", { name: "mobile-390", width: 390, height: 844 });
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards,
-    null,
+    expected => document.querySelectorAll("#grid .product").length === expected,
+    expectedLingerieCards,
     { timeout: 15000 }
   );
   const lingerieCard = page.locator("#grid .product").filter({
@@ -1386,8 +1386,8 @@ try {
   // Confirma o mesmo comportamento na menor largura e verifica o layout da página individual.
   await openPage(page, "/catalogo/lingerie/", { name: "mobile-320", width: 320, height: 740 });
   await page.waitForFunction(
-    () => document.querySelectorAll("#grid .product").length === expectedLingerieCards,
-    null,
+    expected => document.querySelectorAll("#grid .product").length === expected,
+    expectedLingerieCards,
     { timeout: 15000 }
   );
   const sizeFilter320 = await page.locator("#catalogSizeFilter").evaluate(element => {
