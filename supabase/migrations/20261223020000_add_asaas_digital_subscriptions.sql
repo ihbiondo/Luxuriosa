@@ -148,7 +148,7 @@ create or replace function public.process_asaas_digital_subscription_event(
 )
 returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path to 'pg_catalog'
 as $function$
 declare
