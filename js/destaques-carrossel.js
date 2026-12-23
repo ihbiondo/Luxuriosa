@@ -33,7 +33,11 @@
 
     var image = document.createElement("img");
     image.className = "product-card-main-image";
-    image.src = productPath(product.imagem);
+    var featuredImage = product.imagem;
+    if (Number(product.id) === 67 && Array.isArray(product.imagens) && product.imagens[2]) {
+      featuredImage = product.imagens[2];
+    }
+    image.src = productPath(featuredImage);
     image.alt = product.nome;
     image.width = 700;
     image.height = 700;
