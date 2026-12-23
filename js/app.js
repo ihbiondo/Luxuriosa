@@ -66,7 +66,7 @@
     var menu = header && header.querySelector(".navlinks");
     if (!header || !menu) return Promise.resolve();
 
-    var cssHref = "/css/navigation.css?v=20261223-highlights-link-v1";
+    var cssHref = "/css/navigation.css?v=20261223-nav-menu-v2";
     var cssLink = document.querySelector('link[rel="stylesheet"][href*="navigation.css"]');
     var cssTarget = new URL(cssHref, window.location.href).href;
     var cssReady = new Promise(function (resolve, reject) {
@@ -100,6 +100,10 @@
     var lingerie = caminho.indexOf("/catalogo/lingerie") === 0 || caminho.indexOf("/loja/lingerie") === 0;
     var atendimento = caminho === "/atendimento.html";
     var entregas = caminho.indexOf("/entregas") === 0;
+    var destaques = caminho === "/destaques/" || caminho === "/destaques";
+    var digital = caminho.indexOf("/digital/") === 0;
+    var educacao = caminho.indexOf("/educacao/") === 0;
+    var experiencias = caminho.indexOf("/experiencias/") === 0;
 
     var menuHtml = [
       '<div class="nav-drawer-top">',
@@ -119,6 +123,9 @@
         '<span class="nav-link-icon" aria-hidden="true">',
           '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>',
         '</span><span>Catálogo</span>',
+      '</a>',
+      '<a class="nav-primary-link nav-link-highlights" href="/destaques/"' + (destaques ? ' aria-current="page"' : '') + '>',
+        '<span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span>Destaques</span>',
       '</a>',
 
       '<details class="nav-submenu nav-store-submenu" open>',
@@ -155,7 +162,7 @@
       '</div>',
       '<div class="nav-menu-group nav-menu-group--discover" role="group" aria-label="Conhecer">',
         '<span class="nav-menu-group-title">Conhecer</span>',
-        '<a href="/educacao/">',
+        '<a href="/educacao/"' + (educacao ? ' aria-current="page"' : '') + '>',
           '<span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H21v17H5.5A2.5 2.5 0 0 0 3 22V5.5Z"></path><path d="M3 6h14M8 7v10"></path></svg></span><span>Educação</span>',
         '</a>',
         '<div class="nav-submenu">',
@@ -166,7 +173,7 @@
           '<a href="/educacao/interatividade/">Interatividade</a>',
           '<a href="/educacao/duvidas-frequentes/">Dúvidas frequentes</a>',
         '</div>',
-        '<a href="/experiencias/">',
+        '<a href="/experiencias/"' + (experiencias ? ' aria-current="page"' : '') + '>',
           '<span class="nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"></path></svg></span><span>Experiências</span>',
         '</a>',
         '<div class="nav-submenu">',
@@ -176,6 +183,7 @@
           '<a href="/experiencias/?tipo=challenge#experienceGrid">Desafios</a>',
         '</div>',
       '</div>',
+      '<a href="/digital/" class="nav-primary-link nav-link-digital"' + (digital ? ' aria-current="page"' : '') + '><span>Luxuriosa Digital</span></a>',
       '<div class="nav-drawer-footer"><p>ATENDIMENTO DISCRETO <span aria-hidden="true">·</span> BAURU E REGIÃO</p></div>'
     ].join("");
 

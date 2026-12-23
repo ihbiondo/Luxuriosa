@@ -135,3 +135,23 @@ test("renderiza descrição em texto seguro com parágrafos e listas", () => {
   assert.match(html, /<p>Linha um\. Linha dois\.<\/p>/);
   assert.match(html, /<ul><li>Item A<\/li><li>Item B<\/li><\/ul>/);
 });
+
+
+test("as 66 páginas atuais de produto usam os ativos atuais de navegação", () => {
+  for (const product of currentCatalog.produtos) {
+    const html = readFileSync(new URL("../" + product.pagina, import.meta.url), "utf8");
+    assert.match(html, /navigation\\.css\\?v=20261223-nav-menu-v2/);
+    assert.match(html, /produto-detalhe\\.js\\?v=20261223-nav-menu-v2/);
+    assert.match(html, /app\\.js\\?v=20261223-nav-menu-v2/);
+  }
+});
+
+test("o menu público contém Destaques e Luxuriosa Digital sem loader duplicado", () => {
+  const navigation = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
+  const productScript = readFileSync(new URL("../js/produto-detalhe.js", import.meta.url), "utf8");
+  assert.ok(navigation.includes('href="/destaques/"'));
+  assert.ok(navigation.includes("Destaques"));
+  assert.ok(navigation.includes('href="/digital/"'));
+  assert.ok(navigation.includes("Luxuriosa Digital"));
+  assert.ok(!productScript.includes("carregarMenuPublico"));
+});
