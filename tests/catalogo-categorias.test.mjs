@@ -208,3 +208,29 @@ test("o filtro de lingerie usa a ordem de tamanhos definida pela Luxuriosa", () 
   assert.match(catalogScript, /tamanhosProduto\.indexOf\("U"\) !== -1 &&\s*\["P", "M", "G"\]\.indexOf\(tamanho\) !== -1/);
   assert.match(lingeriePage, /U = tamanho único, veste do P ao G/);
 });
+
+
+test("itens sem estoque ficam ocultos em filtros, destaques e coleções fixas", () => {
+  const outOfStock = catalog.produtos.filter(product => product.esgotado === true);
+  assert.deepEqual(outOfStock.map(product => product.id).sort((a, b) => a - b), [14, 15, 21, 25, 26]);
+
+  assert.match(catalogScript, /if \(!produto \|\| obterEstadoDisponibilidade\(produto\) === "esgotado"\) return false;/);
+  assert.match(catalogScript, /return produto\[propriedade\] === true &&\s*obterEstadoDisponibilidade\(produto\) !== "esgotado";/);
+  assert.match(catalogScript, /\.filter\(Boolean\)\.filter\(function \(produto\) \{\s*return obterEstadoDisponibilidade\(produto\) !== "esgotado";/);
+});
+
+test("Tarada usa o mesmo enquadramento fechado de Amor e Tesão; Morango segue a apresentação do Xana Loka", () => {
+  const tarada = catalog.produtos.find(product => product.id === 55);
+  const morango = catalog.produtos.find(product => product.id === 50);
+  const morangoPage = read("produtos/50-gel-deslizante-beijavel-morango-25g.html");
+
+  assert.ok(tarada, "O produto Tarada deve existir no catálogo.");
+  assert.ok(morango, "O Gel Morango deve existir no catálogo.");
+  assert.match(catalogScript, /\[41, 42, 43, 44, 55\]\.indexOf\(Number\(produto\.id\)\)/);
+  assert.match(catalogScript, /var fotoVerticalSemCorte = \[62, 63, 64, 65, 66, 67, 68\]/);
+
+  assert.equal(morango.imagem, morango.imagens[0], "A capa deve ser a primeira imagem da galeria.");
+  assert.match(morangoPage, /og:image/);
+  assert.match(morangoPage, /twitter:image/);
+  assert.match(morangoPage, /gel-comestível-morango-25g-1\.jpg/);
+});
