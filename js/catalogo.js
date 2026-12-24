@@ -59,6 +59,8 @@
   };
 
   function produtoPertenceCategoria(produto, categoria) {
+    // Itens sem estoque não devem aparecer em nenhuma vitrine pública.
+    if (!produto || obterEstadoDisponibilidade(produto) === "esgotado") return false;
     if (produto.preVenda && config.preVendaVisivel !== true) return false;
     if (categoria === "Todos") return true;
     if (categoria === "Ofertas") {
@@ -284,7 +286,7 @@
     if (!permitirGaleria) {
       /* Estes produtos têm fotos verticais ou muito aproximadas:
          mostrar a imagem inteira sem alterar o quadro quadrado do catálogo. */
-      var fotoVerticalSemCorte = [50, 62, 63, 64, 65, 66, 67, 68].indexOf(Number(produto.id)) !== -1;
+      var fotoVerticalSemCorte = [62, 63, 64, 65, 66, 67, 68].indexOf(Number(produto.id)) !== -1;
       if (fotoVerticalSemCorte) {
         container.classList.add("product-img--reduced-zoom");
         container.style.setProperty(
@@ -306,7 +308,7 @@
       var produtoEhLingerie = produto.categoria === "Lingerie" ||
         produto.tipoProduto === "Lingerie";
       var lingerieComFotoFechada = produtoEhLingerie &&
-        [41, 42, 43, 44].indexOf(Number(produto.id)) !== -1;
+        [41, 42, 43, 44, 55].indexOf(Number(produto.id)) !== -1;
 
       imagemPrincipal.style.objectFit =
         fotoVerticalSemCorte || (produtoEhLingerie && !lingerieComFotoFechada)
@@ -1166,7 +1168,8 @@
     grid.textContent = "";
 
     var lista = produtos.filter(function (produto) {
-      return produto[propriedade] === true;
+      return produto[propriedade] === true &&
+        obterEstadoDisponibilidade(produto) !== "esgotado";
     });
 
     if (!lista.length) {
@@ -1199,7 +1202,9 @@
       return produtos.find(function (produto) {
         return String(produto.id) === String(id);
       });
-    }).filter(Boolean);
+    }).filter(Boolean).filter(function (produto) {
+      return obterEstadoDisponibilidade(produto) !== "esgotado";
+    });
 
     if (!lista.length) {
       grid.appendChild(criarElemento("div", "empty", "Estamos preparando nossa seleção de kits especiais."));
