@@ -9,17 +9,19 @@ const SCREENSHOT_DIR = process.env.RESPONSIVE_SCREENSHOT_DIR || "";
 const catalogData = JSON.parse(fs.readFileSync(path.join(ROOT, "data/produtos.json"), "utf8"));
 const expectedCatalogCards = Array.isArray(catalogData.produtos)
   ? catalogData.produtos.filter(product =>
-      product.oculto !== true && (!product.preVenda || catalogData.config?.preVendaVisivel === true)
+      product.oculto !== true && product.esgotado !== true &&
+      (!product.preVenda || catalogData.config?.preVendaVisivel === true)
     ).length
   : 0;
 const productsByName = new Map(catalogData.produtos.map(product => [product.nome, product]));
 const expectedLingerieCards = catalogData.produtos.filter(product =>
   product.oculto !== true &&
+  product.esgotado !== true &&
   (!product.preVenda || catalogData.config?.preVendaVisivel === true) &&
   (product.categoria === "Lingerie" || product.tipoProduto === "Lingerie")
 ).length;
-const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44]);
-const REDUCED_ZOOM_PRODUCT_IDS = new Set([50, 62, 63, 64, 65, 66, 67, 68]);
+const LINGERIE_CLOSEUP_PRODUCT_IDS = new Set([41, 42, 43, 44, 55]);
+const REDUCED_ZOOM_PRODUCT_IDS = new Set([62, 63, 64, 65, 66, 67, 68]);
 
 function expectedCatalogImageFit(product) {
   const isLingerie = product && (
