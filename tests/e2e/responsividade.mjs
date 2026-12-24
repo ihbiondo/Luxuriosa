@@ -1830,14 +1830,11 @@ try {
     isCartAction: true,
     actionClass: ""
   }, "Produtos disponíveis devem oferecer Adicionar ao carrinho.");
-  assert.deepEqual(states["Fixture — Esgotado"], {
-    name: "Fixture — Esgotado",
-    state: "esgotado",
-    badge: "Esgotado",
-    action: "Avise-me quando voltar",
-    isCartAction: false,
-    actionClass: "product-state-button--esgotado"
-  }, "Produtos esgotados não podem aparentar disponibilidade.");
+  assert.equal(
+    states["Fixture — Esgotado"],
+    undefined,
+    "Produtos esgotados devem ficar ocultos do catálogo público."
+  );
   assert.deepEqual(states["Fixture — Pré-venda"], {
     name: "Fixture — Pré-venda",
     state: "pre-venda",
