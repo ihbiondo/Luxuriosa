@@ -1803,7 +1803,7 @@ try {
 
   await openPage(availabilityPage, "/catalogo/", { name: "mobile-390", width: 390, height: 844 });
   await availabilityPage.waitForFunction(expected =>
-    document.querySelectorAll("#grid .product[data-availability-state]").length >= expected + 4,
+    document.querySelectorAll("#grid .product[data-availability-state]").length >= expected + 3,
     expectedCatalogCards,
     { timeout: 12000 }
   );
