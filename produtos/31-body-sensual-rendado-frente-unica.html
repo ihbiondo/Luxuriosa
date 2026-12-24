@@ -30,13 +30,20 @@
   <link rel="stylesheet" href="../css/ajustes.css?v=20261223-marsala-v1">
   <link rel="stylesheet" href="../css/produto.css?v=20261210-price-cart-row-v4">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Body Sensual Rendado — Frente Única",
-  "brand": { "@type": "Brand", "name": "Sensual Love" },
+  "brand": {
+    "@type": "Brand",
+    "name": "Sensual Love"
+  },
   "description": "Body em Renda Frente Única — Sem Bojo Body inteiramente rendado, com modelagem frente única e sem bojo, que valoriza a silhueta com delicadeza. A composição de poliamida e elastano oferece elasticidade e toque macio, enquanto o forro 100% algodão contribui para o conforto na região íntima. Uma peça versátil, que pode ser usada como lingerie ou para compor produções especiais. Para preservar a renda, lave à mão com água fria e sabão neutro e seque à sombra.",
-  "image": "https://luxuriosa.com.br/img/produtos/novas/lingerie-body-satine-frente-tamanho-g-body-sensual-frente-unica-rendado-1.jpg",
+  "image": [
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-body-satine-frente-tamanho-g-body-sensual-frente-unica-rendado-1.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-body-satine-lateral-tamanho-g-body-sensual-frente-unica-rendado-33.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-body-satine-traseira-tamanho-g-body-sensual-frente-unica-rendado-2.jpg"
+  ],
   "sku": "LX-31",
   "category": "Lingerie",
   "offers": {
@@ -110,6 +117,10 @@
         <div class="product-detail-image">
           <img src="../img/produtos/novas/lingerie-body-satine-frente-tamanho-g-body-sensual-frente-unica-rendado-1.jpg" alt="Body Sensual Rendado — Frente Única" width="720" height="720" fetchpriority="high" decoding="async">
         </div>
+        <div class="product-image-gallery" aria-label="Galeria de imagens de Body Sensual Rendado — Frente Única" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/lingerie-body-satine-lateral-tamanho-g-body-sensual-frente-unica-rendado-33.jpg" aria-label="Ver imagem 2 de Body Sensual Rendado — Frente Única" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/lingerie-body-satine-lateral-tamanho-g-body-sensual-frente-unica-rendado-33.jpg" alt="Body Sensual Rendado — Frente Única — imagem 2" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/lingerie-body-satine-traseira-tamanho-g-body-sensual-frente-unica-rendado-2.jpg" aria-label="Ver imagem 3 de Body Sensual Rendado — Frente Única" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/lingerie-body-satine-traseira-tamanho-g-body-sensual-frente-unica-rendado-2.jpg" alt="Body Sensual Rendado — Frente Única — imagem 3" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+        </div>
         <div class="product-detail-copy">
           <div class="kicker">Luxuriosa • Bauru e região</div>
           <span class="tag">Lingerie</span>
@@ -150,5 +161,6 @@
   <script src="../js/inteligencia.js?v=20261215-cart-instance-v1"></script>
   <script src="../js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 <script src="../js/app.js?v=20261223-nav-menu-v2"></script>
+<script>(function(){var principal=document.querySelector('.product-detail-image img');document.querySelectorAll('.product-gallery-thumb').forEach(function(botao){botao.addEventListener('click',function(){var imagem=botao.getAttribute('data-image-src');if(principal&&imagem){principal.src=imagem;principal.alt=botao.querySelector('img').alt;}});});})();</script>
 </body>
 </html>
