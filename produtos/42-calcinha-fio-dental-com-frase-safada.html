@@ -30,30 +30,34 @@
   <link rel="stylesheet" href="../css/ajustes.css?v=20261223-marsala-v1">
   <link rel="stylesheet" href="../css/produto.css?v=20261210-price-cart-row-v4">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Calcinha Fio Dental com Frase — Safada",
-    "brand": {
-      "@type": "Brand",
-      "name": "Yaffa"
-    },
-    "description": "Calcinha fio dental vermelha com a frase “Safada” aplicada na parte posterior e efeito fluorescente. Possui frente em tule transparente, parte traseira em fio elástico e reguladores laterais para ajustar o caimento. Para realçar o efeito luminoso, deixe a peça exposta à luz por alguns minutos antes do uso. Lave à mão com sabão neutro, seque à sombra e não passe a ferro.",
-    "image": "https://luxuriosa.com.br/img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-unico-safada-1.jpg",
-    "sku": "LX-42",
-    "category": "Lingerie",
-    "offers": {
-      "@type": "Offer",
-      "url": "https://luxuriosa.com.br/produtos/42-calcinha-fio-dental-com-frase-safada.html",
-      "priceCurrency": "BRL",
-      "price": "29.90",
-      "availability": "https://schema.org/InStock",
-      "itemCondition": "https://schema.org/NewCondition",
-      "hasMerchantReturnPolicy": {
-        "@id": "https://luxuriosa.com.br/#return-policy"
-      }
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Calcinha Fio Dental com Frase — Safada",
+  "brand": {
+    "@type": "Brand",
+    "name": "Yaffa"
+  },
+  "description": "Calcinha fio dental vermelha com a frase “Safada” aplicada na parte posterior e efeito fluorescente. Possui frente em tule transparente, parte traseira em fio elástico e reguladores laterais para ajustar o caimento. Para realçar o efeito luminoso, deixe a peça exposta à luz por alguns minutos antes do uso. Lave à mão com sabão neutro, seque à sombra e não passe a ferro.",
+  "image": [
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-unico-safada-1.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-unico-safada-3.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-fio-vermelho-frente-tamanho-unico-safada-2.jpg"
+  ],
+  "sku": "LX-42",
+  "category": "Lingerie",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://luxuriosa.com.br/produtos/42-calcinha-fio-dental-com-frase-safada.html",
+    "priceCurrency": "BRL",
+    "price": "29.90",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "hasMerchantReturnPolicy": {
+      "@id": "https://luxuriosa.com.br/#return-policy"
     }
   }
+}
   </script>
   <script type="application/ld+json">
   {
@@ -113,6 +117,10 @@
         <div class="product-detail-image">
           <img src="../img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-unico-safada-1.jpg" alt="Calcinha Fio Dental com Frase — Safada" width="720" height="720" fetchpriority="high" decoding="async">
         </div>
+        <div class="product-image-gallery" aria-label="Galeria de imagens de Calcinha Fio Dental com Frase — Safada" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-unico-safada-3.jpg" aria-label="Ver imagem 2 de Calcinha Fio Dental com Frase — Safada" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-unico-safada-3.jpg" alt="Calcinha Fio Dental com Frase — Safada — imagem 2" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/lingerie-fio-vermelho-frente-tamanho-unico-safada-2.jpg" aria-label="Ver imagem 3 de Calcinha Fio Dental com Frase — Safada" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/lingerie-fio-vermelho-frente-tamanho-unico-safada-2.jpg" alt="Calcinha Fio Dental com Frase — Safada — imagem 3" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+        </div>
         <div class="product-detail-copy">
           <div class="kicker">Luxuriosa • Bauru e região</div>
           <span class="tag">Lingerie</span>
@@ -153,5 +161,6 @@
   <script src="../js/inteligencia.js?v=20261215-cart-instance-v1"></script>
   <script src="../js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 <script src="../js/app.js?v=20261223-nav-menu-v2"></script>
+<script>(function(){var principal=document.querySelector('.product-detail-image img');document.querySelectorAll('.product-gallery-thumb').forEach(function(botao){botao.addEventListener('click',function(){var imagem=botao.getAttribute('data-image-src');if(principal&&imagem){principal.src=imagem;principal.alt=botao.querySelector('img').alt;}});});})();</script>
 </body>
 </html>
