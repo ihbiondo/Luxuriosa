@@ -30,13 +30,20 @@
   <link rel="stylesheet" href="../css/ajustes.css?v=20261223-marsala-v1">
   <link rel="stylesheet" href="../css/produto.css?v=20261210-price-cart-row-v4">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Algemas Reforçadas — Cromadas",
-  "brand": { "@type": "Brand", "name": "Vipmix" },
+  "brand": {
+    "@type": "Brand",
+    "name": "Vipmix"
+  },
   "description": "Algemas Reguláveis Reforçadas — Cromadas Algemas metálicas com estrutura reforçada, acabamento cromado e regulagem ajustável para adaptar o encaixe aos pulsos. Um acessório para brincadeiras consensuais e experiências a dois. Ajuste sem apertar excessivamente e mantenha a comunicação durante toda a brincadeira. Após o uso, higienize conforme as orientações do fabricante e guarde em local seco.",
-  "image": "https://luxuriosa.com.br/img/produtos/novas/algema-reforçada-1.jpg",
+  "image": [
+    "https://luxuriosa.com.br/img/produtos/novas/algema-refor%C3%A7ada-1.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/algema-refor%C3%A7ada-2.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/algema-refor%C3%A7ada-3.jpg"
+  ],
   "sku": "LX-30",
   "category": "Acessórios",
   "offers": {
@@ -110,6 +117,10 @@
         <div class="product-detail-image">
           <img src="../img/produtos/novas/algema-reforçada-1.jpg" alt="Algemas Reforçadas — Cromadas" width="720" height="720" fetchpriority="high" decoding="async">
         </div>
+        <div class="product-image-gallery" aria-label="Galeria de imagens de Algemas Reforçadas — Cromadas" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/algema-reforçada-2.jpg" aria-label="Ver imagem 2 de Algemas Reforçadas — Cromadas" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/algema-reforçada-2.jpg" alt="Algemas Reforçadas — Cromadas — imagem 2" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/algema-reforçada-3.jpg" aria-label="Ver imagem 3 de Algemas Reforçadas — Cromadas" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/algema-reforçada-3.jpg" alt="Algemas Reforçadas — Cromadas — imagem 3" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+        </div>
         <div class="product-detail-copy">
           <div class="kicker">Luxuriosa • Bauru e região</div>
           <span class="tag">Acessórios</span>
@@ -150,5 +161,6 @@
   <script src="../js/inteligencia.js?v=20261215-cart-instance-v1"></script>
   <script src="../js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 <script src="../js/app.js?v=20261223-nav-menu-v2"></script>
+<script>(function(){var principal=document.querySelector('.product-detail-image img');document.querySelectorAll('.product-gallery-thumb').forEach(function(botao){botao.addEventListener('click',function(){var imagem=botao.getAttribute('data-image-src');if(principal&&imagem){principal.src=imagem;principal.alt=botao.querySelector('img').alt;}});});})();</script>
 </body>
 </html>
