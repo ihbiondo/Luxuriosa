@@ -903,10 +903,10 @@
       "preco": 39.9,
       "precoAntigo": null,
       "descricao": "**Calcinha Fio Dental Plus Size com Strass — Amor — G1**\n\nCalcinha fio dental plus size confeccionada em renda vermelha, no tamanho G1, com aplicação decorativa em metal e strass que forma a palavra **“Amor”**. O detalhe escrito identifica esta versão e diferencia a peça da opção com a palavra “Tesão”. Confira as fotos para observar a aplicação e o acabamento antes de escolher.\n\nPara preservar a renda e os detalhes, lave à mão com água fria e sabão neutro, evite alvejantes e não utilize ferro de passar.",
-      "imagem": "img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-g1-amor-1.jpg",
+      "imagem": "img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-g1-amor-2.jpg",
       "imagens": [
-        "img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-g1-amor-1.jpg",
         "img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-g1-amor-2.jpg",
+        "img/produtos/novas/lingerie-fio-vermelho-traseira-tamanho-g1-amor-1.jpg",
         "img/produtos/novas/lingerie-fio-vermelho-frente-tamanho-g1-amor-3.jpg"
       ],
       "novo": true,
@@ -1224,10 +1224,10 @@
       "opcao": "Tarada",
       "exigirControleEstoque": true,
       "pagina": "produtos/55-calcinha-fio-dental-plus-size-com-strass-tarada.html",
-      "imagem": "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-1.jpg",
+      "imagem": "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-2.jpg",
       "imagens": [
-        "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-1.jpg",
         "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-2.jpg",
+        "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-1.jpg",
         "img/produtos/novas/lingerie-fio-dental-vermelho-g1-tarada-3.jpg"
       ]
     },
@@ -1513,11 +1513,11 @@
       "cor": "Roxo",
       "exigirControleEstoque": true,
       "pagina": "produtos/66-vibrador-baleia-por-app-roxo.html",
-      "imagem": "img/produtos/novas/vibrador-baleia-controle-por-app-roxo-1.jpg",
+      "imagem": "img/produtos/novas/vibrador-baleia-controle-por-app-6.png",
       "imagens": [
+        "img/produtos/novas/vibrador-baleia-controle-por-app-6.png",
         "img/produtos/novas/vibrador-baleia-controle-por-app-roxo-1.jpg",
-        "img/produtos/novas/vibrador-baleia-controle-por-app-1.png",
-        "img/produtos/novas/vibrador-baleia-controle-por-app-6.png"
+        "img/produtos/novas/vibrador-baleia-controle-por-app-1.png"
       ]
     },
     {
@@ -1539,11 +1539,11 @@
       "cor": "Rosa",
       "exigirControleEstoque": true,
       "pagina": "produtos/67-vibrador-baleia-por-app-rosa.html",
-      "imagem": "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-1.jpg",
+      "imagem": "img/produtos/novas/vibrador-baleia-controle-por-app-1.png",
       "imagens": [
+        "img/produtos/novas/vibrador-baleia-controle-por-app-1.png",
         "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-1.jpg",
         "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-2.jpg",
-        "img/produtos/novas/vibrador-baleia-controle-por-app-1.png",
         "img/produtos/novas/vibrador-baleia-controle-por-app-6.png"
       ]
     },
@@ -1566,11 +1566,11 @@
       "cor": "Pink",
       "exigirControleEstoque": true,
       "pagina": "produtos/68-vibrador-ponto-g-duplo-motor-pink.html",
-      "imagem": "img/produtos/novas/vibrador-ponto-g-duplo-motor-1.jpg",
+      "imagem": "img/produtos/novas/vibrador-ponto-g-duplo-motor-3.png",
       "imagens": [
+        "img/produtos/novas/vibrador-ponto-g-duplo-motor-3.png",
         "img/produtos/novas/vibrador-ponto-g-duplo-motor-1.jpg",
-        "img/produtos/novas/vibrador-ponto-g-duplo-motor-2.jpg",
-        "img/produtos/novas/vibrador-ponto-g-duplo-motor-3.png"
+        "img/produtos/novas/vibrador-ponto-g-duplo-motor-2.jpg"
       ]
     }
   ]
