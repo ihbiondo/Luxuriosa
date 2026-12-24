@@ -30,13 +30,20 @@
   <link rel="stylesheet" href="../css/ajustes.css?v=20261223-marsala-v1">
   <link rel="stylesheet" href="../css/produto.css?v=20261210-price-cart-row-v4">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Conjunto Cropped Rendado com Persex — Vinho",
-  "brand": { "@type": "Brand", "name": "Sensual Love" },
+  "brand": {
+    "@type": "Brand",
+    "name": "Sensual Love"
+  },
   "description": "Conjunto Cropped Rendado com Persex — Vinho — GG Na cor vinho, este conjunto reúne top cropped rendado, calcinha fio dental e persex. O tecido combina poliamida e elastano, que contribuem para a elasticidade e o toque macio; a calcinha tem forro 100% algodão na região íntima. A peça está disponível no tamanho GG. Confira o tamanho antes de concluir o pedido e consulte o atendimento em caso de dúvida sobre o ajuste. Para conservar a renda e a elasticidade, lave à mão com água fria e sabão neutro e seque à sombra.",
-  "image": "https://luxuriosa.com.br/img/produtos/novas/lingerie-conjunto-vinho-frente-tamanho-gg-cropped-sensual-rendado-1.jpg",
+  "image": [
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-conjunto-vinho-frente-tamanho-gg-cropped-sensual-rendado-1.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-conjunto-vinho-lateral-tamanho-gg-cropped-sensual-rendado-3.jpg",
+    "https://luxuriosa.com.br/img/produtos/novas/lingerie-conjunto-vinho-traseira-tamanho-gg-cropped-sensual-rendado-2.jpg"
+  ],
   "sku": "LX-39",
   "category": "Lingerie",
   "offers": {
@@ -110,6 +117,10 @@
         <div class="product-detail-image">
           <img src="../img/produtos/novas/lingerie-conjunto-vinho-frente-tamanho-gg-cropped-sensual-rendado-1.jpg" alt="Conjunto Cropped Rendado com Persex — Vinho" width="720" height="720" fetchpriority="high" decoding="async">
         </div>
+        <div class="product-image-gallery" aria-label="Galeria de imagens de Conjunto Cropped Rendado com Persex — Vinho" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/lingerie-conjunto-vinho-lateral-tamanho-gg-cropped-sensual-rendado-3.jpg" aria-label="Ver imagem 2 de Conjunto Cropped Rendado com Persex — Vinho" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/lingerie-conjunto-vinho-lateral-tamanho-gg-cropped-sensual-rendado-3.jpg" alt="Conjunto Cropped Rendado com Persex — Vinho — imagem 2" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+          <button type="button" class="product-gallery-thumb" data-image-src="../img/produtos/novas/lingerie-conjunto-vinho-traseira-tamanho-gg-cropped-sensual-rendado-2.jpg" aria-label="Ver imagem 3 de Conjunto Cropped Rendado com Persex — Vinho" style="border:1px solid var(--line);background:var(--surface);padding:6px;border-radius:10px;cursor:pointer"><img src="../img/produtos/novas/lingerie-conjunto-vinho-traseira-tamanho-gg-cropped-sensual-rendado-2.jpg" alt="Conjunto Cropped Rendado com Persex — Vinho — imagem 3" width="88" height="88" style="width:88px;height:88px;object-fit:contain"></button>
+        </div>
         <div class="product-detail-copy">
           <div class="kicker">Luxuriosa • Bauru e região</div>
           <span class="tag">Lingerie</span>
@@ -150,5 +161,6 @@
   <script src="../js/inteligencia.js?v=20261215-cart-instance-v1"></script>
   <script src="../js/consentimento.js?v=20261201-ga4-category-paths-v2"></script>
 <script src="../js/app.js?v=20261223-nav-menu-v2"></script>
+<script>(function(){var principal=document.querySelector('.product-detail-image img');document.querySelectorAll('.product-gallery-thumb').forEach(function(botao){botao.addEventListener('click',function(){var imagem=botao.getAttribute('data-image-src');if(principal&&imagem){principal.src=imagem;principal.alt=botao.querySelector('img').alt;}});});})();</script>
 </body>
 </html>
