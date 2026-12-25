@@ -279,6 +279,7 @@ jobs:
           node --check js/produto-detalhe.js
           node --check js/carrinho.js
           node --check --input-type=module < digital/digital.js
+          node --check --input-type=module < digital/digital-purchase.js
           node --test tests/digital-cards.test.mjs
           node --test tests/digital-payment-functions.test.mjs
           node --test tests/digital-purchase-ui.test.mjs
