@@ -92,7 +92,7 @@ test("as 48 cartas geram arte escultural SVG na quantidade correta de participan
 
 test("a página Kama Sutra usa a identidade escura e vermelha de Experiências", () => {
   assert.ok(routeHtml.includes('class="kama-red-theme"'));
-  assert.ok(routeHtml.includes("digital.css?v=20261223-quente-v2"));
+  assert.ok(routeHtml.includes("digital.css?v=20261225-acessos-v1"));
   assert.ok(routeHtml.includes("digital.js?v=6-kama-sculpture"));
   assert.ok(css.includes(".kama-red-theme .editorial-figure-art"));
   assert.ok(css.includes("#B83A49"));
