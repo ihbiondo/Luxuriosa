@@ -987,3 +987,61 @@ body[data-client-page="portal"] #portalApp .footer a:last-child{color:#756970!im
     border-radius:8px!important;color:#51454A!important;font-size:11px!important;font-weight:650!important;
   }
 }
+/* Portal — cartões legíveis em celulares, duas colunas em tablets e três no desktop. */
+@media (min-width:561px) and (max-width:980px){
+  body[data-client-page="portal"] .portal-grid--personal{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card{
+    grid-column:auto!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card--digital{
+    grid-column:1/-1!important;
+  }
+}
+@media (max-width:560px){
+  body[data-client-page="portal"] .portal-grid--personal{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card,
+  body[data-client-page="portal"] .portal-grid--personal .portal-card--account,
+  body[data-client-page="portal"] .portal-grid--personal .portal-card--digital{
+    grid-column:auto!important;
+    min-height:0!important;
+    padding:17px 16px 15px!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card-header{
+    align-items:center!important;
+    gap:11px!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card-index{
+    flex-basis:36px!important;
+    width:36px!important;
+    height:36px!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card-index svg{
+    width:19px!important;
+    height:19px!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card-kicker{
+    font-size:8px!important;
+    letter-spacing:.08em!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card h3{
+    font-size:21px!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card>p{
+    margin:10px 0 12px!important;
+    font-size:11px!important;
+    line-height:1.6!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card-main-link{
+    min-height:44px!important;
+    padding:0 12px!important;
+    font-size:10px!important;
+  }
+  body[data-client-page="portal"] .portal-grid--personal .portal-card--digital .portal-card-header{
+    align-items:center!important;
+  }
+}
