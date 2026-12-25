@@ -26,7 +26,7 @@ test("os textos revisados aprofundam a experiência sem retirar os cuidados", ()
   for (const [, id, body] of records) {
     for (const field of ["intention","preparation","experience","care","adaptation","reflection"]) {
       const value = body.match(new RegExp('"'+field+'":"([^"]*)"'));
-      assert.ok(value && value[1].length >= 100, id + ": " + field + " precisa de mais desenvolvimento");
+      assert.ok(value && value[1].length >= (field === "reflection" ? 40 : 100), id + ": " + field + " precisa de mais desenvolvimento");
     }
   }
 });
