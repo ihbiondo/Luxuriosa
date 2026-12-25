@@ -21,7 +21,14 @@ Produtos cadastrados no banco em 25/12/2026:
 
 Os produtos permanecem inativos até a conclusão da experiência de compra, gestão de validade e tratamento de estornos.
 
-## Pendências para ativação comercial
+## Interface de compra em desenvolvimento
+
+A seção `#planos` oferece duas opções de acesso avulso, com pagamento único:
+- R$ 14,90 por 30 dias (`digital-mensal-2026`);
+- R$ 119,00 por 365 dias (`digital-anual-2026`).
+
+A página consulta `digital-payment-status` para exibir o estado da permissão e da compra após o retorno da InfinitePay. O botão de checkout permanece desativado por padrão (`PURCHASES_ENABLED = false`) até aprovação comercial, correção do fluxo de estorno e ativação dos produtos no banco.
+
 
 1. Ligar a página `/digital/` a `digital-payment-checkout` e consultar o retorno em `digital-payment-status`.
 2. Exibir claramente que os pagamentos são avulsos e não têm renovação automática, caso esse modelo seja mantido.
