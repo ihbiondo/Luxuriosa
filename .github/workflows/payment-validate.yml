@@ -280,6 +280,7 @@ jobs:
           node --check js/carrinho.js
           node --check --input-type=module < digital/digital.js
           node --test tests/digital-cards.test.mjs
+          node --test tests/digital-payment-functions.test.mjs
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs
