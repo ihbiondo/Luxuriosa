@@ -403,3 +403,51 @@
 .digital-hero-access{border-color:#FFE3D788;background:rgba(255,255,255,.08);color:#fff}
 .digital-hero-access:hover{border-color:#FFE3D7;background:rgba(255,255,255,.16)}
 .digital-hero-access:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Temporary authenticated access presentation */
+.digital-open-access {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);
+  gap: 26px;
+  align-items: center;
+  margin: 52px 0;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgba(232,117,79,.28);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(184,58,73,.12), rgba(232,117,79,.08));
+}
+.digital-open-access h2 {
+  margin: 5px 0 12px;
+  color: #fff;
+  font: 500 clamp(27px, 4vw, 38px)/1.15 "Playfair Display", Georgia, serif;
+}
+.digital-open-access-copy > p:not(.eyebrow) {
+  max-width: 650px;
+  color: rgba(255,255,255,.82);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.digital-open-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+.digital-open-access-actions .text-link { color: #FFE3D7; }
+.digital-open-access-note {
+  display: grid;
+  gap: 9px;
+  padding: 20px;
+  border: 1px solid rgba(255,227,215,.2);
+  border-radius: 12px;
+  background: rgba(30,12,18,.2);
+  color: #FFE3D7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.digital-open-access-note span { color: rgba(255,255,255,.76); }
+@media(max-width:760px) {
+  .digital-open-access { grid-template-columns: 1fr; gap: 18px; margin: 36px 0; padding: 21px; }
+  .digital-open-access-actions { align-items: flex-start; flex-direction: column; gap: 12px; }
+}
