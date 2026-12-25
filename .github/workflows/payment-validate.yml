@@ -565,6 +565,13 @@ jobs:
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/index.ts" "$test_root/supabase/functions/infinitepay-webhook/index.ts"
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/fulfillment-notification.mjs" "$test_root/supabase/functions/infinitepay-webhook/fulfillment-notification.mjs"
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts" "$test_root/supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts"
+
+          # As funções da Luxuriosa Digital também fazem parte da configuração
+          # local do Supabase e precisam existir na cópia isolada do E2E.
+          for function_name in digital-payment-checkout digital-infinitepay-webhook digital-payment-status; do
+            mkdir -p "$test_root/supabase/functions/$function_name"
+            cp "$GITHUB_WORKSPACE/supabase/functions/$function_name/index.ts" "$test_root/supabase/functions/$function_name/index.ts"
+          done
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261115181510_create_experience_results.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/tests/fixtures/consent_timestamp_fixtures.sql" "$test_root/supabase/migrations/20261120130900_consent_timestamp_fixtures.sql"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261120171009_enforce_consent_event_timestamps.sql" "$test_root/supabase/migrations/"
