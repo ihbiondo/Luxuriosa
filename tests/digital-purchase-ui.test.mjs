@@ -15,6 +15,14 @@ test("a página apresenta acessos de 30 e 365 dias com preços cadastrados", () 
   assert.match(page, /R\$ 119,00/);
 });
 
+test("as duas rotas da coleção exibem um caminho direto para os acessos", () => {
+  const main = read("digital/index.html");
+  const illustrated = read("digital/kama-sutra/index.html");
+  assert.ok(main.includes('href="#planos">Ver opções de acesso</a>'));
+  assert.ok(illustrated.includes('href="/digital/#planos">Ver opções de acesso</a>'));
+  assert.ok(illustrated.includes('<a href="/digital/#planos">Acessos</a>'));
+});
+
 test("a página explica pagamento avulso e ausência de renovação automática", () => {
   assert.match(page, /Pagamento único por período, sem renovação automática/);
   assert.doesNotMatch(page, /cobrança recorrente|renovação mensal automática/i);
