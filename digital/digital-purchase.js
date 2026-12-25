@@ -139,7 +139,9 @@ refreshDigitalStatus().catch(error => {
 
 supabase.auth.onAuthStateChange((_event, nextSession) => {
   session = nextSession;
-  refreshDigitalStatus().catch(error => {
-    console.error("Luxuriosa Digital auth refresh:", error);
-  });
+  setTimeout(() => {
+    refreshDigitalStatus().catch(error => {
+      console.error("Luxuriosa Digital auth refresh:", error);
+    });
+  }, 0);
 });
