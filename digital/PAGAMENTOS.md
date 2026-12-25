@@ -33,8 +33,12 @@ A página consulta `digital-payment-status` para exibir o estado da permissão e
 1. Ligar a página `/digital/` a `digital-payment-checkout` e consultar o retorno em `digital-payment-status`.
 2. Exibir claramente que os pagamentos são avulsos e não têm renovação automática, caso esse modelo seja mantido.
 3. Tratar estorno: hoje o webhook coloca a compra em revisão, mas não revoga automaticamente a permissão já concedida. Não ativar vendas antes de fechar esse procedimento.
-4. Versionar a estrutura SQL de `digital_products`, `digital_purchases`, `digital_entitlements` e as funções de banco; essas estruturas existem na produção, mas a cadeia de migrations do repositório ainda não contém toda a criação original.
+4. Validar em instalação limpa e revisar antes de qualquer `db push` a reconstrução versionada do schema SQL (`20261222233500_create_digital_access_core.sql`), a migration de progresso e a migration de acesso administrativo. A migration de conteúdo não inclui os textos reservados das cartas; esses dados permanecem fora do repositório público.
 5. Criar um processo administrativo auditável para reembolso, revogação e suporte, sem liberar conteúdo por simples retorno do navegador.
+
+## Migrations e dados reservados
+
+O repositório agora contém a estrutura base de produtos, compras e permissões, a estrutura de favoritos/progresso e a regra de prévia administrativa, em ordem cronológica antes da tabela de cartas. O schema foi reconstruído a partir do banco ativo e precisa passar pelo reset local antes de qualquer aplicação no projeto hospedado. Os corpos completos das 48 cartas não são inseridos nas migrations públicas: a tabela e a política de leitura são versionadas, mas o conteúdo reservado continua armazenado no Supabase.
 
 ## Segurança
 
