@@ -33,3 +33,14 @@ port = 54330
 # a confirmação consultando payment_check; não depende de sessão de usuário.
 [functions.infinitepay-webhook]
 verify_jwt = false
+
+# Digital checkout/status validate the Supabase user session inside the function.
+[functions.digital-payment-checkout]
+verify_jwt = false
+
+# InfinitePay server webhook validates the payment through payment_check.
+[functions.digital-infinitepay-webhook]
+verify_jwt = false
+
+[functions.digital-payment-status]
+verify_jwt = false

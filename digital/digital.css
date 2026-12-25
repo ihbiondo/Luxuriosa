@@ -267,3 +267,187 @@
     flex:0 0 44px;
   }
 }
+
+
+/* Planos de acesso temporário da Luxuriosa Digital. */
+.kama-red-theme .digital-access {
+  margin: 62px 0 58px;
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid rgba(184,58,73,.24);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(184,58,73,.075), rgba(232,117,79,.06) 55%, rgba(229,164,95,.09));
+}
+.digital-access-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.digital-access-head h2 {
+  margin: 0 0 7px;
+  color: var(--ink, #25171b);
+  font: 500 clamp(29px, 4vw, 42px)/1.12 "Playfair Display", Georgia, serif;
+}
+.digital-access-head p:last-child {
+  margin: 0;
+  color: var(--muted, #766a70);
+  font-size: 13px;
+}
+.digital-access-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.digital-access-card {
+  position: relative;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid rgba(139,30,63,.18);
+  border-radius: 16px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 10px 28px rgba(47,16,24,.06);
+}
+.digital-access-featured {
+  border-color: rgba(184,58,73,.58);
+  background: linear-gradient(145deg, #fff 0%, #fff7f5 100%);
+}
+.digital-access-kicker {
+  margin: 0 0 8px;
+  color: #B83A49;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.digital-access-card h3 {
+  margin: 0;
+  color: #201519;
+  font: 500 25px/1.18 "Playfair Display", Georgia, serif;
+}
+.digital-access-price {
+  margin: 13px 0 5px;
+  color: #8B1E3F;
+  font: 600 30px/1.1 Montserrat, Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.digital-access-detail {
+  min-height: 42px;
+  margin: 0 0 17px;
+  color: #6f6065;
+  font-size: 12px;
+}
+.digital-access-button {
+  width: 100%;
+  min-height: 46px;
+  border-color: #B83A49;
+  background: #B83A49;
+  color: #fff;
+  font-size: 11px;
+}
+.digital-access-button:disabled {
+  border-color: #d8c6c8;
+  background: #eee7e7;
+  color: #74666a;
+  cursor: not-allowed;
+  opacity: 1;
+}
+.digital-access-ribbon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 5px 9px;
+  border-radius: 30px;
+  background: rgba(184,58,73,.1);
+  color: #8B1E3F;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.digital-access-terms {
+  margin: 16px 0 0;
+  color: #695b60;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.digital-purchase-status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(184,58,73,.18);
+  border-radius: 10px;
+  background: rgba(255,255,255,.75);
+  color: #59494f;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.digital-purchase-status[data-state="success"] {
+  border-color: rgba(54,125,83,.32);
+  color: #245d3a;
+}
+.digital-purchase-status[data-state="warning"] {
+  border-color: rgba(184,112,44,.32);
+  color: #80501e;
+}
+.digital-access-button:focus-visible {
+  outline: 3px solid #E5A45F;
+  outline-offset: 3px;
+}
+@media(max-width:760px) {
+  .kama-red-theme .digital-access { margin: 42px 0; padding: 18px; }
+  .digital-access-head { align-items: flex-start; flex-direction: column; }
+  .digital-access-grid { grid-template-columns: 1fr; gap: 12px; }
+  .digital-access-card { padding: 21px; }
+  .digital-access-detail { min-height: 0; }
+}
+
+
+.digital-hero-access{border-color:#FFE3D788;background:rgba(255,255,255,.08);color:#fff}
+.digital-hero-access:hover{border-color:#FFE3D7;background:rgba(255,255,255,.16)}
+.digital-hero-access:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Temporary authenticated access presentation */
+.digital-open-access {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);
+  gap: 26px;
+  align-items: center;
+  margin: 52px 0;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid rgba(232,117,79,.28);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(184,58,73,.12), rgba(232,117,79,.08));
+}
+.digital-open-access h2 {
+  margin: 5px 0 12px;
+  color: #fff;
+  font: 500 clamp(27px, 4vw, 38px)/1.15 "Playfair Display", Georgia, serif;
+}
+.digital-open-access-copy > p:not(.eyebrow) {
+  max-width: 650px;
+  color: rgba(255,255,255,.82);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.digital-open-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+.digital-open-access-actions .text-link { color: #FFE3D7; }
+.digital-open-access-note {
+  display: grid;
+  gap: 9px;
+  padding: 20px;
+  border: 1px solid rgba(255,227,215,.2);
+  border-radius: 12px;
+  background: rgba(30,12,18,.2);
+  color: #FFE3D7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.digital-open-access-note span { color: rgba(255,255,255,.76); }
+@media(max-width:760px) {
+  .digital-open-access { grid-template-columns: 1fr; gap: 18px; margin: 36px 0; padding: 21px; }
+  .digital-open-access-actions { align-items: flex-start; flex-direction: column; gap: 12px; }
+}

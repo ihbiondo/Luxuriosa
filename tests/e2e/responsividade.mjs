@@ -2014,7 +2014,12 @@ assert.equal(result.mobileTouchTargetComfortFailures.length, 0,
 assert.equal(result.unifiedNavigationFailures.length, 0,
   "O menu unificado falhou em páginas públicas: " +
   JSON.stringify(result.unifiedNavigationFailures.slice(0, 15)));
-const expectedProductNavigationPages = catalogData.produtos.filter(product => product.pagina).length;
+const expectedProductNavigationPages = catalogData.produtos.filter(product =>
+  product.pagina &&
+  product.oculto !== true &&
+  product.esgotado !== true &&
+  (!product.preVenda || catalogData.config?.preVendaVisivel === true)
+).length;
 const checkedProductNavigationPages = result.unifiedNavigationChecks.filter(item => item.route.startsWith("/produtos/")).length;
 assert.equal(checkedProductNavigationPages, expectedProductNavigationPages,
   "Nem todas as páginas individuais foram verificadas quanto ao menu unificado.");

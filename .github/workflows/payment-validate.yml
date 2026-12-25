@@ -279,7 +279,13 @@ jobs:
           node --check js/produto-detalhe.js
           node --check js/carrinho.js
           node --check --input-type=module < digital/digital.js
+          node --check --input-type=module < digital/digital-purchase.js
           node --test tests/digital-cards.test.mjs
+          node --test tests/digital-payment-functions.test.mjs
+          node --test tests/digital-purchase-ui.test.mjs
+          node --test tests/digital-schema.test.mjs
+          node --test tests/digital-open-access.test.mjs
+          node --test tests/digital-content-expansion.test.mjs
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs
@@ -346,6 +352,11 @@ jobs:
           freight_migration = Path("supabase/migrations/20261116181752_standardize_delivery_fees.sql").read_text()
           club_membership_migration = Path("supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql").read_text()
           account_deletion_migration = Path("supabase/migrations/20261124150000_cleanup_profile_after_auth_deletion.sql").read_text()
+          digital_core_migration = Path("supabase/migrations/20261222233500_create_digital_access_core.sql").read_text()
+          digital_progress_migration = Path("supabase/migrations/20261222233608_create_luxuriosa_digital_user_progress.sql").read_text()
+          digital_admin_migration = Path("supabase/migrations/20261223030013_admin_digital_preview_access.sql").read_text()
+          digital_open_access_migration = Path("supabase/migrations/20261225120000_open_digital_content_with_account_tracking.sql").read_text()
+          digital_cards_expansion_migration = Path("supabase/migrations/20261225123000_expand_kama_sutra_cards_022_048.sql").read_text()
           digital_cards_migration = Path("supabase/migrations/20261223011839_create_kama_sutra_card_contents.sql").read_text()
           freight_backend = Path("supabase/functions/create-payment-order/index.ts").read_text()
           delivery_page = Path("entregas/index.html").read_text()
@@ -411,7 +422,12 @@ jobs:
           parse_sql(freight_migration)
           parse_sql(club_membership_migration)
           parse_sql(account_deletion_migration)
+          parse_sql(digital_core_migration)
+          parse_sql(digital_progress_migration)
           parse_sql(digital_cards_migration)
+          parse_sql(digital_admin_migration)
+          parse_sql(digital_open_access_migration)
+          parse_sql(digital_cards_expansion_migration)
           assert "enable row level security" in digital_cards_migration.lower()
           assert "revoke all on table public.digital_card_contents from public, anon, authenticated" in digital_cards_migration.lower()
           assert "public.has_digital_access(product_code)" in digital_cards_migration
@@ -546,6 +562,13 @@ jobs:
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261119115544_add_account_privacy_acceptances_user_idx.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261122190000_club_membership_requires_complete_profile.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261203180000_consent_based_club_shipping.sql" "$test_root/supabase/migrations/"
+          # Monta o schema da Luxuriosa Digital na mesma ordem de uma instalação limpa.
+          cp "$GITHUB_WORKSPACE/supabase/migrations/20261222233500_create_digital_access_core.sql" "$test_root/supabase/migrations/"
+          cp "$GITHUB_WORKSPACE/supabase/migrations/20261222233608_create_luxuriosa_digital_user_progress.sql" "$test_root/supabase/migrations/"
+          cp "$GITHUB_WORKSPACE/supabase/migrations/20261223011839_create_kama_sutra_card_contents.sql" "$test_root/supabase/migrations/"
+          cp "$GITHUB_WORKSPACE/supabase/migrations/20261223030013_admin_digital_preview_access.sql" "$test_root/supabase/migrations/"
+          cp "$GITHUB_WORKSPACE/supabase/migrations/20261225120000_open_digital_content_with_account_tracking.sql" "$test_root/supabase/migrations/"
+          cp "$GITHUB_WORKSPACE/supabase/migrations/20261225123000_expand_kama_sutra_cards_022_048.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/tests/fixtures/account-deletion-schema.sql" "$test_root/supabase/migrations/20261124145900_account_deletion_schema_fixture.sql"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261124150000_cleanup_profile_after_auth_deletion.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/supabase/tests/database/account_deletion_cleanup.test.sql" "$test_root/supabase/tests/database/"
@@ -562,6 +585,13 @@ jobs:
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/index.ts" "$test_root/supabase/functions/infinitepay-webhook/index.ts"
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/fulfillment-notification.mjs" "$test_root/supabase/functions/infinitepay-webhook/fulfillment-notification.mjs"
           cp "$GITHUB_WORKSPACE/supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts" "$test_root/supabase/functions/infinitepay-webhook/_shared/infinitepay-payment.ts"
+
+          # As funções da Luxuriosa Digital também fazem parte da configuração
+          # local do Supabase e precisam existir na cópia isolada do E2E.
+          for function_name in digital-payment-checkout digital-infinitepay-webhook digital-payment-status; do
+            mkdir -p "$test_root/supabase/functions/$function_name"
+            cp "$GITHUB_WORKSPACE/supabase/functions/$function_name/index.ts" "$test_root/supabase/functions/$function_name/index.ts"
+          done
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261115181510_create_experience_results.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/tests/fixtures/consent_timestamp_fixtures.sql" "$test_root/supabase/migrations/20261120130900_consent_timestamp_fixtures.sql"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261120171009_enforce_consent_event_timestamps.sql" "$test_root/supabase/migrations/"
