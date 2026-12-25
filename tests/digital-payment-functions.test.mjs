@@ -27,7 +27,7 @@ test("webhook confirma o pagamento consultando a InfinitePay", () => {
   const confirmation = webhook.indexOf('rpc("confirm_digital_payment"');
   assert.ok(paymentCheck >= 0, "payment_check não encontrado");
   assert.ok(confirmation > paymentCheck, "a confirmação deve ocorrer somente depois da verificação");
-  assert.match(webhook, /verified\?\.success===true\s*&&\s*verified\?\.paid===true/);
+  assert.match(webhook, /verified\?\.success!==true\s*\|\|\s*verified\?\.paid!==true/);
 });
 
 test("consulta de acesso autentica a conta e filtra os dados pelo usuário", () => {
