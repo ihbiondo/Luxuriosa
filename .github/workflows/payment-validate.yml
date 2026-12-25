@@ -285,6 +285,7 @@ jobs:
           node --test tests/digital-purchase-ui.test.mjs
           node --test tests/digital-schema.test.mjs
           node --test tests/digital-open-access.test.mjs
+          node --test tests/digital-content-expansion.test.mjs
           node --test tests/club-promotions.test.mjs
           node --test tests/pedido-whatsapp.test.mjs
           node --test tests/checkout-payer.test.mjs
