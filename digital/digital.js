@@ -160,7 +160,7 @@ function renderLockedBack(){
   '<div class="card-back-content">'+
    '<section class="card-back-section"><h4>O que esta carta explora</h4><p>'+escapeHTML(c.summary)+'</p></section>'+
    '<section class="card-back-section"><h4>No verso completo</h4><p>Intenção, preparação, proposta guiada, adaptações, cuidados e uma reflexão para encerrar a experiência.</p></section>'+
-   '<section class="card-back-reflection card-back-locked"><h4><span aria-hidden="true">⌑</span> Conteúdo reservado</h4><p>O verso integral é liberado após a confirmação de acesso digital à coleção.</p></section>'+
+   '<section class="card-back-reflection card-back-locked"><h4><span aria-hidden="true">⌑</span> Conteúdo reservado</h4><p>Entre na sua conta para abrir o conteúdo completo desta carta.</p></section>'+
   '</div>';
 }
 function renderCardFace(){
@@ -236,12 +236,12 @@ function updateDialogActions(){
  favorite.setAttribute("aria-label",state.is_favorite?"Remover dos favoritos":"Adicionar aos favoritos");
  complete.textContent=state.completed_at?"Marcar novamente como não explorada":"Marcar como explorada";
  complete.disabled=!session||!hasDigitalAccess;
- $("#progressNote").textContent=!session?"Entre na conta para salvar seu progresso.":(!hasDigitalAccess?"O progresso completo fica disponível com acesso digital ativo.":(state.completed_at?"Progresso salvo nesta conta.":"Seu progresso será salvo nesta conta."));
+ $("#progressNote").textContent=!session?"Entre na conta para salvar seu progresso.":(!hasDigitalAccess?"Entre na sua conta para salvar seu progresso.":(state.completed_at?"Progresso salvo nesta conta.":"Seu progresso será salvo nesta conta."));
 }
 function updateGate(){
  const status=$("#accessStatus"),cta=$("#lockedAccess");
  if(!session){status.textContent="Prévia aberta. Entre na sua conta para salvar favoritos e consultar seu acesso digital.";cta.textContent="Entrar na minha conta →";cta.href=loginUrl;return}
- if(!hasDigitalAccess){status.textContent="Sua conta está conectada. Esta é a prévia da coleção; o verso completo exige acesso digital ativo, confirmado pelo sistema.";cta.textContent="Ver opções de acesso →";cta.href="/digital/#planos";return}
+ if(!hasDigitalAccess){status.textContent="Entre na sua conta para abrir o conteúdo completo da coleção.";cta.textContent="Acessar coleção completa →";cta.href="/digital/#acesso";return}
  status.textContent="Acesso digital reconhecido para esta coleção. Os versos completos e o progresso estão liberados nesta conta.";cta.textContent="Ir para meu portal →";cta.href="/portal/";
 }
 function close(){$("#cardDialog").hidden=true;document.body.style.overflow="";currentCard=null;currentContent=null;currentContentError=""}
