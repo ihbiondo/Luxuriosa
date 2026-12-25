@@ -355,6 +355,7 @@ jobs:
           digital_progress_migration = Path("supabase/migrations/20261222233608_create_luxuriosa_digital_user_progress.sql").read_text()
           digital_admin_migration = Path("supabase/migrations/20261223030013_admin_digital_preview_access.sql").read_text()
           digital_open_access_migration = Path("supabase/migrations/20261225120000_open_digital_content_with_account_tracking.sql").read_text()
+          digital_cards_expansion_migration = Path("supabase/migrations/20261225123000_expand_kama_sutra_cards_022_048.sql").read_text()
           digital_cards_migration = Path("supabase/migrations/20261223011839_create_kama_sutra_card_contents.sql").read_text()
           freight_backend = Path("supabase/functions/create-payment-order/index.ts").read_text()
           delivery_page = Path("entregas/index.html").read_text()
@@ -425,6 +426,7 @@ jobs:
           parse_sql(digital_cards_migration)
           parse_sql(digital_admin_migration)
           parse_sql(digital_open_access_migration)
+          parse_sql(digital_cards_expansion_migration)
           assert "enable row level security" in digital_cards_migration.lower()
           assert "revoke all on table public.digital_card_contents from public, anon, authenticated" in digital_cards_migration.lower()
           assert "public.has_digital_access(product_code)" in digital_cards_migration
@@ -565,6 +567,7 @@ jobs:
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261223011839_create_kama_sutra_card_contents.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261223030013_admin_digital_preview_access.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261225120000_open_digital_content_with_account_tracking.sql" "$test_root/supabase/migrations/"
+          cp "$GITHUB_WORKSPACE/supabase/migrations/20261225123000_expand_kama_sutra_cards_022_048.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/tests/fixtures/account-deletion-schema.sql" "$test_root/supabase/migrations/20261124145900_account_deletion_schema_fixture.sql"
           cp "$GITHUB_WORKSPACE/supabase/migrations/20261124150000_cleanup_profile_after_auth_deletion.sql" "$test_root/supabase/migrations/"
           cp "$GITHUB_WORKSPACE/supabase/tests/database/account_deletion_cleanup.test.sql" "$test_root/supabase/tests/database/"
