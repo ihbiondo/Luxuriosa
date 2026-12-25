@@ -1,6 +1,6 @@
 -- Temporarily open the complete Luxuriosa Digital collection to authenticated accounts.
 -- Access stays attributable to each Luxuriosa account through digital_user_progress.
--- To close the temporary open-access period, update open_access to false for key='global'.
+-- To close access, run: update public.digital_access_settings set open_access = false where setting_key = 'global';
 
 create table if not exists public.digital_access_settings (
   setting_key text primary key
