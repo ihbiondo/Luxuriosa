@@ -398,3 +398,8 @@
   .digital-access-card { padding: 21px; }
   .digital-access-detail { min-height: 0; }
 }
+
+
+.digital-hero-access{border-color:#FFE3D788;background:rgba(255,255,255,.08);color:#fff}
+.digital-hero-access:hover{border-color:#FFE3D7;background:rgba(255,255,255,.16)}
+.digital-hero-access:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
