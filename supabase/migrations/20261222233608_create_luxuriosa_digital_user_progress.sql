@@ -16,7 +16,7 @@ create table if not exists public.digital_user_progress (
 
 alter table public.digital_user_progress enable row level security;
 
-revoke all on table public.digital_user_progress from public, anon, service_role;
+revoke all on table public.digital_user_progress from public, anon;
 grant select, insert, update, delete on table public.digital_user_progress to authenticated;
 
 drop policy if exists "Users can view own digital progress" on public.digital_user_progress;
