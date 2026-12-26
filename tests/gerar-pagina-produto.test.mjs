@@ -60,6 +60,7 @@ test("gera página com dados de SEO, produto, preço e botão ligado ao mesmo ID
   assert.match(html, /<li>Primeiro detalhe<\/li>/);
   assert.match(html, /src="\.\.\/img\/produtos\/teste\.jpg"/);
   assert.match(html, /produto-detalhe\.js/);
+  assert.match(html, /carrinho\.js\?v=20261209-cart-fulfillment-choice-v1/);
   assert.match(html, /\/catalogo\//);
 });
 
@@ -143,6 +144,8 @@ test("as 66 páginas atuais de produto usam os ativos atuais de navegação", ()
     assert.ok(html.includes("../css/navigation.css?v=20261223-nav-menu-v2"));
     assert.ok(html.includes("../js/produto-detalhe.js?v=20261223-nav-menu-v2"));
     assert.ok(html.includes("../js/app.js?v=20261223-nav-menu-v2"));
+    assert.ok(html.includes("../js/carrinho.js?v=20261209-cart-fulfillment-choice-v1"),
+      "Página " + product.pagina + " precisa usar o cache atual do carrinho.");
   }
 });
 
