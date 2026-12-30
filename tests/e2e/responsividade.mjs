@@ -2058,10 +2058,12 @@ assert.ok([
   "Lingerie",
   "Kits",
   "Vibradores e masturbadores",
-  "Géis e estimulantes",
-  "Jogos e acessórios",
-  "Perfumes e higiene",
-  "Óleos para massagem"
+  "Géis, lubrificantes e estimulantes",
+  "Jogos eróticos",
+  "Sado",
+  "Perfumes e higiene íntima",
+  "Óleos para massagem",
+  "Ofertas"
 ].every(category => result.catalogFilterExperience.categoryLabels.includes(category)),
   "Uma ou mais categorias do filtro unificado estão ausentes.");
 assert.deepEqual(result.catalogFilterExperience?.sortOptions,
