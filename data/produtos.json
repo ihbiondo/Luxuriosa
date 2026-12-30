@@ -82,6 +82,9 @@
       "imagens": [
         "img/produtos/novas/luxuriosa-anel-peniano-com-vibro.jpg",
         "img/produtos/novas/anel-com-vibro-transparente.jpg"
+      ],
+      "tags": [
+        "para-casal"
       ]
     },
     {
@@ -163,7 +166,10 @@
         "img/produtos/novas/luxuriosa-egg-masturbador-spider.jpg",
         "img/produtos/novas/luxuriosa-egg-masturbador-twister.jpg"
       ],
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "tags": [
+        "masturbador"
+      ]
     },
     {
       "id": 9,
@@ -335,7 +341,11 @@
       "maisVendido": false,
       "tipoProduto": "Vibradores",
       "pagina": "produtos/17-vibrador-golfinho-tamanho-p-rosa.html",
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "tags": [
+        "golfinho",
+        "ponto-g"
+      ]
     },
     {
       "id": 18,
@@ -354,7 +364,11 @@
       "maisVendido": false,
       "tipoProduto": "Vibradores",
       "pagina": "produtos/18-vibrador-golfinho-tamanho-p-preto.html",
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "tags": [
+        "golfinho",
+        "ponto-g"
+      ]
     },
     {
       "id": 19,
@@ -503,7 +517,8 @@
       "tipoProduto": "Kits",
       "pagina": "produtos/25-kit-ela.html",
       "sobConsulta": false,
-      "modeloEstoque": "composicao"
+      "modeloEstoque": "composicao",
+      "oculto": true
     },
     {
       "id": 26,
@@ -523,7 +538,8 @@
       "tipoProduto": "Kits",
       "pagina": "produtos/26-kit-ele.html",
       "sobConsulta": false,
-      "modeloEstoque": "composicao"
+      "modeloEstoque": "composicao",
+      "oculto": true
     },
     {
       "id": 27,
@@ -1492,17 +1508,20 @@
         "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-2.jpg",
         "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-3.png",
         "img/produtos/novas/rosa-estimuladora-de-clitóris-pulsação-4.jpg"
+      ],
+      "tags": [
+        "estimulo-clitoriano"
       ]
     },
     {
       "id": 66,
-      "nome": "Vibrador Baleia por APP — Roxo",
+      "nome": "Vibrador Baleia para Casal — Controle por Aplicativo — Roxo",
       "categoria": "Vibradores",
-      "subcategoria": "Vibradores",
+      "subcategoria": "Vibradores para casal",
       "marca": "Sexy Import",
       "preco": 179.9,
       "precoAntigo": null,
-      "descricao": "**Vibrador Baleia Whale com Controle por Aplicativo — Roxo — Sexy Import**\n\nEstimulador íntimo em formato de baleia, com nove modos de vibração e controle pelo aplicativo LoveSpouse por conexão Bluetooth. O modelo combina silicone macio e ABS e possui bateria recarregável por USB. Esta versão é roxo.\n\n**Características**\n• 9 modos de vibração\n• Controle por aplicativo via Bluetooth\n• Aplicativo indicado pelo fornecedor: LoveSpouse\n• Materiais: silicone e ABS\n• Alimentação: recarga USB\n• Medidas aproximadas: 9,2 cm de comprimento × 3,3 cm de espessura\n• Alcance informado pelo fornecedor: até 5 m\n\n**Cuidados**\nConfirme a compatibilidade do aplicativo com seu celular antes do uso. Lave com água e sabão neutro, evitando molhar a área de recarga. Seque completamente e guarde em local seco.",
+      "descricao": "**Vibrador Baleia Whale com Controle por Aplicativo — Roxo — Sexy Import**\n\nEstimulador íntimo em formato de baleia, pensado para experiências a dois, com nove modos de vibração e controle pelo aplicativo LoveSpouse por conexão Bluetooth. O modelo combina silicone macio e ABS e possui bateria recarregável por USB. Esta versão é roxo.\n\n**Características**\n• 9 modos de vibração\n• Controle por aplicativo via Bluetooth\n• Aplicativo indicado pelo fornecedor: LoveSpouse\n• Materiais: silicone e ABS\n• Alimentação: recarga USB\n• Medidas aproximadas: 9,2 cm de comprimento × 3,3 cm de espessura\n• Alcance informado pelo fornecedor: até 5 m\n\n**Cuidados**\nConfirme a compatibilidade do aplicativo com seu celular antes do uso. Lave com água e sabão neutro, evitando molhar a área de recarga. Seque completamente e guarde em local seco.",
       "novo": true,
       "destaque": true,
       "esgotado": false,
@@ -1518,17 +1537,22 @@
         "img/produtos/novas/vibrador-baleia-controle-por-app-6.png",
         "img/produtos/novas/vibrador-baleia-controle-por-app-roxo-1.jpg",
         "img/produtos/novas/vibrador-baleia-controle-por-app-1.png"
+      ],
+      "tags": [
+        "para-casal",
+        "controle-por-aplicativo",
+        "baleia-para-casal"
       ]
     },
     {
       "id": 67,
-      "nome": "Vibrador Baleia por APP — Rosa",
+      "nome": "Vibrador Baleia para Casal — Controle por Aplicativo — Rosa",
       "categoria": "Vibradores",
-      "subcategoria": "Vibradores",
+      "subcategoria": "Vibradores para casal",
       "marca": "Sexy Import",
       "preco": 179.9,
       "precoAntigo": null,
-      "descricao": "**Vibrador Baleia Whale com Controle por Aplicativo — Rosa — Sexy Import**\n\nEstimulador íntimo em formato de baleia, com nove modos de vibração e controle pelo aplicativo LoveSpouse por conexão Bluetooth. O modelo combina silicone macio e ABS e possui bateria recarregável por USB. Esta versão é rosa.\n\n**Características**\n• 9 modos de vibração\n• Controle por aplicativo via Bluetooth\n• Aplicativo indicado pelo fornecedor: LoveSpouse\n• Materiais: silicone e ABS\n• Alimentação: recarga USB\n• Medidas aproximadas: 9,2 cm de comprimento × 3,3 cm de espessura\n• Alcance informado pelo fornecedor: até 5 m\n\n**Cuidados**\nConfirme a compatibilidade do aplicativo com seu celular antes do uso. Lave com água e sabão neutro, evitando molhar a área de recarga. Seque completamente e guarde em local seco.",
+      "descricao": "**Vibrador Baleia Whale com Controle por Aplicativo — Rosa — Sexy Import**\n\nEstimulador íntimo em formato de baleia, pensado para experiências a dois, com nove modos de vibração e controle pelo aplicativo LoveSpouse por conexão Bluetooth. O modelo combina silicone macio e ABS e possui bateria recarregável por USB. Esta versão é rosa.\n\n**Características**\n• 9 modos de vibração\n• Controle por aplicativo via Bluetooth\n• Aplicativo indicado pelo fornecedor: LoveSpouse\n• Materiais: silicone e ABS\n• Alimentação: recarga USB\n• Medidas aproximadas: 9,2 cm de comprimento × 3,3 cm de espessura\n• Alcance informado pelo fornecedor: até 5 m\n\n**Cuidados**\nConfirme a compatibilidade do aplicativo com seu celular antes do uso. Lave com água e sabão neutro, evitando molhar a área de recarga. Seque completamente e guarde em local seco.",
       "novo": true,
       "destaque": true,
       "esgotado": false,
@@ -1545,6 +1569,11 @@
         "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-1.jpg",
         "img/produtos/novas/vibrador-baleia-controle-por-app-rosa-2.jpg",
         "img/produtos/novas/vibrador-baleia-controle-por-app-6.png"
+      ],
+      "tags": [
+        "para-casal",
+        "controle-por-aplicativo",
+        "baleia-para-casal"
       ]
     },
     {
@@ -1571,6 +1600,9 @@
         "img/produtos/novas/vibrador-ponto-g-duplo-motor-3.png",
         "img/produtos/novas/vibrador-ponto-g-duplo-motor-1.jpg",
         "img/produtos/novas/vibrador-ponto-g-duplo-motor-2.jpg"
+      ],
+      "tags": [
+        "ponto-g"
       ]
     }
   ]
