@@ -14,6 +14,7 @@ const pagePaths = [
   "catalogo/kits/index.html",
   "catalogo/lingerie/index.html",
   "catalogo/vibradores-e-masturbadores/index.html",
+  "catalogo/sado/index.html",
   "catalogo/perfumes-e-higiene/index.html"
 ];
 const pages = pagePaths.map(read);
@@ -236,18 +237,32 @@ test("Tarada usa o mesmo enquadramento fechado de Amor e Tesão; Morango segue a
 });
 
 
-test("o Kit Sado de 7 itens pertence à categoria Kits e mantém estoque próprio", () => {
-  const kitSado = catalog.produtos.find(product => Number(product.id) === 49);
-  const page = read("produtos/49-kit-sado-erotico-bondage-7-itens-rosa.html");
+test("a categoria Sado reúne os acessórios relacionados sem alterar preços e estoque", () => {
+  const expected = new Map([[30, 49.9], [45, 29.9], [47, 9.9], [48, 39.9], [49, 139.9]]);
+  const sadoProducts = catalog.produtos.filter(product => product.categoria === "Sado");
+  assert.deepEqual(sadoProducts.map(product => Number(product.id)).sort((a, b) => a - b), [...expected.keys()]);
 
-  assert.ok(kitSado, "O Kit Sado precisa existir no catálogo.");
-  assert.equal(kitSado.categoria, "Kits");
-  assert.equal(kitSado.tipoProduto, "Kits");
-  assert.equal(kitSado.subcategoria, "Kits e combos");
+  for (const [id, price] of expected) {
+    const product = catalog.produtos.find(item => Number(item.id) === id);
+    assert.equal(product.tipoProduto, "Sado");
+    assert.equal(product.preco, price);
+    const page = read(product.pagina);
+    assert.match(page, /"category": "Sado"/);
+    assert.match(page, /<span class="tag">Sado<\/span>/);
+  }
+
+  const kitSado = catalog.produtos.find(product => Number(product.id) === 49);
+  assert.equal(kitSado.subcategoria, "Kit Sado");
   assert.equal(kitSado.modeloEstoque, "proprio");
   assert.equal(kitSado.exigirControleEstoque, true);
-  assert.match(page, /"category": "Kits"/);
-  assert.match(page, /<span class="tag">Kits<\/span>/);
+
+  const sadoPage = read("catalogo/sado/index.html");
+  assert.match(sadoPage, /<title>Sado em Bauru \| Acessórios e kits — Luxuriosa<\/title>/);
+  assert.match(sadoPage, /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\/sado\//);
+  assert.match(sadoPage, /name="robots" content="index,follow"/);
+  assert.match(catalogScript, /"\/catalogo\/sado": "Sado"/);
+  assert.match(sitemap, /https:\/\/luxuriosa\.com\.br\/catalogo\/sado\//);
+  assert.match(home, /href="\/catalogo\/sado\//);
 });
 
 test("filtros de características classificam corretamente os estimuladores", () => {
