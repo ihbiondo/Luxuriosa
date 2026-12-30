@@ -58,6 +58,16 @@
     ]
   };
 
+  /* Características são filtros complementares, não novas categorias do menu. */
+  var FILTROS_CARACTERISTICAS_VIBRADORES = [
+    { value: "Todos", label: "Todos" },
+    { value: "golfinho", label: "Golfinho" },
+    { value: "ponto-g", label: "Ponto G" },
+    { value: "para-casal", label: "Para casal" },
+    { value: "controle-por-aplicativo", label: "Por aplicativo" },
+    { value: "baleia-para-casal", label: "Baleia para casal" }
+  ];
+
   function produtoPertenceCategoria(produto, categoria) {
     // Itens sem estoque não devem aparecer em nenhuma vitrine pública.
     if (!produto || obterEstadoDisponibilidade(produto) === "esgotado") return false;
@@ -86,6 +96,7 @@
   var ordenarAtual = "relevancia";
   var tamanhoAtual = "Todos";
   var filtrosCategoriaAbertos = false;
+  var filtroCaracteristicaAtual = "Todos";
   var ORDEM_TAMANHOS = ["P", "M", "U", "G", "GG", "G1"];
   var elementoQueAbriuModal = null;
 
@@ -532,6 +543,14 @@
     });
   }
 
+  function produtoCombinaCaracteristica(produto) {
+    if (filtroCaracteristicaAtual === "Todos") return true;
+    var tags = Array.isArray(produto.tags) ? produto.tags : [];
+    return tags.some(function (tag) {
+      return String(tag || "").trim().toLowerCase() === filtroCaracteristicaAtual;
+    });
+  }
+
   function obterProdutosFiltrados() {
 
     var lista =
@@ -539,6 +558,7 @@
         function (produto) {
 
           return produtoPertenceCategoria(produto, filtroAtual) &&
+            produtoCombinaCaracteristica(produto) &&
             produtoCombinaPesquisa(produto, termoPesquisa) &&
             produtoCombinaTamanho(produto, tamanhoAtual);
         }
@@ -660,6 +680,55 @@
     seletor.addEventListener("change", function () {
       tamanhoAtual = seletor.value || "Todos";
       renderizarProdutos();
+    });
+  }
+
+  function renderizarFiltrosCaracteristicas() {
+    var linha = $("catalogAttributeFilters");
+    var container = $("catalogAttributeChips");
+    if (!linha || !container) return;
+
+    var filtroDaCategoria = filtroAtual === "Vibradores e masturbadores";
+    if (!filtroDaCategoria) {
+      linha.hidden = true;
+      container.textContent = "";
+      filtroCaracteristicaAtual = "Todos";
+      return;
+    }
+
+    var produtosDaCategoria = produtos.filter(function (produto) {
+      return produtoPertenceCategoria(produto, filtroAtual);
+    });
+    var opcoes = FILTROS_CARACTERISTICAS_VIBRADORES.filter(function (opcao) {
+      return opcao.value === "Todos" || produtosDaCategoria.some(function (produto) {
+        var tags = Array.isArray(produto.tags) ? produto.tags : [];
+        return tags.indexOf(opcao.value) !== -1;
+      });
+    });
+
+    if (!opcoes.some(function (opcao) { return opcao.value === filtroCaracteristicaAtual; })) {
+      filtroCaracteristicaAtual = "Todos";
+    }
+
+    linha.hidden = false;
+    container.textContent = "";
+
+    opcoes.forEach(function (opcao) {
+      var ativo = opcao.value === filtroCaracteristicaAtual;
+      var botao = criarElemento("button", "chip" + (ativo ? " active" : ""), opcao.label);
+      botao.type = "button";
+      botao.setAttribute("data-caracteristica", opcao.value);
+      botao.setAttribute("aria-pressed", ativo ? "true" : "false");
+      botao.setAttribute("aria-controls", "grid");
+      botao.addEventListener("click", function () {
+        filtroCaracteristicaAtual = opcao.value;
+        renderizarFiltrosCaracteristicas();
+        renderizarProdutos();
+        var atual = $("catalogAttributeChips");
+        var selecionado = atual && atual.querySelector('[data-caracteristica="' + opcao.value + '"]');
+        if (selecionado) selecionado.focus();
+      });
+      container.appendChild(botao);
     });
   }
 
@@ -1227,6 +1296,7 @@
     }
 
     atualizarFiltroTamanho();
+    renderizarFiltrosCaracteristicas();
 
     grid.textContent =
       "";
