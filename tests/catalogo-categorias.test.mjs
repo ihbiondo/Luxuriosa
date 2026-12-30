@@ -269,7 +269,9 @@ test("a categoria Sado reúne os acessórios relacionados sem alterar preços e 
 test("filtros de características classificam corretamente os estimuladores", () => {
   const product = id => catalog.produtos.find(item => Number(item.id) === id);
   assert.ok(product(17).tags.includes("golfinho"));
-  assert.ok(product(18).tags.includes("ponto-g"));
+  assert.ok(product(18).tags.includes("golfinho"));
+  assert.equal(product(17).tags.includes("ponto-g"), false);
+  assert.equal(product(18).tags.includes("ponto-g"), false);
   assert.ok(product(68).tags.includes("ponto-g"));
   assert.ok(product(4).tags.includes("para-casal"));
   for (const id of [66, 67]) {
@@ -322,6 +324,7 @@ test("filtros de vibradores distinguem características e tipos de produto", () 
 });
 
 test("filtros de lingerie agrupam bodies, conjuntos e calcinhas sem conflitar com tamanho", () => {
+  const lingeriePage = read("catalogo/lingerie/index.html");
   const lingerie = catalog.produtos.filter(product => product.categoria === "Lingerie");
   assert.equal(lingerie.filter(product => product.subcategoria === "Body").length, 5);
   assert.equal(lingerie.filter(product => ["Conjunto", "Conjunto Cropped"].includes(product.subcategoria)).length, 11);
