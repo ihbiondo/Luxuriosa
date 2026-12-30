@@ -234,3 +234,31 @@ test("Tarada usa o mesmo enquadramento fechado de Amor e Tesão; Morango segue a
   assert.match(morangoPage, /twitter:image/);
   assert.match(morangoPage, /gel-comestível-morango-25g-1\.jpg/);
 });
+
+
+test("o Kit Sado de 7 itens pertence à categoria Kits e mantém estoque próprio", () => {
+  const kitSado = catalog.produtos.find(product => Number(product.id) === 49);
+  const page = read("produtos/49-kit-sado-erotico-bondage-7-itens-rosa.html");
+
+  assert.ok(kitSado, "O Kit Sado precisa existir no catálogo.");
+  assert.equal(kitSado.categoria, "Kits");
+  assert.equal(kitSado.tipoProduto, "Kits");
+  assert.equal(kitSado.subcategoria, "Kits e combos");
+  assert.equal(kitSado.modeloEstoque, "proprio");
+  assert.equal(kitSado.exigirControleEstoque, true);
+  assert.match(page, /"category": "Kits"/);
+  assert.match(page, /<span class="tag">Kits<\\/span>/);
+});
+
+test("filtros de características classificam corretamente os estimuladores", () => {
+  const product = id => catalog.produtos.find(item => Number(item.id) === id);
+  assert.ok(product(17).tags.includes("golfinho"));
+  assert.ok(product(18).tags.includes("ponto-g"));
+  assert.ok(product(68).tags.includes("ponto-g"));
+  assert.ok(product(4).tags.includes("para-casal"));
+  for (const id of [66, 67]) {
+    assert.ok(product(id).tags.includes("para-casal"));
+    assert.ok(product(id).tags.includes("controle-por-aplicativo"));
+    assert.ok(product(id).tags.includes("baleia-para-casal"));
+  }
+});
