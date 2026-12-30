@@ -25,7 +25,7 @@ test("Perfumes e higiene tem rota própria, indexável e ligada ao filtro corret
     ["Perfumes sensuais", "Higiene íntima"].includes(product.categoria)
   );
   assert.equal(products.length, 3);
-  assert.match(catalogScript, /"\/catalogo\/perfumes-e-higiene": "Perfumes e higiene"/);
+  assert.match(catalogScript, /"\/catalogo\/perfumes-e-higiene": "Perfumes e higiene íntima"/);
   assert.match(pages.at(-1), /<title>Perfumes e higiene íntima em Bauru \| Luxuriosa<\/title>/);
   assert.match(pages.at(-1), /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\/perfumes-e-higiene\//);
   assert.match(pages.at(-1), /name="robots" content="index,follow"/);
@@ -80,6 +80,7 @@ test("a rota antiga da loja encaminha para o catálogo e preserva categorias con
   assert.ok(legacyShop.includes('"Lingerie": "/catalogo/lingerie/"'));
   assert.ok(legacyShop.includes('"Kits": "/catalogo/kits/"'));
   assert.ok(legacyShop.includes('"Perfumes e higiene": "/catalogo/perfumes-e-higiene/"'));
+  assert.ok(legacyShop.includes('"Perfumes e higiene íntima": "/catalogo/perfumes-e-higiene/"'));
   assert.doesNotMatch(sitemap, /https:\/\/luxuriosa\.com\.br\/loja(?:\.html|\/)/);
 });
 
@@ -276,4 +277,57 @@ test("filtros de características classificam corretamente os estimuladores", ()
     assert.ok(product(id).tags.includes("controle-por-aplicativo"));
     assert.ok(product(id).tags.includes("baleia-para-casal"));
   }
+});
+
+
+test("nomes de categorias ficam claros sem alterar as rotas públicas existentes", () => {
+  assert.ok(catalogScript.includes('"Géis, lubrificantes e estimulantes"'));
+  assert.ok(catalogScript.includes('"Jogos eróticos"'));
+  assert.ok(catalogScript.includes('"Perfumes e higiene íntima"'));
+  assert.match(catalogScript, /"Géis e estimulantes": "Géis, lubrificantes e estimulantes"/);
+  assert.match(catalogScript, /"Jogos e acessórios": "Jogos eróticos"/);
+  assert.match(catalogScript, /"Perfumes e higiene": "Perfumes e higiene íntima"/);
+  assert.match(home, /<b>Géis, lubrificantes e estimulantes<\/b>/);
+  assert.match(home, /<b>Jogos eróticos<\/b>/);
+  assert.match(home, /<b>Perfumes e higiene íntima<\/b>/);
+});
+
+test("filtros de vibradores distinguem características e tipos de produto", () => {
+  const idsFor = value => {
+    const optionMatch = catalogScript.match(new RegExp('value: "' + value + '"[^}]*}'));
+    assert.ok(optionMatch, "Filtro " + value + " deve existir.");
+    return catalog.produtos.filter(product => {
+      const tags = product.tags || [];
+      if (value === "golfinho" || value === "ponto-g" || value === "para-casal" ||
+          value === "controle-por-aplicativo" || value === "baleia-para-casal" ||
+          value === "estimulo-clitoriano") return tags.includes(value);
+      const typeMap = {
+        "tipo-aneis-penianos": "Anéis penianos",
+        "tipo-plugs-anais": "Plugs anais",
+        "tipo-proteses": "Próteses",
+        "tipo-masturbadores": "Masturbadores"
+      };
+      return product.tipoProduto === typeMap[value];
+    }).map(product => Number(product.id));
+  };
+  assert.deepEqual(idsFor("golfinho"), [17, 18]);
+  assert.deepEqual(idsFor("ponto-g"), [68]);
+  assert.deepEqual(idsFor("para-casal"), [4, 66, 67]);
+  assert.deepEqual(idsFor("controle-por-aplicativo"), [66, 67]);
+  assert.deepEqual(idsFor("tipo-aneis-penianos"), [4, 5]);
+  assert.deepEqual(idsFor("tipo-plugs-anais"), [19, 20, 62, 63, 64]);
+  assert.deepEqual(idsFor("tipo-proteses"), [9]);
+  assert.deepEqual(idsFor("tipo-masturbadores"), [8]);
+  assert.deepEqual(idsFor("estimulo-clitoriano"), [65]);
+});
+
+test("filtros de lingerie agrupam bodies, conjuntos e calcinhas sem conflitar com tamanho", () => {
+  const lingerie = catalog.produtos.filter(product => product.categoria === "Lingerie");
+  assert.equal(lingerie.filter(product => product.subcategoria === "Body").length, 5);
+  assert.equal(lingerie.filter(product => ["Conjunto", "Conjunto Cropped"].includes(product.subcategoria)).length, 11);
+  assert.equal(lingerie.filter(product => product.subcategoria === "Calcinha").length, 6);
+  assert.match(catalogScript, /FILTROS_MODELOS_LINGERIE/);
+  assert.match(catalogScript, /"Filtrar por modelo"/);
+  assert.match(lingeriePage, /id="catalogAttributeFilters"/);
+  assert.match(lingeriePage, /id="catalogSizeFilterWrap"/);
 });
