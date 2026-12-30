@@ -1071,8 +1071,8 @@
     {
       "id": 49,
       "nome": "Kit Sado Erótico Bondage — 7 Itens",
-      "categoria": "Acessórios",
-      "subcategoria": "Sado e BDSM",
+      "categoria": "Kits",
+      "subcategoria": "Kits e combos",
       "marca": "Sexy Import",
       "preco": 139.9,
       "precoAntigo": null,
@@ -1081,7 +1081,7 @@
       "destaque": false,
       "esgotado": false,
       "maisVendido": false,
-      "tipoProduto": "Acessórios",
+      "tipoProduto": "Kits",
       "sobConsulta": false,
       "tamanhos": "U",
       "cor": "Rosa",
@@ -1091,7 +1091,8 @@
       "imagens": [
         "img/produtos/novas/kit-sado-7-itens-1.png",
         "img/produtos/novas/kit-sado-7-itens-2.png"
-      ]
+      ],
+      "modeloEstoque": "proprio"
     },
     {
       "id": 50,
