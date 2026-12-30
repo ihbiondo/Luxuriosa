@@ -247,7 +247,7 @@ test("o Kit Sado de 7 itens pertence à categoria Kits e mantém estoque própri
   assert.equal(kitSado.modeloEstoque, "proprio");
   assert.equal(kitSado.exigirControleEstoque, true);
   assert.match(page, /"category": "Kits"/);
-  assert.match(page, /<span class="tag">Kits<\\/span>/);
+  assert.match(page, /<span class="tag">Kits<\/span>/);
 });
 
 test("filtros de características classificam corretamente os estimuladores", () => {
