@@ -21,6 +21,7 @@
     "Géis e estimulantes",
     "Vibradores e masturbadores",
     "Jogos e acessórios",
+    "Sado",
     "Perfumes e higiene",
     "Óleos para massagem",
     "Kits",
@@ -55,7 +56,8 @@
     "Perfumes e higiene": [
       "Perfumes sensuais",
       "Higiene íntima",
-    ]
+    ],
+    "Sado": ["Sado"]
   };
 
   /* Características são filtros complementares, não novas categorias do menu. */
@@ -1941,6 +1943,7 @@
             "/loja/lingerie": "Lingerie",
             "/catalogo/lingerie": "Lingerie",
             "/catalogo/kits": "Kits",
+            "/catalogo/sado": "Sado",
             "/catalogo/vibradores-e-masturbadores": "Vibradores e masturbadores",
             "/catalogo/gels-e-estimulantes": "Géis e estimulantes",
             "/catalogo/jogos-e-acessorios": "Jogos e acessórios",
