@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const read = path => readFileSync(path, "utf8");
 const catalog = JSON.parse(read("data/produtos.json"));
 const catalogScript = read("js/catalogo.js");
+const applicationScript = read("js/app.js");
 const sitemap = read("sitemap.xml");
 const home = read("index.html");
 const pagePaths = [
@@ -282,16 +283,33 @@ test("filtros de características classificam corretamente os estimuladores", ()
 });
 
 
-test("nomes de categorias ficam claros sem alterar as rotas públicas existentes", () => {
+test("nomes de categorias ficam claros na homepage, no menu e preservam as rotas públicas", () => {
   assert.ok(catalogScript.includes('"Géis, lubrificantes e estimulantes"'));
   assert.ok(catalogScript.includes('"Jogos eróticos"'));
   assert.ok(catalogScript.includes('"Perfumes e higiene íntima"'));
   assert.match(catalogScript, /"Géis e estimulantes": "Géis, lubrificantes e estimulantes"/);
   assert.match(catalogScript, /"Jogos e acessórios": "Jogos eróticos"/);
   assert.match(catalogScript, /"Perfumes e higiene": "Perfumes e higiene íntima"/);
-  assert.match(home, /<b>Géis, lubrificantes e estimulantes<\/b>/);
-  assert.match(home, /<b>Jogos eróticos<\/b>/);
-  assert.match(home, /<b>Perfumes e higiene íntima<\/b>/);
+
+  for (const label of [
+    "Géis, lubrificantes e estimulantes",
+    "Jogos eróticos",
+    "Perfumes e higiene íntima"
+  ]) {
+    assert.ok(home.includes("<b>" + label + "</b>"), "A homepage deve exibir " + label + ".");
+    assert.ok(applicationScript.includes(">" + label + "</a>"),
+      "O menu global deve exibir " + label + ".");
+  }
+
+  assert.ok(home.includes('href="/catalogo/sado/"') && home.includes("<b>Sado</b>"),
+    "A homepage deve ter um atalho próprio para Sado.");
+  assert.ok(applicationScript.includes('<a href="/catalogo/sado/">Sado</a>'),
+    "O menu global deve oferecer a categoria Sado.");
+  assert.ok(applicationScript.includes('<a href="/catalogo/lingerie/"') &&
+    applicationScript.includes(">Lingerie</a>"),
+    "O menu global deve manter a categoria Lingerie.");
+  assert.doesNotMatch(applicationScript, /Géis e estimulantes<\/a>|Jogos e acessórios<\/a>|Perfumes e higiene<\/a>/,
+    "O menu global não deve manter os rótulos antigos.");
 });
 
 test("filtros de vibradores distinguem características e tipos de produto", () => {
