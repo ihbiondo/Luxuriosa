@@ -81,6 +81,15 @@
     { value: "modelo-calcinha", label: "Calcinhas", subcategorias: ["Calcinha"] }
   ];
 
+  var FILTROS_CARACTERISTICAS_GELS = [
+    { value: "Todos", label: "Todos" },
+    { value: "gel-e-creme", label: "Géis e cremes" },
+    { value: "lubrificante", label: "Lubrificantes" },
+    { value: "sache-lubrificante", label: "Sachês" },
+    { value: "estimulante", label: "Estimulantes" },
+    { value: "dessensibilizante", label: "Dessensibilizantes" }
+  ];
+
   function produtoCombinaOpcaoCaracteristica(produto, opcao) {
     if (!produto || !opcao) return false;
 
@@ -575,7 +584,9 @@
     if (filtroCaracteristicaAtual === "Todos") return true;
     var opcoes = filtroAtual === "Lingerie"
       ? FILTROS_MODELOS_LINGERIE
-      : FILTROS_CARACTERISTICAS_VIBRADORES;
+      : filtroAtual === "Géis, lubrificantes e estimulantes"
+        ? FILTROS_CARACTERISTICAS_GELS
+        : FILTROS_CARACTERISTICAS_VIBRADORES;
     var opcao = opcoes.find(function (item) {
       return item.value === filtroCaracteristicaAtual;
     });
@@ -721,7 +732,8 @@
 
     var ehLingerie = filtroAtual === "Lingerie";
     var ehVibrador = filtroAtual === "Vibradores e masturbadores";
-    if (!ehLingerie && !ehVibrador) {
+    var ehGels = filtroAtual === "Géis, lubrificantes e estimulantes";
+    if (!ehLingerie && !ehVibrador && !ehGels) {
       linha.hidden = true;
       container.textContent = "";
       filtroCaracteristicaAtual = "Todos";
@@ -734,11 +746,17 @@
           titulo: "Filtrar por modelo",
           ariaLabel: "Modelos de lingerie"
         }
-      : {
-          opcoes: FILTROS_CARACTERISTICAS_VIBRADORES,
-          titulo: "Filtrar por tipo ou característica",
-          ariaLabel: "Tipos e características dos produtos"
-        };
+      : ehGels
+        ? {
+            opcoes: FILTROS_CARACTERISTICAS_GELS,
+            titulo: "Filtrar por tipo",
+            ariaLabel: "Tipos de géis e estimulantes"
+          }
+        : {
+            opcoes: FILTROS_CARACTERISTICAS_VIBRADORES,
+            titulo: "Filtrar por tipo ou característica",
+            ariaLabel: "Tipos e características dos produtos"
+          };
 
     var titulo = linha.querySelector(".catalog-attribute-filter-copy strong");
     if (titulo) titulo.textContent = configuracao.titulo;
