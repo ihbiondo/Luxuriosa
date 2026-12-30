@@ -3846,3 +3846,98 @@ body.customer-open { overflow: hidden; }
     animation: none;
   }
 }
+
+
+/* =========================================================
+   CATÁLOGO — FILTROS POR CARACTERÍSTICA
+   ========================================================= */
+.catalog-attribute-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(212, 175, 124, .2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .025);
+}
+.catalog-attribute-filter[hidden] {
+  display: none !important;
+}
+.catalog-attribute-filter-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 150px;
+}
+.catalog-attribute-filter-eyebrow {
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.catalog-attribute-filter-copy strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.catalog-attribute-chips {
+  display: flex;
+  flex: 1 1 360px;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+}
+.catalog-attribute-chips .chip {
+  min-height: 34px;
+  padding: 8px 13px;
+  border: 1px solid rgba(212, 175, 124, .24);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, .025);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: none;
+}
+.catalog-attribute-chips .chip:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+.catalog-attribute-chips .chip.active {
+  border-color: var(--gold);
+  color: #3D252B;
+  background: var(--gold);
+}
+.shop-page .catalog-attribute-chips {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .catalog-attribute-filter {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 10px;
+  }
+  .catalog-attribute-filter-copy {
+    min-width: 0;
+  }
+  .catalog-attribute-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .catalog-attribute-chips .chip {
+    min-width: 0;
+    min-height: 40px;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 7px;
+    line-height: 1.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-attribute-chips .chip {
+    transition: none;
+  }
+}
