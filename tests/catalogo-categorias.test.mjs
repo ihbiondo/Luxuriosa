@@ -334,3 +334,16 @@ test("filtros de lingerie agrupam bodies, conjuntos e calcinhas sem conflitar co
   assert.match(lingeriePage, /id="catalogAttributeFilters"/);
   assert.match(lingeriePage, /id="catalogSizeFilterWrap"/);
 });
+
+
+test("filtros de géis separam lubrificantes, sachês, estimulantes e dessensibilizantes", () => {
+  const gelsPage = read("catalogo/gels-e-estimulantes/index.html");
+  const idsFor = tag => catalog.produtos.filter(product => (product.tags || []).includes(tag)).map(product => Number(product.id));
+  assert.deepEqual(idsFor("gel-e-creme"), [7]);
+  assert.deepEqual(idsFor("lubrificante"), [50, 52, 53]);
+  assert.deepEqual(idsFor("sache-lubrificante"), [52, 53]);
+  assert.deepEqual(idsFor("estimulante"), [11, 12, 13]);
+  assert.deepEqual(idsFor("dessensibilizante"), [51]);
+  assert.match(catalogScript, /FILTROS_CARACTERISTICAS_GELS/);
+  assert.match(gelsPage, /id="catalogAttributeFilters"/);
+});
