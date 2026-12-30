@@ -18,10 +18,11 @@
   var CATEGORIAS = [
     "Todos",
     "Lingerie",
-    "Géis e estimulantes",
+    "Géis, lubrificantes e estimulantes",
     "Vibradores e masturbadores",
-    "Jogos e acessórios",
-    "Perfumes e higiene",
+    "Jogos eróticos",
+    "Sado",
+    "Perfumes e higiene íntima",
     "Óleos para massagem",
     "Kits",
     "Ofertas"
@@ -35,7 +36,7 @@
 
   var GRUPOS_CATEGORIAS = {
     "Óleos para massagem": ["Óleos para massagem"],
-    "Géis e estimulantes": [
+    "Géis, lubrificantes e estimulantes": [
       "Géis e estimulantes íntimos",
       "Géis e lubrificantes íntimos",
       "Estimulantes",
@@ -48,15 +49,61 @@
       "Próteses",
       "Masturbadores"
     ],
-    "Jogos e acessórios": [
-      "Jogos eróticos",
-      "Acessórios"
+    "Jogos eróticos": [
+      "Jogos eróticos"
     ],
-    "Perfumes e higiene": [
+    "Perfumes e higiene íntima": [
       "Perfumes sensuais",
       "Higiene íntima",
-    ]
+    ],
+    "Sado": ["Sado"]
   };
+
+  /* Filtros complementares, separados das categorias principais. */
+  var FILTROS_CARACTERISTICAS_VIBRADORES = [
+    { value: "Todos", label: "Todos" },
+    { value: "golfinho", label: "Golfinho" },
+    { value: "ponto-g", label: "Ponto G" },
+    { value: "para-casal", label: "Para casal" },
+    { value: "controle-por-aplicativo", label: "Por aplicativo" },
+    { value: "baleia-para-casal", label: "Baleia para casal" },
+    { value: "tipo-aneis-penianos", label: "Anéis penianos", tipoProduto: "Anéis penianos" },
+    { value: "tipo-plugs-anais", label: "Plugs anais", tipoProduto: "Plugs anais" },
+    { value: "tipo-proteses", label: "Próteses", tipoProduto: "Próteses" },
+    { value: "tipo-masturbadores", label: "Masturbadores", tipoProduto: "Masturbadores" },
+    { value: "estimulo-clitoriano", label: "Estimulação clitoriana" }
+  ];
+
+  var FILTROS_MODELOS_LINGERIE = [
+    { value: "Todos", label: "Todos" },
+    { value: "modelo-body", label: "Bodies", subcategorias: ["Body"] },
+    { value: "modelo-conjunto", label: "Conjuntos", subcategorias: ["Conjunto", "Conjunto Cropped"] },
+    { value: "modelo-calcinha", label: "Calcinhas", subcategorias: ["Calcinha"] }
+  ];
+
+  var FILTROS_CARACTERISTICAS_GELS = [
+    { value: "Todos", label: "Todos" },
+    { value: "gel-e-creme", label: "Géis e cremes" },
+    { value: "lubrificante", label: "Lubrificantes" },
+    { value: "sache-lubrificante", label: "Sachês" },
+    { value: "estimulante", label: "Estimulantes" },
+    { value: "dessensibilizante", label: "Dessensibilizantes" }
+  ];
+
+  function produtoCombinaOpcaoCaracteristica(produto, opcao) {
+    if (!produto || !opcao) return false;
+
+    if (opcao.tipoProduto) {
+      return normalizarTexto(produto.tipoProduto || produto.categoria) === normalizarTexto(opcao.tipoProduto);
+    }
+
+    if (Array.isArray(opcao.subcategorias)) {
+      return opcao.subcategorias.indexOf(produto.subcategoria) !== -1;
+    }
+
+    var tags = Array.isArray(produto.tags) ? produto.tags : [];
+    return tags.indexOf(opcao.value) !== -1;
+  }
 
   function produtoPertenceCategoria(produto, categoria) {
     // Itens sem estoque não devem aparecer em nenhuma vitrine pública.
@@ -86,6 +133,7 @@
   var ordenarAtual = "relevancia";
   var tamanhoAtual = "Todos";
   var filtrosCategoriaAbertos = false;
+  var filtroCaracteristicaAtual = "Todos";
   var ORDEM_TAMANHOS = ["P", "M", "U", "G", "GG", "G1"];
   var elementoQueAbriuModal = null;
 
@@ -532,6 +580,19 @@
     });
   }
 
+  function produtoCombinaCaracteristica(produto) {
+    if (filtroCaracteristicaAtual === "Todos") return true;
+    var opcoes = filtroAtual === "Lingerie"
+      ? FILTROS_MODELOS_LINGERIE
+      : filtroAtual === "Géis, lubrificantes e estimulantes"
+        ? FILTROS_CARACTERISTICAS_GELS
+        : FILTROS_CARACTERISTICAS_VIBRADORES;
+    var opcao = opcoes.find(function (item) {
+      return item.value === filtroCaracteristicaAtual;
+    });
+    return opcao ? produtoCombinaOpcaoCaracteristica(produto, opcao) : true;
+  }
+
   function obterProdutosFiltrados() {
 
     var lista =
@@ -539,6 +600,7 @@
         function (produto) {
 
           return produtoPertenceCategoria(produto, filtroAtual) &&
+            produtoCombinaCaracteristica(produto) &&
             produtoCombinaPesquisa(produto, termoPesquisa) &&
             produtoCombinaTamanho(produto, tamanhoAtual);
         }
@@ -660,6 +722,78 @@
     seletor.addEventListener("change", function () {
       tamanhoAtual = seletor.value || "Todos";
       renderizarProdutos();
+    });
+  }
+
+  function renderizarFiltrosCaracteristicas() {
+    var linha = $("catalogAttributeFilters");
+    var container = $("catalogAttributeChips");
+    if (!linha || !container) return;
+
+    var ehLingerie = filtroAtual === "Lingerie";
+    var ehVibrador = filtroAtual === "Vibradores e masturbadores";
+    var ehGels = filtroAtual === "Géis, lubrificantes e estimulantes";
+    if (!ehLingerie && !ehVibrador && !ehGels) {
+      linha.hidden = true;
+      container.textContent = "";
+      filtroCaracteristicaAtual = "Todos";
+      return;
+    }
+
+    var configuracao = ehLingerie
+      ? {
+          opcoes: FILTROS_MODELOS_LINGERIE,
+          titulo: "Filtrar por modelo",
+          ariaLabel: "Modelos de lingerie"
+        }
+      : ehGels
+        ? {
+            opcoes: FILTROS_CARACTERISTICAS_GELS,
+            titulo: "Filtrar por tipo",
+            ariaLabel: "Tipos de géis e estimulantes"
+          }
+        : {
+            opcoes: FILTROS_CARACTERISTICAS_VIBRADORES,
+            titulo: "Filtrar por tipo ou característica",
+            ariaLabel: "Tipos e características dos produtos"
+          };
+
+    var titulo = linha.querySelector(".catalog-attribute-filter-copy strong");
+    if (titulo) titulo.textContent = configuracao.titulo;
+    container.setAttribute("aria-label", configuracao.ariaLabel);
+
+    var produtosDaCategoria = produtos.filter(function (produto) {
+      return produtoPertenceCategoria(produto, filtroAtual);
+    });
+    var opcoes = configuracao.opcoes.filter(function (opcao) {
+      return opcao.value === "Todos" || produtosDaCategoria.some(function (produto) {
+        return produtoCombinaOpcaoCaracteristica(produto, opcao);
+      });
+    });
+
+    if (!opcoes.some(function (opcao) { return opcao.value === filtroCaracteristicaAtual; })) {
+      filtroCaracteristicaAtual = "Todos";
+    }
+
+    linha.hidden = false;
+    container.textContent = "";
+
+    opcoes.forEach(function (opcao) {
+      var ativo = opcao.value === filtroCaracteristicaAtual;
+      var botao = criarElemento("button", "chip" + (ativo ? " active" : ""), opcao.label);
+      botao.type = "button";
+      botao.setAttribute("data-caracteristica", opcao.value);
+      botao.setAttribute("aria-pressed", ativo ? "true" : "false");
+      botao.setAttribute("aria-controls", "grid");
+      botao.addEventListener("click", function () {
+        filtroCaracteristicaAtual = opcao.value;
+        renderizarFiltrosCaracteristicas();
+        renderizarProdutos();
+        var atual = $("catalogAttributeChips");
+        var selecionado = atual && atual.querySelector('[data-caracteristica="' + opcao.value + '"]');
+        if (selecionado) selecionado.focus();
+      });
+      container.appendChild(botao);
     });
   }
 
@@ -1227,6 +1361,7 @@
     }
 
     atualizarFiltroTamanho();
+    renderizarFiltrosCaracteristicas();
 
     grid.textContent =
       "";
@@ -1871,13 +2006,20 @@
             "/loja/lingerie": "Lingerie",
             "/catalogo/lingerie": "Lingerie",
             "/catalogo/kits": "Kits",
+            "/catalogo/sado": "Sado",
             "/catalogo/vibradores-e-masturbadores": "Vibradores e masturbadores",
-            "/catalogo/gels-e-estimulantes": "Géis e estimulantes",
-            "/catalogo/jogos-e-acessorios": "Jogos e acessórios",
-            "/catalogo/perfumes-e-higiene": "Perfumes e higiene"
+            "/catalogo/gels-e-estimulantes": "Géis, lubrificantes e estimulantes",
+            "/catalogo/jogos-e-acessorios": "Jogos eróticos",
+            "/catalogo/perfumes-e-higiene": "Perfumes e higiene íntima"
           };
-          var categoriaSolicitada = parametrosLoja.get("categoria") ||
-            categoriasPorRota[caminhoLoja];
+          var categoriasLegadas = {
+            "Géis e estimulantes": "Géis, lubrificantes e estimulantes",
+            "Jogos e acessórios": "Jogos eróticos",
+            "Perfumes e higiene": "Perfumes e higiene íntima"
+          };
+          var categoriaInformada = parametrosLoja.get("categoria");
+          var categoriaSolicitada = categoriasLegadas[categoriaInformada] ||
+            categoriaInformada || categoriasPorRota[caminhoLoja];
           if (categoriaSolicitada && CATEGORIAS.indexOf(categoriaSolicitada) !== -1 &&
               categoriaTemProdutos(categoriaSolicitada)) {
             filtroAtual = categoriaSolicitada;

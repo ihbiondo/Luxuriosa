@@ -2014,7 +2014,9 @@ assert.equal(result.mobileTouchTargetComfortFailures.length, 0,
 assert.equal(result.unifiedNavigationFailures.length, 0,
   "O menu unificado falhou em páginas públicas: " +
   JSON.stringify(result.unifiedNavigationFailures.slice(0, 15)));
-const expectedProductNavigationPages = catalogData.produtos.filter(product => product.pagina).length;
+const expectedProductNavigationPages = catalogData.produtos.filter(product =>
+  product.pagina && routes.includes(normalizeRoute("/" + product.pagina))
+).length;
 const checkedProductNavigationPages = result.unifiedNavigationChecks.filter(item => item.route.startsWith("/produtos/")).length;
 assert.equal(checkedProductNavigationPages, expectedProductNavigationPages,
   "Nem todas as páginas individuais foram verificadas quanto ao menu unificado.");
@@ -2056,10 +2058,12 @@ assert.ok([
   "Lingerie",
   "Kits",
   "Vibradores e masturbadores",
-  "Géis e estimulantes",
-  "Jogos e acessórios",
-  "Perfumes e higiene",
-  "Óleos para massagem"
+  "Géis, lubrificantes e estimulantes",
+  "Jogos eróticos",
+  "Sado",
+  "Perfumes e higiene íntima",
+  "Óleos para massagem",
+  "Ofertas"
 ].every(category => result.catalogFilterExperience.categoryLabels.includes(category)),
   "Uma ou mais categorias do filtro unificado estão ausentes.");
 assert.deepEqual(result.catalogFilterExperience?.sortOptions,

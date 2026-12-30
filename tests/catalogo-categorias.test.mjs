@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const read = path => readFileSync(path, "utf8");
 const catalog = JSON.parse(read("data/produtos.json"));
 const catalogScript = read("js/catalogo.js");
+const applicationScript = read("js/app.js");
 const sitemap = read("sitemap.xml");
 const home = read("index.html");
 const pagePaths = [
@@ -14,6 +15,7 @@ const pagePaths = [
   "catalogo/kits/index.html",
   "catalogo/lingerie/index.html",
   "catalogo/vibradores-e-masturbadores/index.html",
+  "catalogo/sado/index.html",
   "catalogo/perfumes-e-higiene/index.html"
 ];
 const pages = pagePaths.map(read);
@@ -24,7 +26,7 @@ test("Perfumes e higiene tem rota própria, indexável e ligada ao filtro corret
     ["Perfumes sensuais", "Higiene íntima"].includes(product.categoria)
   );
   assert.equal(products.length, 3);
-  assert.match(catalogScript, /"\/catalogo\/perfumes-e-higiene": "Perfumes e higiene"/);
+  assert.match(catalogScript, /"\/catalogo\/perfumes-e-higiene": "Perfumes e higiene íntima"/);
   assert.match(pages.at(-1), /<title>Perfumes e higiene íntima em Bauru \| Luxuriosa<\/title>/);
   assert.match(pages.at(-1), /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\/perfumes-e-higiene\//);
   assert.match(pages.at(-1), /name="robots" content="index,follow"/);
@@ -79,6 +81,7 @@ test("a rota antiga da loja encaminha para o catálogo e preserva categorias con
   assert.ok(legacyShop.includes('"Lingerie": "/catalogo/lingerie/"'));
   assert.ok(legacyShop.includes('"Kits": "/catalogo/kits/"'));
   assert.ok(legacyShop.includes('"Perfumes e higiene": "/catalogo/perfumes-e-higiene/"'));
+  assert.ok(legacyShop.includes('"Perfumes e higiene íntima": "/catalogo/perfumes-e-higiene/"'));
   assert.doesNotMatch(sitemap, /https:\/\/luxuriosa\.com\.br\/loja(?:\.html|\/)/);
 });
 
@@ -233,4 +236,132 @@ test("Tarada usa o mesmo enquadramento fechado de Amor e Tesão; Morango segue a
   assert.match(morangoPage, /og:image/);
   assert.match(morangoPage, /twitter:image/);
   assert.match(morangoPage, /gel-comestível-morango-25g-1\.jpg/);
+});
+
+
+test("a categoria Sado reúne os acessórios relacionados sem alterar preços e estoque", () => {
+  const expected = new Map([[30, 49.9], [45, 29.9], [47, 9.9], [48, 39.9], [49, 139.9]]);
+  const sadoProducts = catalog.produtos.filter(product => product.categoria === "Sado");
+  assert.deepEqual(sadoProducts.map(product => Number(product.id)).sort((a, b) => a - b), [...expected.keys()]);
+
+  for (const [id, price] of expected) {
+    const product = catalog.produtos.find(item => Number(item.id) === id);
+    assert.equal(product.tipoProduto, "Sado");
+    assert.equal(product.preco, price);
+    const page = read(product.pagina);
+    assert.match(page, /"category": "Sado"/);
+    assert.match(page, /<span class="tag">Sado<\/span>/);
+  }
+
+  const kitSado = catalog.produtos.find(product => Number(product.id) === 49);
+  assert.equal(kitSado.subcategoria, "Kit Sado");
+  assert.equal(kitSado.modeloEstoque, "proprio");
+  assert.equal(kitSado.exigirControleEstoque, true);
+
+  const sadoPage = read("catalogo/sado/index.html");
+  assert.match(sadoPage, /<title>Sado em Bauru \| Acessórios e kits — Luxuriosa<\/title>/);
+  assert.match(sadoPage, /rel="canonical" href="https:\/\/luxuriosa\.com\.br\/catalogo\/sado\//);
+  assert.match(sadoPage, /name="robots" content="index,follow"/);
+  assert.match(catalogScript, /"\/catalogo\/sado": "Sado"/);
+  assert.match(sitemap, /https:\/\/luxuriosa\.com\.br\/catalogo\/sado\//);
+  assert.match(home, /href="\/catalogo\/sado\//);
+});
+
+test("filtros de características classificam corretamente os estimuladores", () => {
+  const product = id => catalog.produtos.find(item => Number(item.id) === id);
+  assert.ok(product(17).tags.includes("golfinho"));
+  assert.ok(product(18).tags.includes("golfinho"));
+  assert.equal(product(17).tags.includes("ponto-g"), false);
+  assert.equal(product(18).tags.includes("ponto-g"), false);
+  assert.ok(product(68).tags.includes("ponto-g"));
+  assert.ok(product(4).tags.includes("para-casal"));
+  for (const id of [66, 67]) {
+    assert.ok(product(id).tags.includes("para-casal"));
+    assert.ok(product(id).tags.includes("controle-por-aplicativo"));
+    assert.ok(product(id).tags.includes("baleia-para-casal"));
+  }
+});
+
+
+test("nomes de categorias ficam claros na homepage, no menu e preservam as rotas públicas", () => {
+  assert.ok(catalogScript.includes('"Géis, lubrificantes e estimulantes"'));
+  assert.ok(catalogScript.includes('"Jogos eróticos"'));
+  assert.ok(catalogScript.includes('"Perfumes e higiene íntima"'));
+  assert.match(catalogScript, /"Géis e estimulantes": "Géis, lubrificantes e estimulantes"/);
+  assert.match(catalogScript, /"Jogos e acessórios": "Jogos eróticos"/);
+  assert.match(catalogScript, /"Perfumes e higiene": "Perfumes e higiene íntima"/);
+
+  for (const label of [
+    "Géis, lubrificantes e estimulantes",
+    "Jogos eróticos",
+    "Perfumes e higiene íntima"
+  ]) {
+    assert.ok(home.includes("<b>" + label + "</b>"), "A homepage deve exibir " + label + ".");
+    assert.ok(applicationScript.includes(">" + label + "</a>"),
+      "O menu global deve exibir " + label + ".");
+  }
+
+  assert.ok(home.includes('href="/catalogo/sado/"') && home.includes("<b>Sado</b>"),
+    "A homepage deve ter um atalho próprio para Sado.");
+  assert.ok(applicationScript.includes('<a href="/catalogo/sado/">Sado</a>'),
+    "O menu global deve oferecer a categoria Sado.");
+  assert.ok(applicationScript.includes('<a href="/catalogo/lingerie/"') &&
+    applicationScript.includes(">Lingerie</a>"),
+    "O menu global deve manter a categoria Lingerie.");
+  assert.doesNotMatch(applicationScript, /Géis e estimulantes<\/a>|Jogos e acessórios<\/a>|Perfumes e higiene<\/a>/,
+    "O menu global não deve manter os rótulos antigos.");
+});
+
+test("filtros de vibradores distinguem características e tipos de produto", () => {
+  const idsFor = value => {
+    const optionMatch = catalogScript.match(new RegExp('value: "' + value + '"[^}]*}'));
+    assert.ok(optionMatch, "Filtro " + value + " deve existir.");
+    return catalog.produtos.filter(product => {
+      const tags = product.tags || [];
+      if (value === "golfinho" || value === "ponto-g" || value === "para-casal" ||
+          value === "controle-por-aplicativo" || value === "baleia-para-casal" ||
+          value === "estimulo-clitoriano") return tags.includes(value);
+      const typeMap = {
+        "tipo-aneis-penianos": "Anéis penianos",
+        "tipo-plugs-anais": "Plugs anais",
+        "tipo-proteses": "Próteses",
+        "tipo-masturbadores": "Masturbadores"
+      };
+      return product.tipoProduto === typeMap[value];
+    }).map(product => Number(product.id));
+  };
+  assert.deepEqual(idsFor("golfinho"), [17, 18]);
+  assert.deepEqual(idsFor("ponto-g"), [68]);
+  assert.deepEqual(idsFor("para-casal"), [4, 66, 67]);
+  assert.deepEqual(idsFor("controle-por-aplicativo"), [66, 67]);
+  assert.deepEqual(idsFor("tipo-aneis-penianos"), [4, 5]);
+  assert.deepEqual(idsFor("tipo-plugs-anais"), [19, 20, 62, 63, 64]);
+  assert.deepEqual(idsFor("tipo-proteses"), [9]);
+  assert.deepEqual(idsFor("tipo-masturbadores"), [8]);
+  assert.deepEqual(idsFor("estimulo-clitoriano"), [65]);
+});
+
+test("filtros de lingerie agrupam bodies, conjuntos e calcinhas sem conflitar com tamanho", () => {
+  const lingeriePage = read("catalogo/lingerie/index.html");
+  const lingerie = catalog.produtos.filter(product => product.categoria === "Lingerie");
+  assert.equal(lingerie.filter(product => product.subcategoria === "Body").length, 5);
+  assert.equal(lingerie.filter(product => ["Conjunto", "Conjunto Cropped"].includes(product.subcategoria)).length, 11);
+  assert.equal(lingerie.filter(product => product.subcategoria === "Calcinha").length, 6);
+  assert.match(catalogScript, /FILTROS_MODELOS_LINGERIE/);
+  assert.match(catalogScript, /"Filtrar por modelo"/);
+  assert.match(lingeriePage, /id="catalogAttributeFilters"/);
+  assert.match(lingeriePage, /id="catalogSizeFilterWrap"/);
+});
+
+
+test("filtros de géis separam lubrificantes, sachês, estimulantes e dessensibilizantes", () => {
+  const gelsPage = read("catalogo/gels-e-estimulantes/index.html");
+  const idsFor = tag => catalog.produtos.filter(product => (product.tags || []).includes(tag)).map(product => Number(product.id));
+  assert.deepEqual(idsFor("gel-e-creme"), [7]);
+  assert.deepEqual(idsFor("lubrificante"), [50, 52, 53]);
+  assert.deepEqual(idsFor("sache-lubrificante"), [52, 53]);
+  assert.deepEqual(idsFor("estimulante"), [11, 12, 13]);
+  assert.deepEqual(idsFor("dessensibilizante"), [51]);
+  assert.match(catalogScript, /FILTROS_CARACTERISTICAS_GELS/);
+  assert.match(gelsPage, /id="catalogAttributeFilters"/);
 });
