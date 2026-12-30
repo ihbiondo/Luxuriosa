@@ -142,7 +142,10 @@
       "maisVendido": false,
       "tipoProduto": "Géis e cremes íntimos",
       "pagina": "produtos/7-gel-adstringente-virgem-total.html",
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "tags": [
+        "gel-e-creme"
+      ]
     },
     {
       "id": 8,
@@ -227,7 +230,10 @@
       "maisVendido": false,
       "tipoProduto": "Estimulantes",
       "pagina": "produtos/11-hot-ball-xana-loka.html",
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "tags": [
+        "estimulante"
+      ]
     },
     {
       "id": 12,
@@ -246,7 +252,10 @@
       "maisVendido": false,
       "tipoProduto": "Géis e estimulantes íntimos",
       "pagina": "produtos/12-gel-funcional-xana-loka.html",
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "tags": [
+        "estimulante"
+      ]
     },
     {
       "id": 13,
@@ -265,7 +274,10 @@
       "maisVendido": false,
       "tipoProduto": "Géis e lubrificantes íntimos",
       "pagina": "produtos/13-gel-funcional-anal-ku-loko.html",
-      "exigirControleEstoque": true
+      "exigirControleEstoque": true,
+      "tags": [
+        "estimulante"
+      ]
     },
     {
       "id": 14,
@@ -1115,6 +1127,9 @@
       "imagens": [
         "img/produtos/novas/gel-comestível-morango-25g-1.jpg",
         "img/produtos/novas/gel-comestível-morango-25g-2.jpg"
+      ],
+      "tags": [
+        "lubrificante"
       ]
     },
     {
@@ -1141,6 +1156,9 @@
         "img/produtos/novas/gel-dessenbilizante-nocucedim-18ml-1.jpg",
         "img/produtos/novas/gel-dessenbilizante-nocucedim-18ml-2.jpg",
         "img/produtos/novas/gel-dessenbilizante-nocucedim-18ml-3.jpg"
+      ],
+      "tags": [
+        "dessensibilizante"
       ]
     },
     {
@@ -1166,6 +1184,10 @@
       "imagens": [
         "img/produtos/novas/Lubrificante-sache-menta-1.jpg",
         "img/produtos/novas/Lubrificante-sache-menta-2.jpg"
+      ],
+      "tags": [
+        "lubrificante",
+        "sache-lubrificante"
       ]
     },
     {
@@ -1191,6 +1213,10 @@
       "imagens": [
         "img/produtos/novas/Lubrificante-sache-tradicional-1.jpg",
         "img/produtos/novas/Lubrificante-sache-tradicional-2.jpg"
+      ],
+      "tags": [
+        "lubrificante",
+        "sache-lubrificante"
       ]
     },
     {
